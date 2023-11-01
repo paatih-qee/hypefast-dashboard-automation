@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate default product list if there are product available ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate default product list if there are product available ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
 
@@ -38,7 +38,7 @@ test('Validate default product list if there are product available ( tags: @poin
     await pointOfSalesProductListpage.validateDefaultProductList();
 });
 
-test('Validate total order price after user select product and add quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate total order price after user select product and add quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -54,7 +54,7 @@ test('Validate total order price after user select product and add quantity ( ta
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_name = 'TONG KUNING'
@@ -69,7 +69,7 @@ test('Validate product name on the product list if the product has no variant ( 
     await pointOfSalesProductListpage.validateProductNameIfThereIsNoVariantOnTheProductList(product_name);
 });
 
-test('Validate product name on the product list if the product has variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate product name on the product list if the product has variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product = {product_name:'2010 radio', product_variant_name:'radio hitam-jumbo'};
@@ -84,7 +84,7 @@ test('Validate product name on the product list if the product has variant ( tag
     await pointOfSalesProductListpage.validateProductNameIfThereIsVariantOnTheProductList(product);
 });
 
-test('Validate empty product list state will shown when there is no product on master product ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate empty product list state will shown when there is no product on master product ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_NO_PRODUCT_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_NO_PRODUCT_PASSWORD']}
 
@@ -98,7 +98,7 @@ test('Validate empty product list state will shown when there is no product on m
     await pointOfSalesProductListpage.validateEmptyStateNoProductList();
 });
 
-test('Validate preview and pay now button will be enable when user has added product quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate preview and pay now button will be enable when user has added product quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
@@ -113,7 +113,7 @@ test('Validate preview and pay now button will be enable when user has added pro
     await pointOfSalesProductListpage.validatePreviewAndPayButtonIsEnable(product_variant);
 });
 
-test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -138,7 +138,7 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     await pointOfSalesProductListpage.validatePreviewPopup(payment_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6);
 });
 
-test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
@@ -158,7 +158,7 @@ test('Validate system will be redirected to the product list when user remove al
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingSingleDelete();
 });
 
-test('Validate system will be redirected to the product list when user remove all product list using bulk delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate system will be redirected to the product list when user remove all product list using bulk delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -178,7 +178,7 @@ test('Validate system will be redirected to the product list when user remove al
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingBulkDelete();
 });
 
-test('Validate system will be redirected to the product list when user refresh preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>{
+test('Validate system will be redirected to the product list when user refresh preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>{
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
@@ -197,7 +197,7 @@ test('Validate system will be redirected to the product list when user refresh p
     await pointOfSalesProductListpage.validateUserRefreshPreviewPopup();
 });
 
-test('Validate after user remove product total price order value decrease following changes of product list ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate after user remove product total price order value decrease following changes of product list ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -219,7 +219,7 @@ test('Validate after user remove product total price order value decrease follow
     await pointOfSalesProductListpage.validateFooterPreviewPopup();
 });
 
-test('Validate if the input three char text of product name on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate if the input three char text of product name on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key = 'Ton'
@@ -254,7 +254,7 @@ test('[Defect SAAS-9657] Validate if the input full sku number on the search fie
     await pointOfSalesProductListpage.validateSearchBySKUResult(product_name);
 });
 
-test('Validate the total number of found product on hint is shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate the total number of found product on hint is shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key = 'Tong Kuning'
@@ -271,7 +271,7 @@ test('Validate the total number of found product on hint is shown ( tags: @point
     await pointOfSalesProductListpage.validateTotalFoundProductNumber(search_key);
 });
 
-test('Validate filter empty state of product not found will shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate filter empty state of product not found will shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const search_key_invalid_variant_name = 'Tnsdjhsdu'
@@ -312,7 +312,7 @@ test('[Defect SAAS-9652] Validate if the input full product name and variant on 
     await pointOfSalesProductListpage.validateSearchBySKUResult(search_key_by_product_name);
 });
 
-test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const search_key_by_product_name = 'Kupon Timezone'
@@ -329,7 +329,7 @@ test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-
     await pointOfSalesProductListpage.validatelabelNoStock(search_key_by_product_name);
 });
 
-test('Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
@@ -353,7 +353,7 @@ test('Unverified user cannot access the cashier menu and hit direct order url ( 
     await homePage.seeUnverifiedPopupNotification();
 });
 
-test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
@@ -372,7 +372,7 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     await pointOfSalesProductListpage.validateMaximumCharacterNotes();
 });
 
-test('Validate user can change payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can change payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -397,7 +397,7 @@ test('Validate user can change payment method ( tags: @point-of-sales  @smoke-po
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data_2);
 });
 
-test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -444,7 +444,7 @@ test('Validate successfully created order using cash payment method and add new 
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using cash payment method and existing regular customer without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using cash payment method and existing regular customer without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -489,7 +489,7 @@ test('Validate successfully created order using cash payment method and existing
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using cash payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using cash payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -534,7 +534,7 @@ test('Validate successfully created order using cash payment method and general 
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using other payment method and add new regular customer without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using other payment method and add new regular customer without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -577,7 +577,7 @@ test('Validate successfully created order using other payment method and add new
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using other payment method and existing regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using other payment method and existing regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -622,7 +622,7 @@ test('Validate successfully created order using other payment method and existin
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using other payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using other payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -695,7 +695,7 @@ test('Validate submit order button on payment page ( tags: @point-of-sales )', a
     await pointOfSalesProductListpage.validateSubmitOrderButton(payment_data.total_payment);
 });
 
-test('Validate total amount will be reset after user back from bayar page to order preview cart page and back to payment page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate total amount will be reset after user back from bayar page to order preview cart page and back to payment page ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -725,7 +725,7 @@ test('Validate total amount will be reset after user back from bayar page to ord
     await pointOfSalesProductListpage.validateTotalAmountInputtedWillBeReset(payment_data.total_payment);
 });
 
-test('Validate user will be redirected to product list after user click create new order button ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user will be redirected to product list after user click create new order button ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -757,7 +757,7 @@ test('Validate user will be redirected to product list after user click create n
     await pointOfSalesProductListpage.validateAfterClickCreateNewOrderButton();
 });
 
-test('Validate plus icon button will disable when user add quantity and already met with the maximum stock of product on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate plus icon button will disable when user add quantity and already met with the maximum stock of product on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_data = {product_name:'Product stock always 5', product_price:'', quantity:'5'}
@@ -774,7 +774,7 @@ test('Validate plus icon button will disable when user add quantity and already 
     await pointOfSalesProductListpage.validatePlusButtonWillDisable(product_data);
 });
 
-test('Validate user successfully create order using cash payment method after user click pay now button from product list on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user successfully create order using cash payment method after user click pay now button from product list on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -823,7 +823,7 @@ test('Validate user successfully create order using cash payment method after us
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate user successfully create order using other payment method after user click pay now button from product list on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user successfully create order using other payment method after user click pay now button from product list on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -868,7 +868,7 @@ test('Validate user successfully create order using other payment method after u
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate tunai payment method still selected after user change payment from tunai to other payment then click back button on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate tunai payment method still selected after user change payment from tunai to other payment then click back button on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -891,7 +891,7 @@ test('Validate tunai payment method still selected after user change payment fro
     await pointOfSalesProductListpage.validateDefaultPaymentStillSelectedWhenUserCancelChangePayment(payment_data);
 });
 
-test('Validate receipt order using tunai payment order and user input value of amount more than total order amount and the status order is complete on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate receipt order using tunai payment order and user input value of amount more than total order amount and the status order is complete on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -923,7 +923,7 @@ test('Validate receipt order using tunai payment order and user input value of a
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
 });
 
-test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -967,7 +967,7 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate buyer successfully open the receipt order when user input phone number with registered phone number that linked into the order data on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate buyer successfully open the receipt order when user input phone number with registered phone number that linked into the order data on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ez'}
     const invalid_phone_number = '0987762'
@@ -996,7 +996,7 @@ test('Validate buyer successfully open the receipt order when user input phone n
     await pointOfSalesProductListpage.validateUserCanOpenReceiptOrderUsingPhoneNumberStartWithoutPlusSixTwo(valid_phone_number_without_plus_six_two);
 });
 
-test('Validate notes value on receipt page when user order pos without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate notes value on receipt page when user order pos without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -1012,7 +1012,7 @@ test('Validate notes value on receipt page when user order pos without notes ( t
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate notes value on receipt page when user order pos with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate notes value on receipt page when user order pos with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
@@ -1028,7 +1028,7 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate payment method value when user order using other payment method on receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate payment method value when user order using other payment method on receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -1044,7 +1044,7 @@ test('Validate payment method value when user order using other payment method o
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate seller phone number if the seller has a phone number on receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate seller phone number if the seller has a phone number on receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'131001 test product - 131001 test product', product_price:'Rp 100.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:'Jakarta', zip_code:'127837', notes:'-', initial_name:'M******'}
@@ -1060,7 +1060,7 @@ test('Validate seller phone number if the seller has a phone number on receipt p
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate default discount type fixed amount is selected and discount fixed amount field and can change discount type shown on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate default discount type fixed amount is selected and discount fixed amount field and can change discount type shown on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1083,7 +1083,7 @@ test('Validate default discount type fixed amount is selected and discount fixed
     await pointOfSalesProductListpage.chooseDiscountType('Percentage');
 });
 
-test('Validate user can change discount type from fixed amount to percentage and percentage field is shown on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can change discount type from fixed amount to percentage and percentage field is shown on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1102,7 +1102,7 @@ test('Validate user can change discount type from fixed amount to percentage and
     await pointOfSalesProductListpage.validateDefaultDiscountType();
 });
 
-test('Validate maximum value discount for fixed amount and percentage on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate maximum value discount for fixed amount and percentage on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1127,7 +1127,7 @@ test('Validate maximum value discount for fixed amount and percentage on mobile 
     await pointOfSalesProductListpage.validateMaxDiscount('Fixed Amount');
 });
 
-test('Create order using cash payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Create order using cash payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1176,7 +1176,7 @@ test('Create order using cash payment method with discount percentage ( tags: @p
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using other payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Create order using other payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1225,7 +1225,7 @@ test('Create order using other payment method with discount percentage ( tags: @
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using cash payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Create order using cash payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1274,7 +1274,7 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using other payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Create order using other payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1323,7 +1323,7 @@ test('Create order using other payment method with discount fixed amount ( tags:
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate field discount will be reset after user click remove icon on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate field discount will be reset after user click remove icon on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
@@ -1346,7 +1346,7 @@ test('Validate field discount will be reset after user click remove icon on mobi
     await pointOfSalesProductListpage.validateDiscountValueWillBeResetAfterUserRemoveProduct(discount_data.type);
 });
 
-test('Validate fixed amount and percentage field allow for integer only on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate fixed amount and percentage field allow for integer only on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
@@ -1368,7 +1368,7 @@ test('Validate fixed amount and percentage field allow for integer only on mobil
     await pointOfSalesProductListpage.validateDiscountFieldOnlyAllowIntegerOnly('Percentage');
 });
 
-test('Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1404,7 +1404,7 @@ test('Validate total order price become normal after user input fixed amount dis
     await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
 });
 
-test('Validate total order price become normal after user input percentage discount and change to fixed amount discount on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate total order price become normal after user input percentage discount and change to fixed amount discount on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1440,7 +1440,7 @@ test('Validate total order price become normal after user input percentage disco
     await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
 });
 
-test('Validate successfully order from pos when the total product price is zero after user input discount one hundred percent on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully order from pos when the total product price is zero after user input discount one hundred percent on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1489,7 +1489,7 @@ test('Validate successfully order from pos when the total product price is zero 
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate search result suggestion will shown when user input minimum three character ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate search result suggestion will shown when user input minimum three character ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1512,7 +1512,7 @@ test('Validate search result suggestion will shown when user input minimum three
     await pointOfSalesProductListpage.validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptOrderInfo();
 });
 
-test('Validate minimum and maximum character of name field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of name field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1536,7 +1536,7 @@ test('Validate minimum and maximum character of name field on add recipient form
     await pointOfSalesProductListpage.validateMinAndMaxNameFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate minimum and maximum character of phone number field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of phone number field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1560,7 +1560,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
     await pointOfSalesProductListpage.validateMinAndMaxPhoneNumberFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate minimum and maximum character of email field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of email field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1584,7 +1584,7 @@ test('Validate minimum and maximum character of email field on add recipient for
     await pointOfSalesProductListpage.validateMinAndMaxEmailFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate minimum and maximum character of address field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of address field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1608,7 +1608,7 @@ test('Validate minimum and maximum character of address field on add recipient f
     await pointOfSalesProductListpage.validateMinAndMaxAddressFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate save button will disable if user input blank city value on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate save button will disable if user input blank city value on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1632,7 +1632,7 @@ test('Validate save button will disable if user input blank city value on mobile
     await pointOfSalesProductListpage.validateCityFieldIsEmptyOnOtherInfo(recipient_data);
 });
 
-test('Validate minimum and maximum character of zip code field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of zip code field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1670,7 +1670,7 @@ test('Validate pos blanket will shown when user access cashier menu on mobile ph
     await pointOfSalesProductListpage.validatePosBlanket();
 });
 
-test('Validate scan icon will shown beside search field on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate scan icon will shown beside search field on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
 
@@ -1684,7 +1684,7 @@ test('Validate scan icon will shown beside search field on mobile ( tags: @point
     await pointOfSalesProductListpage.validateIconScanner();
 });
 
-test('Validate existing cart not resetting and still on the cart when user open scan camera and click back from camera scanner on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate existing cart not resetting and still on the cart when user open scan camera and click back from camera scanner on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1707,7 +1707,7 @@ test('Validate existing cart not resetting and still on the cart when user open 
     await pointOfSalesProductListpage.validateTotalNumberOfProductAndQuantityOnProductList(product_variant_1);
 });
 
-test('Validate user will redirected to the camera scanner when user go to preview cart popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user will redirected to the camera scanner when user go to preview cart popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1735,7 +1735,7 @@ test('Validate user will redirected to the camera scanner when user go to previe
     await pointOfSalesProductListpage.validateCameraScannerOpened();
 });
 
-test('Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1760,7 +1760,7 @@ test('Validate user will redirected to the camera scanner when user go to paymen
     await pointOfSalesProductListpage.validateCameraScannerOpened();
 });
 
-test('Validate user will redirected to the product list when user go to preview cart popup pass through the product list entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user will redirected to the product list when user go to preview cart popup pass through the product list entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1782,7 +1782,7 @@ test('Validate user will redirected to the product list when user go to preview 
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1804,7 +1804,7 @@ test('Validate user will redirected to the product list when user go to payment 
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1866,7 +1866,7 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
 });
 
-test('Validate successfully created order using invoice payment method and existing regular customer with notes and confirm the payment using other payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using invoice payment method and existing regular customer with notes and confirm the payment using other payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1925,7 +1925,7 @@ test('Validate successfully created order using invoice payment method and exist
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
 });
 
-test('Validate successfully created order using invoice payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order using invoice payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1971,7 +1971,7 @@ test('Validate successfully created order using invoice payment method and gener
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate receipt page when user create order using invoice payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate receipt page when user create order using invoice payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2013,7 +2013,7 @@ test('Validate receipt page when user create order using invoice payment method 
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Create order using invoice payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Create order using invoice payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2064,7 +2064,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     
 });
 
-test('Create order using invoice payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Create order using invoice payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2114,7 +2114,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2166,7 +2166,7 @@ test('Validate successfully created order and add new regular customer from than
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order and choose regular customer from thank you page and validate receipt page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order and choose regular customer from thank you page and validate receipt page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2232,7 +2232,7 @@ test('Validate successfully created order and choose regular customer from thank
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order and regular customer is selected then change customer button not visible on thankyou page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate successfully created order and regular customer is selected then change customer button not visible on thankyou page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2266,7 +2266,7 @@ test('Validate successfully created order and regular customer is selected then 
     await pointOfSalesProductListpage.validateChangeCustomerButtonNotVisible();
 });
 
-test('Validate search result suggestion will shown when user input minimum three character on add recipient popup thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate search result suggestion will shown when user input minimum three character on add recipient popup thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2300,7 +2300,7 @@ test('Validate search result suggestion will shown when user input minimum three
     await pointOfSalesProductListpage.validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptThankYouPage();
 });
 
-test('Validate minimum and maximum character of name field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of name field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2335,7 +2335,7 @@ test('Validate minimum and maximum character of name field on add recipient form
     await pointOfSalesProductListpage.validateMinAndMaxNameFieldOnThankYouPage(recipient_data1);
 });
 
-test('Validate minimum and maximum character of phone number field on add recipient form on than you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of phone number field on add recipient form on than you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2370,7 +2370,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
     await pointOfSalesProductListpage.validateMinAndMaxPhoneNumberFieldOnThankYouPage(recipient_data1);
 });
 
-test('Validate minimum and maximum character of email field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of email field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2405,7 +2405,7 @@ test('Validate minimum and maximum character of email field on add recipient for
     await pointOfSalesProductListpage.validateMinAndMaxEmailFieldOnThankYouPage(recipient_data1);
 });
 
-test('Validate minimum and maximum character of address field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of address field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2440,7 +2440,7 @@ test('Validate minimum and maximum character of address field on add recipient f
     await pointOfSalesProductListpage.validateMinAndMaxAddressFieldOnThankYouPage(recipient_data1);
 });
 
-test('Validate save button will disable if user input blank city value on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate save button will disable if user input blank city value on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2475,7 +2475,7 @@ test('Validate save button will disable if user input blank city value on add re
     await pointOfSalesProductListpage.validateCityFieldIsEmptyOnThankYouPage(recipient_data1);
 });
 
-test('Validate minimum and maximum character of zip code field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of zip code field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2510,7 +2510,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await pointOfSalesProductListpage.validateMinAndMaxZipCodeFieldOnThankYouPage(recipient_data1);
 });
 
-test('Validate user can edit notes when the status order is complete ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can edit notes when the status order is complete ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2563,7 +2563,7 @@ test('Validate user can edit notes when the status order is complete ( tags: @po
     await myOrderPage.validateNoteHistoryAfterUserEditNotesOnOrderDetail(recipient_data.notes, recipient_data.new_notes);
 });
 
-test('Validate user can edit notes when the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can edit notes when the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2617,7 +2617,7 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     await myOrderPage.validateNoteHistoryAfterUserEditNotesOnOrderDetail(recipient_data.notes, recipient_data.new_notes);
 });
 
-test('Validate notes not change after user edit notes and user cancel edit notes and validate maximum character for notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate notes not change after user edit notes and user cancel edit notes and validate maximum character for notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2668,7 +2668,7 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     
 });
 
-test('Validate user can send receipt from order detail when the order already has receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can send receipt from order detail when the order already has receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
@@ -2726,7 +2726,7 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
@@ -2787,7 +2787,7 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(existing_recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
@@ -2894,7 +2894,7 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(new_recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate send receipt button will not shown on order detail when the status order from pos is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate send receipt button will not shown on order detail when the status order from pos is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2941,7 +2941,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     await myOrderPage.validateActionButtonOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate send receipt button will not shown on order detail when the status order from pos is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate send receipt button will not shown on order detail when the status order from pos is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -2985,7 +2985,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     await myOrderPage.validateActionButtonOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate minimum and maximum character of name field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of name field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -3005,7 +3005,7 @@ test('Validate minimum and maximum character of name field on add recipient form
     await myOrderPage.validateMinAndMaxNameFieldOnCustomerFormOrderDetail(recipient_data);
 });
 
-test('Validate minimum and maximum character of phone number field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of phone number field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -3025,7 +3025,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
     await myOrderPage.validateMinAndMaxPhoneNumberFieldOnOrderDetail(recipient_data);
 });
 
-test('Validate minimum and maximum character of email field on add recipient form on detail order ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of email field on add recipient form on detail order ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -3045,7 +3045,7 @@ test('Validate minimum and maximum character of email field on add recipient for
     await myOrderPage.validateMinAndMaxEmailFieldOnOrderDetail(recipient_data);
 });
 
-test('Validate minimum and maximum character of address field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of address field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -3065,7 +3065,7 @@ test('Validate minimum and maximum character of address field on add recipient f
     await myOrderPage.validateMinAndMaxAddressFieldOnOrderDetail(recipient_data);
 });
 
-test('Validate save button will disable if user input blank city value on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate save button will disable if user input blank city value on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -3085,7 +3085,7 @@ test('Validate save button will disable if user input blank city value on order 
     await myOrderPage.validateCityFieldIsEmptyOnOrderDetail(recipient_data);
 });
 
-test('Validate minimum and maximum character of zip code field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel @nightly-point-of-sales )', async ({page})=>
+test('Validate minimum and maximum character of zip code field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
