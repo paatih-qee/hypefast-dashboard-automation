@@ -293,8 +293,8 @@ test('Validate warning remaining quota if user send broadcast with remaining quo
     await homePage.goToPromotionWhatsappMenu();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     let remaining_quota = await whatsappPromotionPage.remainingQuota();
-    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(1);
-    await whatsappPromotionPage.validateSelectedLabelRecipient('1');
+    await whatsappPromotionPage.selectTotalLabelRecipientToBroadcast(2);
+    await whatsappPromotionPage.validateSelectedLabelRecipient('2');
     await whatsappPromotionPage.clickSelectRecipientForBroadcast();
     await whatsappRecipientProductPage.selectMarketplaceToBroadcastProduct('tokopedia');
     await whatsappRecipientProductPage.validateAddProductBroadcastPage();

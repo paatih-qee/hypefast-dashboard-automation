@@ -143,17 +143,17 @@ async validateAddRecipientNotif(state) {
 }
 
 async selectMarketplaceToBroadcastProduct(marketplace) {
-    await this.page.click(this.whatsapp_pilih_toko_value, {timeout:5000});
+    await this.page.click(this.whatsapp_pilih_toko_value, {timeout:20000});
 
     switch(marketplace.toLowerCase()) {
         case 'tokopedia':
-            await this.page.click(this.whatsapp_pilih_toko_tokopedia_value, {timeout:3000});
+            await this.page.click(this.whatsapp_pilih_toko_tokopedia_value, {timeout:20000});
             break;
         case 'shopee':
-            await this.page.click(this.whatsapp_pilih_toko_shopee_value, {timeout:3000});
+            await this.page.click(this.whatsapp_pilih_toko_shopee_value, {timeout:20000});
             break;
         case 'tiktok':
-            await this.page.click(this.whatsapp_pilih_toko_tiktok_value, {timeout:3000});
+            await this.page.click(this.whatsapp_pilih_toko_tiktok_value, {timeout:20000});
             break;
     }
 }

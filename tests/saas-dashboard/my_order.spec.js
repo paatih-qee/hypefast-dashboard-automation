@@ -3201,7 +3201,8 @@ test('Validate result filter after user select tokopedia shop and submit the fil
     await myOrderPage.validateOrderResultAfterFilter(tokopedia_shop_name_data.shop_name);
 });
 
-test('Validate result filter after user select tiktok shop and submit the filter ( tags: @melaka-usability-order-improvement @melaka-regression-serial @smoke-test-melaka-my-order-list-parallel-2 )', async ({page})=>
+test('Validate result filter after user select tiktok shop and submit the filter ( tags: @my-order  )', async ({page})=>
+/* Exclude this from nighly and smoke test due to there is no order from tiktok */
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
     const tiktok_shop_name_data = {marketplace:'Tiktok', shop_name:'Hype 19'}
