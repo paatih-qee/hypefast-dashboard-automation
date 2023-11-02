@@ -67,7 +67,7 @@ test('[Defect SAAS-8180] Recheck Add Tokopedia Connection with Already Used Toko
     await mpConnectionPage.addAndRecheckAlreadyUsedURLTokopediaConnection(shop_url);
 });
 
-test('Cancel Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
+test('[Defect SAAS-11867] Cancel Add Tokopedia Connection with Already Used Tokopedia Shop URL ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     const shop_url = 'sellerapi-saasstaging'

@@ -262,7 +262,7 @@ test('Validate import using invalid file size ( tags:@done-test-price @upload-ke
     await addKeyword.validateUploadWithInvalidFileSize(path);
 });
 
-test('Validate import keyword when reach maximum keyword limit ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('Validate import keyword when reach maximum keyword limit ( tags: @done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
 {
     const email = process.env[env+'_FREE_ALERTED_EMAIL'];
     const password = process.env[env+'_FREE_ALERTED_PASSWORD'];
@@ -274,7 +274,7 @@ test('Validate import keyword when reach maximum keyword limit ( tags:@done-test
     await addKeyword.validateImportMaxQuotaLimit();
 });
 
-test('Validate import using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate import using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
@@ -338,7 +338,7 @@ test('Validate import using new keyword, similar keyword, partial success keywor
     await priceMonitor.validateKeywordDeleted();
 });
 
-test('Validate import all failed keyword ( tags:@done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate import all failed keyword ( tags: @done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     const email = process.env[env+'_FREE_NO_KEYWORD_EMAIL'];
     const password = process.env[env+'_FREE_NO_KEYWORD_PASSWORD'];
@@ -405,7 +405,7 @@ test('Validate filter marketplace price monitoring ( tags:@done-test-price @pric
     await keywordDetails.validateAllAlertedProductFilteredByMarketplace('tokopedia');
 });
 
-test('Validate import(semi colon delimiter) using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
+test('Validate import(semi colon delimiter) using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}

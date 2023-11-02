@@ -712,6 +712,8 @@ async accessShopChannelTab(tabs, shop){
             break;
         case ('tokopedia'):
             await this.page.click(this.tokopedia_shop_channel_tab+shop+'-name"]');
+            await this.page.waitForTimeout(1000);
+            await this.page.click(this.tokopedia_shop_channel_tab+shop+'-name"]');
             break;
         case ('tiktok'):
             await this.page.click(this.tiktok_shop_channel_tab+shop+'-name"]');

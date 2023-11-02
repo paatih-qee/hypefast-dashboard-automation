@@ -116,7 +116,7 @@ test('Verified user validate add product with variant form - wrong input(tags:@t
     await inventoryProductAddProductPage.validateAddVariantWrongInput(product,variant);
 });
 
-test('Verified user validate add product with variant form - tier 1 valid input(tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product with variant form - tier 1 valid input(tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'30', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -125,9 +125,8 @@ test('Verified user validate add product with variant form - tier 1 valid input(
     const variant = {name:'', description:'', price:'2000', stock:'30', weight:'', product_sku:''}
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -140,7 +139,7 @@ test('Verified user validate add product with variant form - tier 1 valid input(
     await inventoryProductAddProductPage.validateVariantTier1(add_product,variant);
 });
 
-test('Verified user validate add product with variant form - tier 1 tokopedia valid input(tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product with variant form - tier 1 tokopedia valid input(tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'30', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -149,9 +148,8 @@ test('Verified user validate add product with variant form - tier 1 tokopedia va
     const variant = {name:'', description:'', price:'2000', stock:'30', weight:'', product_sku:''}
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -547,9 +545,8 @@ test('Verified user validate edit product shop - validate edit tokopedia form (t
     const tiktok = 'hypetest50';
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -586,9 +583,8 @@ test('Verified user validate edit product shop - validate edit shopee form (tags
     const tiktok = 'hypetest50';
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -811,7 +807,7 @@ test('Verified user validate edit product variant shop - validate edit melaka ma
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('[Defect] SAAS-11234 - Verified user validate edit product - add and remove tokopedia form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product - add and remove tokopedia form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'auto remove product 031023001' , description:'', price:'', stock:'', weight:'', product_sku:'AUT-Z-09614', min_purchase:'1'}
     const shopee = 'Adii Shop';
