@@ -1651,7 +1651,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-1-multi-worker
-        - step: &e2e-test-saas-dashboard-smoke-test-point-of-sales-2-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-2-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
