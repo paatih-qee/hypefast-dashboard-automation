@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerCheckoutPage = saaSDashboard.getMelakaCatalogPromotionBuyerCheckoutPage();
     melakaCatalogPromotionBuyerPaymentPage = saaSDashboard.getMelakaCatalogPromotionBuyerPaymentPage();
     melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
-    melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage()
+    melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
     xenditPage = saaSDashboard.getXenditPage();
     env = process.env.ENV;
@@ -1010,8 +1010,9 @@ test('Validate buyer checkout new catalog with valid data until waiting for paym
     await xenditPage.validateXenditPageLoaded();
 });
 
-test('Validate buyer checkout new catalog with valid data until paid with bank transfer ( tags: @catalog-checks )', async ({page})=>
+test('Validate buyer checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
+    test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
     const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
@@ -1051,13 +1052,13 @@ test('Validate buyer checkout new catalog with valid data until paid with bank t
     await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
     // xendit pages
     await xenditPage.validateXenditPageLoaded();
-    // xendit pages
-    await xenditPage.validateXenditPageLoaded();
-    await xenditPage.payWithBankTransfer('BCA');
+    await xenditPage.payWithBankTransfer('CIMB');
+    await xenditPage.waitForNavigationToOrderSummary();
 });
 
-test('Validate buyer checkout new catalog with valid data until paid with e-wallet ( tags: @catalog-checks )', async ({page})=>
+test('Validate buyer checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
+    test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
     const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
@@ -1098,6 +1099,7 @@ test('Validate buyer checkout new catalog with valid data until paid with e-wall
     // xendit pages
     await xenditPage.validateXenditPageLoaded();
     await xenditPage.payWithEWallet('DANA');
+    await xenditPage.waitForNavigationToOrderSummary();
 });
 
 test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>

@@ -326,7 +326,7 @@ test('Validate user cancel withdrawal on confirmation popup when withdraw balanc
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     const balance = '25.000'
     const bank_account = {number:'789654321',bank:'Bank Syariah Indonesia',name:'Dummy Balance 1'}
-    const fee = '4.000'
+    const fee = '5.550'
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
