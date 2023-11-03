@@ -778,31 +778,32 @@ async filterBasedOnPromotionType(promotion_type) {
 }
 
 async verifyFilterBasedOnPromotionType(promotion_type, promotion_counts) {
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.tipe_promosi_dropdown+">> nth=0")).toHaveText(promotion_counts);
     await this.page.click(this.toko_online_dropdown);
-    switch (promotion_type.toLowerCase()) {
-        case 'voucher toko':
+    switch (promotion_type) {
+        case 'Voucher Toko':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             break;
-        case 'voucher produk':
+        case 'Voucher Produk':
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             break;
-        case 'diskon':
+        case 'Diskon':
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
             break;
-        case 'diskon & voucher toko':
+        case 'Diskon & Voucher Toko':
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             break;
-        case 'diskon & voucher produk':
+        case 'Diskon & Voucher Produk':
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             break;
-        case 'voucher toko & voucher produk':
+        case 'Voucher Toko & Voucher Produk':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             break;
-        case 'semua':
+        case 'Semua':
             expect(this.tipe_promosi_voucher_toko_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_voucher_produk_dropdownlist).toBeTruthy();
             expect(this.tipe_promosi_diskon_dropdownlist).toBeTruthy();
@@ -1630,6 +1631,10 @@ async goToMyBalanceMenu() {
     // Go to My Balance Menu
     await this.page.waitForSelector(this.my_balance_menu);
     await this.page.click(this.my_balance_menu);
+}
+
+async refreshPage() {
+    await this.page.reload();
 }
 
 }

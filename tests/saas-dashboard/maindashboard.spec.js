@@ -287,9 +287,10 @@ test('Filter main dashboard by diskon promotion type, tiktok case ( tags: @melak
     await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
     // Filter date that has promotion order
-    await homePage.inputStartEndDateHaveOrderNotEnv('2023-02-10T00:00','2023-02-24T00:00');
+    await homePage.inputStartEndDateHaveOrderNotEnv('2023-10-19T00:00','2023-11-02T00:00');
     // Click apply button
     await homePage.clickTerapkanButton();
+    await homePage.refreshPage();
     // Validate tokopedia order promotion
     await homePage.validateIkhtisarHavePromotionOrderFromTiktok('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
@@ -314,9 +315,10 @@ test('Verify value of metrics with expired connected Tiktok that has order data 
     await homePage.validateIkhtisarNoPromotionOrderOrUnconnected('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
     // Filter date that has promotion order
-    await homePage.inputStartEndDateHaveOrderNotEnv('2023-02-10T00:00','2023-02-24T00:00');
+    await homePage.inputStartEndDateHaveOrderNotEnv('2023-10-19T00:00','2023-11-02T00:00');
     // Click apply button
     await homePage.clickTerapkanButton();
+    await homePage.refreshPage();
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
     await homePage.validateIkhtisarHavePromotionOrderFromTiktokExpired('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
@@ -568,6 +570,7 @@ test('Verify value of metrics with connect all marketplaces Tokopedia Shopee Tik
     // Add metrics
     await homePage.addIkhtisarMetrics('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     // Verify ikhtisar and grafik laporan main dashboard with connect to marketplace
+    await homePage.refreshPage();
     await homePage.validateIkhtisarHavePromotionOrder('Pengeluaran Promosi', 'Penghasilan Dari Promosi', 'Jumlah Pembeli Dari Promosi', 'Jumlah Pesanan Dari Promosi', 'Jumlah Pesanan Total', 'Jumlah Pembeli Total');
     await homePage.verifyDefaultGrafikMainDashboard();
 });
