@@ -3103,3 +3103,200 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     // Validate minimum and maximum character of zip code field on add recipient form on other info
     await myOrderPage.validateMinAndMaxZipCodeFieldOnOrderDetail(recipient_data);
 });
+
+test('Create order using cash payment method with discount percentage on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Kasir'
+    const discount_data = {type:'Percentage', value:'10', discount_price:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Validate user can change discount type from fixed amount to percentage
+    await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
+    // Input discount and validate total payment
+    await pointOfSalesProductListpage.inputDiscountAndValidateTotalPayment(discount_data, payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+});
+
+test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Kasir'
+    const discount_data = {type:'', value:'', discount_price:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
+    // Add notes for pos order
+    await pointOfSalesProductListpage.inputNotesOnDesktop(recipient_data.notes);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+});
+
+test('Create order using invoice payment method with discount fixed amount on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0'}
+    const channel = 'Kasir'
+    const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Validate user can change discount type from fixed amount to percentage
+    await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
+    // Input discount and validate total payment
+    await pointOfSalesProductListpage.inputDiscountAndValidateTotalPayment(discount_data, payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+});
+
+test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
+    const channel = 'Kasir'
+    const discount_data = {type:'', value:'', discount_price:''}
+    const confirm_payment_method = 'Tunai'
+
+    test.slow();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
+    // Add new regular customer
+    await pointOfSalesProductListpage.addNewRegularCustomerAndUseForOrderOnDesktop(recipient_data);
+    // Add notes for pos order
+    await pointOfSalesProductListpage.inputNotesOnDesktop(recipient_data.notes);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Go to outstanding child tab
+    await myOrderPage.selectSpesificTab('Selesai');
+    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
+    await myOrderPage.validatePaymentMethodOnOrderDetail(payment_data.method)
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+    // Confirm payment using cash payment method
+    await myOrderPage.choosePaymentConfirmationOnDesktop(confirm_payment_method);
+    // Input amount on payment page
+    await myOrderPage.inputAmountOnPaymentPageAndSubmitOnDesktop(payment_data.total_payment);
+    // Validate pos order outstanding change to completed on oms page after confirmation payment
+    await myOrderPage.selectSpesificTab('Semua');
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListAfterPaymentConfirmationPointOfSales(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data.no_order, payment_data.new_status_order);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
+});

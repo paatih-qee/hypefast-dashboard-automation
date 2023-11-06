@@ -473,7 +473,8 @@ constructor(page) {
     this.my_order_detail_popup_send_reminder_payment_method_value = '[data-testid="my-order__text__send-reminder-modal-payment-method-value"]:visible';
     this.my_order_detail_popup_send_reminder_due_date_label = '[data-testid="my-order__text__send-reminder-modal-invoice-due-at-label"]:visible';
     this.my_order_detail_popup_send_reminder_due_date_value = '[data-testid="my-order__text__send-reminder-modal-invoice-due-at-value"]:visible';
-    this.my_order_detail_popup_confirmation_send_reminder_button = '[data-testid="my-order__button__send-reminder-modal-send"]:visible';    
+    this.my_order_detail_popup_confirmation_send_reminder_button = '[data-testid="my-order__button__send-reminder-modal-send"]:visible';
+    this.my_order_list_pay_button = '[data-testid="my-order__secondary-action-button"]>span';
 }
 
 async directlyGoToMyOrderPage() {
@@ -3231,6 +3232,54 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
     }
 }
 
+async validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1", {timeout:20000}).click();
+    // Validate channel on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);
+    // Validate no order on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
+    // Validate status order
+    await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(payment_data.status_order);
+    // Validate notes
+    if (recipient_data.notes === '-') {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).not.toBeVisible();
+    } else {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).toHaveText(recipient_data.notes);
+    }
+    // Validate recipient
+    switch (recipient_data.type) {
+        case 'General':
+            // Validate recipient name not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).not.toBeVisible();
+            // Validate recipient phone number not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).not.toBeVisible();
+            // Validate recipient address not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            // Validate recipient city not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).not.toBeVisible();
+            // Validate recipient zip code not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).not.toBeVisible();
+            break;
+        case 'Regular':
+            // Validate recipient name
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).toHaveText(recipient_data.name);
+            // Validate recipient phone number
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            // Validate recipient address
+            if (recipient_data.address === '') {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            } else {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+            }
+            // Validate recipient city
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
+            // Validate recipient zip code
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).toHaveText(recipient_data.zip_code);
+            break;
+    }
+}
+
 async validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetail(channel, recipient_data, no_order, status_order) {
     // Click see detail order button
     await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
@@ -3238,6 +3287,54 @@ async validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetail(channel
     await this.page.click(this.my_order_detail_popup_expand_detail_order_button, {timeout:20000});
     // Validate channel on order detail
     // await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);  // Wait until SAAS-10089 done
+    // Validate no order on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(no_order);
+    // Validate status order
+    await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(status_order);
+    // Validate notes
+    if (recipient_data.notes === '-') {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).not.toBeVisible();
+    } else {
+        await expect(this.page.locator(this.my_order_detail_popup_notes)).toHaveText(recipient_data.notes);
+    }
+    // Validate recipient
+    switch (recipient_data.type) {
+        case 'General':
+            // Validate recipient name not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).not.toBeVisible();
+            // Validate recipient phone number not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).not.toBeVisible();
+            // Validate recipient address not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            // Validate recipient city not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).not.toBeVisible();
+            // Validate recipient zip code not visible
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).not.toBeVisible();
+            break;
+        case 'Regular':
+            // Validate recipient name
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_name)).toHaveText(recipient_data.name);
+            // Validate recipient phone number
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_phone_number)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+            // Validate recipient address
+            if (recipient_data.address === '') {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).not.toBeVisible();
+            } else {
+                await expect(this.page.locator(this.my_order_detail_popup_recipient_address)).toHaveText(recipient_data.address);
+            }
+            // Validate recipient city
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_city)).toHaveText(recipient_data.city.toUpperCase());
+            // Validate recipient zip code
+            await expect(this.page.locator(this.my_order_detail_popup_recipient_zip_code)).toHaveText(recipient_data.zip_code);
+            break;
+    }
+}
+
+async validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, no_order, status_order) {
+    // Click see detail order button
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1", {timeout:20000}).click();
+    // Validate channel on order detail
+    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);
     // Validate no order on order detail
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(no_order);
     // Validate status order
@@ -3466,6 +3563,17 @@ async choosePaymentConfirmation(payment_method) {
     await this.chooseConfirmationPaymentMethod(payment_method)
 }
 
+async choosePaymentConfirmationOnDesktop(payment_method) {
+    // Close order detail popup
+    await this.page.click(this.my_order_detail_page_close_button, {timeout:20000});
+    // Click pay button from order detail
+    await this.page.click(this.my_order_list_pay_button, {timeout:20000});
+    // Click choose payment method dropdown list
+    await this.page.click(this.my_order_detail_popup_select_payment_method_dropdownlist, {timeout:20000});
+    // Choose payment method
+    await this.chooseConfirmationPaymentMethodDesktop(payment_method)
+}
+
 async chooseConfirmationPaymentMethod(payment_method) {
     // Choose payment method
     switch (payment_method) {
@@ -3482,6 +3590,22 @@ async chooseConfirmationPaymentMethod(payment_method) {
     await this.page.click(this.my_order_choose_payment_pay_button+">> nth=1");
 }
 
+async chooseConfirmationPaymentMethodDesktop(payment_method) {
+    // Choose payment method
+    switch (payment_method) {
+        case 'Tunai':
+            await this.page.click(this.my_order_detail_popup_cash, {timeout:20000});
+            break;
+        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+            await this.page.click(this.my_order_detail_popup_e_wallet, {timeout:20000});
+            break;
+    }
+    // Validate confirmation payment method selected
+    // await expect(this.page.locator(this.my_order_detail_popup_payment_method_selected+">> nth=0")).toHaveText(payment_method);
+    // Click pay button
+    await this.page.click(this.my_order_choose_payment_pay_button);
+}
+
 async inputAmountOnPaymentPageAndSubmit(payment_data) {
     // Validate total price on payment popup same with preview popup
     await expect(this.page.locator(this.my_order_cashier_payment_popup_total_price+">> nth=1")).toHaveText(payment_data);
@@ -3491,11 +3615,28 @@ async inputAmountOnPaymentPageAndSubmit(payment_data) {
     await this.page.click(this.my_order_cashier_payment_popup_submit_payment_button+">> nth=1", {timeout:20000});
 }
 
+async inputAmountOnPaymentPageAndSubmitOnDesktop(payment_data) {
+    // Validate total price on payment popup same with preview popup
+    await expect(this.page.locator(this.my_order_cashier_payment_popup_total_price)).toHaveText(payment_data);
+    // Click exact amount button
+    await this.clickExactAmountButtonOnDesktop(payment_data);
+    // Click submit payment button
+    await this.page.click(this.my_order_cashier_payment_popup_submit_payment_button, {timeout:20000});
+}
+
 async clickExactAmountButton(payment_data) {
     // Click exact amount button
     await this.page.click(this.my_order_cashier_payment_popup_exact_amount_button+">> nth=1", {timeout:20000});
     // Validate receive amount value after click exact amount button
     const get_receive_amount_value = await this.page.inputValue(this.my_order_cashier_payment_popup_total_amount_receive+">> nth=1");
+    expect(get_receive_amount_value.toString().replace(/\s/g, '')).toBe(payment_data.toString().replace(/\s/g, ''));
+}
+
+async clickExactAmountButtonOnDesktop(payment_data) {
+    // Click exact amount button
+    await this.page.click(this.my_order_cashier_payment_popup_exact_amount_button, {timeout:20000});
+    // Validate receive amount value after click exact amount button
+    const get_receive_amount_value = await this.page.inputValue(this.my_order_cashier_payment_popup_total_amount_receive);
     expect(get_receive_amount_value.toString().replace(/\s/g, '')).toBe(payment_data.toString().replace(/\s/g, ''));
 }
 

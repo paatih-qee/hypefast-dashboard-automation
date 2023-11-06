@@ -192,6 +192,9 @@ constructor(page) {
     this.cashier_pos_blanket_title = '[data-testid="order-cashier__text__download-popup-title"]';
     this.cashier_pos_blanket_description = '[data-testid="order-cashier__text__download-popup-description"]';
     this.cashier_pos_blanket_download_button = '[data-testid="order-cashier__button__download-popup-action"]';
+    // Desktop product list
+    this.desktop_cashier_product_list_product = '[data-testid="order-cashier__button__list_product"]';
+    this.desktop_cashier_product_list_other_info_arrow = '[data-testid="order-cashier__button__preview-other-info"]';
 }
 
 async validateDefaultProductList() {
@@ -251,6 +254,27 @@ async validateDefaultPreviewAndPayButtonProductList() {
     // Validate default preview and pay now button
     await expect(this.page.locator(this.cashier_product_list_preview_button, {timeout:50000})).toBeDisabled();
     await expect(this.page.locator(this.cashier_product_list_pay_now_button, {timeout:50000})).toBeDisabled();
+}
+
+async validateTotalQuantityAndOrderPriceProductListOnDesktop(...products) {
+    // Get product name from product list
+    await this.getProductNameOnProductList(...products);
+    // Get product proce from product list
+    await this.getProductPriceOnProductList(...products);
+    // Validate choose product and add q
+    await this.chooseProductAndAddQuantityOnProductListOnDesktop(...products);
+    // Validate the total order price on product list
+    await this.validateTotalOrderPriceOnProductList(...products);
+    // Validate the total number of products and total quantity on product list
+    await this.validateTotalNumberOfProductAndQuantityOnProductList(...products);
+}
+
+async chooseProductAndAddQuantityOnProductListOnDesktop(...products) {
+    for (let x = 0; x < products.length; x++)  {
+        for (let y = 0; y < await products[x].quantity; y++) {
+            await this.page.locator(this.desktop_cashier_product_list_product, {timeout:50000}).nth(x).click();
+        }
+    }
 }
 
 async validateTotalQuantityAndOrderPriceProductList(...products) {
@@ -581,6 +605,29 @@ async chooseGeneralCustomerAndUseForOrder(recipient_data) {
     await this.page.click(this.cashier_other_info_recipient_save_button);
 }
 
+async chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopupOnDesktop();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    // Select new recipient
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    // Validate recipent name on other info popup
+    await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async goToOtherInfoPopupOnDesktop() {
+    // Click other info popup on desktop
+    await this.page.click(this.desktop_cashier_product_list_other_info_arrow, {timeout:20000});
+}
+
 async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
     // Click other info
     await this.goToOtherInfoPopup();
@@ -868,8 +915,44 @@ async addNewRegularCustomer(recipient_data) {
     await this.clickSaveButtonFromAddRecipientPopup();
 }
 
+async addNewRegularCustomerOnDesktop(recipient_data) {
+    // Click other info
+    await this.goToOtherInfoPopupOnDesktop();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Validate recipient popup header
+    await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Pilih Pelanggan');
+    // Click add new button
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate recipient form popup header
+    // await expect(this.page.locator(this.cashier_add_recipient_popup_title), {timeout:20000}).toHaveText('Tambah Pelanggan');
+    await expect(this.page.locator(this.cashier_add_recipient_popup_information), {timeout:20000}).toHaveText('Dengan isi data pelanggan, kamu bisa kirim struk dan analisis pelanggan Kamu loh!');
+    await expect(this.page.locator(this.cashier_add_recipient_form_title), {timeout:20000}).toHaveText('Isi Data Pelanggan');
+    // Input all mandatory field data
+    await this.inputPosRecipientName(recipient_data)
+    await this.inputPosRecipientPhoneNumber(recipient_data)
+    await this.inputPosRecipientEmail(recipient_data)
+    await this.inputPosRecipientAddress(recipient_data)
+    await this.inputPosRecipientCity(recipient_data)
+    await this.inputPosRecipientZipCode(recipient_data)
+    // Click save button
+    await this.clickSaveButtonFromAddRecipientPopup();
+}
+
 async addNewRegularCustomerAndUseForOrder(recipient_data) {
     await this.addNewRegularCustomer(recipient_data);
+    // Select new recipient
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    // Validate recipent name on other info popup
+    await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async addNewRegularCustomerAndUseForOrderOnDesktop(recipient_data) {
+    await this.addNewRegularCustomerOnDesktop(recipient_data);
     // Select new recipient
     await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
     await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
@@ -1233,6 +1316,15 @@ async validateAfterClickCreateNewOrderButton() {
 async inputNotes(notes) {
     // Click other info
     await this.goToOtherInfoPopup();
+    // Input notes
+    await this.page.fill(this.cashier_other_info_notes_field, notes);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async inputNotesOnDesktop(notes) {
+    // Click other info
+    await this.goToOtherInfoPopupOnDesktop();
     // Input notes
     await this.page.fill(this.cashier_other_info_notes_field, notes);
     // Click save button from other info popup

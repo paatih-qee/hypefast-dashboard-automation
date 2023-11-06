@@ -604,6 +604,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-point-of-sales-multi-worker
+      name: 'Point Of Sales - Desktop Platform'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-point-of-sales-desktop --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -1086,7 +1097,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-point-of-sales-parallel-1 --project=phone --reporter=line,html
+        - npx playwright test --grep @smoke-point-of-sales-parallel-1 --retries=1 --project=phone --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1097,7 +1108,18 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-point-of-sales-parallel-2 --project=phone --reporter=line,html
+        - npx playwright test --grep @smoke-point-of-sales-parallel-2 --retries=1 --project=phone --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-point-of-sales-desktop-multi-worker
+      name: 'Point Of Sales Desktop - Smoke Test - E2E Test Melaka Point Of Sales Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-point-of-sales-parallel-desktop --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1592,6 +1614,7 @@ pipelines:
         - step: *saas-nightly-desktop-usability-stock
         - step: *saas-nightly-phone-melaka-point-of-sales-1-multi-worker
         - step: *saas-nightly-phone-melaka-point-of-sales-2-multi-worker
+        - step: *saas-nightly-desktop-melaka-point-of-sales-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1652,6 +1675,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-1-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-2-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-desktop-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
@@ -1766,6 +1790,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-1-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-2-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-desktop-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
