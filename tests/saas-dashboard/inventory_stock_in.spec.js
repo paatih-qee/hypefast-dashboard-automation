@@ -49,7 +49,7 @@ test('Usability - Verified user add stock in validate stock in form page (tags: 
     await managementInventoryStockInPage.validateAddProductPopup(product1);
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Tokopedia and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Tokopedia A. Validate stock in increase in Stok Master, Toko Offline and Tokopedia A.txt
@@ -118,7 +118,7 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for All channel and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for All channel and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}

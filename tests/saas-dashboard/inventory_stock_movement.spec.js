@@ -33,7 +33,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Usability - verified user click stock movement all and filter (tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - verified user click stock movement all and filter (tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate empty state is shown, header values are 0 and Lihat Pergerakan Stok button disabled if user open Stok Inventori page on account connect to any all shops but still no products.txt

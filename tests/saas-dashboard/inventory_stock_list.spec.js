@@ -380,7 +380,7 @@ test('Validate show same nama produk, variasi, stok master and stok marketplace 
     await inventoryStockPage.validateStokMarketplaceShopee('Hype 11', 'Hype 19');
 });
 
-test('Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock@smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Tiktok A and B if user already connect to Tiktok A and do connection to Tiktok B with its product have same sku with Tiktok A.txt
@@ -417,7 +417,7 @@ test('Validate master product from Melaka Market if user already connect to Mela
     await inventoryStockPage.validateStokMarketplaceTiktok('Bohopanna');
 });
 
-test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate master product from Melaka Market if user already connect to Melaka Market without variant and with sku different with existing master product.txt
@@ -437,7 +437,7 @@ test('Validate master product from Melaka Market if user already connect to Mela
     await inventoryStockPage.validateStokMarketplaceTiktok('Bohopanna');
 });
 
-test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending.txt
