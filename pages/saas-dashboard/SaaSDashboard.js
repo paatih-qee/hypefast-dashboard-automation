@@ -65,6 +65,7 @@ const {PointOfSalesProductListPage} = require('./PointOfSalesProductListpage');
 const {InventoryProductPage} = require('./Inventory_ProductPage');
 const {InventoryProductAddProductPage} = require('./Inventory_Product_AddProductPage');
 const {MainDashboardRevampPage} = require('./UserActivation_MainDashboardPage');
+const {SalespersonPage} = require('./SalespersonPage');
 // partner
 const {MailtrapPage} = require('../../helper/MailtrapPage');
 const {XenditPage} = require('../../helper/XenditPage');
@@ -141,6 +142,7 @@ constructor(page) {
     this.inventoryProductAddProductPage = new InventoryProductAddProductPage(this.page);
     this.mainDashboardRevampPage = new MainDashboardRevampPage(this.page);
     this.xenditPage = new XenditPage(this.page);
+    this.salespersonPage = new SalespersonPage(this.page);
 }
 
 getLandingPage(){
@@ -415,6 +417,10 @@ getMainDashboardRevampPage() {
 
 getXenditPage(){
     return this.xenditPage;
+}
+
+getSalespersonPage(){
+    return this.salespersonPage;
 }
 
 }

@@ -54,6 +54,8 @@ constructor(page) {
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
     this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
+    this.my_shop_menu = '[data-testid="home__menu__myshop"]:visible';
+    this.salesperson_submenu = '[data-testid="home__submenu__salesperson"]:visible';
 
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -1495,12 +1497,12 @@ async validateMaxUnreadBellAfterNewNotif(){
         await this.page.waitForTimeout(5000);
         await this.page.reload();
         // if user have max unread notif it will show 99
-        await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+'); 
+        await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+');
     } catch (error) {
         console.log("extra waiting time for notif")
         await this.page.reload();
         // if user have max unread notif it will show 99
-        await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+'); 
+        await expect(this.page.locator(this.bell_unread_counter)).toHaveText('99+');
     }
 }
 
@@ -1631,6 +1633,16 @@ async goToMyBalanceMenu() {
     // Go to My Balance Menu
     await this.page.waitForSelector(this.my_balance_menu);
     await this.page.click(this.my_balance_menu);
+}
+
+async goToSalespersonMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to salesperson Menu
+    await this.page.waitForSelector(this.my_shop_menu);
+    await this.page.click(this.my_shop_menu);
+    await this.page.waitForSelector(this.salesperson_submenu);
+    await this.page.click(this.salesperson_submenu);
 }
 
 async refreshPage() {
