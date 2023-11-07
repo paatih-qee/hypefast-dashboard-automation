@@ -54,8 +54,9 @@ constructor(page) {
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
     this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
-    this.my_shop_menu = '[data-testid="home__menu__myshop"]:visible';
+    this.my_store_menu = '[data-testid="home__menu__mystore"]:visible';
     this.salesperson_submenu = '[data-testid="home__submenu__salesperson"]:visible';
+    this.piutang_submenu = '[data-testid="home__submenu__top"]:visible';
 
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -1639,10 +1640,20 @@ async goToSalespersonMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to salesperson Menu
-    await this.page.waitForSelector(this.my_shop_menu);
-    await this.page.click(this.my_shop_menu);
+    await this.page.waitForSelector(this.my_store_menu);
+    await this.page.click(this.my_store_menu);
     await this.page.waitForSelector(this.salesperson_submenu);
     await this.page.click(this.salesperson_submenu);
+}
+
+async goToTermOfPaymentMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to salesperson Menu
+    await this.page.waitForSelector(this.my_store_menu);
+    await this.page.click(this.my_store_menu);
+    await this.page.waitForSelector(this.piutang_submenu);
+    await this.page.click(this.piutang_submenu);
 }
 
 async refreshPage() {

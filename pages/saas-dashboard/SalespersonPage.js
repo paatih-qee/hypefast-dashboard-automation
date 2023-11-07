@@ -12,7 +12,7 @@ constructor(page){
     this.salesperson_list_phone = '[data-testid="store-salesperson__phone"]';
     this.salesperson_list_total_order = '[data-testid="store-salesperson__total-order"]';
     this.salesperson_list_total_sales = '[data-testid="store-salesperson__total-sales"]';
-    this.salesperson_list_toggle_button = '[data-testid="store-salesperson__button__toggle-sales-person"]';
+    this.salesperson_list_toggle_button = '[data-testid="store-salesperson__button__activate-sales-person"]';
     this.salesperson_list_edit_button = '[data-testid="store-salesperson__button__edit-sales-person"]';
     this.salesperson_list_download_report = '[data-testid="store-salesperson__button__download-report"]';
     this.salesperson_list_add_button = '[data-testid="store-salesperson__button__add-sales-person"]';
