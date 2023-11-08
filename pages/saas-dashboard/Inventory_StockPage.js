@@ -5,7 +5,7 @@ class InventoryStockPage {
 constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
-    this.url = process.env[this.env + '_SAAS_LANDINGPAGE_URL'];
+    this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     // Breadcrumb
     this.stock_breadcrumb_produk_stok = '//*[@data-testid="breadcrumbs" and text()="Produk & Stok"]';
     this.stock_breadcrumb_stok_inventori = '//*[@data-testid="breadcrumbs" and text()="Stok Inventori"]';
@@ -216,7 +216,7 @@ async searchExactProductName(product_name) {
 }
 
 async searchWithProductName(product){
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await this.page.fill(this.stock_cari_produk_title, product.product_name, {timeout:5000})
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
@@ -579,6 +579,7 @@ async validateAfterStockOutTiktokWithVariant(initialStokMaster, initialOfflineSt
 }
 
 async goToStockInFormPage(){
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.stock_pilih_button)).toBeVisible();
     await this.page.locator(this.stock_pilih_button).click()
     await expect(this.page.locator(this.stock_tambah_stok_baru_button)).toBeVisible();
@@ -600,27 +601,27 @@ async validatePilihButton() {
 }
 
 async validatePilihButtonDisabled() {
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.stock_pilih_button)).toBeDisabled({timeout:5000});
 }
 
 async clickPilihButton() {
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.stock_pilih_button, {timeout:5000});
 }
 
 async clickPemetaanStokButton() {
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.stock_pemetaan_stok_button, {timeout:5000});
 }
 
 async clickTambahStokBaruButton() {
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.stock_tambah_stok_baru_button, {timeout:5000});
 }
 
 async clickKurangiStokButton() {
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.stock_kurangi_stok_button, {timeout:5000});
 }
 
@@ -765,6 +766,26 @@ async getProductStock(product){
     product.initial_stock = await this.page.textContent(this.stock_stok_master_value);
     const to_low_stock = parseInt(await product.initial_stock) -1;
     product.using_stock = to_low_stock.toString();
+}
+
+async getStockHabisValue(){
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.stock_produk_habis_value)).toBeVisible();
+    let stokHabis = await this.page.textContent(this.stock_produk_habis_value);
+    return stokHabis;
+}
+
+async getStockHampirHabisValue(){
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator( this.stock_produk_mau_habis_value)).toBeVisible();
+    let stokHampirHabis = await this.page.textContent(this.stock_produk_mau_habis_value);
+    return stokHampirHabis;
+}
+
+async goToStockPage(){
+    const pageUrl = this.url + '/inventory/stocks';
+    await this.page.goto(pageUrl);
+    await this.page.waitForTimeout(3000);
 }
 
 }

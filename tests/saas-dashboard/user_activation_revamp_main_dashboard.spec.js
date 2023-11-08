@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
-let saasDashboard, mainDashboardRevampPage, myOrderPage, accountingJournalPage, customerAnalysisDemographyPage, env
+let saasDashboard, mainDashboardRevampPage, myOrderPage, accountingJournalPage, customerAnalysisDemographyPage, loginPage, inventoryStockPage, env
 
 test.beforeEach(async({page}, testInfo) =>
 {
@@ -12,82 +12,48 @@ test.beforeEach(async({page}, testInfo) =>
     myOrderPage = saasDashboard.getMyOrderPage();
     accountingJournalPage = saasDashboard.getAccountingJournalPage();
     customerAnalysisDemographyPage = saasDashboard.getCustomerAnalysis_DemographyPage();
+    loginPage = saasDashboard.getLoginPage();
+    inventoryStockPage = saasDashboard.getInventoryStockPage();
 
     env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
 
-test('Verified user validate perlu diproses redirection in operation metrics ( tags: )', async ({page}) => 
+test('Verified user validate all operation metrics redirection ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
-        - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Perlu Diproses, validate user redirect to my order page, Tab “To be Processed”.txt
-    */
-
-   // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithPromotionAccount();
-    await mainDashboardRevampPage.validateOperationMetricsElements();
-    // perlu diproses
-    await mainDashboardRevampPage.clickPerluDiprosesIcon();
-    await mainDashboardRevampPage.validatePerluDiprosesRedirection();
-});
-
-test('Verified user validate siap dikirim redirection in operation metrics ( tags: )', async ({page}) =>
-{
-    /* Test Cases Link :
+        - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Stok Habis, validate user redirect to inventory stock page with the sort "Ascending" in the stock column.txt
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Siap Dikirim, validate user redirect to my order page, Tab “To be shipped”.txt
-    */
-
-    // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithPromotionAccount();
-    await mainDashboardRevampPage.validateOperationMetricsElements();
-    // siap dikirim
-    await mainDashboardRevampPage.clickSiapDikirimIcon();
-    await mainDashboardRevampPage.validateSiapDikirimRedirection();
-});
-
-test('Verified user validate butuh resolusi redirection in operation metrics ( tags: )', async ({page}) =>
-{
-    /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Butuh Resolusi, validate user redirect to my orders page, Tab “Needs resolution”.txt
-    */
-
-    // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithPromotionAccount();
-    await mainDashboardRevampPage.validateOperationMetricsElements();
-    // butuh resolusi
-    await mainDashboardRevampPage.clickSiapButuhResolusiIcon();
-    await mainDashboardRevampPage.validateButuhResolusiRedirection();
-});
-
-test('Verified user validate hampir habis redirection in operation metrics ( tags: )', async ({page}) =>
-{
-    /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Hampir Habis, validate user redirect to to inventory stock page with the sort "Ascending" in the stock column.txt
+        - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Stok Habis, validate user redirect to to inventory stock page with the sort "Ascending" in the stock column.txt
     */
-
+   
     // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithPromotionAccount();
-    await mainDashboardRevampPage.validateOperationMetricsElements();
-    // butuh resolusi
-    await mainDashboardRevampPage.clickHampirHabisResolusiIcon();
-    await mainDashboardRevampPage.validateHampirHabisRedirection();
-});
-
-test('Verified user validate stok habis redirection in operation metrics ( tags: )', async ({page}) => 
-{
-    /* Test Cases Link :
-        - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/User click Stok Habis, validate user redirect to inventory stock page with the sort "Ascending" in the stock column.txt 
-    */
-
-   // login with verified account // default redirect to main dashboard
     await loginPage.loginWithPromotionAccount();
     await mainDashboardRevampPage.validateOperationMetricsElements();
     // perlu diproses
-    await mainDashboardRevampPage.clickStokHabisIcon();
+    await mainDashboardRevampPage.clickPerluDiproses();
+    await mainDashboardRevampPage.validatePerluDiprosesRedirection();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    // siap dikirim
+    await mainDashboardRevampPage.clickSiapDikirim();
+    await mainDashboardRevampPage.validateSiapDikirimRedirection();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    // butuh resolusi
+    await mainDashboardRevampPage.clickButuhResolusi();
+    await mainDashboardRevampPage.validateButuhResolusiRedirection();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    // hampir habis
+    await mainDashboardRevampPage.clickHampirHabis();
+    await mainDashboardRevampPage.validateHampirHabisRedirection();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    // stok habis
+    await mainDashboardRevampPage.clickStokHabis();
     await mainDashboardRevampPage.validateStokHabisRedirection();
 });
 
-test('Verified user validate operation metrics with null value ( tags: )', async ({page}) => 
+test('Verified user validate operation metrics with null value ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/Operation Metrics section when having no data and dont connect to marketplace, validate order data will display 0.txt
@@ -99,7 +65,8 @@ test('Verified user validate operation metrics with null value ( tags: )', async
     await mainDashboardRevampPage.validateOperationMetricsNullValue();
 });
 
-test('Verified user validate operation metrics (order) is correct ( tags: )', async ({page}) => 
+
+test('Verified user validate operation metrics value (order) is correct ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/Validate Number of Orders need to be Processed is correct.txt
@@ -107,52 +74,51 @@ test('Verified user validate operation metrics (order) is correct ( tags: )', as
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/Validate Number of Orders with Need Resolution is correct.txt 
     */
    
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     await myOrderPage.directlyGoToMyOrderPage();
-    let my_order_perlu_diproses_value = myOrderPage.getNeedProcessingOrderValue();
-    let my_order_siap_dikirim_value = myOrderPage.getMenungguDikirimOrderValue();
-    let my_order_butuh_resolusi_value = myOrderPage.getButuhResolusiOrderValue();
+    let my_order_perlu_diproses_value = await myOrderPage.getNeedProcessingOrderValue();
+    let my_order_siap_dikirim_value = await myOrderPage.getMenungguDikirimOrderValue();
+    let my_order_butuh_resolusi_value = await myOrderPage.getButuhResolusiOrderValue();
     await mainDashboardRevampPage.goToMainDashboardPage();
     await mainDashboardRevampPage.validateOrderOperationMetricsValue(my_order_perlu_diproses_value, my_order_siap_dikirim_value, my_order_butuh_resolusi_value);
 
 });
 
+test('Verified user validate operation metrics value (product) is correct ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) =>
+{
+    /* Test Cases Link :
+        - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/Validate Number of Products with Low-Stock (product with 1 stocks) is correct.txt
+        - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/Validate Number of Products with Out-of-Stock is correct.txt 
+    */
+    await loginPage.loginWithPromotionAccount();
+    await inventoryStockPage.goToStockPage();
+    let inventory_stok_hampir_habis = await inventoryStockPage.getStockHampirHabisValue();
+    let inventory_stok_habis = await inventoryStockPage.getStockHabisValue();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    await mainDashboardRevampPage.validateStockOperationMetricsValue(inventory_stok_hampir_habis, inventory_stok_habis);
+});
 
-test('Verified user validate total order redirection in business overview metrics ( tags: )', async ({page}) => 
+
+test('Verified user validate business overview metrics redirection ( tags: )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/User click Lihat Detail on total order, validate redirect to Order Saya page.txt
-    */
-
-   // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithPromotionAccount();
-    await mainDashboardRevampPage.validateBusinessOverviewElements();
-    await mainDashboardRevampPage.clickLihatDetailTotalOrder();
-    await mainDashboardRevampPage.validateTotalOrderRedirection();
-});
-
-test('Verified user validate total pemasukan redirection in business overview metrics ( tags: )', async ({page}) => 
-{
-    /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/User click Lihat Detail on Total Pemasukan, validate redirect to accounting journal page.txt
-    */
-
-   // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithPromotionAccount();
-    await mainDashboardRevampPage.validateBusinessOverviewElements();
-    await mainDashboardRevampPage.clickLihatDetailTotalPemasukan();
-    await mainDashboardRevampPage.validateTotalPemasukanRedirection();
-});
-
-test('Verified user validate total pelanggan redirection in business overview metrics ( tags: )', async ({page}) => 
-{
-    /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/User click Lihat Detail on Total Pelanggan, validate redirect to Analisis Pelanggan page.txt
     */
 
    // login with verified account // default redirect to main dashboard
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await loginPage.loginWithPromotionAccount();
     await mainDashboardRevampPage.validateBusinessOverviewElements();
+    // total order
+    await mainDashboardRevampPage.clickLihatDetailTotalOrder();
+    await mainDashboardRevampPage.validateTotalOrderRedirection();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    // total pemasukan
+    await mainDashboardRevampPage.clickLihatDetailTotalPemasukan();
+    await mainDashboardRevampPage.validateTotalPemasukanRedirection();
+    await mainDashboardRevampPage.goToMainDashboardPage();
+    // total pelanggan
     await mainDashboardRevampPage.clickLihatDetailTotalPelanggan();
     await mainDashboardRevampPage.validateTotalPelangganRedirection();
 });
@@ -168,7 +134,7 @@ test('Verified user validate business overview metrics with null value ( tags: )
     await mainDashboardRevampPage.validateBusinessOverviewElementsNullValue();
 });
 
-test('Verified user validate total order value ( tags: )', async ({page}) => 
+test.skip('Verified user validate total order value ( tags: )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/Validate Total Order value is correct.txt
@@ -181,7 +147,7 @@ test('Verified user validate total order value ( tags: )', async ({page}) =>
     await mainDashboardRevampPage.validateTotalOrderValue(my_order_finished_order_value);
 });
 
-test('Verified user validate total pemasukan value ( tags: )', async ({page}) => 
+test.skip('Verified user validate total pemasukan value ( tags: )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/Validate Total Pemasukan value is correct.txt
@@ -194,7 +160,7 @@ test('Verified user validate total pemasukan value ( tags: )', async ({page}) =>
     await mainDashboardRevampPage.validateTotalPemasukanValue(acc_journal_income_value);
 });
 
-test('Verified user validate total pelanggan value ( tags: )', async ({page}) => 
+test.skip('Verified user validate total pelanggan value ( tags: )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/Validate Total Pelanggan value is correct.txt

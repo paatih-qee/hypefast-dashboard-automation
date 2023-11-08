@@ -3479,22 +3479,28 @@ async validateOrderHistoryPointOfSalesOnOrderDetail(status_order) {
 }
 
 async getNeedProcessingOrderValue(){
-    await this.page.locator(this.order_card_need_processing_total_value).toBeVisible();
-    return await this.page.textContent(this.order_card_need_processing_total_value);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.order_card_need_processing_total_value)).toBeVisible();
+    let needProcess = await this.page.textContent(this.order_card_need_processing_total_value);
+    return needProcess;
 }
 
 async getButuhResolusiOrderValue(){
-    await this.page.locator(this.order_card_need_resolution_value).toBeVisible();
-    return await this.page.textContent(this.order_card_need_resolution_value);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.order_card_need_resolution_value).last()).toBeVisible();
+    let butuhResolusi = await this.page.textContent(this.order_card_need_resolution_value);
+    return butuhResolusi;
 }
 
 async getMenungguDikirimOrderValue(){
+    await this.page.waitForTimeout(2000);
     let pickup = await this.page.textContent(this.order_card_waiting_shipment_pickup_value);
     let dropoff = await this.page.textContent(this.order_card_waiting_shipment_dropoff_value);
     return '' + (parseInt(pickup) + parseInt(dropoff));
 }
 
 async getFinishedOrderValue(){
+    await this.page.timeout(2000);
     let str = await this.page.textContent(this.finished_tab);
     let finishedOrder = str.substring(10, str.length - 1);
     return finishedOrder;

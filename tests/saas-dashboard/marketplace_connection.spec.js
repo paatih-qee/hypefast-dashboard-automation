@@ -24,7 +24,7 @@ test('(X - Tooltip) Access marketplace connection from campaign when user unveri
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(unverified_account.email, unverified_account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyMarketplaceConnectedforUnverifiedUser();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
 test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
@@ -38,7 +38,7 @@ test('Access marketplace connection from campaign when user have no marketplace 
     await promotionPage.verifyPopupAddMarketplaceConnectionAndStayOnPromotionPage();
     await promotionPage.clickCreateNewPromotionButton();
     await promotionPage.verifyPopupAddMarketplaceConnectionAndAccessMarketplaceConnectionPage();
-    await mpConnectionPage.verifyNoMarketplaceConnected();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
 test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
@@ -112,7 +112,7 @@ test('Add marketplace connection when user only have TikTok Shop connection ( ta
 });
 
 // Will be added later to create Melaka account that can connect to dummy account Tokopedia and Tiktok
-test.skip('Add marketplace connection when user have both Tokopedia and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user have both Tokopedia and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'', url:''};
@@ -127,7 +127,7 @@ test.skip('Add marketplace connection when user have both Tokopedia and TikTok S
 });
 
 // Will be added later to create Melaka account that can connect to dummy account Shopee and Tiktok
-test.skip('Add marketplace connection when user have both Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
+test('Add marketplace connection when user have both Shopee and TikTok Shop connection ( tags: @melaka-jobs)', async ({page})=>
 {
     const account = {email:'', password:'Testingdev123!'};
     const shopee = {name:'Shopee', shop_name:'', url:''};
@@ -358,7 +358,7 @@ test('User validate tiktok expired and conection count ( tags: @melaka-multi-con
     await mpConnectionPage.validateTiktokExpired();
 });
 
-test('Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace ( tags: )', async ({page})=>
+test('Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection @done-test )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10037] User goes to Toko Online page when not yet connect to any Marketplace/Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace.txt
@@ -367,16 +367,4 @@ test('Validate new initial page for Koneksi Toko Online when user does not have 
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.validateWhenHaveNoConnectionPage();
-});
-
-test('Validate Whatsapp CS Melaka in no connection marketplace page ( tags: )', async ({page}) => 
-{
-    /* Test Cases Link :
-        - testcase/melaka/user-activation-revamp/[SAAS-10037] User goes to Toko Online page when not yet connect to any Marketplace/User click hubungi CS Melaka, validate user redirect to wa.me.txt
-    */
-    
-    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-    await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.validateWhenHaveNoConnectionPage();
-    //click Whatsapp CS and validate the redirection
 });
