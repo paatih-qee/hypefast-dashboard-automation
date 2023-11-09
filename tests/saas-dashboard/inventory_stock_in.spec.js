@@ -165,7 +165,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
@@ -215,7 +215,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant for all active channel & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant for all active channel & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     const product = {product_name:'Multi 2701', product_sku:'', product_total_stock_in:'', product_available_stock:'', product_modal_price:'', product_total_modal_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:'', variant: []}
     const product_variant1 = {variant_name:'', variant_sku:'', variant_total_stock_in:'2', variant_available_stock:'', variant_modal_price:'30000', variant_total_modal_price:'', variant_latest_stock_in_date:'', variant_latest_stock_out_date:''}
@@ -596,7 +596,7 @@ test('Usability - Verified User bulk remove product for Pembelian ( tags: @melak
     await managementInventoryStockInPage.validateRemoveBulkUpdate(product1, product2);
 });
 
-test('Usability - Verified User bulk edit product cost price for Pembelian ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified User bulk edit product cost price for Pembelian ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/Verified User bulk edit product cost price for Pembelian.txt

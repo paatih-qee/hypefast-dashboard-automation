@@ -760,7 +760,7 @@ async cancelAddShopeeConnectionCloseIcon(){
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
     // click kembali button
-    await this.page.click(this.popup_marketplace_connection_close_icon);
+    await this.page.click(this.popup_marketplace_connection_kembali_button);
 }
 async addTiktokConnection(tiktok_connection){
     await this.verifyFirstDisplayAddConnectionPopup();
@@ -1219,7 +1219,7 @@ async verifyTiktokShop(...tiktok){
 }
 
 async validateWhenHaveNoConnectionPage(){
-    await expect(this.page.locator(this.koneksi_toko_online_title)).toHaveText('Koneksi Marketplace');
+    await expect(this.page.locator(this.koneksi_toko_online_title)).toHaveText('Koneksi Toko Online');
     await expect(this.page.locator(this.koneksi_toko_online_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
     // await expect(this.page.locator(this.pilih_toko_online_title)).toHaveText('Pilih toko online yang mau Kamu koneksikan');
     // await expect(this.page.locator(this.pilih_toko_online_subtitle)).toHaveText('Kamu bisa menambahkan hingga 5 toko online dalam 1 marketplace');

@@ -45,7 +45,7 @@ test('Usability - Verified User fill stock out form for Barang Rusak atau Hilang
     await managementInventoryStockOutPage.stockOutCategorySelectBarangRusak();
 });
 
-test('Usability - Verified user add stock out ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - Verified user add stock out ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-out/User do stock out quantity with tanggal aktivitas is current date time from 1 master product non variant until success.txt
@@ -118,7 +118,7 @@ test('Usability - User do stock out certain product non variant that available i
     await managementInventoryStockOutPage.validateProductAddedToProductList(product1);
 });
 
-test('Usability - User do stock out certain product variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock)', async ({page})=>
+test('Usability - User do stock out certain product variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/User do stock out certain product variant that available in Tiktok A. Validate stock out decrease in Stok Master, Toko Offline and Tiktok A.txt

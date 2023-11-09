@@ -255,7 +255,7 @@ test('Verified user attach product melaka market - product non variant with prod
     await inventoryProductPage.validateProductShopChannel('melakamarket'); 
 });
 
-test('Verified user attach product melaka market - product variant with product non variant (tags:@serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test('Verified user attach product melaka market - product variant with product non variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_RESELLER_B_EMAIL'], password:process.env[env+'_SAAS_RESELLER_B_PASSWORD']}
     const product_non = {name:'auto attach boneka 250923003', product_sku:'AUT-Z-90547'}
@@ -431,7 +431,7 @@ test.skip('Verified user attach product tiktok - product variant with product no
     await inventoryProductPage.validateProductShopChannel('tiktok'); 
 });
 
-test('Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
+test('[Defect - submenu] Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();

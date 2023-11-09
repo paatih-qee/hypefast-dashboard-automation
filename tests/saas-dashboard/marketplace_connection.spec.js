@@ -27,7 +27,7 @@ test('(X - Tooltip) Access marketplace connection from campaign when user unveri
     await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
-test('Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('[other - waiting new main dashboard release] Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -358,7 +358,7 @@ test('User validate tiktok expired and conection count ( tags: @melaka-multi-con
     await mpConnectionPage.validateTiktokExpired();
 });
 
-test('Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection @done-test )', async ({page})=>
+test('[other - waiting new main dashboard release] Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection @done-test )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10037] User goes to Toko Online page when not yet connect to any Marketplace/Validate new initial page for Koneksi Toko Online when user does not have any connection to Marketplace.txt
