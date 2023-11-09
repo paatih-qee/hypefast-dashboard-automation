@@ -284,8 +284,7 @@ async verifyMarketplaceConnectedforUnverifiedUser(){
     // await expect(this.page.locator(this.marketplace_connection_list_add_new_marketplace_buttonn)).toBeDisabled();
     await expect(this.page.locator(this.marketplace_connection_list_toko_online)).not.toBeVisible();
     // verify verification notification bar
-    // DEFECT : SAAS-9923
-    // await this.verifyVerificationNotifiactionBar();
+    await this.verifyVerificationNotifiactionBar();
 }
 
 async clickAddNewConnection(){

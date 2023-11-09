@@ -149,8 +149,7 @@ async verifyEmailSuccesUpdated(account_data) {
     await expect(this.page.locator(this.email_user_text)).toContainText(await account_data.email);
     await expect(this.page.locator(this.password_user_text)).toBeVisible();
     // Assert notification bar and icon beside email name when login using verified email
-    // DEFECT https://hypefast-it.atlassian.net/browse/SAAS-9923
-    // await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).toBeVisible();
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).toBeVisible();
     await expect(this.page.locator(this.unverified_email_icon)).toBeVisible();
 }
 
