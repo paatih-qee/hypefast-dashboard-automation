@@ -32,18 +32,18 @@ async validateForgotPasswordForm() {
     await this.page.waitForSelector(this.forgot_password_title_text);
     await expect(this.page.locator(this.forgot_password_title_text)).toContainText('Lupa Kata Sandi');
     await expect(this.page.locator(this.forgot_password_subtitle_text)).toContainText('Masukkan email kamu yang terdaftar di Melaka. Instruksi perubahan email akan dikirimkan ke email tersebut.');
-    // input empty email
-    await this.page.click(this.email_text_field);
-    await this.page.fill(this.email_text_field, "");
-    await this.page.locator(this.email_text_field).press('Enter');
-    await expect(this.page.locator(this.email_error_message)).toContainText('Wajib diisi.');
-    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
     // input invalid email
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, "email.com");
     await this.page.locator(this.email_text_field).press('Enter');
     await this.page.click(this.kirim_instruksi_button);
     await expect(this.page.locator(this.email_error_message)).toContainText('Harap isi dengan format yang benar.');
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
+    // input empty email
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, "");
+    await this.page.locator(this.email_text_field).press('Enter');
+    await expect(this.page.locator(this.email_error_message)).toContainText('Wajib diisi.');
     await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
 

@@ -53,6 +53,7 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    await melakaCatalogPromotionPage.clickFilter('Semua');
     // Turn off the toggle catalog
     await melakaCatalogPromotionPage.settingToggleCatalog('Off', catalog_data);
     // Assert copy link button after status catalog is inactive
