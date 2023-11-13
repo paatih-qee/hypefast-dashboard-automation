@@ -28,7 +28,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 // New Catalog Test
 
-test('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate salin link will be disable after user turn off toggle catalog ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -66,7 +66,7 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product no variant without discount ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Create catalog product no variant without discount ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -100,7 +100,7 @@ test('Create catalog product no variant without discount ( tags: @melaka-regress
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('User open the melaka catalog page with unverified user ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('User open the melaka catalog page with unverified user ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     var update_email_data = {email:randomizer.RandomEmail()}
@@ -155,7 +155,7 @@ test('User open the melaka catalog page with unverified user ( tags: @melaka-reg
     await homePage.seeUnverifiedPopupNotification();
 });
 
-test('Validate default create melaka catalog promotion page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate default create melaka catalog promotion page ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
 
@@ -172,7 +172,7 @@ test('Validate default create melaka catalog promotion page ( tags: @melaka-regr
     await melakaCatalogPromotionCreatePage.validateDefaultCatalogCreatePage();
 });
 
-test('Validate melaka catalog promotion page shop information and sales revenue is not empty ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate melaka catalog promotion page shop information and sales revenue is not empty ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const bank_account = {bank_name:'Bank BRI', name:'Ad* ****wo',number:'******4455'};
@@ -192,7 +192,7 @@ test('Validate melaka catalog promotion page shop information and sales revenue 
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income, address);
 });
 
-test('Validate empty state when shop information and sales revenue is empty ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate empty state when shop information and sales revenue is empty ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_99_USERNAME'], password:process.env[env+'_CATALOG_99_PASSWORD']}
     const bank_account = {bank_name:'Belum tersedia', name:'-',number:'-'};
@@ -212,7 +212,7 @@ test('Validate empty state when shop information and sales revenue is empty ( ta
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income, address);
 });
 
-test('Validate catalog general settings with invalid format ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate catalog general settings with invalid format ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_99_USERNAME'], password:process.env[env+'_CATALOG_99_PASSWORD']}
     const prefilled_value = {name:'Catalog Integration 99',phone:'857878787788'}
@@ -236,7 +236,7 @@ test('Validate catalog general settings with invalid format ( tags: @melaka-regr
     await melakaCatalogGeneralSettingPage.uploadInvalidLogo();
 });
 
-test('Validate user submit general settings with valid format and disclaimer popup create catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user submit general settings with valid format and disclaimer popup create catalog ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     // Test data
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
@@ -273,7 +273,7 @@ test('Validate user submit general settings with valid format and disclaimer pop
     await melakaCatalogPromotionPage.validateDisclaimerPopupCreatecatalog();
 });
 
-test('Validate user submit edit general settings with valid format ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user submit edit general settings with valid format ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     const address = 'Jalan Prof. Dr. Ir. Soemantri Brojonegoro';
@@ -308,7 +308,7 @@ test('Validate user submit edit general settings with valid format ( tags: @mela
     await melakaCatalogPromotionPage.validateDefaultCatalogPage('', '', '', phone_info, 'Rp -', 'Rp -', address);
 });
 
-test('Validate user submit general settings with invalid zipcode ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user submit general settings with invalid zipcode ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_4_USERNAME'], password:process.env[env+'_CATALOG_4_PASSWORD']}
     const address = 'Jalan Juanda 44, Karang Getas';
@@ -328,7 +328,7 @@ test('Validate user submit general settings with invalid zipcode ( tags: @melaka
     await melakaCatalogGeneralSettingPage.validateSnackbarFailedtoSubmit();
 });
 
-test('Validate user add bank account catalog ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user add bank account catalog ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_99_USERNAME'], password:process.env[env+'_CATALOG_99_PASSWORD']}
     // Go to login page
@@ -346,7 +346,7 @@ test('Validate user add bank account catalog ( tags: @melaka-regression-mcp-para
     await myBalancePage.validateNoBankAccount();
 });
 
-test('Validate user edit bank account catalog( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user edit bank account catalog( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     const bank_account = {bank_name:'Bank Central Asia (BCA)',bank_account_number:'88888888',bank_account_holder_name:'Bang Tajir'}
@@ -405,7 +405,7 @@ test('[DEFECT] Validate general settings with NO phone number preffiled field ( 
     await melakaCatalogGeneralSettingPage.validateHintPhoneNumber();
 });
 
-test('Validate filter catalog based on active catalog with result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
+test('Validate filter catalog based on active catalog with result ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     // Go to login page
@@ -419,7 +419,7 @@ test('Validate filter catalog based on active catalog with result ( tags: @melak
     await melakaCatalogPromotionPage.validateAllDataIsActive();
 });
 
-test('Validate filter catalog based on inactive catalog with result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
+test('Validate filter catalog based on inactive catalog with result ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     // Go to login page
@@ -433,7 +433,7 @@ test('Validate filter catalog based on inactive catalog with result ( tags: @mel
     await melakaCatalogPromotionPage.validateAllDataIsInactive();
 });
 
-test('Validate filter catalog based on all catalog when no result( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
+test('Validate filter catalog based on all catalog when no result( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     // Go to login page
@@ -448,7 +448,7 @@ test('Validate filter catalog based on all catalog when no result( tags: @melaka
 
 });
 
-test('Validate filter catalog based on active catalog when no result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
+test('Validate filter catalog based on active catalog when no result ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     // Go to login page
@@ -462,7 +462,7 @@ test('Validate filter catalog based on active catalog when no result ( tags: @me
     await melakaCatalogPromotionPage.validateNoCatalogData();
 });
 
-test('Validate filter catalog based on inactive catalog when no result ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
+test('Validate filter catalog based on inactive catalog when no result ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     // Go to login page
