@@ -127,7 +127,7 @@ test('Customer Demography - User have no marketplace connection can access to ma
     // access to marketplace connection page
     await customerDemographyPage.verifyAddMarketplaceConnectionButton();
     // verify no marketplace connected
-    await mpConnectionPage.verifyNoMarketplaceConnected();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
 test('Customer Demography - Verify customer demography with user that only connected to expired Tiktok and have order data ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel)', async ({page})=>

@@ -1979,7 +1979,7 @@ test('Validate user can access oms when user has minimum 1 order from promotion 
     // Open Marketplace Connection menu
     await homePage.clickKoneksiTokoOnlineMenu();
     // Validate no connected to the marketplace account
-    await mpConnectionPage.verifyNoMarketplaceConnected();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
