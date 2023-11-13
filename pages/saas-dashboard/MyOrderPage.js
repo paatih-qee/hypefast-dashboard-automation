@@ -92,7 +92,7 @@ constructor(page) {
     this.completed_child_tab = '[data-testid="my-order__text__outstanding-related-child-tab"]';
     this.no_order_information_section = '[data-testid="my-order__text__no-order-information"]';
     this.no_order_information_text = 'text="Belum ada order masuk."';
-    this.my_order_page_header_title = 'text="Order"';
+    this.my_order_page_header_title = '[data-testid="promotion__text__promotion-list-header"]';
     this.my_order_page_header_highlight = 'text="Seluruh order dari toko online kamu."';
     this.order_list_status = '[data-testid="my-order__text__order-list__label"]:visible';
     this.order_list_time = '[data-testid="my-order__text__order-list-time"]';
@@ -511,7 +511,8 @@ async verifyHeaderOrderPage() {
     // Verify title header on header page
     await this.page.waitForSelector(this.my_order_page_header_title, {timeout:50000});
     // await expect(this.page.locator(this.my_order_breadcrumb)).not.toBeVisible(); //https://hypefast-it.atlassian.net/browse/SAAS-2868
-    await expect(this.page.locator(this.my_order_page_header_title)).toBeVisible();
+    await expect(this.page.locator(this.my_order_page_header_title, {timeout:50000})).toBeVisible();
+    await expect(this.page.locator(this.my_order_page_header_title, {timeout:50000})).toHaveText('Order');
     await expect(this.page.locator(this.my_order_page_header_highlight)).toBeVisible();
 }
 

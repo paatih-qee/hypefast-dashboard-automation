@@ -62,7 +62,7 @@ test('Verified account do marketplace connection ( tags: @melaka-pw @melaka-regr
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validateMarketplaceConnection();
     await whatsappPromotionPage.clickMarketplaceConnectionButton();
-    await mpConnectionPage.verifyNoMarketplaceConnected();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
 test('Validate Promosi Whatsapp on Empty State ( tags: @melaka-pw @melaka-regression-pw-parallel @melaka-smoke-test-pw-parallel @r1)', async ({page})=>
@@ -109,6 +109,7 @@ test('Verified account can add new recipient with different label, different nam
     await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
     await homePage.goToMyPromotionMenu();
     await homePage.goToPromotionWhatsappMenu();
+    await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.validatePromosiWhatsappPage();
     await whatsappPromotionPage.clickAgreeDisclaimerPromosiWhatsapp();
     await whatsappPromotionPage.clickTambahPenerimaButton();

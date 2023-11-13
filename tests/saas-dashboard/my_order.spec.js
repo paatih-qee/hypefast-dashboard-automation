@@ -35,7 +35,7 @@ test('User open the order list page without marketplace connection and verify in
     // Open Marketplace Connection menu
     await homePage.clickKoneksiTokoOnlineMenu();
     // Validate no connected to the marketplace account
-    await mpConnectionPage.verifyNoMarketplaceConnected();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Validate user can access other menu
@@ -45,7 +45,7 @@ test('User open the order list page without marketplace connection and verify in
     // Validate no marketplace connected popup in the order page
     await myOrderPage.verifyNoMPConnected();
     // Validate redirected to mp connection page after click goto
-    await mpConnectionPage.verifyMarketplaceConnectionPage();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
 test('User open the order list page after marketplace connected and there is no data in the order list then verify empty state info ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
@@ -974,7 +974,7 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
     // Search order based on valid order id in particular tab
     await myOrderPage.selectSpesificTab('Selesai');
     // Go to my order page
-    await homePage.goToMyOrderMenu();
+    await homePage.gotoMyOrderSubmenu();
     // Validate default selecting is in "Semua" tab
     await myOrderPage.validateDefaultTab();
 });
