@@ -40,7 +40,7 @@ class MainDashboardRevampPage{
         this.total_order_title = '[data-testid = "main-dashboard__text__total-order-title"]';
         this.total_order_value = '[data-testid = "main-dashboard__text__total-order-value"]';
         this.total_order_radio_button = '[data-testid = "main-dashboard__button__total-order-radio-button"]';
-        this.total_order_percentage = '[data-testid = "main-dashboard__text__total_order-percentage"]';
+        this.total_order_percentage = '[data-testid = "main-dashboard__text__total-order-percentage"]';
         this.total_order_lihat_detail = '[data-testid = "main-dashboard__link__total-order-lihat-detail"]';
         this.total_order_perbandingan_30_hari = '[data-testid = "main-dashboard__text__total-order-perbandingan-30-hari"]';
         //total pemasukan
@@ -61,7 +61,7 @@ class MainDashboardRevampPage{
         this.total_order_chart = '[data-testid = "main-dashboard__total-order-graph-chart"]';
         this.total_pemasukan_chart = '[data-testid = "main-dashboard__total-pemasukan-graph-chart"]';
         this.total_pelanggan_chart = '[data-testid = "main-dashboard__total-pelanggan-graph-chart"]';
-        this.business_overview_graph_no_data_text = '[data-testid = "seller__text__no-data-title"]';
+        this.business_overview_graph_no_data_text = '[data-testid = "main-dashboard__text__business-overview-graph-no-data"]';
 
     }
 
@@ -118,26 +118,26 @@ class MainDashboardRevampPage{
     }
 
     async validateBusinessOverviewElements() {
-        await expect(this.page.locator(this.business_metrics_title)).toHaveText("Overview Business");
+        await expect(this.page.locator(this.business_metrics_title)).toHaveText("Overview Bisnis");
         await expect(this.page.locator(this.business_metrics_subtitle)).toHaveText("30 hari terakhir (Data dari semua toko online terhubung dan fitur - fitur di Melaka)");
         // total order
         await expect(this.page.locator(this.total_order_title)).toHaveText("Total Order");
         await expect(this.page.locator(this.total_order_value)).toBeVisible();
         await expect(this.page.locator(this.total_order_percentage)).toBeVisible();
         await expect(this.page.locator(this.total_order_lihat_detail)).toBeVisible();
-        // await expect(this.page.locator(this.total_order_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
+        await expect(this.page.locator(this.total_order_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
         // total pemasukan
         await expect(this.page.locator(this.total_pemasukan_title)).toHaveText("Total Pemasukan");
         await expect(this.page.locator(this.total_pemasukan_value)).toBeVisible();
         await expect(this.page.locator(this.total_pemasukan_percentage)).toBeVisible();
         await expect(this.page.locator(this.total_pemasukan_lihat_detail)).toBeVisible();
-        // await expect(this.page.locator(this.total_pemasukan_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
+        await expect(this.page.locator(this.total_pemasukan_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
         // total pelanggan
         await expect(this.page.locator(this.total_pelanggan_title)).toHaveText("Total Pelanggan");
         await expect(this.page.locator(this.total_pelanggan_value)).toBeVisible();
         await expect(this.page.locator(this.total_pelanggan_percentage)).toBeVisible();
         await expect(this.page.locator(this.total_pelanggan_lihat_detail)).toBeVisible();
-        // await expect(this.page.locator(this.total_pelanggan_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
+        await expect(this.page.locator(this.total_pelanggan_perbandingan_30_hari)).toHaveText("Perbandingan dengan 30 hari sebelumnya");
     }
 
     async validateBusinessOverviewElementsNullValue() {
@@ -146,104 +146,93 @@ class MainDashboardRevampPage{
         await expect(this.page.locator(this.total_order_value)).toHaveText("0");
         // total pemasukan
         await expect(this.page.locator(this.total_pemasukan_title)).toHaveText("Total Pemasukan");
-        await expect(this.page.locator(this.total_pemasukan_value)).toHaveText("0");
+        await expect(this.page.locator(this.total_pemasukan_value)).toHaveText("Rp 0");
         // total pelanggan
         await expect(this.page.locator(this.total_pelanggan_title)).toHaveText("Total Pelanggan");
         await expect(this.page.locator(this.total_pelanggan_value)).toHaveText("0");
     }
 
     async clickPerluDiproses(){
-        await this.page.click(this.perlu_diproses_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.perlu_diproses_title, {timeout: 10000});
     }
 
     async clickSiapDikirim(){
-        await this.page.click(this.siap_dikirim_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.siap_dikirim_title, {timeout: 10000});
     }
 
     async clickButuhResolusi(){
-        await this.page.click(this.butuh_resolusi_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.butuh_resolusi_title, {timeout: 10000});
     }
 
     async clickHampirHabis(){
-        await this.page.click(this.hampir_habis_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.hampir_habis_title, {timeout: 10000});
     }
 
     async clickStokHabis(){
-        await this.page.click(this.stok_habis_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.stok_habis_title, {timeout: 10000});
     }
 
     async clickLihatDetailTotalOrder() {
-        await this.page.click(this.total_order_lihat_detail);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.total_order_lihat_detail, {timeout: 10000});
     }
 
     async clickLihatDetailTotalPemasukan() {
-        await this.page.click(this.total_pemasukan_lihat_detail);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.total_pemasukan_lihat_detail, {timeout: 10000});
     }
 
     async clickLihatDetailTotalPelanggan() {
-        await this.page.click(this.total_pelanggan_lihat_detail);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.total_pelanggan_lihat_detail, {timeout: 10000});
     }
 
     async clickTotalOrderRadioButton(){
-        await this.page.click(this.total_order_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.total_order_title, {timeout: 10000});
     }
 
     async clickTotalPemasukanRadioButton(){
-        await this.page.click(this.total_pemasukan_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.total_pemasukan_title, {timeout: 10000});
     }
 
     async clickTotalPelangganRadioButton(){
-        await this.page.click(this.total_pelanggan_title);
-        await this.page.waitForTimeout(2000);
+        await this.page.click(this.total_pelanggan_title, {timeout: 10000});
     }
 
     async validatePerluDiprosesRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/order?status=waiting_3pl%2Cpaid%2Caccepted');
     }
 
     async validateSiapDikirimRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/order?status=waiting_for_shipment%2Cshipping%2Cshipping_arrived%2Cshipping_arrived_to_be_pickup');
     }
 
     async validateButuhResolusiRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/order?status=shipping_dispute%2Ccancelled_by_fraud%2Cfraud_review%2Creturn%2Crequest_cancel%2Crequest_return');
     }
 
     async validateHampirHabisRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock,asc');
     }
 
     async validateStokHabisRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock,asc');
     }
 
     async validateTotalOrderRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/order');
     }
 
     async validateTotalPemasukanRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/accounting');
     }
 
     async validateTotalPelangganRedirection(){
-        await this.page.waitForLoadState();
+        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
         await expect(this.page).toHaveURL(this.url + '/customer-analysis');
     }
 
@@ -328,30 +317,30 @@ class MainDashboardRevampPage{
     }
 
     async validateTotalOrderGraphIsVisible(){
-        await this.page.locator(this.total_order_chart).toBeVisible();
+        await expect(this.page.locator(this.total_order_chart)).toBeVisible();
     }
 
     async validateTotalPemasukanGraphIsVisible(){
-        await this.page.locator(this.total_pemasukan_chart).toBeVisible();
+        await expect(this.page.locator(this.total_pemasukan_chart)).toBeVisible();
     }
 
     async validateTotalPelangganGraphIsVisible(){
-        await this.page.locator(this.total_pemasukan_chart).toBeVisible();
+        await expect(this.page.locator(this.total_pelanggan_chart)).toBeVisible();
     }
 
     async validateTotalOrderGraphIsNull(){
-        await this.page.locator(this.total_order_chart).toBeHidden();
-        await this.page.locator(this.business_overview_graph_no_data_text).toHaveText('Tidak ada data');
+        await expect(this.page.locator(this.total_order_chart)).toBeVisible();
+        await expect(this.page.locator(this.business_overview_graph_no_data_text)).toHaveText('Tidak ada data');
     }
 
     async validateTotalPemasukanGraphIsNull(){
-        await this.page.locator(this.total_pemasukan_chart).toBeHidden();
-        await this.page.locator(this.business_overview_graph_no_data_text).toHaveText('Tidak ada data');
+        await expect(this.page.locator(this.total_pemasukan_chart)).toBeVisible();
+        await expect(this.page.locator(this.business_overview_graph_no_data_text)).toHaveText('Tidak ada data');
     }
 
     async validateTotalPelangganGraphIsNull(){
-        await this.page.locator(this.total_pelanggan_chart).toBeHidden();
-        await this.page.locator(this.business_overview_graph_no_data_text).toHaveText('Tidak ada data');
+        await expect(this.page.locator(this.total_pelanggan_chart)).toBeVisible();
+        await expect(this.page.locator(this.business_overview_graph_no_data_text)).toHaveText('Tidak ada data');
     }
 }
 module.exports = {MainDashboardRevampPage};

@@ -99,7 +99,7 @@ test('Verified user validate operation metrics value (product) is correct ( tags
 });
 
 
-test('Verified user validate business overview metrics redirection ( tags: )', async ({page}) => 
+test('Verified user validate business overview metrics redirection ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/User click Lihat Detail on total order, validate redirect to Order Saya page.txt
@@ -123,7 +123,7 @@ test('Verified user validate business overview metrics redirection ( tags: )', a
     await mainDashboardRevampPage.validateTotalPelangganRedirection();
 });
 
-test('Verified user validate business overview metrics with null value ( tags: )', async ({page}) => 
+test('Verified user validate business overview metrics with null value ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10016] User see Business Overview Metric on Dashboard Beranda Page/Validate Total Order, Total Pemasukan, and Total Pelanggan when having no data and not connect to MP.txt
@@ -173,7 +173,7 @@ test.skip('Verified user validate total pelanggan value ( tags: )', async ({page
     await mainDashboardRevampPage.validateTotalPelangganValue(cust_analysis_total_cust_value);
 });
 
-test('User has data related Total Order, Total Pemasukan, and Total Pelanggan, validate graph are visible ( tags: )', async ({page}) => 
+test('User has data related Total Order, Total Pemasukan, and Total Pelanggan, validate graph are visible ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10017] User see Business Overview Graph on Dashboard Beranda Page/User has data related Total Order, Total Pemasukan, and Total Pelanggan, validate graph are visible.txt
@@ -192,7 +192,7 @@ test('User has data related Total Order, Total Pemasukan, and Total Pelanggan, v
    
 });
 
-test('Validate Total Order, Total Pemasukan, and Total Pelanggan graph in no data state when user having no data and not connect to MP ( tags: )', async ({page}) => 
+test('Validate Total Order, Total Pemasukan, and Total Pelanggan graph in no data state when user having no data and not connect to MP ( tags: @melaka-regression-md-parallel @smoke-test-melaka-main-dashboard-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10017] User see Business Overview Graph on Dashboard Beranda Page/Validate Total Order, Total Pemasukan, and Total Pelanggan graph in no data state when user having no data and not connect to MP.txt
@@ -204,9 +204,9 @@ test('Validate Total Order, Total Pemasukan, and Total Pelanggan graph in no dat
     await mainDashboardRevampPage.validateTotalOrderGraphIsNull();
     // total pemasukan graph
     await mainDashboardRevampPage.clickTotalPemasukanRadioButton();
-    await mainDashboardRevampPage.validateTotalOrderGraphIsNull();
+    await mainDashboardRevampPage.validateTotalPemasukanGraphIsNull();
     // total pelanggan graph
     await mainDashboardRevampPage.clickTotalPelangganRadioButton();
-    await mainDashboardRevampPage.validateTotalOrderGraphIsNull();
+    await mainDashboardRevampPage.validateTotalPelangganGraphIsNull();
    
 });

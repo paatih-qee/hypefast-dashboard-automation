@@ -192,7 +192,7 @@ async validateLihatPergerakanStok(state) {
 }
 
 async clickLihatPergerakanStok() {
-    await this.page.click(this.stock_lihat_pergerakan_stok_title, {timeout:5000});
+    await this.page.click(this.stock_lihat_pergerakan_stok_title, {timeout:15000});
 }
 
 async validateHeaderStockList(response) {
@@ -216,8 +216,7 @@ async searchExactProductName(product_name) {
 }
 
 async searchWithProductName(product){
-    await this.page.waitForTimeout(3000);
-    await this.page.fill(this.stock_cari_produk_title, product.product_name, {timeout:5000})
+    await this.page.fill(this.stock_cari_produk_title, product.product_name, {timeout:15000});
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
 }
@@ -611,8 +610,7 @@ async clickPilihButton() {
 }
 
 async clickPemetaanStokButton() {
-    await this.page.waitForTimeout(3000);
-    await this.page.click(this.stock_pemetaan_stok_button, {timeout:5000});
+    await this.page.click(this.stock_pemetaan_stok_button, {timeout:15000});
 }
 
 async clickTambahStokBaruButton() {
