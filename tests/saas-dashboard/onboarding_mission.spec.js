@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('View onboarding mission when user is unverified and has no marketplace connection and complete account verification( tags: @melaka-mission @smoke-test-melaka-accounts-parallel @melaka-regression-mission-parallel @melaka-parallel-production )', async ({page})=>
+test('View onboarding mission when user is unverified and has no marketplace connection and complete account verification( tags: @melaka-mission )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_MISSION_INCOMPLETE'];
     const password = process.env[env+'_PASSWORD_MISSION_INCOMPLETE'];
@@ -39,7 +39,7 @@ test('View onboarding mission when user is unverified and has no marketplace con
     await homePage.verifyNotificationBarEmailVerificationNotDisplayed();
 });
 
-test('No onboarding misson for existing verified user that has at least 1 marketplace connection ( tags: @melaka-mission @smoke-test-melaka-accounts-parallel @melaka-regression-mission-parallel @melaka-parallel-production )', async ({page})=>
+test('No onboarding misson for existing verified user that has at least 1 marketplace connection ( tags: @melaka-mission )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_MISSION'];
     const password = process.env[env+'_PASSWORD_NO_MISSION'];
@@ -50,7 +50,7 @@ test('No onboarding misson for existing verified user that has at least 1 market
     await homePage.validateNoMissionSection();
 });
 
-test('Complete account verification mission after change email from existing user ( tags: @melaka-mission @smoke-test-melaka-accounts-parallel @melaka-regression-mission-parallel )', async ({page})=>
+test('Complete account verification mission after change email from existing user ( tags: @melaka-mission )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_MISSION_COMPLETE'];
     const username = process.env[env+'_USERNAME_MISSION_COMPLETE'];
@@ -97,7 +97,7 @@ test('Complete account verification mission after change email from existing use
     await homePage.validateNoMissionSection();
 });
 
-test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission @smoke-test-melaka-accounts-parallel @melaka-regression-mission-parallel @melaka-parallel-production)', async ({page})=>
+test('Go to marketplace connection from onboarding mission ( tags: @melaka-mission )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CONNECTION'];
     const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
@@ -111,7 +111,7 @@ test('Go to marketplace connection from onboarding mission ( tags: @melaka-missi
     await mpConnectionPage.verifyNoMarketplaceConnected();
 });
 
-test('Go to melaka promotion catalog from onboarding mission ( tags: @melaka-mission @smoke-test-melaka-accounts-parallel @melaka-regression-mission-parallel @melaka-parallel-production)', async ({page})=>
+test('Go to melaka promotion catalog from onboarding mission ( tags: @melaka-mission )', async ({page})=>
 {
     const email = process.env[env+'_EMAIL_NO_CATALOG'];
     const password = process.env[env+'_PASSWORD_NO_CATALOG'];

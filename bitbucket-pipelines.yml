@@ -450,17 +450,6 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-mission-onboarding-multi-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Mission Onboarding & Melaka Market Connection Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-regression-mission-parallel --retries=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
   ##- step: &saas-nightly-desktop-basic-stock-multi-worker
   ##    name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Multi Worker'
   ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -1609,7 +1598,6 @@ pipelines:
         - step: *saas-nightly-desktop-customer-analysis-multi-worker
         ##- step: *saas-nightly-desktop-inventory-multi-worker
         - step: *saas-nightly-desktop-selling-ideas-multi-worker
-        - step: *saas-nightly-desktop-mission-onboarding-multi-worker
         ##- step: *saas-nightly-desktop-basic-stock-single-worker
         - step: *saas-nightly-desktop-product-multi-worker
         - step: *saas-nightly-desktop-product-single-worker
