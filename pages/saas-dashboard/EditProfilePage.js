@@ -31,6 +31,27 @@ constructor(page) {
     this.popup_error_message_name = '[data-testid="edit-profile-popup__field__nama__error"]';
     this.popup_error_message_nomor_telepon = '[data-testid="edit-profile-popup__field__nomor-telepon__error"]';
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
+    // Multiple Accounts empty state
+    this.akun_tambahan_empty_state_title = '[data-testid="edit-profile__text__empty-state-title"]';
+    this.akun_tambahan_empty_state_subtitle = '[data-testid="edit-profile__text__empty-state-subtitle"]';
+    this.akun_tambahan_empty_state_img = '[data-testid="edit-profile__img__empty-state-img"]';
+    this.buat_akun_tambahan_button = '[data-testid="edit-profile__button__buat-akun-tambahan]';
+    // Multiple Accounts
+    this.akun_utama_tab = '[data-testid="edit-profile__tab__akun-utama"]';
+    this.akun_tambahan_tab = '[data-testid="edit-profile__tab__akun-tambahan"]';
+    this.akun_tambahan_title = '[data-testid="edit-profile__text__akun-tambahan-title"]';
+    this.akun_tambahan_text_counter = '[data-testid="edit-profile__text__akun-tambahan-counter"]';
+    this.lihat_log_aktivitas_button = '[data-testid="edit-profile__button__lihat-log-aktivitas]';
+    this.tambah_akun_button = '[data-testid="edit-profile__button__tambah-akun]';
+    this.nama_akun_text = '[data-testid="edit-profile__text__nama-akun-text"]';
+    this.email_akun_text = '[data-testid="edit-profile__text__email-akun-text"]';
+    this.terakhir_login_text = '[data-testid="edit-profile__text__terakhir-login-text"]';
+    this.status_akun_text = '[data-testid="edit-profile__text__terakhir-login-text"]';
+    this.pilih_button = '[data-testid="edit-profile__button__select-akun"]';
+    this.ubah_pengaturan_button = '[data-testid="edit-profile__button__edit-akun"]';
+    this.hapus_akun_button = '[data-testid="edit-profile__button__hapus-akun"]';
+    this.kirim_ulang_undangan_button = '[data-testid="edit-profile__button__kirim-ulang-undangan"]';
+
 }
 
 async verifyVerifiedAccount(verified_account_data) {
@@ -219,6 +240,87 @@ async validateCanNotInputEmptyPhoneNumber() {
     // Assert error field message
     await expect(this.page.locator(this.popup_error_message_nomor_telepon)).toHaveText('Wajib diisi.');
     await expect(this.page.locator(this.popup_simpan_button)).toBeDisabled();
+}
+
+async goToAkunTambahanTab() {
+    await this.page.click(this.akun_tambahan_tab, {timeout: 10000});
+}
+
+async clickBuatAkunTambahan() {
+    await this.page.click(this.buat_akun_tambahan_button, {timeout: 10000});
+}
+
+async clickTambahAkun(){
+    await this.page.click(this.tambah_akun_button, {timeout: 10000});
+}
+
+async clickLihatLogAktivitas(){
+    await this.page.click(this.lihat_log_aktivitas_button, {timeout: 10000});
+}
+
+async validateAkunTambahanTabEmptyState(){
+    await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
+    await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText('0/5 akun tersedia');
+    await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeEnabled();
+    await expect(this.page.locator(this.akun_tambahan_empty_state_img)).toBeEnabled();
+    await expect(this.page.locator(this.akun_tambahan_empty_state_title)).toHaveText('Belum ada data');
+    await expect(this.page.locator(this.akun_tambahan_empty_state_subtitle)).toHaveText('Buat akun tambahan untuk menampilkan data.');
+    await expect(this.page.locator(this.buat_akun_tambahan_button)).toBeEnabled();
+}
+
+async validateAkunTambahanTab(){
+    await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
+    await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeEnabled();
+    await expect(this.page.locator(this.tambah_akun_button)).toBeEnabled();
+    await expect(this.page.locator(this.nama_akun_text).first()).toBeEnabled();
+    await expect(this.page.locator(this.email_akun_text).first()).toBeEnabled();
+    await expect(this.page.locator(this.terakhir_login_text).first()).toBeEnabled();
+    await expect(this.page.locator(this.status_akun_text).first()).toBeEnabled();
+    await expect(this.page.locator(this.pilih_button).first()).toBeEnabled();
+}
+
+async getIndexByEmail(email){
+    let count = await this.page.locator(this.email_akun_text).count();
+    let index = 0;
+    for (let i=0; i<count; i++){
+        if(await expect(this.page.locator(this.email_akun_text)).toHaveText(email) == true){
+            return index += i;
+        }
+    }
+    return index;
+}
+
+async clickUbahPengaturan(email){
+    let index = await this.getIndexByEmail(email);
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+    await this.page.click(this.ubah_pengaturan_button, {timeout: 10000});
+}
+
+async clickHapusAkun(email){
+    let index = await this.getIndexByEmail(email);
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+    await this.page.click(this.hapus_akun_button, {timeout: 10000});
+}
+
+async clickKirimUlangUndangan(email){
+    let index = await this.getIndexByEmail(email);
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+    await this.page.click(this.kirim_ulang_undangan_button, {timeout: 10000});
+}
+
+async validateStatusAkunIsAktif(email){
+    let index = await this.getIndexByEmail(email);
+    await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Aktif');
+}
+
+async validateStatusAkunIsMenungguKonfirmasi(email){
+    let index = await this.getIndexByEmail(email);
+    await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Menunggu Konfirmasi');
+}
+
+async validateStatusAkunIsUndanganKadaluarsa(email){
+    let index = await this.getIndexByEmail(email);
+    await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Undangan Kadaluarsa');
 }
 
 }
