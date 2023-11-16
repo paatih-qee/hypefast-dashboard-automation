@@ -15,19 +15,19 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Valid Login as verified user SAAS Dashboard ( tags: @pr-check @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
+test('Valid Login as verified user SAAS Dashboard ( tags: @flacky-test-only @pr-check @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
 });
 
-test('Valid Login as a unverified user SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
+test('Valid Login as a unverified user SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
 });
 
-test('Relogin with different account SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
+test('Relogin with different account SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
@@ -36,7 +36,7 @@ test('Relogin with different account SAAS Dashboard ( tags: @melaka-login @melak
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
 });
 
-test('Failed login to SAAS Dashboard ( tags: @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
+test('Failed login to SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.failedLoginWithEmptyData();
     await loginPage.failedLoginWithInvalidData();

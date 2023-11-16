@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     registerPage.goToRegisterPage();
 });
 
-test('User success register with phone number data ( tags: @melaka-register @melaka-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('User success register with phone number data ( tags: @flacky-test-only @melaka-register @melaka-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user1);
     await homePage.verifyAvatar(await new_user1.name);
