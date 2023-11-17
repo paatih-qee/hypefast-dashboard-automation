@@ -110,7 +110,7 @@ test('User already login to Melaka Omni and wants register to Melaka Market with
     await registerPage.goToRegisterPage();
     await registerPage.registerNewUserToSAASDashboard(new_user1);
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     await melakaMarketPage.goToMelakaMarketPage();
     await melakaMarketPage.openLoginPageFromMelakaMarketAccount();
     await loginPage.goToRegisterFromLoginPageFromMelakaMarket();

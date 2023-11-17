@@ -54,9 +54,9 @@ constructor(page) {
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
     this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
-    this.my_store_menu = '[data-testid="home__menu__mystore"]:visible';
-    this.salesperson_submenu = '[data-testid="home__submenu__salesperson"]:visible';
-    this.piutang_submenu = '[data-testid="home__submenu__top"]:visible';
+    this.my_store_menu = '[data-testid="home__menu__store"]:visible';
+    this.salesperson_submenu = '[data-testid="home__menu__store-salesperson"]:visible';
+    this.piutang_submenu = '[data-id="home__menu__store-term-of-payment"]:visible';
 
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'

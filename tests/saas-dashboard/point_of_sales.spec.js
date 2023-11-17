@@ -4,7 +4,7 @@ const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {OrderAPI} = require('../../utils/api/api-marketing-promotion/order_list');
 const randomizer = require('../../helper/randomizer_user_saas')
 
-let apiContext1, login1, apiContext2, login2, apiContext3, login3, order 
+let apiContext1, login1, apiContext2, login2, apiContext3, login3, order
 let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, myOrderPage, env
 
 test.describe.configure({ mode: 'parallel' });
@@ -153,7 +153,7 @@ test('Validate system will be redirected to the product list when user remove al
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
     // Click preview button
     await pointOfSalesProductListpage.clickPreviewButton();
-    // Validate system will be redirected to the product list when user remove all product list 
+    // Validate system will be redirected to the product list when user remove all product list
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingSingleDelete();
 });
 
@@ -173,7 +173,7 @@ test('Validate system will be redirected to the product list when user remove al
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
     // Click preview button
     await pointOfSalesProductListpage.clickPreviewButton();
-    // Validate system will be redirected to the product list when user remove all product list 
+    // Validate system will be redirected to the product list when user remove all product list
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingBulkDelete();
 });
 
@@ -341,7 +341,7 @@ test('Unverified user cannot access the cashier menu and hit direct order url ( 
     await registerPage.registerNewUserToSAASDashboard(await new_user);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     // Unverified user hit direct order url
     await homePage.hitDirectMyOrderUrl();
     await homePage.seeUnverifiedPopupNotification();
@@ -974,8 +974,8 @@ test('Validate buyer successfully open the receipt order when user input phone n
     const valid_phone_number_using_plus = '+628817572174'
     const valid_phone_number_without_plus = '628817572174'
     const valid_phone_number_without_plus_six_two = '8817572174'
-    
-    // Open buyer receipt url 
+
+    // Open buyer receipt url
     await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
     // Validate error when user input invalid phone number on buyer receipt form
     await pointOfSalesProductListpage.validateInputInvalidPhoneNumber(invalid_phone_number);
@@ -1003,7 +1003,7 @@ test('Validate notes value on receipt page when user order pos without notes ( t
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ez'}
 
-    // Open buyer receipt url 
+    // Open buyer receipt url
     await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
     // Input valid phone number
     await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
@@ -1019,7 +1019,7 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
 
-    // Open buyer receipt url 
+    // Open buyer receipt url
     await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
     // Input valid phone number
     await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
@@ -1035,7 +1035,7 @@ test('Validate payment method value when user order using other payment method o
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
 
-    // Open buyer receipt url 
+    // Open buyer receipt url
     await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
     // Input valid phone number
     await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
@@ -1051,7 +1051,7 @@ test('Validate seller phone number if the seller has a phone number on receipt p
     const seller_data = {shop_name:'multia akun', seller_phone_number:'+628817572330'}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ic'}
 
-    // Open buyer receipt url 
+    // Open buyer receipt url
     await pointOfSalesProductListpage.openReceiptBuyerUrl(receipt.url);
     // Input valid phone number
     await pointOfSalesProductListpage.inputPhoneNumber(recipient_data.phone_number);
@@ -2060,7 +2060,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    
+
 });
 
 test('Create order using invoice payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
@@ -2664,7 +2664,7 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     // Validate user cancel input new notes
     await myOrderPage.cancelInputNewNotes(recipient_data.notes, recipient_data.new_notes);
     await myOrderPage.validateMaximumCharacterNotes();
-    
+
 });
 
 test('Validate user can send receipt from order detail when the order already has receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>

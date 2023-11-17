@@ -16,9 +16,20 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
+test('Validate unverified user access salesperson menu ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson)', async ({page})=>
+{
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.goToSalespersonMenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
+    await homePage.goToListReportMenu();
+    await homePage.seeUnverifiedPopupNotification();
+});
+
 test('Validate salesperson list with performance data ( tags: @melaka-salesperson )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const salesperson = []
 
     await loginPage.goToLoginPage();
@@ -27,9 +38,9 @@ test('Validate salesperson list with performance data ( tags: @melaka-salesperso
     await salespersonPage.validateListSalespersonPerformanceData(salesperson);
 });
 
-test('Validate salesperson list with empty performance data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate when list salesperson still is empty ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -38,7 +49,7 @@ test('Validate salesperson list with empty performance data ( tags: @melaka-sale
     await salespersonPage.clickAddSalespersonButton();
 });
 
-test('Validate when list salesperson still is empty ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate salesperson list with empty performance data ( tags: )', async ({page})=>
 {
     const account = {email:'', password:''};
     const salesperson = []

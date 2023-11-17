@@ -78,13 +78,13 @@ test('Validate success add new bank account ( tags: @melaka-my-balance @smoke-my
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateNoBankAccount();
     await myBalancePage.clickAddBankAccount();
@@ -98,7 +98,7 @@ test('Validate success add new bank account ( tags: @melaka-my-balance @smoke-my
     await mailtrapPage.verifyBankAccountWithoutLogin(bank_account, account);
     await loginPage.goToLoginPage();
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateConfirmedBankAccount(bank_account);
 });
@@ -298,7 +298,7 @@ test('Validate success edit current bank account ( tags: @melaka-my-balance @smo
     await mailtrapPage.verifyBankAccount(bank_account_edited, account_name);
     await loginPage.goToLoginPage();
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateConfirmedBankAccount(bank_account_edited);
     await myBalancePage.clickEditBankAccount();
@@ -311,7 +311,7 @@ test('Validate success edit current bank account ( tags: @melaka-my-balance @smo
     await mailtrapPage.verifyBankAccountWithoutLogin(bank_account, account_name);
     await loginPage.goToLoginPage();
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateConfirmedBankAccount(bank_account);
     await myBalancePage.valiadateWithdrawButtonActive();
@@ -400,7 +400,7 @@ test('Verified user change email become Unverified user and access "Saldo Saya" 
     // Handle notification when opening to Edit Profile, from Register page
     await homePage.checkNotificationReminder();
     // Handle financing banner
-    await homePage.checkFinancingBannerAndClose();
+    // await homePage.checkFinancingBannerAndClose();
     // Revalidate Balance
     await homePage.goToMyBalanceMenu();
     await myBalancePage.validateActiveBalanceAboveLimit(balance);
