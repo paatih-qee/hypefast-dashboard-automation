@@ -134,7 +134,7 @@ async verifyEmailWithoutLogin(email) {
 }
 
 async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
-    await this.loginToMailtrap('my inbox');
+    await this.loginToMailtrap('dev env');
     await this.searchEmailonInbox(subject_email);
     await this.page.click(this.message_list);
     await this.page.waitForSelector(this.body_email_html);
@@ -152,7 +152,7 @@ async verifyPromotionCreation(subject_email,promotion_data,creation_status) {
 }
 
 async verifyPromotionCreationMulti(subject_email_shopee,subject_email_tokopedia,promotion_data,creation_status) {
-    await this.loginToMailtrap('my inbox');
+    await this.loginToMailtrap('dev env');
     //shopee email
     await this.searchEmailonInbox(subject_email_shopee);
     await this.page.waitForSelector(this.message_list);
@@ -315,7 +315,7 @@ async verifyBankAccountWithoutLogin(bank_account, account) {
     try {
         await this.openDevInboxWithoutLogin()
     } catch (error) {
-        await this.loginToMailtrap('my inbox');
+        await this.loginToMailtrap('dev env');
     }
     await this.searchEmailonInbox(await account.email);
     await this.page.click(this.message_list);
@@ -350,7 +350,7 @@ async verifyBankAccount(bank_account, account) {
     const body_header = 'Kamu baru saja mengajukan Akun Bank Tujuan Penarikan dengan perincian sebagai berikut:'
 
     try {
-        await this.loginToMailtrap('my inbox');
+        await this.loginToMailtrap('dev env');
     } catch (error) {
         await this.openDevInboxWithoutLogin()
     }

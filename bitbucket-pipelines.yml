@@ -1770,9 +1770,9 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
-        # - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
-        # - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
-        # - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         #- step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
         #- step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
