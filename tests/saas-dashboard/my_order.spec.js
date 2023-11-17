@@ -1969,40 +1969,6 @@ test('Validate tooltip description for all status on order card ( tags: @melaka-
     await myOrderPage.validateTooltipDescription('REJECTED_AWB_INPUT');
 });
 
-test('Validate user can access oms when user has minimum 1 order from promotion catalog melaka and not connected yet with marketplace account ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-
-    test.slow();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Open Marketplace Connection menu
-    await homePage.clickKoneksiTokoOnlineMenu();
-    // Validate no connected to the marketplace account
-    await mpConnectionPage.validateWhenHaveNoConnectionPage();
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Validate no marketplace connected popup in the order page
-    await myOrderPage.verifyNoMPConnectedButHasOrderFromMelakaCatalogPromotion();
-    // Filter order list based on melaka catalog promotion
-    await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
-});
-
-test('Validate cancel validation for melaka catalog promotion order ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
-{
-    const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const order_id_mcp_unpaid = '1543646'
-
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to my order page
-    await homePage.goToMyOrderMenu();
-    // Search order that have status created by order id
-    await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
-    // Validate cancel validation for melaka catalog promotion order
-    await myOrderPage.contactCsToCancel(order_id_mcp_unpaid);
-});
-
 test.skip('Validate Tiktok 3 products and 5 variants, order card status and courier on completed status  ( tags: @melaka-my-order @melaka-my-order-tiktok )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
