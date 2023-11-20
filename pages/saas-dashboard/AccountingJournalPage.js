@@ -299,7 +299,7 @@ async validateConnectionPopup() {
 
 async clickAddMarketplaceConnectionButton(){
     await this.page.click(this.journal_popup_connection_connect_button);
-    await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
+    await expect(this.page).toHaveURL(/.\/marketplace-connections/)
 }
 
 async clickAddNotesButton(){

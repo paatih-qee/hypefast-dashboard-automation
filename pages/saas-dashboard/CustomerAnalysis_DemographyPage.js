@@ -330,10 +330,10 @@ async verifyAddMarketplaceConnectionButton(){
     var flag = process.env[this.env+'_CUST_ANALYSIS_FLAG'];
     if (flag === 'TRUE'){
         await this.page.click(this.add_marketplace_button);
-        await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/,{timeout:10000})
+        await expect(this.page).toHaveURL(/.\/marketplace-connections/,{timeout:10000})
     } else {
         await this.page.click(this.tambah_toko_online_button);
-        await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/,{timeout:10000})
+        await expect(this.page).toHaveURL(/.\/marketplace-connections/,{timeout:10000})
     }
 
 }
