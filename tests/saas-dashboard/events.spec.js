@@ -152,7 +152,7 @@ test('Participate to an Events as a Non Logged-in User( tags: @melaka-events @me
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
     await loginPage.goToLoginPage();
     await homePage.checkNotificationReminder();
-    // await homePage.checkFinancingBannerAndClose();
+    await homePage.checkFinancingBannerAndClose();
     await homePage.clickKeluarMenu();
 });
 

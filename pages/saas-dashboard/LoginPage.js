@@ -51,7 +51,7 @@ async loginWithVerifiedAccountToSaaSDashboard() {
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
-    // await this.home.checkFinancingBannerAndClose();
+    await this.home.checkFinancingBannerAndClose();
 }
 
 async loginWithPromotionAccount() {
@@ -70,7 +70,7 @@ async loginWithPromotionAccount() {
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
-    // await this.home.checkFinancingBannerAndClose();
+    await this.home.checkFinancingBannerAndClose();
 }
 
 async loginWithPromotionVoucherAccount() {
@@ -88,7 +88,7 @@ async loginWithPromotionVoucherAccount() {
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
-    // await this.home.checkFinancingBannerAndClose();
+    await this.home.checkFinancingBannerAndClose();
 }
 
 async loginWithUnverifiedAccountToSaaSDashboard() {
@@ -107,7 +107,7 @@ async loginWithUnverifiedAccountToSaaSDashboard() {
     await this.page.click(this.login_button);
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
-    // await this.home.checkFinancingBannerAndClose();
+    await this.home.checkFinancingBannerAndClose();
 }
 
 async loginWithCertainAccountToSaaSDashboard(email, password) {
@@ -127,7 +127,7 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
     const cookies = await this.page.context().cookies();
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
-    // await this.home.checkFinancingBannerAndClose();
+    await this.home.checkFinancingBannerAndClose();
 }
 
 async failedLoginWithEmptyData() {
