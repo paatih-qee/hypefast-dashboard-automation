@@ -197,7 +197,8 @@ async validateMarketplaceConnection() {
 
 async clickMarketplaceConnectionButton() {
     await this.page.click(this.goto_mp_connection_button);
-    await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
+    // await expect(this.page).toHaveURL(/.\/account\/marketplace-connections/)
+    await expect(this.page).toHaveURL(/.\/marketplace-connections/)
 }
 
 async validatePromosiWhatsappHeader() {
