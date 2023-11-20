@@ -16,7 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('No Melaka Market banner when user unverified ( tags: @melaka-market @melaka-mobile-smoke-test-parallel @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
+test('[Deprecated] No Melaka Market banner when user unverified ( tags: @melaka-market)', async ({page})=>
 {
     /**
      * unverified user access marketplace connection page, validate user can not see melaka market banner
@@ -34,10 +34,8 @@ test('Ask admin about Melaka Market ( tags: @melaka-market @melaka-mobile-smoke-
      * user validate have no connection to melaka market
      * user request to add melaka market connection
      */
-    const email = process.env[env+'_EMAIL_NO_CONNECTION'];
-    const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password);
+    await loginPage.loginWithPromotionVoucherAccount()
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyBannerMelakaMarketIsExist();
     await mpConnectionPage.askAboutMelakaMarketConnection();
@@ -49,10 +47,8 @@ test('Go to Melaka Market from marketplace connection page (  tags: @melaka-mark
      * user validate click lihat situs melaka market
      * user request to add melaka market connection
      */
-    const email = process.env[env+'_EMAIL_NO_CONNECTION'];
-    const password = process.env[env+'_PASSWORD_NO_CONNECTION'];
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(email,password);
+    await loginPage.loginWithPromotionVoucherAccount()
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyBannerMelakaMarketIsExist();
     await mpConnectionPage.seeMelakaMarketFromBanner();
