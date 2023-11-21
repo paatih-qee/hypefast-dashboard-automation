@@ -67,6 +67,8 @@ const {InventoryProductAddProductPage} = require('./Inventory_Product_AddProduct
 const {MainDashboardRevampPage} = require('./UserActivation_MainDashboardPage');
 const {SalespersonPage} = require('./SalespersonPage');
 const {TermsofPaymentPage} = require('./TermsofPaymentPage');
+const {PredefinedPromotionListPage} = require('./PredefinedPromotionListPage');
+const {PredefinedPromotionCreatePage} = require('./PredefinedPromotionCreatePage');
 const {EditProfileBuatAkunTambahanPage} = require('./EditProfile_BuatAkunTambahanPage');
 // partner
 const {MailtrapPage} = require('../../helper/MailtrapPage');
@@ -146,6 +148,8 @@ constructor(page) {
     this.xenditPage = new XenditPage(this.page);
     this.salespersonPage = new SalespersonPage(this.page);
     this.topPage = new TermsofPaymentPage(this.page);
+    this.predefinedPromotionListPage = new PredefinedPromotionListPage(this.page);
+    this.predefinedPromotionCreatePage = new PredefinedPromotionCreatePage(this.page);
     this.buatAkunTambahanPage = new EditProfileBuatAkunTambahanPage(this.page);
 }
 
@@ -429,6 +433,14 @@ getSalespersonPage(){
 
 getTermsOfPaymentPage(){
     return this.topPage;
+}
+
+getPredefinedPromotionListPage() {
+    return this.predefinedPromotionListPage;
+}
+
+getPredefinedPromotionCreatePage() {
+    return this.predefinedPromotionCreatePage;
 }
 
 getBuatAkunTambahanPage(){
