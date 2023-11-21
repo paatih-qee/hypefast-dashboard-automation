@@ -4,6 +4,10 @@ class EditProfilePage {
 
 constructor(page) {
     this.page = page;
+    //breadcrumbs
+    this.breadcrumb_akunku = '//*[@data-testid="breadcrumbs" and text()="Akunku"]';
+    this.breadcrumb_pengaturan_akun = '//*[@data-testid="breadcrumbs" and text()="Pengaturan Akun"]';
+    this.breadcrumb_buat_akun_tambahan = '//*[@data-testid="breadcrumbs" and text()="Buat Akun Tambahan"]';
     //locators
     this.header_profil_pengguna_txt = '[data-testid="edit-profile__text__header"]';
     this.profil_pengguna_txt = '[data-testid="edit-profile__text__profile-pengguna"]';
@@ -268,8 +272,20 @@ async validateAkunTambahanTabEmptyState(){
     await expect(this.page.locator(this.buat_akun_tambahan_button)).toBeEnabled();
 }
 
-async validateAkunTambahanTab(){
+async validateAkunTambahanUnverifiedTab(){
     await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
+    await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText('0/5 akun tersedia');
+    await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeDisabled();
+    await expect(this.page.locator(this.akun_tambahan_empty_state_img)).toBeEnabled();
+    await expect(this.page.locator(this.akun_tambahan_empty_state_title)).toHaveText('Belum ada data');
+    await expect(this.page.locator(this.akun_tambahan_empty_state_subtitle)).toHaveText('Buat akun tambahan untuk menampilkan data.');
+    await expect(this.page.locator(this.buat_akun_tambahan_button)).toBeDisabled();
+}
+
+async validateAkunTambahanNoEmptyState(){
+    await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
+    let count = await this.page.locator(this.email_akun_text).count();
+    await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText(count + '/5 akun ditemukan');
     await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeEnabled();
     await expect(this.page.locator(this.tambah_akun_button)).toBeEnabled();
     await expect(this.page.locator(this.nama_akun_text).first()).toBeEnabled();
@@ -277,6 +293,14 @@ async validateAkunTambahanTab(){
     await expect(this.page.locator(this.terakhir_login_text).first()).toBeEnabled();
     await expect(this.page.locator(this.status_akun_text).first()).toBeEnabled();
     await expect(this.page.locator(this.pilih_button).first()).toBeEnabled();
+
+}
+
+async validateHaveFiveSubAccounts(){
+    await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
+    await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText('5/5 akun ditemukan');
+    await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeEnabled();
+    await expect(this.page.locator(this.tambah_akun_button)).toBeDisabled();
 }
 
 async getIndexByEmail(email){

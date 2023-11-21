@@ -67,6 +67,7 @@ const {InventoryProductAddProductPage} = require('./Inventory_Product_AddProduct
 const {MainDashboardRevampPage} = require('./UserActivation_MainDashboardPage');
 const {SalespersonPage} = require('./SalespersonPage');
 const {TermsofPaymentPage} = require('./TermsofPaymentPage');
+const {EditProfileBuatAkunTambahanPage} = require('./EditProfile_BuatAkunTambahanPage');
 // partner
 const {MailtrapPage} = require('../../helper/MailtrapPage');
 const {XenditPage} = require('../../helper/XenditPage');
@@ -145,6 +146,7 @@ constructor(page) {
     this.xenditPage = new XenditPage(this.page);
     this.salespersonPage = new SalespersonPage(this.page);
     this.topPage = new TermsofPaymentPage(this.page);
+    this.buatAkunTambahanPage = new EditProfileBuatAkunTambahanPage(this.page);
 }
 
 getLandingPage(){
@@ -427,6 +429,10 @@ getSalespersonPage(){
 
 getTermsOfPaymentPage(){
     return this.topPage;
+}
+
+getBuatAkunTambahanPage(){
+    return this.buatAkunTambahanPage;
 }
 }
 module.exports = {SaaSDashboard}

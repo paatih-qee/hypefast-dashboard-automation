@@ -166,9 +166,12 @@ class EditProfileBuatAkunTambahanPage {
         await this.page.fill(this.email_field, email);
     }
 
-    async validateNameAndEmailErrorMessage(){
+    async validateNameErrorMessage(){
         await expect(this.page.locator(this.nama_field_error_message)).toBeEnabled();
         await expect(this.page.locator(this.nama_field_error_message)).toHaveText('Harap diisi dengan min. 3 karakter dan maks. 50 karakter');
+    }
+
+    async validateEmailErrorMessage(){
         await expect(this.page.locator(this.email_field_error_message)).toBeEnabled();
         await expect(this.page.locator(this.email_field_error_message)).toHaveText('Harap isi dengan format yang benar.');
     }
@@ -248,6 +251,10 @@ class EditProfileBuatAkunTambahanPage {
 
     async clickKembaliButton(){
         await this.page.click(this.kembali_button, {timeout: 10000});
+    }
+
+    async clickPengaturanAkunBreadcrumbs(){
+        await this.page.click(this.breadcrumb_pengaturan_akun, {timeout: 10000});
     }
 
     async validateModalConfirmation(name, email){
