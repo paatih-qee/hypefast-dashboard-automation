@@ -130,7 +130,9 @@ class EditProfileBuatAkunTambahanPage {
         await expect(this.page.locator(this.buat_akun_tambahan_title)).toHaveText('Buat Akun Tambahan');
         await expect(this.page.locator(this.informasi_umum_title)).toHaveText('Informasi Umum');
         await expect(this.page.locator(this.nama_field)).toBeEnabled();
+        await expect(this.page.locator(this.nama_field)).toBeEmpty();
         await expect(this.page.locator(this.email_field)).toBeEnabled();
+        await expect(this.page.locator(this.email_field)).toBeEmpty();
         await expect(this.page.locator(this.pengaturan_hak_akses_title)).toHaveText('Pengaturan Hak Akses');
         await expect(this.page.locator(this.pengaturan_hak_akses_subtitle)).toHaveText('Gunakan template untuk mempermudah pengisian hak akses.');
         await expect(this.page.locator(this.pilih_template_peran_dropdown)).toBeEnabled();
@@ -181,68 +183,82 @@ class EditProfileBuatAkunTambahanPage {
         await expect(this.page.locator(this.email_field_error_message)).toHaveText('Email sudah terdaftar, harap gunakan email lain.');
     }
 
+    async clickBerikanSemuaAkses(){
+        await this.page.click(this.berikan_semua_akses, {timeout: 10000});
+        expect(await this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.saldo_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
+    }
+
     async selectManagerRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.manager_option, {timeout: 10000});
-        await expect(this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.saldo_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.chat_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.saldo_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
     }
 
     async selectSalesRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.sales_option, {timeout: 10000});
-        await expect(this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
         await this.page.click(this.katalog_and_promosi_expand_icon, {timeout: 10000});
-        await expect(this.page.locator(this.promosi_katalog_melaka_akses_penuh_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.promosi_katalog_melaka_akses_penuh_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
     }
 
     async selectWarehouseRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.warehouse_option, {timeout: 10000});
-        await expect(this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
     }
 
     async selectMarketingRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.marketing_option, {timeout: 10000});
-        await expect(this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
     }
 
     async selectFinanceRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.finance_option, {timeout: 10000});
-        await expect(this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.saldo_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.umum_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.saldo_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
     }
 
     async selectCashierRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.finance_option, {timeout: 10000});
-        await expect(this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
-        await expect(this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
     }
 
     async clickSimpanButton(){
@@ -268,7 +284,63 @@ class EditProfileBuatAkunTambahanPage {
         await expect(this.page.locator(this.modal_confirmation_email_value)).toHaveText(email);
         await expect(this.page.locator(this.modal_confirmation_kembali_button)).toBeEnabled();
         await expect(this.page.locator(this.modal_confirmation_simpan_button)).toBeEnabled();
+    }
 
+    async clickProdukCheckBox(){
+        await this.page.click(this.produk_checkbox, {timeout: 10000});
+    }
+
+    async validateTidakPakaiTemplateRoleIsActive(){
+        expect(await this.page.locator(this.pilih_template_peran_dropdown)).toBe('Tidak pakai Template');
+    }
+
+    async validateRoleSelectionInModalConfirmation(roles){
+        switch(roles){
+            case('manager'):
+                await expect(this.page.locator(this.modal_confirmation_umum_text)).toHaveText('Umum');
+                await expect(this.page.locator(this.modal_confirmation_saldo_text)).toHaveText('Saldo');
+                await expect(this.page.locator(this.modal_confirmation_pos_text)).toHaveText('PoS');
+                await expect(this.page.locator(this.modal_confirmation_penjualan_text)).toHaveText('Penjualan');
+                await expect(this.page.locator(this.modal_confirmation_produk_text)).toHaveText('Produk');
+                await expect(this.page.locator(this.modal_confirmation_persediaan_text)).toHaveText('Persediaan');
+                await expect(this.page.locator(this.modal_confirmation_keuangan_text)).toHaveText('Keuangan');
+                await expect(this.page.locator(this.modal_confirmation_laporan_text)).toHaveText('Laporan');
+                await expect(this.page.locator(this.modal_confirmation_analisis_bisnis_text)).toHaveText('Analisis Bisnis');
+                await expect(this.page.locator(this.modal_confirmation_katalog_and_promosi_text)).toHaveText('Katalog & Promosi');
+                await expect(this.page.locator(this.modal_confirmation_pengaturan_text)).toHaveText('Pengaturan');
+                break;
+            case('sales'):
+                await expect(this.page.locator(this.modal_confirmation_umum_text)).toHaveText('Umum');
+                await expect(this.page.locator(this.modal_confirmation_pos_text)).toHaveText('PoS');
+                await expect(this.page.locator(this.modal_confirmation_analisis_bisnis_text)).toHaveText('Analisis Bisnis');
+                await expect(this.page.locator(this.modal_confirmation_katalog_and_promosi_text)).toHaveText('Katalog & Promosi');
+                await expect(this.page.locator(this.modal_confirmation_laporan_text)).toHaveText('Laporan');
+                break;
+            case('warehouse'):
+                await expect(this.page.locator(this.modal_confirmation_umum_text)).toHaveText('Umum');
+                await expect(this.page.locator(this.modal_confirmation_penjualan_text)).toHaveText('Penjualan');
+                await expect(this.page.locator(this.modal_confirmation_produk_text)).toHaveText('Produk');
+                await expect(this.page.locator(this.modal_confirmation_persediaan_text)).toHaveText('Persediaan');
+                await expect(this.page.locator(this.modal_confirmation_laporan_text)).toHaveText('Laporan');
+                break;
+            case('marketing'):
+                await expect(this.page.locator(this.modal_confirmation_katalog_and_promosi_text)).toHaveText('Katalog & Promosi');
+                await expect(this.page.locator(this.modal_confirmation_analisis_bisnis_text)).toHaveText('Analisis Bisnis');
+                await expect(this.page.locator(this.modal_confirmation_laporan_text)).toHaveText('Laporan');
+                break;
+            case('finance'):
+                await expect(this.page.locator(this.modal_confirmation_umum_text)).toHaveText('Umum');
+                await expect(this.page.locator(this.modal_confirmation_saldo_text)).toHaveText('Saldo');
+                await expect(this.page.locator(this.modal_confirmation_produk_text)).toHaveText('Produk');
+                await expect(this.page.locator(this.modal_confirmation_persediaan_text)).toHaveText('Persediaan');
+                await expect(this.page.locator(this.modal_confirmation_keuangan_text)).toHaveText('Keuangan');
+                await expect(this.page.locator(this.modal_confirmation_laporan_text)).toHaveText('Laporan');
+            case('cashier'):
+                await expect(this.page.locator(this.modal_confirmation_pos_text)).toHaveText('PoS');
+                await expect(this.page.locator(this.modal_confirmation_penjualan_text)).toHaveText('Penjualan');
+            default:
+                throw Error('Please input: manager, sales, warehouse, marketing, finance, cashier');
+        }
     }
 }
 
