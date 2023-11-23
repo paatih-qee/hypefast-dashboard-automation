@@ -334,16 +334,19 @@ async clickKirimUlangUndangan(email){
 
 async validateStatusAkunIsAktif(email){
     let index = await this.getIndexByEmail(email);
+    await expect(this.page.locator(this.status_akun_text).nth(index)).toBeEnabled();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Aktif');
 }
 
 async validateStatusAkunIsMenungguKonfirmasi(email){
     let index = await this.getIndexByEmail(email);
+    await expect(this.page.locator(this.status_akun_text).nth(index)).toBeEnabled();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Menunggu Konfirmasi');
 }
 
 async validateStatusAkunIsUndanganKadaluarsa(email){
     let index = await this.getIndexByEmail(email);
+    await expect(this.page.locator(this.status_akun_text).nth(index)).toBeEnabled();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Undangan Kadaluarsa');
 }
 

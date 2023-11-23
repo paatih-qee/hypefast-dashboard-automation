@@ -35,7 +35,7 @@ test('Parent account - Validate Buat Akun Tambahan empty state form page ( tags:
     await buatAkunTambahanPage.validateHakAksesCheckboxes();
 });
 
-test('Parent account - Validate user fill name and email fields for Buat Akun Tambahan form page  ( tags: )', async({page}) => {
+test('Parent account - Validate user fill name and email fields for Buat Akun Tambahan form page ( tags: )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11314/Validate user can fill name with minimum 3 chars.txt
         - testcase/melaka/multiple-accounts/SAAS-11314/Validate user can fill name with less than 50 chars.txt
@@ -81,7 +81,7 @@ test('Parent account - Validate data reset when click Kembali button in Buat Aku
         - testcase/melaka/multiple-accounts/SAAS-11314/User fill name and email, when user click kembali, validate data is not saved.txt
         - testcase/melaka/multiple-accounts/SAAS-11314/User fill name and email, when user click kembali and click Tambah Akun button, validate data will be reset.txt
         - testcase/melaka/multiple-accounts/SAAS-11316/User fill all required information in the form, when user click Kembali button, validate sub account is not saved.txt
-        - testcase/melaka/multiple-accounts/SAAS-11316/User fill all required information in the form, when user click Kembali button, validate sub account is not saved
+        - testcase/melaka/multiple-accounts/SAAS-11316/User fill all required information in the form, when user click Kembali button and user click Buat Akun Tambahan button, validate all fields will be reset.txt
     */
     const account = {email:'', password:''};
     const sub_account = {name:'test', email:'test@gmail.com'};
@@ -208,4 +208,67 @@ test('Parent account - Validate information in Modal Confirmation is correct ( t
         // Validate information in modal confirmation
         await buatAkunTambahanPage.validateModalConfirmation(sub_account.name, sub_account.email);
         await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
+});
+
+test('Parent account - User successfully submit sub account, validate sub account status is Menunggu Konfirmasi ( tags: )', async({page}) => {
+    /* Test Cases Link :
+        - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
+    */
+    const account = {email:'', password:''};
+    const sub_account = {name:'test', email:'test@gmail.com'};
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickEditProfileMenu();
+    // Click akun tambahan tab
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateAkunTambahanNoEmptyState();
+    // Click Tambah Akun button
+    await editProfilePage.clickTambahAkun();
+    // Validate empty state form
+    await buatAkunTambahanPage.validateBuatAkunTambahanForm();
+    await buatAkunTambahanPage.validateHakAksesCheckboxes();
+    // Fill name and email fields
+    await buatAkunTambahanPage.fillNameAndEmail(sub_account.name, sub_account.email);
+    // Select warehouse template role
+    await buatAkunTambahanPage.selectWarehouseRolesTemplate();
+    // Click simpan button
+    await buatAkunTambahanPage.clickSimpanButton();
+    // Validate information in modal confirmation
+    await buatAkunTambahanPage.validateModalConfirmation(sub_account.name, sub_account.email);
+    await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
+    await buatAkunTambahanPage.clickModalConfirmSimpanButton();
+    // Validate status account
+    await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(sub_account.email);
+});
+
+test('Parent account - Validate user fill registered email fields for Buat Akun Tambahan form page ( tags: )', async({page}) => {
+    /* Test Cases Link :
+        - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
+        - testcase/melaka/multiple-accounts/SAAS-11316/Parent account input same sub account that they already added, validate account cannot be submitted.txt
+    */
+    const account = {email:'', password:''};
+    const registered_sub_account = {name:'test', email:''};
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.clickEditProfileMenu();
+    // Click akun tambahan tab
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateAkunTambahanNoEmptyState();
+    // Click Tambah Akun button
+    await editProfilePage.clickTambahAkun();
+    // Validate empty state form
+    await buatAkunTambahanPage.validateBuatAkunTambahanForm();
+    await buatAkunTambahanPage.validateHakAksesCheckboxes();
+    // Fill name and email fields
+    await buatAkunTambahanPage.fillNameAndEmail(registered_sub_account.name, registered_sub_account.email);
+    // Select warehouse template role
+    await buatAkunTambahanPage.selectWarehouseRolesTemplate();
+    // Click simpan button
+    await buatAkunTambahanPage.clickSimpanButton();
+    // Click simpan button in modal
+    await buatAkunTambahanPage.clickModalConfirmSimpanButton();
+    // Validate error in form page
+    await buatAkunTambahanPage.validateEmailAlreadyRegisteredErrorMessage();
 });

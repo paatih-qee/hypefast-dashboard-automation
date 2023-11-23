@@ -15,6 +15,7 @@ class EditProfileBuatAkunTambahanPage {
         this.email_field = '[data-testid="buat-akun-tambahan__field__email"]';
         this.nama_field_error_message = '[data-testid="buat-akun-tambahan__field__nama__error"]';
         this.email_field_error_message = '[data-testid="buat-akun-tambahan__field__email__error"]';
+        this.email_field_registered_error_message = '[data-testid="buat-akun-tambahan__field__registered-email__error"]';
         this.pengaturan_hak_akses_title = '[data-testid="buat-akun-tambahan__text__pengaturan-hak-akses-title"]';
         this.pengaturan_hak_akses_subtitle = '[data-testid="buat-akun-tambahan__text__pengaturan-hak-akses-subtitle"]';
         this.pilih_template_peran_dropdown = '[data-testid="buat-akun-tambahan__dropdown__template-peran"]';
@@ -341,6 +342,9 @@ class EditProfileBuatAkunTambahanPage {
             default:
                 throw Error('Please input: manager, sales, warehouse, marketing, finance, cashier');
         }
+    }
+    async clickModalConfirmSimpanButton(){
+        await this.page.click(this.modal_confirmation_simpan_button, {timeout: 10000});
     }
 }
 
