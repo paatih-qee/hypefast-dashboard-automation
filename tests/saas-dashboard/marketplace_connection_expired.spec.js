@@ -29,7 +29,7 @@ test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melak
     await mpConnectionPage.reconnectExpiredConnectionUntilMarketplaceLandingpage(tiktok);
 });
 
-test('Tiktok expired email redirect login user to Melaka connection page ( tags:  @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('Tiktok expired email redirect login user to Melaka connection page ( tags:  @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest013', url:'', connection_state:'expired'};

@@ -232,7 +232,12 @@ async verifyNoMarketplaceConnected(){
 
 async verifyMarketplaceConnectOrNot(state, marketplace_name){
     // verify marketplace connection page header
-    await this.verifyMarketplaceConnectionPage();
+    if(state === 'connected'){
+        await this.verifyMarketplaceConnectionPage();
+    }
+    else if(state === 'unconnected'){
+        await this.validateWhenHaveNoConnectionPage();
+    }
     await this.page.waitForTimeout(2000);
     // count total marketplaces in list
     const has_data = await this.page.locator(this.marketplace_connection_list_toko_name_first_index).isVisible();
@@ -249,7 +254,7 @@ async verifyMarketplaceConnectOrNot(state, marketplace_name){
             throw Error('Use only connected or unconnected')
         }
     } else {
-        await this.verifyNoMarketplaceConnected();
+        await this.validateWhenHaveNoConnectionPage();
     }
 }
 
@@ -444,7 +449,7 @@ async verifyFirstDisplayAddConnectionPopup(){
     await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan toko online');
     await expect(this.page.locator(this.popup_marketplace_connection_subtitle)).toHaveText('Toko online apa yang mau kamu koneksikan?');
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown)).toBeVisible();
-    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
 }
 
@@ -763,9 +768,15 @@ async cancelAddShopeeConnectionCloseIcon(){
     await this.page.click(this.popup_marketplace_connection_kembali_button);
 }
 async addTiktokConnection(tiktok_connection){
-    await this.verifyFirstDisplayAddConnectionPopup();
-    await this.selectTiktokChannel();
-    await this.verifyAddTiktokInstruction();
+    if(tiktok_connection === 'connected'){
+        await this.verifyFirstDisplayAddConnectionPopup();
+        await this.selectTiktokChannel();
+        await this.verifyAddTiktokInstruction();
+    }
+    else if (tiktok_connection === 'unconnected'){
+        await this.verifyFirstDisplayAddConnectionPopup();
+        await this.verifyAddTiktokInstruction();
+    }
 
     // validate button kembali enable
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();

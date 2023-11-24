@@ -13,7 +13,7 @@ test.beforeEach(async({page}, testInfo)=> {
     await loginPage.goToLoginPage();
 });
 
-test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=> {
+test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=> {
     const account = {email: 'no_shop_verified@mail.com', password: 'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -21,7 +21,7 @@ test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags: @mel
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
-    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.selectTiktokToConnect();
     await mpConnectionPage.addTiktokConnection('unconnected');
     await mpConnectionPage.validateAddTiktokConnectionUntilTiktokAuthorize()
 });

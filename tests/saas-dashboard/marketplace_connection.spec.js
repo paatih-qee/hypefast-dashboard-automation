@@ -41,14 +41,14 @@ test('[other - waiting new main dashboard release] Access marketplace connection
     await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
-test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('Add marketplace connection when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.verifyNoMarketplaceConnected();
-    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
+    await mpConnectionPage.selectShopeeToConnect();
     await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee', 'TikTok Shop');
 });
 

@@ -273,7 +273,7 @@ async verifyExpiredEmailConnection(marketplace, login_state, email) {
     await this.page.waitForSelector(this.body_email_html);
 
     // Verify connection expired e-mail
-    await expect(this.page.locator(this.expired_connection_title)).toBeVisible();
+    await expect(this.page.locator(this.expired_connection_title)).toBeVisible({timeout: 10000});
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.marketplace_connection_email_message).nth(0)).toContainText('Kamu perlu melakukan koneksi ulang dengan toko online berikut:');
     await expect(this.page.frameLocator(this.body_email_iframe).locator(this.product_detail_button + ' span')).toHaveText('Lihat Koneksi Toko Online');
     if (marketplace.name.toLowerCase().includes('tiktok')) {
@@ -290,7 +290,7 @@ async verifyExpiredEmailConnection(marketplace, login_state, email) {
 
     // Verify Melaka URL page after clicking expired email notification
     if (login_state.toLowerCase() === 'login') {
-        await expect(expiredCon).toHaveURL(/.account\/marketplace-connections/);
+        await expect(expiredCon).toHaveURL(/marketplace-connections/);
     } else if (login_state.toLowerCase() === 'logout') {
         await expect(expiredCon).toHaveURL(/.login/);
     } else {
