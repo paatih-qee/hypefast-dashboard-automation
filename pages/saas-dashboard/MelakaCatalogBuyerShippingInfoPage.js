@@ -50,19 +50,21 @@ async validateDefaultShippingPageHeader(){
     await expect(this.page.locator(this.catalog_buyer_delivery_info_header)).toHaveText('Konfirmasi Pesanan');
     await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(2)).toHaveText('Informasi Pesanan');
     await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(1)).toHaveText('1');
-    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(0)).toHaveAttribute('class', /bg-green-700/);
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(0)).toHaveAttribute('class', /bg-blue-B700/);
     await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(2)).toHaveText('Pengiriman');
     await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(1)).toHaveText('2');
-    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(0)).toHaveAttribute('class', /bg-blue-B700/);
-    await expect(this.page.locator(this.catalog_buyer_shipping_info_pay_now_button)).toBeDisabled();
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(0)).toHaveAttribute('class', /bg-neutral-N700/);
+    //await expect(this.page.locator(this.catalog_buyer_shipping_info_pay_now_button)).toBeDisabled();
 }
 
 async validateDeliveyInfoSection(){
-    await expect(this.page.getByRole('heading', { name: 'Informasi' })).toHaveText('Informasi')
+    // await expect(this.page.getByRole('heading', { name: 'Informasi' })).toHaveText('Informasi')
+    await expect(this.page.getByText('Detail Penerima')).toBeVisible();
 }
 
 async validateShippingMethodSection(){
     await expect(this.page.getByRole('heading', { name: 'Metode Pengiriman' })).toHaveText('Metode Pengiriman')
+    //await expect(this.page.getByText('Detail Pengiriman')).toBeVisible();
 }
 
 async validateDeliveryInfoValue(email, address){

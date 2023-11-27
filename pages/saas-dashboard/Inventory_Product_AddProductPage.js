@@ -4,7 +4,7 @@ class InventoryProductAddProductPage {
 
 constructor(page) {
     this.page = page;
-    // breadcrumb 
+    // breadcrumb
     this.breadcrumb_product_and_stock = '//*[@data-testid="breadcrumbs" and text()="Produk & Stok"]';
     this.breadcrumb_product_list = '//*[@data-testid="breadcrumbs" and text()="Daftar Produk"]';
     this.breadcrumb_add_product = '//*[@data-testid="breadcrumbs" and text()="Tambah Produk"]';
@@ -199,7 +199,7 @@ constructor(page) {
     this.add_product_shop_product_link = '[data-testid="info-content__text__link-product-name"]';
     this.add_product_hint_problematic_variant = '[data-testid="info-content__image__error-info-message"]';
 }
-    
+
 async validateAddProductInitialState(){
     await expect(this.page.locator(this.add_product_title)).toHaveText('Tambah Produk');
     await expect(this.page.locator(this.cancel_button)).toBeEnabled();
@@ -598,7 +598,7 @@ async variantTier1OptionSetup(){
     await expect(this.page.locator(this.variant_1_option).nth(0)).toBeVisible({timeout:10000});
     await this.page.fill(this.variant_1_option, 't1opt1');
     await expect(this.page.locator(this.variant_tier1_name)).toHaveText("t1opt1");
-    
+
 }
 
 async validateAddProductMelakaInput(add_product,variant){
@@ -622,8 +622,10 @@ async accessPopUpAddShopChannel(){
 }
 
 async validateFormNotComplete(){
-    await expect(this.page.locator(this.popup_add_shop_invalid_title)).toHaveText('Borang Melaka Harus Lengkap');
-    await expect(this.page.locator(this.popup_add_shop_invalid_content)).toHaveText('Kamu tidak dapat menambahkan toko sebelum borang di dalam Melaka lengkap.');
+    //await expect(this.page.locator(this.popup_add_shop_invalid_title)).toHaveText('Borang Melaka Harus Lengkap');
+    await expect(this.page.locator(this.popup_add_shop_invalid_title)).toHaveText('Form Produk Melaka harus lengkap!');
+    //await expect(this.page.locator(this.popup_add_shop_invalid_content)).toHaveText('Kamu tidak dapat menambahkan toko sebelum borang di dalam Melaka lengkap.');
+    await expect(this.page.locator(this.popup_add_shop_invalid_content)).toHaveText('Kamu tidak dapat menambahkan toko sebelum form produk didalam Melaka lengkap.');
     await expect(this.page.locator(this.popup_add_shop_submit_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_add_shop_back_button)).toBeEnabled();
 }
@@ -800,7 +802,7 @@ async validateTokopediaCategorySelection(){
 
 async deleteShopChannelTab(tabs){
     await this.page.click(this.delete_tab_icon);
-    // validate remove popup 
+    // validate remove popup
     await this.accessPopUpAddShopChannel();
     await this.revalidateShopChannelTabIsDeleted(tabs);
 }
@@ -949,7 +951,7 @@ async validateVariantTier1(variant){
 
 async detachShopChannelTab(product){
     await this.page.click(this.delete_tab_icon);
-    // validate remove popup 
+    // validate remove popup
     await expect(this.page.locator(this.popup_delete_header)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.popup_delete_header)).toHaveText('Bagaimana kamu ingin menghapus produk ini?');
     await expect(this.page.locator(this.popup_delete_product_name)).toHaveText(await product.name);
@@ -964,7 +966,7 @@ async validateDetachSuccess(){
 
 async deleteCreatedShopChannelTab(tabs, product){
     await this.page.click(this.delete_tab_icon);
-    // validate remove popup 
+    // validate remove popup
     await expect(this.page.locator(this.popup_delete_header)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.popup_delete_header)).toHaveText('Bagaimana kamu ingin menghapus produk ini?');
     await expect(this.page.locator(this.popup_delete_product_name)).toHaveText(await product.name);
@@ -1056,5 +1058,5 @@ async validateProblematicHint(){
 }
 
 }
-    
+
 module.exports = {InventoryProductAddProductPage};
