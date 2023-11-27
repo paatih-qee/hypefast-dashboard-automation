@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
 
 let saaSDashboard, loginPage, homePage, env, predefinedPromotionListPage, predefinedPromotionCreatePage
 
@@ -18,10 +18,10 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate minumum and maximum character for promotion name ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
+test('Validate minumum and maximum character for promotion name ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const promotion_data = {promotion_name: await randomizer.RandomCatalogName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
     const promo_location = 'Melaka Kasir'
     const discount_method = {type:'Percentage', percentage:'10', max_discount_amount:'1000', minimum_purchase:'100'}
 
@@ -36,10 +36,10 @@ test('Validate minumum and maximum character for promotion name ( tags: @predefi
     await predefinedPromotionCreatePage.validateMinimumAndMaximumCharacterForPromotionName(promotion_data, discount_method, promo_location);
 });
 
-test('Validate simpan button on create form will disable when the promotion location dropdown field is empty ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
+test('Validate simpan button on create form will disable when the promotion location dropdown field is empty ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const promotion_data = {promotion_name: await randomizer.RandomCatalogName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
     const promo_location = 'Melaka Kasir'
     const discount_method = {type:'Percentage', percentage:'10', max_discount_amount:'1000', minimum_purchase:'100'}
 
@@ -54,10 +54,10 @@ test('Validate simpan button on create form will disable when the promotion loca
     await predefinedPromotionCreatePage.validateSaveButtonIsDisableWhenPromoLocationIsEmpty(promotion_data, discount_method, promo_location);
 });
 
-test('Validate simpan button on create form will disable when the promotion rule dropdown field is empty ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
+test('Validate simpan button on create form will disable when the promotion rule dropdown field is empty ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const promotion_data = {promotion_name: await randomizer.RandomCatalogName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
     const promo_location = 'Melaka Kasir'
     // const discount_method = {type:'Percentage', percentage:'10', max_discount_amount:'1000', minimum_purchase:'100'}
 
@@ -72,10 +72,10 @@ test('Validate simpan button on create form will disable when the promotion rule
     await predefinedPromotionCreatePage.validateSaveButtonIsDisableWhenPromotionRuleIsEmpty(promotion_data, promo_location);
 });
 
-test('Validate simpan button on create form will disable when the one of all field on discount scheme is empty when the promotion rule is minimum order quantity ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
+test('Validate simpan button on create form will disable when the one of all field on discount scheme is empty when the promotion rule is minimum order quantity ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const promotion_data = {promotion_name: await randomizer.RandomCatalogName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
     const promo_location = 'Melaka Kasir'
     const discount_method_1 = {type:'Percentage', percentage:'10', max_discount_amount:'1000', minimum_purchase:'100'}
     const discount_method_2 = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
@@ -93,8 +93,8 @@ test('Validate simpan button on create form will disable when the one of all fie
 
 test('Validate maximum tier ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const promotion_data = {promotion_name: await randomizer.RandomCatalogName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
     const promo_location = 'Melaka Kasir'
 
     // Go to login page
@@ -108,10 +108,57 @@ test('Validate maximum tier ( tags: @predefined-promo  @smoke-predefined-promo-p
     await predefinedPromotionCreatePage.validateMaximumDiscountTier(promotion_data, promo_location);
 });
 
-test('Create a new promotion minimum order value with fixed amount discount single tier for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
+test('Validate error message will shown when user input minimum pembelian for new tier with lower value than one of existing tiers when user choose fixed amount discount type ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
-    const promotion_data = {promotion_name: await randomizer.RandomCatalogName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method_1 = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
+    const discount_method_2 = {type:'Fixed Amount', fixed_amount:'500', minimum_purchase:'50'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Validate error message will shown when user input minimum pembelian for new tier with lower value than one of existing tiers when user choose fixed amount discount type
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.validateErrorMessageShownWhenUserInputValueSecondTierLessThanFirstTierFixedAmount()
+});
+
+test('Validate error message will shown when user input minimum pembelian for new tier with lower value than one of existing tiers when user choose percentage discount type ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method_1 = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'1000'}
+    const discount_method_2 = {type:'Percentage', percentage:'5', minimum_purchase:'50', max_discount_amount:'500'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Validate error message will shown when user input minimum pembelian for new tier with lower value than one of existing tiers when user choose percentage discount type
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.validateErrorMessageShownWhenUserInputValueSecondTierLessThanFirstTierPercentage()
+});
+
+/* [Create discount promotion minimum order value] */
+test('Create a new promotion minimum order value with fixed amount discount single tier for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
     const promo_location = 'Melaka Kasir'
     const discount_method = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
 
@@ -123,5 +170,498 @@ test('Create a new promotion minimum order value with fixed amount discount sing
     await homePage.goToMelakaPromotionSubMenu();
     // Create a new promotion minimum order value with fixed amount discount single tier for cashier only
     await predefinedPromotionListPage.clickAddNewPromotion();
-    await predefinedPromotionCreatePage.createPromotioMinimumOrderValueWithFixedAmountSingleTierForCashierOnly(promotion_data, discount_method, promo_location);
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion minimum order value with fixed amount discount multiple tier for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method_1 = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
+    const discount_method_2 = {type:'Fixed Amount', fixed_amount:'2000', minimum_purchase:'200'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with fixed amount discount single tier for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1);
+});
+
+test('Create a new promotion minimum order value with fixed amount discount single tier for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with fixed amount discount single tier for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion minimum order value with fixed amount discount multiple tier for single catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method_1 = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
+    const discount_method_2 = {type:'Fixed Amount', fixed_amount:'2000', minimum_purchase:'200'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with fixed amount discount single tier for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1);
+});
+
+test('Create a new promotion minimum order value with percentage discount single tier for melaka catalog only and without maximum discount amount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount single tier for melaka catalog only and without maximum discount amount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion minimum order value with percentage discount single tier for melaka catalog only and with maximum discount amount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'10000'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion Minimum Order Value with percentage discount single tier for melaka catalog only and with maximum discount amount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion minimum order value with fixed amount discount multiple tier for multi catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location_1 = 'Catalog Promo'
+    const promo_location_2 = 'Weekend Sale'
+    const discount_method_1 = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'10000'}
+    const discount_method_2 = {type:'Percentage', percentage:'20', minimum_purchase:'200', max_discount_amount:'20000'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion Minimum Order Value with fixed amount discount multiple tier for multi catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
+});
+
+test('Create a new promotion minimum order value with fixed amount discount multiple tier for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog Promo'
+    const discount_method_1 = {type:'Fixed Amount', fixed_amount:'1000', minimum_purchase:'100'}
+    const discount_method_2 = {type:'Fixed Amount', fixed_amount:'2000', minimum_purchase:'200'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with fixed amount discount multiple tier for cashier and catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
+});
+
+test('Create a new promotion minimum order value with percentage discount single tier for cashier only and with maximum discount amount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'1000'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount single tier for cashier only and with maximum discount amount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion minimum order value with percentage discount single tier for cashier only and without minimum nominal discount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount single tier for cashier only and without minimum nominal discount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion minimum order value with percentage discount multi tier for cashier only and without maximum discount amount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method_1 = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:''}
+    const discount_method_2 = {type:'Percentage', percentage:'20', minimum_purchase:'200', max_discount_amount:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount multi tier for cashier only and without maximum discount amount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
+});
+
+test('Create a new promotion minimum order value with percentage discount multi tier for melaka catalog only and with minimum nominal discount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method_1 = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'2000'}
+    const discount_method_2 = {type:'Percentage', percentage:'20', minimum_purchase:'200', max_discount_amount:'3000'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount multi tier for melaka catalog only and with minimum nominal discount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
+});
+
+test('Create a new promotion minimum order value with percentage discount multi tier for melaka catalog only and without maximum discount amount ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Catalog Promo'
+    const discount_method_1 = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:''}
+    const discount_method_2 = {type:'Percentage', percentage:'20', minimum_purchase:'200', max_discount_amount:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount multi tier for melaka catalog only and without maximum discount amount
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
+});
+
+test('Create a new promotion minimum order value with percentage discount multiple tier for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog Promo'
+    const discount_method_1 = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'1000'}
+    const discount_method_2 = {type:'Percentage', percentage:'20', minimum_purchase:'200', max_discount_amount:'2000'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion minimum order value with percentage discount multiple tier for cashier and catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method_1, discount_method_2);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
+});
+
+test('Validate error message will shown when user create a new promotion with a promo name which has been used before ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
+    const promotion_data = {promotion_name: 'Promo Hypefast', promotion_rule:'Nominal Pembelian Minimum'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {type:'Percentage', percentage:'10', minimum_purchase:'100', max_discount_amount:'1000'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Fill all mandatory data promotion
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.inputDiscountMethod(promotion_data, discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    // Validate error message will shown when user create a new promotion with a promo name which has been used before
+    await predefinedPromotionCreatePage.validateFailedCreatePromotionSnackbarShown();
 });

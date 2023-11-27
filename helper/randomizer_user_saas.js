@@ -118,9 +118,14 @@ const RandomCatalogName = async ()  => {
     return catalog_name;
 }
 
+const RandomPromotionName = async ()  => {
+    const catalog_name = "Promotion "+Math.random().toString(36).substring(3,9)+""
+    return catalog_name;
+}
+
 const RandomProductName = async ()  => {
     const product_name = "Product melaka "+Math.random().toString(36).substring(3,9)+""
     return product_name;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName};
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName};

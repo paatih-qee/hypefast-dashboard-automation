@@ -42,11 +42,15 @@ constructor(page) {
     this.predefined_promotion_create_minimum_order_quantity_field_error = '[data-testid="melaka-promo__input__min-order-qty__error"]';
     // Maximum discount amount
     this.predefined_promotion_create_maximum_discount_field = '[data-testid="melaka-promo__input__max-discount"]';
+    this.predefined_promotion_create_maximum_discount_field_error = '[data-testid="melaka-promo__input__max-discount__error"]';
     // Add scheme discount button
     this.predefined_promotion_create_add_discount_scheme_button = '[data-testid="melaka-promo__button__add-discount-scheme"]';
     // Save and back button
     this.predefined_promotion_create_back_button = '[data-testid="melaka-promo__button__back-action"]';
     this.predefined_promotion_create_save_button = '[data-testid="melaka-promo__button__save-action"]';
+    // snackbar
+    this.predefined_promotion_success_create_promotion_snackbar = '[data-testid="melaka-promo__snackbar__create-promo-success"]';
+    this.predefined_promotion_failed_create_promotion_snackbar = '[data-testid="melaka-promo__snackbar__create-promo-failure"]';
 }
 
 async inputMelakaPromotionName(promotion_data) {
@@ -93,32 +97,50 @@ async chooseMelakaPromotionRule(promotion_data) {
     }
 }
 
-async inputDiscountMethod(discount_method, promotion_data) {
-    switch (discount_method.type) {
-        case 'Percentage':
-            // Choose percentage discount type radio button
-            await this.page.click(this.predefined_promotion_create_discount_method_percentage_radio_button, {timeout:20000});
-            // Input percentage field
-            await this.page.fill(this.predefined_promotion_create_percentage_field, discount_method.percentage, {timeout:50000});
-            switch (promotion_data.promotion_rule) {
-                case 'Jumlah Pembelian Barang Minimum':
-                    // Input total minimum order quantity
-                    await this.page.fill(this.predefined_promotion_create_minimum_order_quanitity_field, discount_method.minimum_quantity, {timeout:50000});
-                    break;
-                case 'Nominal Pembelian Minimum':
-                    // Input total minimum order amount
-                    await this.page.fill(this.predefined_promotion_create_minimum_order_amount_field, discount_method.minimum_purchase, {timeout:50000});
-                    break;
-            }
-            // Input maximum discount amount
-            await this.page.fill(this.predefined_promotion_create_maximum_discount_field, discount_method.max_discount_amount, {timeout:50000});
-            break;
-        case 'Fixed Amount':
-            // Choose fixed amount discount type radio button
-            await this.page.click(this.predefined_promotion_create_discount_method_fixed_amount_radio_button, {timeout:20000});
-            // Input total minimum order amount
-            await this.page.fill(this.predefined_promotion_create_fixed_amount_field, discount_method.fixed_amount, {timeout:50000});
-            break;
+async inputDiscountMethod(promotion_data, ...discount_method) {
+    for (let x = 0; x < discount_method.length; x++)  {
+        switch (discount_method[x].type) {
+            case 'Percentage':
+                // Choose percentage discount type radio button
+                await this.page.click(this.predefined_promotion_create_discount_method_percentage_radio_button, {timeout:20000});
+                // Input percentage field
+                await this.page.fill(this.predefined_promotion_create_percentage_field+`>> nth=${x}`, discount_method[x].percentage, {timeout:50000});
+                switch (promotion_data.promotion_rule) {
+                    case 'Jumlah Pembelian Barang Minimum':
+                        // Input total minimum order quantity
+                        await this.page.fill(this.predefined_promotion_create_minimum_order_quanitity_field+`>> nth=${x}`, discount_method[x].minimum_quantity, {timeout:50000});
+                        break;
+                    case 'Nominal Pembelian Minimum':
+                        // Input total minimum order amount
+                        await this.page.fill(this.predefined_promotion_create_minimum_order_amount_field+`>> nth=${x}`, discount_method[x].minimum_purchase, {timeout:50000});
+                        break;
+                }
+                // Input maximum discount amount
+                await this.page.fill(this.predefined_promotion_create_maximum_discount_field+`>> nth=${x}`, discount_method[x].max_discount_amount, {timeout:50000});
+                break;
+    
+            case 'Fixed Amount':
+                // Choose fixed amount discount type radio button
+                await this.page.click(this.predefined_promotion_create_discount_method_fixed_amount_radio_button, {timeout:20000});
+                // Input fixed amount
+                await this.page.fill(this.predefined_promotion_create_fixed_amount_field+`>> nth=${x}`, discount_method[x].fixed_amount, {timeout:50000});
+                switch (promotion_data.promotion_rule) {
+                    case 'Jumlah Pembelian Barang Minimum':
+                        // Input total minimum order quantity
+                        await this.page.fill(this.predefined_promotion_create_minimum_order_quanitity_field+`>> nth=${x}`, discount_method[x].minimum_quantity, {timeout:50000});
+                        break;
+                    case 'Nominal Pembelian Minimum':
+                        // Input total minimum order amount
+                        await this.page.fill(this.predefined_promotion_create_minimum_order_amount_field+`>> nth=${x}`, discount_method[x].minimum_purchase, {timeout:50000});
+                        break;
+                }
+                break;
+        }
+        // Add discount scheme for multi tier
+        if ( x < (discount_method.length - 1) ) {
+            
+            await this.page.click(this.predefined_promotion_create_add_discount_scheme_button);
+        }
     }
 }
 
@@ -131,7 +153,7 @@ async validateMinimumAndMaximumCharacterForPromotionName(promotion_data, discoun
     await this.inputMelakaPromotionName(promotion_data);
     await this.inputMelakaPromoLocation(...promo_location);
     await this.chooseMelakaPromotionRule(promotion_data)
-    await this.inputDiscountMethod(discount_method, promotion_data);
+    await this.inputDiscountMethod(promotion_data, discount_method);
     // Input empty promotion name field
     await this.page.fill(this.predefined_promotion_create_promotion_name_field, '');
     // Save button is disable when user input empty on promotion name field
@@ -169,7 +191,7 @@ async validateSaveButtonIsDisableWhenOneOfFieldOnDiscountSchemeIsEmptyMinimumOrd
     await this.inputMelakaPromoLocation(...promo_location);
     await this.chooseMelakaPromotionRule(promotion_data)
     // Choose percentage discount type radio button
-    await this.inputDiscountMethod(discount_method_1, promotion_data);
+    await this.inputDiscountMethod(promotion_data, discount_method_1);
     // Input empty for percentage field and validate save button is disable
     await this.page.fill(this.predefined_promotion_create_percentage_field, '', {timeout:50000});
     await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
@@ -182,7 +204,7 @@ async validateSaveButtonIsDisableWhenOneOfFieldOnDiscountSchemeIsEmptyMinimumOrd
     await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeEnabled();
 
     // Choose fixed amount discount type radio button
-    await this.inputDiscountMethod(discount_method_2);
+    await this.inputDiscountMethod(promotion_data, discount_method_2);
     // Input empty for fixed amount field and validate save button is disable
     await this.page.fill(this.predefined_promotion_create_fixed_amount_field, '', {timeout:50000});
     await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
@@ -235,12 +257,39 @@ async validateMaximumDiscountTier(promotion_data, ...promo_location) {
     }
 }
 
-async createPromotioMinimumOrderValueWithFixedAmountSingleTierForCashierOnly(promotion_data, discount_method, ...promo_location) {
-    // Input all mandatory field data
-    await this.inputMelakaPromotionName(promotion_data);
-    await this.inputMelakaPromoLocation(...promo_location);
-    await this.chooseMelakaPromotionRule(promotion_data)
-    await this.inputDiscountMethod(discount_method, promotion_data);
+async clickSaveButton() {
+    await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeEnabled();
+    await this.page.click(this.predefined_promotion_create_save_button, {timeout:20000});
+}
+
+async validateSuccessCreatePromotionSnackbarShown() {
+    // Validate success create promotion snackbar shown
+    await expect(this.page.locator(this.predefined_promotion_success_create_promotion_snackbar, {timeout:20000})).toBeVisible();
+}
+
+async validateFailedCreatePromotionSnackbarShown() {
+    // Validate failed create promotion snackbar shown
+    await expect(this.page.locator(this.predefined_promotion_failed_create_promotion_snackbar, {timeout:20000})).toBeVisible();
+}
+
+async validateErrorMessageShownWhenUserInputValueSecondTierLessThanFirstTierFixedAmount() {
+    // Validate error message shown on first tier
+    await expect(this.page.locator(this.predefined_promotion_create_fixed_amount_field_error+`>> nth=${0}`)).toHaveText('Tidak boleh sama atau lebih dari nominal diskon selanjutnya.');
+    await expect(this.page.locator(this.predefined_promotion_create_minimum_order_amount_field_error+`>> nth=${0}`)).toHaveText('Tidak boleh sama atau lebih dari skema diskon selanjutnya.');
+    // Validate error message shown on second tier
+    await expect(this.page.locator(this.predefined_promotion_create_fixed_amount_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan nominal diskon sebelumnya.');
+    await expect(this.page.locator(this.predefined_promotion_create_minimum_order_amount_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan skema diskon sebelumnya.');
+}
+
+async validateErrorMessageShownWhenUserInputValueSecondTierLessThanFirstTierPercentage() {
+    // Validate error message shown on first tier
+    await expect(this.page.locator(this.predefined_promotion_create_percentage_field_error+`>> nth=${0}`)).toHaveText('Tidak boleh lebih atau sama dengan persentase diskon selanjutnya.');
+    await expect(this.page.locator(this.predefined_promotion_create_maximum_discount_field_error+`>> nth=${0}`)).toHaveText('Tidak boleh sama atau lebih dari maks. diskon selanjutnya.');
+    await expect(this.page.locator(this.predefined_promotion_create_minimum_order_amount_field_error+`>> nth=${0}`)).toHaveText('Tidak boleh sama atau lebih dari skema diskon selanjutnya.');
+    // Validate error message shown on second tier
+    await expect(this.page.locator(this.predefined_promotion_create_percentage_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan persentase diskon sebelumnya.');
+    await expect(this.page.locator(this.predefined_promotion_create_maximum_discount_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan maks. diskon sebelumnya.');
+    await expect(this.page.locator(this.predefined_promotion_create_minimum_order_amount_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan skema diskon sebelumnya.');
 }
 
 }
