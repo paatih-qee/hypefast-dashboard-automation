@@ -102,29 +102,34 @@ async validateOrderCountOnPromotionList(promotion_data) {
 async validatePromotionRuleOnPromotionList(promotion_data, ...discount_method) {
     // Validate promotion rule on promotion list 
     for (let x = 0; x < discount_method.length; x++)  {
+        // Validate promotion rule on promotion list
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_rule, {timeout:20000}).nth(x)).toHaveText(promotion_data.promotion_rule);
+        // Click see detail button for see promotion rule detail
+        await this.page.click(this.predefined_promotion_list_promotion_see_detail_button, {timeout:20000});
+
         if (promotion_data.promotion_rule === 'Nominal Pembelian Minimum') {
-            // Validate promotion rule on promotion list
-            await expect(this.page.locator(this.predefined_promotion_list_promotion_rule, {timeout:20000}).nth(x)).toHaveText(promotion_data.promotion_rule);
-            // Click see detail button for see promotion rule detail
-            await this.page.click(this.predefined_promotion_list_promotion_see_detail_button, {timeout:20000});
-            // Validate minimum order amount
-            await expect(this.page.locator(this.predefined_promotion_list_promotion_promo_requirement, {timeout:20000}).nth(x)).toHaveText('Minimum Pembelian*: Rp '+ discount_method[x].minimum_purchase.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
-            // Validate discount value based on discount type
-            if (discount_method.type === "Fixed Amount") {
-                // Validate discount type label
-                await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_tier_type, {timeout:20000}).nth(x)).toHaveText('Diskon Nominal');
-                // Validate nominal discount amount
-                await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: Rp '+ discount_method[x].fixed_amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
-            } else if (discount_method.type === "Percentage") {
-                // Validate discount type label
-                await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_tier_type, {timeout:20000}).nth(x)).toHaveText('Diskon Persentase');
-                if (discount_method.max_discount_amount === '') {
-                    // Validate percentage discount value without maximum discount amount
-                    await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: ' +discount_method[x].percentage+ '%'.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
-                } else {
-                    // Validate percentage discount value with maximum discount amount
-                    await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: ' +discount_method[x].percentage+ '%, Maks: Rp ' + discount_method.max_discount_amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
-                }
+        // Validate minimum order amount
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_promo_requirement, {timeout:20000}).nth(x)).toHaveText('Minimum Pembelian*: Rp '+ discount_method[x].minimum_purchase.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
+        } else if (promotion_data.promotion_rule === 'Jumlah Pembelian Barang Minimum') {
+        // Validate minimum order quantity  
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_promo_requirement, {timeout:20000}).nth(x)).toHaveText('Minimum Pembelian*: '+ discount_method[x].minimum_quantity+' barang');  
+        }
+
+        // Validate discount value based on discount type
+        if (discount_method.type === "Fixed Amount") {
+            // Validate discount type label
+            await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_tier_type, {timeout:20000}).nth(x)).toHaveText('Diskon Nominal');
+            // Validate nominal discount amount
+            await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: Rp '+ discount_method[x].fixed_amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
+        } else if (discount_method.type === "Percentage") {
+            // Validate discount type label
+            await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_tier_type, {timeout:20000}).nth(x)).toHaveText('Diskon Persentase');
+            if (discount_method.max_discount_amount === '') {
+                // Validate percentage discount value without maximum discount amount
+                await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: ' +discount_method[x].percentage+ '%'.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
+            } else {
+                // Validate percentage discount value with maximum discount amount
+                await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: ' +discount_method[x].percentage+ '%, Maks: Rp ' + discount_method.max_discount_amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."));
             }
         }
     }
