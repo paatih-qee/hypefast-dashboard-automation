@@ -70,6 +70,7 @@ const { TermsofPaymentPage } = require('./TermsofPaymentPage');
 const { PredefinedPromotionListPage } = require('./PredefinedPromotionListPage');
 const { PredefinedPromotionCreatePage } = require('./PredefinedPromotionCreatePage');
 const { EditProfileBuatAkunTambahanPage } = require('./EditProfile_BuatAkunTambahanPage');
+const { ShopMonitoringListPage } = require('./ShopMonitoringListPage');
 const { ShopMonitoringDetailPage } = require('./ShopMonitoringDetailPage');
 // partner
 const { MailtrapPage } = require('../../helper/MailtrapPage');
@@ -152,7 +153,8 @@ class SaaSDashboard {
     this.predefinedPromotionListPage = new PredefinedPromotionListPage(this.page);
     this.predefinedPromotionCreatePage = new PredefinedPromotionCreatePage(this.page);
     this.buatAkunTambahanPage = new EditProfileBuatAkunTambahanPage(this.page);
-    this.ShopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
+    this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
+    this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
   }
 
   getLandingPage() {
