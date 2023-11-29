@@ -49,7 +49,7 @@ test('Add marketplace connection when user have no marketplace connection ( tags
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.validateWhenHaveNoConnectionPage();
     await mpConnectionPage.selectShopeeToConnect();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee', 'TikTok Shop');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('unconnected', 'Tokopedia', 'Shopee', 'TikTok Shop');
 });
 
 test('Access marketplace connection from campaign when user have 1 marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
@@ -75,7 +75,7 @@ test('Add marketplace connection when user only have Tokopedia connection ( tags
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Shopee', 'TikTok Shop');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('connected', 'Shopee', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia');
 });
 
@@ -91,7 +91,7 @@ test('Add marketplace connection when user only have Shopee connection ( tags:  
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'TikTok Shop');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('connected', 'Tokopedia', 'TikTok Shop');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee');
 });
 
@@ -107,7 +107,7 @@ test('Add marketplace connection when user only have TikTok Shop connection ( ta
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectOrNot('connected', 'TikTok Shop');
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia', 'Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('connected', 'Tokopedia', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('TikTok Shop');
 });
 
@@ -122,7 +122,7 @@ test('Add marketplace connection when user have both Tokopedia and TikTok Shop c
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyListMarketplaceConnected(tokopedia, tiktok);
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Shopee');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('connected', 'Shopee');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Tokopedia', 'TikTok Shop');
 });
 
@@ -137,11 +137,11 @@ test('Add marketplace connection when user have both Shopee and TikTok Shop conn
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyListMarketplaceConnected(shopee, tiktok);
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('connected', 'Tokopedia');
     await mpConnectionPage.verifyMarketplaceConnectionDisableToBeAdded('Shopee', 'TikTok Shop');
 });
 
-test('Add marketplace connection when user have both Tokopedia, Shopee and TikTok Shop connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('Add marketplace connection when user have both Tokopedia, Shopee and TikTok Shop connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
@@ -155,12 +155,12 @@ test('Add marketplace connection when user have both Tokopedia, Shopee and TikTo
     await mpConnectionPage.verifyShopeeShop(shopee);
     await mpConnectionPage.verifyTiktokShop(tiktok);
     await mpConnectionPage.clickAddNewConnection();
-    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('Tokopedia','Shopee','TikTok Shop');
+    await mpConnectionPage.verifyMarketplaceConnectionEnableToBeAdded('connected', 'Tokopedia','Shopee','TikTok Shop');
 });
 
 // new test case from multi connection
 
-test('User validate select tokopedia as marketplace and validate labels ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('User validate select tokopedia as marketplace and validate labels ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/multi-connection-mp/add-connection/validate input labels for tokopedia.txt

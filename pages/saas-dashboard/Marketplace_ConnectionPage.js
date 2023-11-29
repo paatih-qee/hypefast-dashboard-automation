@@ -449,6 +449,15 @@ async verifyFirstDisplayAddConnectionPopup(){
     await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan toko online');
     await expect(this.page.locator(this.popup_marketplace_connection_subtitle)).toHaveText('Toko online apa yang mau kamu koneksikan?');
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown)).toBeVisible();
+    await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
+    await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
+}
+
+async verifyFirstDisplayAddConnectionPopupHaveNoConnection(){
+    await this.page.waitForSelector(this.popup_marketplace_connection_title);
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_subtitle)).toHaveText('Toko online apa yang mau kamu koneksikan?');
+    await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown)).toBeVisible();
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_marketplace_connection_kembali_button)).toBeEnabled();
 }
@@ -471,8 +480,13 @@ async selectTiktokChannel(){
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown_label)).toContainText('TikTok Shop');
 }
 
-async verifyMarketplaceConnectionEnableToBeAdded(...marketplaces) {
-    await this.verifyFirstDisplayAddConnectionPopup();
+async verifyMarketplaceConnectionEnableToBeAdded(state, ...marketplaces) {
+    if (state === 'connected'){
+        await this.verifyFirstDisplayAddConnectionPopup();
+    }
+    else if (state === 'unconnected'){
+        await this.verifyFirstDisplayAddConnectionPopupHaveNoConnection();
+    }
     await this.page.click(this.popup_marketplace_connection_toko_online_dropdown);
     for (let i = 0; i < marketplaces.length; i++) {
         switch (marketplaces[i].toLowerCase()) {
@@ -747,7 +761,7 @@ async verifyAddShopeeSuccess(marketplace){
 }
 
 async cancelAddShopeeConnection(){
-    await this.verifyFirstDisplayAddConnectionPopup();
+    await this.verifyFirstDisplayAddConnectionPopupHaveNoConnection();
     await this.selectShopeeChannel();
     await this.verifyAddShopeeInstruction();
     // validate button enable
@@ -758,7 +772,7 @@ async cancelAddShopeeConnection(){
 }
 
 async cancelAddShopeeConnectionCloseIcon(){
-    await this.verifyFirstDisplayAddConnectionPopup();
+    await this.verifyFirstDisplayAddConnectionPopupHaveNoConnection();
     await this.selectShopeeChannel();
     await this.verifyAddShopeeInstruction();
     // validate button enable
@@ -774,7 +788,7 @@ async addTiktokConnection(tiktok_connection){
         await this.verifyAddTiktokInstruction();
     }
     else if (tiktok_connection === 'unconnected'){
-        await this.verifyFirstDisplayAddConnectionPopup();
+        await this.verifyFirstDisplayAddConnectionPopupHaveNoConnection();
         await this.verifyAddTiktokInstruction();
     }
 
