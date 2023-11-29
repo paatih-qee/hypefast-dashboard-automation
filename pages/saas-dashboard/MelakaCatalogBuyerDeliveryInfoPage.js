@@ -49,6 +49,15 @@ constructor(page) {
     this.catalog_buyer_delivery_info_total_price_text= '[data-testid="__text__total-price"]';
     this.catalog_buyer_delivery_info_powered_by_melaka_text_image = '[data-testid="catalog-buyer-delivery-info__powered-by-melaka"]';
     this.catalog_buyer_delivery_info_continue_button = '[data-testid="__button__checkout"]';
+    // salesperson
+    this.catalog_buyer_salesperson_dropdown = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__dropdown"]';
+    this.catalog_buyer_salesperson_searchbar = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__search_field"]';
+    this.catalog_buyer_salesperson_list = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__list"]';
+    this.catalog_buyer_salesperson_results = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__result"]';
+    this.catalog_buyer_no_salesperson_no_list = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__no_list"]';
+    // custom shipment radio
+    this.catalog_buyer_manual_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__manual-shipment"]';
+    this.catalog_buyer_no_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__no-shipment"]';
 }
 
 async validateDefaultDeliveryInfoPageHeader(){
@@ -249,6 +258,76 @@ async validateTotalProductAndPayment(total_payment,...products) {
     }
     await expect(this.page.locator(this.catalog_buyer_delivery_info_total_quantity_text)).toHaveText(total_qty.toString());
     await expect(this.page.locator(this.catalog_buyer_delivery_info_total_price_text)).toHaveText(total_payment);
+}
+
+async inputSalesperson(salesperson) {
+    // input salesperson
+    await this.page.locator(this.catalog_buyer_salesperson_dropdown).click();
+    await this.page.waitForSelector(this.catalog_buyer_salesperson_list);
+    await this.page.locator(this.catalog_buyer_salesperson_searchbar).fill(salesperson);
+    await this.page.waitForSelector(this.catalog_buyer_salesperson_results);
+    await this.page.locator(this.catalog_buyer_salesperson_results).click();
+    // expect placeholder is updated
+}
+
+async validateSalespersonList(){
+    // input salesperson
+    await this.page.locator(this.catalog_buyer_salesperson_dropdown).click();
+    await this.page.waitForSelector(this.catalog_buyer_salesperson_list);
+    // validate no list text
+    await expect(this.page.locator(this.catalog_buyer_salesperson_list)).toBeVisible();
+}
+
+async validateNoSalespersonList(){
+    // input salesperson
+    await this.page.locator(this.catalog_buyer_salesperson_dropdown).click();
+    await this.page.waitForSelector(this.catalog_buyer_salesperson_no_list);
+    // validate no list text
+    await expect(this.page.locator(this.catalog_buyer_salesperson_no_list)).toHaveText('');
+}
+
+async validateCustomShipmentAvaliablity(shipping_method){
+    // validate shipment availablity
+    switch (shipping_method) {
+        case 'Manual Shipment':
+            await this.page.waitForSelector(this.catalog_buyer_manual_shipment);
+            await expect(this.page.locator(this.catalog_buyer_manual_shipment)).toBeVisible();
+            await expect(this.page.locator(this.catalog_buyer_manual_shipment)).toHaveText('');
+            await expect(this.page.locator(this.catalog_buyer_no_shipment)).not.toBeVisible();
+            await expect(this.page.locator(this.catalog_buyer_no_shipment)).not.toHaveText('');
+            break;
+        case 'No Shipment':
+            await this.page.waitForSelector(this.catalog_buyer_no_shipment);
+            await expect(this.page.locator(this.catalog_buyer_no_shipment)).toBeVisible();
+            await expect(this.page.locator(this.catalog_buyer_no_shipment)).toHaveText('');
+            await expect(this.page.locator(this.catalog_buyer_manual_shipment)).not.toBeVisible();
+            await expect(this.page.locator(this.catalog_buyer_manual_shipment)).not.toHaveText('');
+            break;
+        case 'All Custom Shipment':
+            await this.page.waitForSelector(this.catalog_buyer_manual_shipment);
+            await expect(this.page.locator(this.catalog_buyer_manual_shipment)).toBeVisible();
+            await expect(this.page.locator(this.catalog_buyer_manual_shipment)).toHaveText('');
+            await expect(this.page.locator(this.catalog_buyer_no_shipment)).toBeVisible();
+            await expect(this.page.locator(this.catalog_buyer_no_shipment)).toHaveText('');
+            break;
+        default:
+            break;
+    }
+}
+
+async selectShipment(shipping_method){
+    switch (shipping_method) {
+        case 'Manual Shipment':
+            await this.page.waitForSelector(this.catalog_buyer_manual_shipment);
+            await this.page.locator(this.catalog_buyer_manual_shipment).click()
+            break;
+        case 'No Shipment':
+            await this.page.waitForSelector(this.catalog_buyer_no_shipment);
+            await this.page.locator(this.catalog_buyer_no_shipment).click()
+            break;
+        default:
+            break;
+    }
 }
 
 }

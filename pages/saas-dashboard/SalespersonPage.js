@@ -30,13 +30,14 @@ constructor(page){
     this.popup_form_salesperson_name_error = '[data-testid="store-salesperson__salesperson-form__input__name__error"]';
     this.popup_form_salesperson_phone_error = '[data-testid="store-salesperson__salesperson-form__input__phone__error"]';
     // popup confirm download
-    this.popup_export_salesperson_title = '[data-testid="store-salesperson__download-report__title"]';
-    this.popup_export_salesperson_date_range_label = '[data-testid="store-salesperson__download-report__date-range__label"]';
-    this.popup_export_salesperson_date_range_value = '[data-testid="store-salesperson__download-report__date-range__value"]';
-    this.popup_export_salesperson_file_format_label = '[data-testid="store-salesperson__download-report__file-format__label"]';
-    this.popup_export_salesperson_file_format_value = '[data-testid="store-salesperson__download-report__file-format__value"]';
-    this.popup_export_salesperson_download_button = '[data-testid="store-salesperson__download-report__button__primary"]';
-    this.popup_export_salesperson_cancel_button = '[data-testid="store-salesperson__download-report__button_secondary"]';
+    this.popup_export_salesperson_title = '[data-testid="store-salesperson__modal__download-report__title"]';
+    this.popup_export_salesperson_close_icon = '[data-testid="store-salesperson__modal__download-report__close"]'
+    this.popup_export_salesperson_date_range_label = '[data-testid="store-salesperson__modal__download-report__date-range"]';
+    this.popup_export_salesperson_date_range_value = '[data-testid="store-salesperson__modal__download-report__date-range"] span';
+    this.popup_export_salesperson_file_format_label = '[data-testid="store-salesperson__modal__download-report__file-format"]';
+    this.popup_export_salesperson_file_format_value = '[data-testid="store-salesperson__modal__download-report__file-format"] span';
+    this.popup_export_salesperson_download_button = '[data-testid="store-salesperson__modal__download-report__button__primary"]';
+    this.popup_export_salesperson_cancel_button = '[data-testid="store-salesperson__modal__download-report__button__secondary"]';
     // snackbar
     this.success_add_snackbar = '[data-testid="store-salesperson__create-status__success-snackbar__message"]';
     this.success_edit_snackbar = '[data-testid="store-salesperson__update-status__success-snackbar__message"]';
@@ -46,8 +47,6 @@ constructor(page){
 
 async validateSalespersonPageTitle(){
     await expect(this.page.locator(this.salesperson_page_title)).toBeVisible();
-    //await expect(this.page.locator(this.salesperson_breadcrumb).nth(0)).toHaveText('Toko Saya');
-    await expect(this.page.locator(this.salesperson_breadcrumb).nth(1)).toHaveText('Tim Sales');
     await expect(this.page.locator(this.salesperson_page_title)).toHaveText('Tim Sales');
 }
 
@@ -94,7 +93,7 @@ async validateSalespersonEmptyPage(){
     await this.validateSalespersonPageTitle();
     await expect(this.page.locator(this.salesperson_list_no_data)).toBeVisible();
     await expect(this.page.locator(this.salesperson_list_no_data)).toHaveText('Belum ada Tim Sales');
-    await expect(this.page.locator(this.salesperson_list_add_button).nth(1)).toBeEnabled();
+    await expect(this.page.locator(this.salesperson_list_add_button).nth(0)).toBeEnabled();
 }
 
 async clickPhoneNumberLink(phone_number){
@@ -153,7 +152,13 @@ async exportSalespersonPerformanceReport(){
     await this.page.locator(this.salesperson_list_download_report).click();
     await this.validatePopupDownloadReport();
     await this.page.locator(this.popup_export_salesperson_download_button).click();
-    // validate snackbar
+    // validate snackbar blocked by DEFECT https://hypefast-it.atlassian.net/browse/SAAS-13008
+}
+async cancelToExportSalespersonPerformanceReport(){
+    await expect(this.page.locator(this.salesperson_list_download_report)).toBeEnabled();
+    await this.page.locator(this.salesperson_list_download_report).click();
+    await this.page.locator(this.popup_export_salesperson_cancel_button).click();
+    await this.validateSalespersonPageTitle();
 }
 
 async clickAddSalespersonButton(){
@@ -248,25 +253,27 @@ async validateEditSalespersonWithInvalidData(){
 async validateInputSalespersonDataIsExist(){
     // validate snackbar
     await this.page.waitForSelector(this.failed_add_snackbar);
-    //await expect(this.page.locator(this.failed_snackbar)).toHaveText('Nama atau no. telepon sales sudah ada, mohon ganti dengan lainnya!')
-    await expect(this.page.locator(this.failed_add_snackbar)).toHaveText('Nama sales sudah ada, ganti dengan nama lainnya!')
+    await expect(this.page.locator(this.failed_add_snackbar)).toHaveText('Nama atau no. telepon sales sudah ada, mohon ganti dengan lainnya!')
 }
 
 async validateEditedSalespersonDataIsExist(){
     // validate snackbar
     await this.page.waitForSelector(this.failed_edit_snackbar);
-    //await expect(this.page.locator(this.failed_snackbar)).toHaveText('Nama atau no. telepon sales sudah ada, mohon ganti dengan lainnya!')
-    await expect(this.page.locator(this.failed_edit_snackbar)).toHaveText('Nama sales sudah ada, ganti dengan nama lainnya!')
+    await expect(this.page.locator(this.failed_edit_snackbar)).toHaveText('Nama atau no. telepon sales sudah ada, mohon ganti dengan lainnya!')
+}
+
+async validateExportReportButtonDisabled(){
+    await this.page.waitForSelector(this.salesperson_list_download_report);
+    await expect(this.page.locator(this.salesperson_list_download_report)).toBeDisabled();
 }
 
 async validatePopupDownloadReport(){
     // popup confirm download
     await this.page.waitForSelector(this.popup_export_salesperson_title);
-    await expect(this.page.locator(this.popup_export_salesperson_title)).toHaveText('');
-    await expect(this.page.locator(this.popup_export_salesperson_file_format_label)).toHaveText('');
-    await expect(this.page.locator(this.popup_export_salesperson_file_format_value)).toHaveText('');
-    await expect(this.page.locator(this.popup_export_salesperson_date_range_label)).toHaveText('');
-    await expect(this.page.locator(this.popup_export_salesperson_date_range_value)).toHaveText('');
+    await expect(this.page.locator(this.popup_export_salesperson_title)).toHaveText('Download Laporan');
+    await expect(this.page.getByText('Kamu akan men-download laporan performa tim sales:')).toBeVisible();
+    await expect(this.page.locator(this.popup_export_salesperson_date_range_label)).toHaveText('Periode tanggal laporan 1 tahun terakhir');
+    await expect(this.page.locator(this.popup_export_salesperson_file_format_label)).toHaveText('Format file yang akan di download adalah .xls.');
     await expect(this.page.locator(this.popup_export_salesperson_download_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_export_salesperson_cancel_button)).toBeEnabled();
 }

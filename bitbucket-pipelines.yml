@@ -626,6 +626,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-salesperson-multi-worker
+      name: 'Salesperson - Desktop Platform'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-melaka-salesperson --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -1167,6 +1178,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-salesperson
+      name: 'Salesperson - Smoke Test - E2E Test Melaka Salesperson'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-melaka-salesperson --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1627,6 +1649,7 @@ pipelines:
         - step: *saas-nightly-phone-melaka-point-of-sales-1-multi-worker
         - step: *saas-nightly-phone-melaka-point-of-sales-2-multi-worker
         - step: *saas-nightly-desktop-melaka-point-of-sales-multi-worker
+        - step: *saas-nightly-desktop-melaka-salesperson-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1691,6 +1714,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
+        - step: *e2e-test-saas-dashboard-smoke-test-salesperson
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1806,6 +1830,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
+        - step: *e2e-test-saas-dashboard-smoke-test-salesperson
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

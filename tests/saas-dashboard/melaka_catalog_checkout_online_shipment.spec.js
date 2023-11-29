@@ -882,7 +882,7 @@ test('Validate delivery info inputs ( tags: @non-e2e-melaka-regression-mcp-paral
     await melakaCatalogBuyerDeliveryInfoPage.validateRecipientAddressInput();
 });
 
-test('Validate buyer input valid delivery info ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate buyer online shipment catalog input valid delivery info ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
@@ -913,7 +913,7 @@ test('Validate buyer input valid delivery info ( tags: @non-e2e-melaka-regressio
     await melakaCatalogBuyerShippingInfoPage.validateDefaultShippingPageHeader();
 });
 
-test('Validate buyer order details on delivery info ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate buyer online shipment catalog order details on delivery info ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
@@ -940,7 +940,7 @@ test('Validate buyer order details on delivery info ( tags: @non-e2e-melaka-regr
     await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3);
 });
 
-test('Validate buyer select shipping method ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate buyer online shipment catalog select shipping method ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
@@ -975,7 +975,7 @@ test('Validate buyer select shipping method ( tags: @non-e2e-melaka-regression-m
     await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
 });
 
-test('Validate buyer checkout new catalog with valid data until waiting for payment ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+test('Validate buyer online shipment catalog checkout new catalog with valid data until waiting for payment ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
@@ -1018,7 +1018,7 @@ test('Validate buyer checkout new catalog with valid data until waiting for paym
     await xenditPage.validateXenditPageLoaded();
 });
 
-test('Validate buyer checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
@@ -1064,7 +1064,7 @@ test('Validate buyer checkout new catalog with valid data until paid with bank t
     await xenditPage.waitForNavigationToOrderSummary();
 });
 
-test('Validate buyer checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment catalog checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'

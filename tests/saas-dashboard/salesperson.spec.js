@@ -17,8 +17,12 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate unverified user access salesperson menu ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson)', async ({page})=>
+test('Validate unverified user access salesperson menu ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/unverified user access salesperson menu.txt
+    */
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.goToSalespersonMenu();
@@ -28,8 +32,12 @@ test('Validate unverified user access salesperson menu ( tags: @melaka-salespers
     await homePage.seeUnverifiedPopupNotification();
 });
 
-test('Validate salesperson list with performance data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate salesperson list with performance data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/list-salesperson/validate list of salespersons with their total performance.txt
+    */
+
     const account = {email:process.env[env+'_SALESPERFORM_USERNAME'], password:process.env[env+'_SALESPERFORM_PASSWORD']}
     const sales1 = {name:'Bambang',phone:'081235986567',total_order:'0',total_sales:'Rp0',status:'Aktif'}
     const sales2 = {name:'Budi',phone:'081235985765',total_order:'0',total_sales:'Rp0',status:'Aktif'}
@@ -44,6 +52,10 @@ test('Validate salesperson list with performance data ( tags: @melaka-salesperso
 
 test('Validate when list salesperson still is empty ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/list-salesperson/validate empty list of salespersons.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_4_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD']}
 
     await loginPage.goToLoginPage();
@@ -53,8 +65,12 @@ test('Validate when list salesperson still is empty ( tags: @melaka-salesperson 
     await salespersonPage.clickAddSalespersonButton();
 });
 
-test('Validate salesperson list with empty performance data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate salesperson list with empty performance data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/list-salesperson/validate empty list of salespersons.txt
+    */
+
     const account = {email:process.env[env+'_NO_SALESPERFORM_USERNAME'], password:process.env[env+'_NO_SALESPERFORM_PASSWORD']}
     const sales1 = {name:'Ilham',phone:'088871717979',total_order:'0',total_sales:'Rp0',status:'Aktif'}
     const sales2 = {name:'Aliyudin',phone:'088871717878',total_order:'0',total_sales:'Rp0',status:'Aktif'}
@@ -67,8 +83,12 @@ test('Validate salesperson list with empty performance data ( tags: @melaka-sale
     await salespersonPage.validateListSalespersonPerformanceData(salesperson);
 });
 
-test('Validate add salesperson with valid data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate add salesperson with valid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with valid data.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     let phoneNumber = await randomizer.RandomPhoneNumber()
     phoneNumber= phoneNumber.toString().substring(3);
@@ -82,8 +102,15 @@ test('Validate add salesperson with valid data ( tags: @melaka-salesperson )', a
     await salespersonPage.validateAddSalespersonSuccess(salesperson);
 });
 
-test('Validate add salesperson with invalid data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate add salesperson with invalid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with invalid name.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with invalid phone number.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data without name.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data without phone number.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
 
     await loginPage.goToLoginPage();
@@ -93,8 +120,14 @@ test('Validate add salesperson with invalid data ( tags: @melaka-salesperson )',
     await salespersonPage.validateAddOrEditSalespersonWithInvalidData();
 });
 
-test('Validate add salesperson with existing data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate add salesperson with existing data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing name and phone number.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing name.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing phone number.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     const salesperson = {name: 'Maman Resing', phone:'088899998888'}
 
@@ -106,8 +139,12 @@ test('Validate add salesperson with existing data ( tags: @melaka-salesperson )'
     await salespersonPage.validateInputSalespersonDataIsExist();
 });
 
-test('Validate edit salesperson with valid data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate edit salesperson with valid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with valid data.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     let phoneNumber = await randomizer.RandomPhoneNumber()
     phoneNumber= phoneNumber.toString().substring(3);
@@ -121,8 +158,15 @@ test('Validate edit salesperson with valid data ( tags: @melaka-salesperson )', 
     await salespersonPage.validateEditSalespersonSuccess(updated_salesperson)
 });
 
-test('Validate edit salesperson with invalid data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate edit salesperson with invalid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with invalid phone number.txt
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with invalid name.txt
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data without phone number.txt
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data without name.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
 
     await loginPage.goToLoginPage();
@@ -132,8 +176,14 @@ test('Validate edit salesperson with invalid data ( tags: @melaka-salesperson )'
     await salespersonPage.validateAddOrEditSalespersonWithInvalidData();
 });
 
-test('Validate edit salesperson with existing data ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate edit salesperson with existing data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with existing name and phone number.txt
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with existing name.txt
+        - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with existing phone number.txt
+    */
+
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     const salesperson = {name: 'Maman Resing', phone:'088899998888'};
 
@@ -145,8 +195,13 @@ test('Validate edit salesperson with existing data ( tags: @melaka-salesperson )
     await salespersonPage.validateEditedSalespersonDataIsExist();
 });
 
-test('Validate activate and deactivate salesperson ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate activate and deactivate salesperson ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/activate-salesperson/validate activate salesperson.txt
+        - melaka/salesperson/activate-salesperson/validate deactivate salesperson.txt
+    */
+
     const account = {email:process.env[env+'_NO_SALESPERFORM_USERNAME'], password:process.env[env+'_NO_SALESPERFORM_PASSWORD']}
     const salesperson = {name:'Dani',phone:'088871717272',total_order:'0',total_sales:'Rp0',status:'Aktif'}
 
@@ -159,8 +214,12 @@ test('Validate activate and deactivate salesperson ( tags: @melaka-salesperson )
     await salespersonPage.validateActivationSuccess(salesperson);
 });
 
-test('Validate click salesperson phone number on the list ( tags: @melaka-salesperson )', async ({page})=>
+test('Validate click salesperson phone number on the list ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
+    /* Test Cases Link :
+        - melaka/salesperson/list-salesperson/validate click salesperson phone number on salesperson list.txt
+    */
+
     const account = {email:process.env[env+'_SALESPERFORM_USERNAME'], password:process.env[env+'_SALESPERFORM_PASSWORD']}
     const sales = {name:'Bambang',phone:'081235986567',total_order:'0',total_sales:'Rp0',status:'Aktif'}
 
@@ -171,12 +230,45 @@ test('Validate click salesperson phone number on the list ( tags: @melaka-salesp
 
 });
 
-test('Validate export salesperson performace report ( tags:  )', async ({page})=>
+test('Validate export salesperson performace report ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    /* Test Cases Link :
+        - melaka/salesperson/export-sales-performance/validate file performance report content.txt
+        - melaka/salesperson/export-sales-performance/validate success to export salesperson performance report.txt
+    */
+
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.exportSalespersonPerformanceReport();
+});
+
+test('Validate cancel export salesperson performace report ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+{
+    /* Test Cases Link :
+        - melaka/salesperson/export-sales-performance/validate cancel to export salesperson performance report.txt
+    */
+
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.cancelToExportSalespersonPerformanceReport();
+});
+
+test('[DEFECT SAAS-13008] Validate export salesperson performance report (tags: @melaka-salesperson )', async ({page})=>
+{
+    /* Test Cases Link :
+        - melaka/salesperson/export-sales-performance/validate button to export salesperson is disabled when salesperson still has empty performace data.txt
+    */
+
+    const account = {email:process.env[env+'_NO_SALESPERFORM_USERNAME'], password:process.env[env+'_NO_SALESPERFORM_PASSWORD']}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateExportReportButtonDisabled();
 });

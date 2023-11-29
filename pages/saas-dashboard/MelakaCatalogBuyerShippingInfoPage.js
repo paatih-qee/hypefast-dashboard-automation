@@ -43,6 +43,13 @@ constructor(page) {
     // button
     this.catalog_buyer_shipping_info_powered_by_melaka_text_image = '[data-testid="catalog-buyer-shipping-info__powered-by-melaka"]';
     this.catalog_buyer_shipping_info_pay_now_button = '[data-testid="__button__checkout"]';
+    // shipment label
+    this.catalog_buyer_shipping_info_shipping_label = '[data-testid="catalog-buyer-shipping-info__label"]';
+    this.catalog_buyer_shipping_info_shipping_method = '[data-testid="catalog-buyer-shipping-info__method"]';
+    this.catalog_buyer_shipping_info_shipping_fee = '[data-testid="catalog-buyer-shipping-info__fee"]';
+    this.catalog_buyer_shipping_info_shipping_notes = '[data-testid="catalog-buyer-shipping-info__notes"]';
+    // button continue
+    this.catalog_buyer_shipping_info_continue_button = '[data-testid="catalog-buyer-shipping-info__continue__button"]';
 }
 
 async validateDefaultShippingPageHeader(){
@@ -105,6 +112,36 @@ async validatePayNowButton(usability){
 
 async clickPayNowButton(){
     await this.page.locator(this.catalog_buyer_shipping_info_pay_now_button).click();
+}
+
+async validateShippingMethod(shipping_method){
+    let method = '';
+    if (shipping_method == 'Manual Shipment') {
+        method = 'Perlu Pengiriman'
+    } else if (shipping_method == 'No Shipment') {
+        method = 'Perlu Pengiriman'
+    } else {
+        console.error ('invalid shipping method')
+    }
+    await this.page.waitForSelector(this.catalog_buyer_shipping_info_shipping_label);
+    await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_label)).toBeVisible();
+    await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_method)).toHaveText(method);
+}
+
+async validateShippingFee(shipping_fee){
+    await this.page.waitForSelector(this.catalog_buyer_shipping_info_shipping_label);
+    await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_fee)).toBeVisible();
+    await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_fee)).toHaveText(shipping_fee);
+}
+
+async validateShippingNotes(shipping_notes){
+    await this.page.waitForSelector(this.catalog_buyer_shipping_info_shipping_label);
+    await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_notes)).toBeVisible();
+    await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_notes)).toHaveText(shipping_notes);
+}
+
+async clickContinueButton(){
+    await this.page.locator(this.catalog_buyer_shipping_info_continue_button).click();
 }
 
 }
