@@ -1,81 +1,82 @@
-const {LandingPage} = require('./LandingPage');
-const {RegisterPage} = require('./RegisterPage');
-const {LoginPage} = require('./LoginPage');
-const {EditProfilePage} = require('./EditProfilePage');
-const {EditProfileChangeEmailPage} = require('./EditProfile_ChangeEmailPage');
-const {EditProfileChangePasswordPage} = require('./EditProfile_ChangePasswordPage');
-const {HomePage} = require('./HomePage');
-const {ForgotPasswordPage} = require('./ForgotPasswordPage');
-const {ResetPasswordPage} = require('./ResetPasswordPage');
-const {PromotionPage} = require('./PromotionPage');
-const {VoucherBasicInfoPage} = require('./Promotion_Create_VoucherBasicInfoPage');
-const {VoucherAddProductPage} = require('./Promotion_Create_VoucherAddProductPage');
-const {VoucherPreviewPage} = require('./Promotion_Create_VoucherPreviewPage');
-const {DiscountBasicInfoPage} = require('./Promotion_Create_DiscountBasicInfoPage');
-const {DiscountAddProductPage} = require('./Promotion_Create_DiscountAddProductPage');
-const {DiscountPreviewPage} = require('./Promotion_Create_DiscountPreviewPage');
-const {DetailPromotion_LaporanPage} = require('./DetailPromotion_LaporanPage');
-const {DetailPromotion_ProductUnderPromotionPage} = require('./DetailPromotion_ProductUnderPromotionPage');
-const {MarketplaceConnectionPage} = require('./Marketplace_ConnectionPage');
-const {MainDashboardPage} = require('./MainDashboardPage');
-const {CustomerAnalysis_DemographyPage} = require('./CustomerAnalysis_DemographyPage');
-const {CustomerAnalysisPage} = require('./CustomerAnalysisPage');
-const {CustomerAnalysis_ImportPage} = require('./CustomerAnalysis_ImportPage');
-const {CustomerAnalysis_SegmentationPage} = require('./CustomerAnalysis_SegmentationPage');
-const {ProductListPage} = require('./ProductListPage');
-const {EventsListPage} = require('./Events_ListPage');
-const {EventsDetailsPage} = require('./Events_DetailsPage');
-const {MyOrderPage} = require('./MyOrderPage');
-const {ManagementInventoryProductListPage} = require('./ManagementInventory_ProductListPage');
-const {ManagementInventoryStockInPage} = require('./ManagementInventory_StockInPage');
-const {ManagementInventoryStockMappingPage} = require('./ManagementInventory_StockMappingPage');
-const {ManagementInventoryChannelAndStockAllocationPage} = require('./ManagementInventory_ChannelAndAllocationPage');
-const {SellingIdeaPage} = require('./SellingIdeaPage');
-const {LoginPopupPage} = require('./LoginPopupPage');
-const {ManagementInventoryStockOutPage} = require('./ManagementInventory_StockOutPage');
-const {ManagementInventoryStockMovementPage} = require('./ManagementInventory_StockMovementPage');
-const {AccountingJournalPage} = require('./AccountingJournalPage');
-const {ManagementInventoryAddMelakaProductPage} = require('./ManagementInventory_AddMelakaProductPage');
-const {ManagementInventorySkuMappingPage} = require('./ManagementInventory_SkuMappingPage');
-const {ManagementInventoryStockMovementDetailsPage} = require('./ManagementInventory_StockMovementDetailsPage');
-const {RegisterMelakaMarketPage} = require('./RegisterMelakaMarketPage');
-const {MelakaMarketPage} = require('./MelakaMarketPage');
-const {PriceMonitoringPage} = require('./PriceMonitoringPage');
-const {PriceMonitoring_AddKeywordPage} = require('./PriceMonitoring_AddKeywordPage');
-const {PriceMonitoring_KeywordDetailsPage} = require('./PriceMonitoring_KeywordDetailsPage')
-const {PromotionWhatsappPage} = require("./PromotionWhatsappPage");
-const {PromotionWhatsapp_PromotionPage} = require("./PromotionWhatsapp_PromotionPage");
-const {PromotionWhatsapp_RecipientProductPage} = require("./PromotionWhatsapp_RecipientProductPage");
-const {PromotionWhatsapp_BroadcastSettingPage} = require("./PromotionWhatsapp_BroadcastSettingPage");
-const {MelakaCatalogPromotionPage} = require('./MelakaCatalogPromotionPage');
-const {MelakaCatalogPromotionCreatePage} = require('./MelakaCatalogPromotionCreatePage');
-const {MelakaCatalogPromotionBuyerPage} = require('./MelakaCatalogPromotionBuyerPage');
-const {MelakaCatalogPromotionBuyerCheckoutPage} = require('./MelakaCatalogPromotionBuyerCheckoutPage');
-const {MelakaCatalogPromotionBuyerPaymentPage} = require('./MelakaCatalogPromotionBuyerPaymentPage');
-const {MelakaCatalogGeneralSettingPage} = require('./MelakaCatalogGeneralSettingPage');
-const {MelakaCatalogBuyerDeliveryInfoPage} = require('./MelakaCatalogBuyerDeliveryInfoPage');
-const {MelakaCatalogBuyerShippingInfoPage} = require('./MelakaCatalogBuyerShippingInfoPage');
-const {MelakaCatalogBuyerOrderTrackingPage} = require('./MelakaCatalogBuyerOrderTrackingPage');
-const {ReportListPage} = require('./ReportListPage');
-const {ReportDownloadHistoryPage} = require('./ReportDownloadHistoryPage');
-const {MyBalancePage} = require('./MyBalancePage');
-const {InventoryStockPage} = require('./Inventory_StockPage');
-const {InventoryStockMappingPage} = require('./Inventory_StockMappingPage');
-const {PointOfSalesProductListPage} = require('./PointOfSalesProductListpage');
-const {InventoryProductPage} = require('./Inventory_ProductPage');
-const {InventoryProductAddProductPage} = require('./Inventory_Product_AddProductPage');
-const {MainDashboardRevampPage} = require('./UserActivation_MainDashboardPage');
-const {SalespersonPage} = require('./SalespersonPage');
-const {TermsofPaymentPage} = require('./TermsofPaymentPage');
-const {PredefinedPromotionListPage} = require('./PredefinedPromotionListPage');
-const {PredefinedPromotionCreatePage} = require('./PredefinedPromotionCreatePage');
-const {EditProfileBuatAkunTambahanPage} = require('./EditProfile_BuatAkunTambahanPage');
+const { LandingPage } = require('./LandingPage');
+const { RegisterPage } = require('./RegisterPage');
+const { LoginPage } = require('./LoginPage');
+const { EditProfilePage } = require('./EditProfilePage');
+const { EditProfileChangeEmailPage } = require('./EditProfile_ChangeEmailPage');
+const { EditProfileChangePasswordPage } = require('./EditProfile_ChangePasswordPage');
+const { HomePage } = require('./HomePage');
+const { ForgotPasswordPage } = require('./ForgotPasswordPage');
+const { ResetPasswordPage } = require('./ResetPasswordPage');
+const { PromotionPage } = require('./PromotionPage');
+const { VoucherBasicInfoPage } = require('./Promotion_Create_VoucherBasicInfoPage');
+const { VoucherAddProductPage } = require('./Promotion_Create_VoucherAddProductPage');
+const { VoucherPreviewPage } = require('./Promotion_Create_VoucherPreviewPage');
+const { DiscountBasicInfoPage } = require('./Promotion_Create_DiscountBasicInfoPage');
+const { DiscountAddProductPage } = require('./Promotion_Create_DiscountAddProductPage');
+const { DiscountPreviewPage } = require('./Promotion_Create_DiscountPreviewPage');
+const { DetailPromotion_LaporanPage } = require('./DetailPromotion_LaporanPage');
+const { DetailPromotion_ProductUnderPromotionPage } = require('./DetailPromotion_ProductUnderPromotionPage');
+const { MarketplaceConnectionPage } = require('./Marketplace_ConnectionPage');
+const { MainDashboardPage } = require('./MainDashboardPage');
+const { CustomerAnalysis_DemographyPage } = require('./CustomerAnalysis_DemographyPage');
+const { CustomerAnalysisPage } = require('./CustomerAnalysisPage');
+const { CustomerAnalysis_ImportPage } = require('./CustomerAnalysis_ImportPage');
+const { CustomerAnalysis_SegmentationPage } = require('./CustomerAnalysis_SegmentationPage');
+const { ProductListPage } = require('./ProductListPage');
+const { EventsListPage } = require('./Events_ListPage');
+const { EventsDetailsPage } = require('./Events_DetailsPage');
+const { MyOrderPage } = require('./MyOrderPage');
+const { ManagementInventoryProductListPage } = require('./ManagementInventory_ProductListPage');
+const { ManagementInventoryStockInPage } = require('./ManagementInventory_StockInPage');
+const { ManagementInventoryStockMappingPage } = require('./ManagementInventory_StockMappingPage');
+const { ManagementInventoryChannelAndStockAllocationPage } = require('./ManagementInventory_ChannelAndAllocationPage');
+const { SellingIdeaPage } = require('./SellingIdeaPage');
+const { LoginPopupPage } = require('./LoginPopupPage');
+const { ManagementInventoryStockOutPage } = require('./ManagementInventory_StockOutPage');
+const { ManagementInventoryStockMovementPage } = require('./ManagementInventory_StockMovementPage');
+const { AccountingJournalPage } = require('./AccountingJournalPage');
+const { ManagementInventoryAddMelakaProductPage } = require('./ManagementInventory_AddMelakaProductPage');
+const { ManagementInventorySkuMappingPage } = require('./ManagementInventory_SkuMappingPage');
+const { ManagementInventoryStockMovementDetailsPage } = require('./ManagementInventory_StockMovementDetailsPage');
+const { RegisterMelakaMarketPage } = require('./RegisterMelakaMarketPage');
+const { MelakaMarketPage } = require('./MelakaMarketPage');
+const { PriceMonitoringPage } = require('./PriceMonitoringPage');
+const { PriceMonitoring_AddKeywordPage } = require('./PriceMonitoring_AddKeywordPage');
+const { PriceMonitoring_KeywordDetailsPage } = require('./PriceMonitoring_KeywordDetailsPage');
+const { PromotionWhatsappPage } = require('./PromotionWhatsappPage');
+const { PromotionWhatsapp_PromotionPage } = require('./PromotionWhatsapp_PromotionPage');
+const { PromotionWhatsapp_RecipientProductPage } = require('./PromotionWhatsapp_RecipientProductPage');
+const { PromotionWhatsapp_BroadcastSettingPage } = require('./PromotionWhatsapp_BroadcastSettingPage');
+const { MelakaCatalogPromotionPage } = require('./MelakaCatalogPromotionPage');
+const { MelakaCatalogPromotionCreatePage } = require('./MelakaCatalogPromotionCreatePage');
+const { MelakaCatalogPromotionBuyerPage } = require('./MelakaCatalogPromotionBuyerPage');
+const { MelakaCatalogPromotionBuyerCheckoutPage } = require('./MelakaCatalogPromotionBuyerCheckoutPage');
+const { MelakaCatalogPromotionBuyerPaymentPage } = require('./MelakaCatalogPromotionBuyerPaymentPage');
+const { MelakaCatalogGeneralSettingPage } = require('./MelakaCatalogGeneralSettingPage');
+const { MelakaCatalogBuyerDeliveryInfoPage } = require('./MelakaCatalogBuyerDeliveryInfoPage');
+const { MelakaCatalogBuyerShippingInfoPage } = require('./MelakaCatalogBuyerShippingInfoPage');
+const { MelakaCatalogBuyerOrderTrackingPage } = require('./MelakaCatalogBuyerOrderTrackingPage');
+const { ReportListPage } = require('./ReportListPage');
+const { ReportDownloadHistoryPage } = require('./ReportDownloadHistoryPage');
+const { MyBalancePage } = require('./MyBalancePage');
+const { InventoryStockPage } = require('./Inventory_StockPage');
+const { InventoryStockMappingPage } = require('./Inventory_StockMappingPage');
+const { PointOfSalesProductListPage } = require('./PointOfSalesProductListpage');
+const { InventoryProductPage } = require('./Inventory_ProductPage');
+const { InventoryProductAddProductPage } = require('./Inventory_Product_AddProductPage');
+const { MainDashboardRevampPage } = require('./UserActivation_MainDashboardPage');
+const { SalespersonPage } = require('./SalespersonPage');
+const { TermsofPaymentPage } = require('./TermsofPaymentPage');
+const { PredefinedPromotionListPage } = require('./PredefinedPromotionListPage');
+const { PredefinedPromotionCreatePage } = require('./PredefinedPromotionCreatePage');
+const { EditProfileBuatAkunTambahanPage } = require('./EditProfile_BuatAkunTambahanPage');
+const { ShopMonitoringDetailPage } = require('./ShopMonitoringDetailPage');
 // partner
-const {MailtrapPage} = require('../../helper/MailtrapPage');
-const {XenditPage} = require('../../helper/XenditPage');
+const { MailtrapPage } = require('../../helper/MailtrapPage');
+const { XenditPage } = require('../../helper/XenditPage');
 
 class SaaSDashboard {
-constructor(page) {
+  constructor(page) {
     this.page = page;
     this.landingPage = new LandingPage(this.page);
     this.registerPage = new RegisterPage(this.page);
@@ -151,300 +152,301 @@ constructor(page) {
     this.predefinedPromotionListPage = new PredefinedPromotionListPage(this.page);
     this.predefinedPromotionCreatePage = new PredefinedPromotionCreatePage(this.page);
     this.buatAkunTambahanPage = new EditProfileBuatAkunTambahanPage(this.page);
-}
+    this.ShopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
+  }
 
-getLandingPage(){
+  getLandingPage() {
     return this.landingPage;
-}
+  }
 
-getHomePage(){
+  getHomePage() {
     return this.homePage;
-}
+  }
 
-getRegisterPage(){
+  getRegisterPage() {
     return this.registerPage;
-}
+  }
 
-getEditProfilePage() {
+  getEditProfilePage() {
     return this.editProfilePage;
-}
+  }
 
-getLoginPage(){
+  getLoginPage() {
     return this.loginPage;
-}
+  }
 
-getChangeEmailPage() {
+  getChangeEmailPage() {
     return this.editProfile_changeEmailPage;
-}
+  }
 
-getChangePasswordPage() {
+  getChangePasswordPage() {
     return this.editProfile_changePasswordPage;
-}
+  }
 
-getForgotPasswordPage(){
+  getForgotPasswordPage() {
     return this.forgotPasswordPage;
-}
+  }
 
-getResetPasswordPage(){
+  getResetPasswordPage() {
     return this.resetPasswordPage;
-}
+  }
 
-getMailtrapPage(){
+  getMailtrapPage() {
     return this.mailtrapPage;
-}
+  }
 
-getPromotionPage(){
+  getPromotionPage() {
     return this.promotionPage;
-}
+  }
 
-getVoucherBasicInfoPage(){
+  getVoucherBasicInfoPage() {
     return this.voucherBasicInfoPage;
-}
+  }
 
-getVoucherAddProductPage(){
+  getVoucherAddProductPage() {
     return this.voucherAddProductPage;
-}
+  }
 
-getVoucherPreviewPage(){
+  getVoucherPreviewPage() {
     return this.voucherPreviewPage;
-}
+  }
 
-getDiscountBasicInfoPage(){
+  getDiscountBasicInfoPage() {
     return this.discountBasicInfo;
-}
+  }
 
-getDiscountAddProductPage(){
+  getDiscountAddProductPage() {
     return this.discountAddProduct;
-}
+  }
 
-getDiscountPreviewPage(){
+  getDiscountPreviewPage() {
     return this.discountPreview;
-}
+  }
 
-getDetailPromotionLaporan(){
+  getDetailPromotionLaporan() {
     return this.detailPromotionLaporan;
-}
+  }
 
-getDetailPromotionProduct(){
+  getDetailPromotionProduct() {
     return this.detailPromotionProduct;
-}
+  }
 
-getMarketplaceConnectionPage(){
+  getMarketplaceConnectionPage() {
     return this.marketplaceConnection;
-}
+  }
 
-getMainDashboardPage(){
+  getMainDashboardPage() {
     return this.mainDashboard;
-}
+  }
 
-getCustomerAnalysis_DemographyPage(){
+  getCustomerAnalysis_DemographyPage() {
     return this.customerAnalysisDemography;
-}
+  }
 
-getCustomerAnalysis_SegmentationPage(){
+  getCustomerAnalysis_SegmentationPage() {
     return this.customerAnalysisSegmentation;
-}
+  }
 
-getCustomerAnalysis_ImportPage(){
+  getCustomerAnalysis_ImportPage() {
     return this.customerAnalysisImport;
-}
+  }
 
-getCustomerAnalysisPage(){
+  getCustomerAnalysisPage() {
     return this.customerAnalysis;
-}
+  }
 
-getProductListPage(){
+  getProductListPage() {
     return this.productList;
-}
+  }
 
-getEventListPage(){
+  getEventListPage() {
     return this.eventList;
-}
+  }
 
-getDetailEventPage(){
+  getDetailEventPage() {
     return this.detailEvents;
-}
+  }
 
-getMyOrderPage(){
+  getMyOrderPage() {
     return this.myOrder;
-}
+  }
 
-getManagementInventoryProductListPage(){
+  getManagementInventoryProductListPage() {
     return this.managementInventoryProductListPage;
-}
+  }
 
-getManagementInventoryStockInPage(){
+  getManagementInventoryStockInPage() {
     return this.managementInventoryStockInPage;
-}
+  }
 
-getManagementInventoryStockMapping(){
+  getManagementInventoryStockMapping() {
     return this.managementInventoryStockMappingPage;
-}
+  }
 
-getManagementInventoryChannelAndStockAllocation(){
+  getManagementInventoryChannelAndStockAllocation() {
     return this.managementInventoryChannelAndStockAllocationPage;
-}
+  }
 
-getSellingIdeaPage(){
+  getSellingIdeaPage() {
     return this.sellingIdeaPage;
-}
+  }
 
-getLoginPopupPage(){
+  getLoginPopupPage() {
     return this.loginPopupPage;
-}
-getAccountingJournalPage(){
+  }
+  getAccountingJournalPage() {
     return this.accountingJournalPage;
-}
+  }
 
-getManagementInventoryStockOutPage(){
+  getManagementInventoryStockOutPage() {
     return this.managementInventoryStockOutPage;
-}
+  }
 
-getManagementInventoryStockMovementPage(){
+  getManagementInventoryStockMovementPage() {
     return this.managementInventoryStockMovementPage;
-}
+  }
 
-getManagementInventoryAddMelakaProductPage(){
+  getManagementInventoryAddMelakaProductPage() {
     return this.ManagementInventoryAddMelakaProductPage;
-}
+  }
 
-getManagementInventorySkuMappingPage(){
+  getManagementInventorySkuMappingPage() {
     return this.ManagementInventorySkuMappingPage;
-}
+  }
 
-getManagementInventoryStockMovementDetailsPage(){
+  getManagementInventoryStockMovementDetailsPage() {
     return this.managementInventoryStockMovementDetailsPage;
-}
+  }
 
-getRegisterMelakaMarketPage(){
+  getRegisterMelakaMarketPage() {
     return this.registerMelakaMarketPage;
-}
+  }
 
-getMelakaMarketPage(){
+  getMelakaMarketPage() {
     return this.melakaMarketPage;
-}
+  }
 
-getPriceMonitoringPage(){
+  getPriceMonitoringPage() {
     return this.priceMonitoringPage;
-}
+  }
 
-getPriceMonitoringAddKeywordPage(){
+  getPriceMonitoringAddKeywordPage() {
     return this.priceMonitoring_AddKeywordPage;
-}
+  }
 
-getPriceMonitoringKeywordDetailsPage(){
+  getPriceMonitoringKeywordDetailsPage() {
     return this.priceMonitoring_KeywordDetailsPage;
-}
+  }
 
-getPromotionWhatsappPage(){
+  getPromotionWhatsappPage() {
     return this.promotionWhatsappPage;
-}
+  }
 
-getPromotionWhatsappRecipientProductPage(){
+  getPromotionWhatsappRecipientProductPage() {
     return this.promotionWhatsappRecipientProductPage;
-}
+  }
 
-getPromotionWhatsappPromotionPage(){
+  getPromotionWhatsappPromotionPage() {
     return this.promotionWhatsappPromotionPage;
-}
+  }
 
-getPromotionWhatsappBroadcastSettingPage(){
+  getPromotionWhatsappBroadcastSettingPage() {
     return this.promotionWhatsappBroadcastSettingPage;
-}
+  }
 
-getMelakaCatalogPromotionPage(){
+  getMelakaCatalogPromotionPage() {
     return this.melakaCatalogPromotionPage;
-}
+  }
 
-getMelakaCatalogPromotionCreatePage(){
+  getMelakaCatalogPromotionCreatePage() {
     return this.melakaCatalogPromotionCreatePage;
-}
+  }
 
-getMelakaCatalogPromotionBuyerPage(){
+  getMelakaCatalogPromotionBuyerPage() {
     return this.melakaCatalogPromotionBuyerPage;
-}
+  }
 
-getMelakaCatalogPromotionBuyerCheckoutPage(){
+  getMelakaCatalogPromotionBuyerCheckoutPage() {
     return this.melakaCatalogPromotionBuyerCheckoutPage;
-}
+  }
 
-getMelakaCatalogPromotionBuyerPaymentPage(){
+  getMelakaCatalogPromotionBuyerPaymentPage() {
     return this.melakaCatalogPromotionBuyerPaymentPage;
-}
+  }
 
-getMelakaCatalogGeneralSettingPage(){
+  getMelakaCatalogGeneralSettingPage() {
     return this.melakaCatalogGeneralSettingPage;
-}
+  }
 
-getMelakaCatalogBuyerDeliveryInfoPage(){
+  getMelakaCatalogBuyerDeliveryInfoPage() {
     return this.melakaCatalogBuyerDeliveryInfoPage;
-}
+  }
 
-getMelakaCatalogBuyerShippingInfoPage(){
+  getMelakaCatalogBuyerShippingInfoPage() {
     return this.melakaCatalogBuyerShippingInfoPage;
-}
+  }
 
-getMelakaCatalogBuyerOrderTrackingPage(){
+  getMelakaCatalogBuyerOrderTrackingPage() {
     return this.melakaCatalogBuyerOrderTrackingPage;
-}
-getReportListPage(){
+  }
+  getReportListPage() {
     return this.reportListPage;
-}
+  }
 
-getReportDownloadHistoryPage(){
+  getReportDownloadHistoryPage() {
     return this.reportDownloadHistoryPage;
-}
+  }
 
-getMyBalancePage(){
+  getMyBalancePage() {
     return this.myBalancePage;
-}
+  }
 
-getInventoryStockPage() {
+  getInventoryStockPage() {
     return this.inventoryStockPage;
-}
+  }
 
-getInventoryStockMappingPage() {
+  getInventoryStockMappingPage() {
     return this.inventoryStockMappingPage;
-}
+  }
 
-getPointOfSalesProductListPage() {
+  getPointOfSalesProductListPage() {
     return this.pointOfSalesProductListpage;
-}
+  }
 
-getInventoryProductPage() {
+  getInventoryProductPage() {
     return this.invetoryProductPage;
-}
+  }
 
-getInventoryProductAddProductPage() {
+  getInventoryProductAddProductPage() {
     return this.inventoryProductAddProductPage;
-}
+  }
 
-getMainDashboardRevampPage() {
+  getMainDashboardRevampPage() {
     return this.mainDashboardRevampPage;
-}
+  }
 
-getXenditPage(){
+  getXenditPage() {
     return this.xenditPage;
-}
+  }
 
-getSalespersonPage(){
+  getSalespersonPage() {
     return this.salespersonPage;
-}
+  }
 
-getTermsOfPaymentPage(){
+  getTermsOfPaymentPage() {
     return this.topPage;
-}
+  }
 
-getPredefinedPromotionListPage() {
+  getPredefinedPromotionListPage() {
     return this.predefinedPromotionListPage;
-}
+  }
 
-getPredefinedPromotionCreatePage() {
+  getPredefinedPromotionCreatePage() {
     return this.predefinedPromotionCreatePage;
-}
+  }
 
-getBuatAkunTambahanPage(){
+  getBuatAkunTambahanPage() {
     return this.buatAkunTambahanPage;
+  }
 }
-}
-module.exports = {SaaSDashboard}
+module.exports = { SaaSDashboard };
