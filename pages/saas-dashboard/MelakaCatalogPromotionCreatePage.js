@@ -53,6 +53,34 @@ constructor(page) {
     this.promotion_melaka_fixed_amount_field_error = '[data-testid="create-catalog-melaka-promotion__field__fixed-amount__error"]';
     this.promotion_melaka_add_discount_scheme_button = '[data-testid="create-catalog-melaka-promotion__button__discount-scheme"]';
     this.promotion_melaka_delete_discount_scheme_button = '[data-testid="create-catalog-melaka-promotion__button__delete-discount-scheme"]';
+    // catalog shipment
+    this.shipment_section = '[data-testid="create-catalog-melaka-promotion__input-label__catalog-delivery-method"]';
+    this.online_shipment_radio_button = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-method__online"]';
+    this.custom_shipment_radio_button = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-method__custom"]';
+    this.online_shipment_radio_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-method__online"] ~ label span';
+    this.custom_shipment_radio_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-method__custom"] ~ label span';
+    this.manual_shipment_checkbox = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual"]';
+    this.manual_shipment_fee = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-shipping__manual-fee"]';
+    this.manual_shipment_notes = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-shipping__manual-notes"]';
+    this.no_shipment_checkbox = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__no_shipment"]';
+    this.manual_shipment_checkbox_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual__text"]';
+    this.no_shipment_checkbox_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__no_shipment__text"]';
+    this.manual_shipment_fee_hint ='[data-testid="catalog-melaka-promotion_buyer_checkout__manual-shipping__manual-fee__hint"]';
+
+    // catalog payment
+    this.payment_section = '[data-testid="create-catalog-melaka-promotion__input-label__catalog-payment-method"]';
+    this.online_payment_radio_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__payment-method__online"]';
+    this.manual_payment_radio_button_hint = '[data-testid="catalog-melaka-promotion_buyer_checkout__payment-method__online__hint"]';
+    this.manual_payment_radio_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__payment-method__manual"]';
+    this.cash_payment_checkbox = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__cash"]';
+    this.bank_transfer_payment_checkbox = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__bank_transfer"]';
+    this.top_payment_checkbox = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__term_of_payment"]';
+    this.bank_transfer_payment_hint = '[data-testid="ccatalog-melaka-promotion_buyer_checkout__manual-payment__bank_transfer__hint"]';
+    this.bank_transfer_payment_link = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__bank_transfer__link"]';
+    this.manual_payment_option_desc = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__desc"]';
+    this.cash_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__cash__label"]';
+    this.bank_transfer_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__bank_transfer__label"]';
+    this.top_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__term_of_payment__label"]';
 }
 
 async validateDefaultCatalogCreatePage() {
@@ -305,132 +333,119 @@ async validateThereIsNoProductAppearedOnTheListPopup() {
     await this.page.locator(this.promotion_melaka_catalog_sku_product_search_not_found_state).isVisible();
 }
 
-async clickSetDiscountToggle() {
-    // Click setting discount toggle
-    await this.page.locator(this.promotion_melaka_setting_discount_toggle).first().waitFor();
-    await this.page.click(this.promotion_melaka_setting_discount_toggle);
+async validatePaymentOptionDisabled(){
+    await this.page.waitForSelector(this.payment_section);
+    await expect(this.page.locator(this.payment_section)).toHaveText('Metode Pembayaran Order');
 }
 
-async validateAllDiscountFieldValidation(...discount_fixed_amount) {
-    // Click setting discount toggle
-    await this.clickSetDiscountToggle();
-    // Validate default percentage discount section
-    // Default radio button selected is percentage
-    await expect(this.page.locator(this.promotion_melaka_discount_method_percentage_radio_button)).toBeChecked();
-    // Validate default percentage default
-    const get_default_value_percentage_field = await this.page.inputValue(this.promotion_melaka_percentage_field);
-    expect(get_default_value_percentage_field).toBe('');
-    // Validate default maximum discount value
-    const get_default_value_max_discount_value_field = await this.page.inputValue(this.promotion_melaka_maximum_discount_amount_field);
-    expect(get_default_value_max_discount_value_field).toBe('');
-    // Validate default minimum purchase value
-    const get_default_value_min_purchase_value_field = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field);
-    expect(get_default_value_min_purchase_value_field).toBe('1');
-    // Validate trash icon not showing when discount scheme is 1
-    // await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible(); // https://hypefast-it.atlassian.net/browse/SAAS-6919
-    // validate error message will be appeared when fill percentage empty value
-    await this.page.fill(this.promotion_melaka_percentage_field, '8');
-    await this.page.fill(this.promotion_melaka_percentage_field, '');
-    await expect(this.page.locator(this.promotion_melaka_percentage_field_error)).toHaveText('Wajib diisi.');
-    // Validate minimum value percentage is 1
-    await this.page.fill(this.promotion_melaka_percentage_field, '1');
-    await expect(this.page.locator(this.promotion_melaka_percentage_field_error)).not.toBeVisible();
-    // validate error message will be appeared when fill max discount value empty value
-    await this.page.fill(this.promotion_melaka_maximum_discount_amount_field, '8');
-    await this.page.fill(this.promotion_melaka_maximum_discount_amount_field, '');
-    await expect(this.page.locator(this.promotion_melaka_maximum_discount_amount_field_error)).toHaveText('Wajib diisi.');
-    // Validate minimum value maximum discount amount is 1
-    await this.page.fill(this.promotion_melaka_maximum_discount_amount_field, '1');
-    await expect(this.page.locator(this.promotion_melaka_maximum_discount_amount_field_error)).not.toBeVisible();
-    // validate error message will be appeared when fill minimum purchase empty value
-    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '8');
-    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '');
-    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).toHaveText('Wajib diisi.');
-    // Validate minimum value minimum minimum purchase is 1
-    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '1');
-    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
-    
+async selectShipmentOption(option){
+    await this.page.waitForSelector(this.shipment_section);
+    await expect(this.page.locator(this.shipment_section)).toHaveText('Metode Pengiriman Order');
+    await expect(this.page.locator(this.online_shipment_radio_button)).toBeEnabled();
+    await expect(this.page.locator(this.custom_shipment_radio_button)).toBeEnabled();
+    await expect(this.page.locator(this.online_shipment_radio_label)).toHaveText('Pengiriman Online (Tracking Otomatis)');
+    await expect(this.page.locator(this.custom_shipment_radio_label)).toHaveText('Pengiriman Khusus');
+    switch (option) {
+        case ('Online'):
+            await this.page.locator(this.online_shipment_radio_button).click();
+            break;
+        case ('Custom'):
+            await this.page.locator(this.custom_shipment_radio_button).click();
+            break;
+        default:
+            throw Error('Please input : Online or Custom');
+    }
+}
 
-    // Validate default nominal section
-    await this.page.click(this.promotion_melaka_discount_method_fixed_amount_radio_button);
-    // Validate default percentage default
-    const get_default_value_fixed_amount_field = await this.page.inputValue(this.promotion_melaka_fixed_amount_field);
-    expect(get_default_value_fixed_amount_field).toBe('');
-    // Validate default minimum purchase value
-    const get_default_value_fixed_amount_min_purchase_value_field = await this.page.inputValue(this.promotion_melaka_minimum_purchase_field);
-    expect(get_default_value_fixed_amount_min_purchase_value_field).toBe('1');
-    // Validate trash icon not showing when discount scheme is 1
-    // await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible(); // https://hypefast-it.atlassian.net/browse/SAAS-6919
-    // validate error message will be appeared when fill max discount value empty value
-    await this.page.fill(this.promotion_melaka_fixed_amount_field, '8')
-    await this.page.fill(this.promotion_melaka_fixed_amount_field, '')
-    await expect(this.page.locator(this.promotion_melaka_fixed_amount_field_error)).toHaveText('Wajib diisi.');
-    // Validate minimum value minimum fix amount is 1
-    await this.page.fill(this.promotion_melaka_fixed_amount_field, '1')
-    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
-    // validate error message will be appeared when fill minimum purchase empty value
-    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '8')
-    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '')
-    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).toHaveText('Wajib diisi.');
-    // Validate minimum value minimum minimum purchase is 1
-    await this.page.fill(this.promotion_melaka_minimum_purchase_field, '1')
-    await expect(this.page.locator(this.promotion_melaka_minimum_purchase_field_error)).not.toBeVisible();
-
-    // Input all mandatory data on percentage discount method field
-    for (let y = 0; y < discount_fixed_amount.length; y++)  {
-        if (y > 0) {
-            // Add discount scheme
-            await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+async selectManualShipmentOptions(options) {
+    await expect(this.page.locator(this.manual_shipment_checkbox_label)).toHaveText('Dengan Pengiriman');
+    await expect(this.page.locator(this.no_shipment_checkbox_label)).toHaveText('Diterima Di Tempat');
+    for (const option of options) {
+        switch (option) {
+            case 'Manual Shipment':
+                await this.page.locator(this.manual_shipment_checkbox).check();
+                break;
+            case 'No Shipment':
+                await this.page.locator(this.no_shipment_checkbox).check();
+                break;
+            default:
+                throw Error('Please input : Manual Shipment or No Shipment');
         }
-        // Input fixed amount value
-        await this.page.fill(this.promotion_melaka_fixed_amount_field+`>> nth=${y}`, await discount_fixed_amount[y].nominal);
-        // Input minimum purchase value
-        await this.page.fill(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`, await discount_fixed_amount[y].minimum_purchase);
-    }
-
-    await expect(this.page.locator(this.promotion_melaka_add_discount_scheme_button)).not.toBeVisible();
-
-    // Validate delete discount scheme
-    for (var z = 0; z < 2; z++){
-        await this.page.click(this.promotion_melaka_delete_discount_scheme_button);
-    }
-    await expect(this.page.locator(this.promotion_melaka_delete_discount_scheme_button)).not.toBeVisible();
-}
-
-async setDiscountByPercentage(...discount_percentage) {
-    // Click setting discount toggle
-    await this.clickSetDiscountToggle();
-        // Input all mandatory data on percentage discount method field
-        for (let y = 0; y < discount_percentage.length; y++)  {
-            if (y > 0) {
-                // Add discount scheme
-                await this.page.click(this.promotion_melaka_add_discount_scheme_button);
-            }
-            // Input percentage value
-            await this.page.fill(this.promotion_melaka_percentage_field+`>> nth=${y}`, await discount_percentage[y].percentage);
-            // Input maximum discount amount value
-            await this.page.fill(this.promotion_melaka_maximum_discount_amount_field+`>> nth=${y}`, await discount_percentage[y].max_discount_value);
-            // Input minimum purchase value
-            await this.page.fill(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`, await discount_percentage[y].minimum_purchase);
     }
 }
 
-async setDiscountByFixedAmount(...discount_fixed_amount) {
-    // Click setting discount toggle
-    await this.clickSetDiscountToggle();
-    // Click fixed amount discount method
-    await this.page.click(this.promotion_melaka_discount_method_fixed_amount_radio_button);
-    // Input all mandatory data on fixed amount discount method field
-    for (let y = 0; y < discount_fixed_amount.length; y++)  {
-        if (y > 0) {
-            // Add discount scheme
-            await this.page.click(this.promotion_melaka_add_discount_scheme_button);
+async inputShippingFee(fee){
+    const hint = 'Ongkos kirim bersifat fixed atau tetap untuk pengiriman seluruh Indonesia.'
+    await this.page.waitForSelector(this.manual_shipment_fee);
+    await expect(this.page.locator(this.manual_shipment_fee_hint)).toHaveText(hint);
+    await this.page.locator(this.manual_shipment_fee).fill(fee);
+}
+
+async inputShippingNotes(notes){
+    await this.page.waitForSelector(this.manual_shipment_notes);
+    await this.page.locator(this.manual_shipment_notes).fill(notes);
+}
+
+async selectOnlinePayment(){
+    const desc = 'Pembayaran Online (Verifikasi Otomatis) tidak bisa digunakan untuk Pengiriman Khusus.'
+    await this.page.waitForSelector(this.payment_section);
+    await expect(this.page.locator(this.payment_section)).toHaveText('Metode Pembayaran Order');
+    await expect(this.page.getByLabel('Pembayaran Online (Verifikasi Otomatis)')).toBeVisible();
+    await expect(this.page.getByText('Pembayaran Manual tidak bisa digunakan untuk Pengiriman Online (Tracking Otomatis)')).toBeVisible();
+    await expect(this.page.getByLabel('Pembayaran Online (Verifikasi Otomatis)')).toBeEnabled();
+    await expect(this.page.getByLabel('Pembayaran Manual')).toBeDisabled();
+    // selecting online payment
+    await this.page.getByLabel('Pembayaran Online (Verifikasi Otomatis)').check();
+}
+
+async selectManualPayment(){
+    await expect(this.page.locator(this.payment_section)).toHaveText('Metode Pembayaran Order');
+    await expect(this.page.getByLabel('Pembayaran Manual')).toBeVisible();
+    await expect(this.page.getByText('Pembayaran Online (Verifikasi Otomatis) tidak bisa digunakan untuk Pengiriman Khusus.')).toBeVisible();
+    await expect(this.page.getByLabel('Pembayaran Online (Verifikasi Otomatis)')).toBeDisabled();
+    await expect(this.page.getByLabel('Pembayaran Manual')).toBeEnabled();
+    // selecting online payment
+    await this.page.getByLabel('Pembayaran Manual').check();
+}
+
+async uncheckAllManualPayment(){
+    await this.page.getByLabel('Tunai').uncheck();
+    await this.page.getByLabel('Bank Transfer').uncheck();
+    await this.page.getByLabel('Pembayaran Tempo').uncheck();
+}
+
+async selectManualPaymentOptions(options) {
+    await expect(this.page.getByText('Pilih salah satu metode pembayaran:')).toBeVisible();
+    await expect(this.page.getByLabel('Tunai')).toBeVisible();
+    await expect(this.page.getByLabel('Bank Transfer')).toBeVisible();
+    await expect(this.page.getByLabel('Pembayaran Tempo')).toBeVisible();
+    await this.uncheckAllManualPayment();
+    for (const option of options) {
+        switch (option) {
+            case 'Tunai':
+                await this.page.getByLabel('Tunai').check();
+                break;
+            case 'Bank Transfer':
+                await this.page.getByLabel('Bank Transfer').check();
+                break;
+            case 'Pembayaran Tempo':
+                await this.page.getByLabel('Pembayaran Tempo').check();
+                break;
+            default:
+                throw Error('Please input : Tunai, Bank Transfer or Pembayaran Tempo');
         }
-        // Input fixed amount value
-        await this.page.fill(this.promotion_melaka_fixed_amount_field+`>> nth=${y}`, await discount_fixed_amount[y].nominal);
-        // Input minimum purchase value
-        await this.page.fill(this.promotion_melaka_minimum_purchase_field+`>> nth=${y}`, await discount_fixed_amount[y].minimum_purchase);
     }
+}
+
+async validateBankTransferIsUnavailable(){
+    const hint = 'Kamu belum memiliki akun bank, hubungkan akun bank di menu Saldo Saya untuk mendapatkan layanan pembayaran secara manual.'
+    await expect(this.page.locator(this.bank_transfer_payment_checkbox)).toBeDisabled();
+    await expect(this.page.locator(this.bank_transfer_payment_hint)).toHaveText(hint);
+    await expect(this.page.locator(this.bank_transfer_payment_link)).toHaveText('Hubungkan Akun Bank Sekarang');
+}
+
+async clickHubungkanAkunBankSekarang(){
+    await this.page.locator(this.bank_transfer_payment_link).click();
 }
 
 }

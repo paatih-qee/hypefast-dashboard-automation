@@ -40,12 +40,15 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
-    // Click add catalog button from melaka catalog promotion page
+    await homePage.goToMelakaCatalogMenu()
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -66,7 +69,7 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product no variant without discount ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Create online catalog product no variant without discount ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -79,12 +82,16 @@ test('Create catalog product no variant without discount ( tags: @non-e2e-melaka
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -114,8 +121,7 @@ test('User open the melaka catalog page with unverified user ( tags: @non-e2e-me
     await homePage.checkNotificationReminder();
     await homePage.checkFinancingBannerAndClose();
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
     // Unverified user hit direct catalog melaka page url
@@ -137,8 +143,7 @@ test('User open the melaka catalog page with unverified user ( tags: @non-e2e-me
     // Verify unverified icon email on edit profile page
     await editProfilePage.verifyVerifiedAccount(new_user);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.validateDetaultCatalogButtonIsDisabled();
     await melakaCatalogPromotionPage.validateDefaultCatalogPage('Belum tersedia', '-', '-', 'Belum tersedia', 'Rp -','Rp -', 'Belum tersedia');
@@ -151,7 +156,7 @@ test('User open the melaka catalog page with unverified user ( tags: @non-e2e-me
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
     // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu();
     await homePage.seeUnverifiedPopupNotification();
 });
 
@@ -164,8 +169,7 @@ test('Validate default create melaka catalog promotion page ( tags: @non-e2e-mel
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Validate melaka catalog promotion create opage
@@ -186,8 +190,7 @@ test('Validate melaka catalog promotion page shop information and sales revenue 
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Validate melaka promotion catalog page when phone number and bank account and sales revenue is not empty
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income, address);
 });
@@ -206,8 +209,7 @@ test('Validate empty state when shop information and sales revenue is empty ( ta
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Validate melaka promotion catalog page when phone number and bank account and sales revenue is empty
     await melakaCatalogPromotionPage.validateDefaultCatalogPage(bank_account.bank_name, bank_account.name, bank_account.number, phone_number, gross_income, net_income, address);
 });
@@ -222,8 +224,7 @@ test('Validate catalog general settings with invalid format ( tags: @non-e2e-mel
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
@@ -258,8 +259,7 @@ test('Validate user submit general settings with valid format and disclaimer pop
     // Go to login page
     await loginPage.goToLoginPage();
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
@@ -289,8 +289,7 @@ test('Validate user submit edit general settings with valid format ( tags: @non-
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
@@ -319,8 +318,7 @@ test('Validate user submit general settings with invalid zipcode ( tags: @non-e2
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
@@ -336,8 +334,7 @@ test('Validate user add bank account catalog ( tags: @non-e2e-melaka-regression-
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
@@ -355,8 +352,7 @@ test('Validate user edit bank account catalog( tags: @non-e2e-melaka-regression-
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
@@ -377,8 +373,7 @@ test('[DEFECT] Validate general settings prefilled (shop name, phone number, ban
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validatePrefilledShopName(shop_name);
@@ -397,8 +392,7 @@ test('[DEFECT] Validate general settings with NO phone number preffiled field ( 
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validatePrefilledPhoneNumber('');
@@ -413,8 +407,7 @@ test('Validate filter catalog based on active catalog with result ( tags: @non-e
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
     await melakaCatalogPromotionPage.validateAllDataIsActive();
 });
@@ -427,8 +420,7 @@ test('Validate filter catalog based on inactive catalog with result ( tags: @non
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     await melakaCatalogPromotionPage.clickFilter('Katalog Tidak Aktif');
     await melakaCatalogPromotionPage.validateAllDataIsInactive();
 });
@@ -441,8 +433,7 @@ test('Validate filter catalog based on all catalog when no result( tags: @non-e2
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     await melakaCatalogPromotionPage.clickFilter('Semua');
     await melakaCatalogPromotionPage.validateNoCatalogData();
 
@@ -456,8 +447,7 @@ test('Validate filter catalog based on active catalog when no result ( tags: @no
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
     await melakaCatalogPromotionPage.validateNoCatalogData();
 });
@@ -470,8 +460,7 @@ test('Validate filter catalog based on inactive catalog when no result ( tags: @
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     await melakaCatalogPromotionPage.clickFilter('Katalog Tidak Aktif');
     await melakaCatalogPromotionPage.validateNoCatalogData();
 });

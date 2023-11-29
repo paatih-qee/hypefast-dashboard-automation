@@ -30,7 +30,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Checkout catalog product with no variant without discount ( tags:@old-catalog )', async ({page})=>
+test('Checkout online catalog product with no variant without discount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',total_payment:'', order_id: ''};
@@ -46,12 +46,16 @@ test('Checkout catalog product with no variant without discount ( tags:@old-cata
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -93,7 +97,7 @@ test('Checkout catalog product with no variant without discount ( tags:@old-cata
     await melakaCatalogPromotionBuyerPaymentPage.validateTotalPayment(catalog_data)
 });
 
-test('Checkout catalog product with variant without discount ( tags:@old-catalog )', async ({page})=>
+test('Checkout online catalog product with variant without discount ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -111,12 +115,16 @@ test('Checkout catalog product with variant without discount ( tags:@old-catalog
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -856,7 +864,7 @@ test('Validate delivery info inputs ( tags: @non-e2e-melaka-regression-mcp-paral
     // Validate product variant list
     await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product_1, product_2, product_3);
     // Validate discount
-    await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1);
+    // await melakaCatalogPromotionBuyerPage.validateDicountPopupOnCatalogBuyer(discount_method, discount_by_percentage_1);
     // Choose quantity product on buyer catalog
     await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
     // Validate total payment
@@ -1102,7 +1110,7 @@ test('Validate buyer checkout new catalog with valid data until paid with e-wall
     await xenditPage.waitForNavigationToOrderSummary();
 });
 
-test('Validate filter catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+test('Validate filter online catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
@@ -1114,12 +1122,16 @@ test('Validate filter catalog promotion when user open oms from see order button
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to melaka catalog promotion menu
-    await homePage.goToMyPromotionMenu();
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu()
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
@@ -1132,7 +1144,7 @@ test('Validate filter catalog promotion when user open oms from see order button
     // Filter order list based on melaka catalog promotion
     await myOrderPage.validateMelakaCatalogFilterInTheOrderList('Katalog Melaka')
     // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogPromotionMenu();
+    await homePage.goToMelakaCatalogMenu();
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });

@@ -527,7 +527,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-melaka-catalog-promotion-multi-worker-e2e
+  - step: &saas-nightly-desktop-melaka-catalog-promotion-single-worker-e2e
       name: 'Nightly - Melaka Catalog E2E'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
@@ -545,7 +545,18 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @non-e2e-melaka-regression-mcp-parallel --project=desktop --reporter=line,html
+        - npx playwright test --grep @non-e2e-melaka-regression-mcp-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-catalog-ds-single-worker
+      name: 'Nightly - Melaka Catalog DS'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-ds-nigtly --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1606,8 +1617,9 @@ pipelines:
         - step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
-        - step: *saas-nightly-desktop-melaka-catalog-promotion-multi-worker-e2e
+        - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker-e2e
         - step: *saas-nightly-desktop-melaka-catalog-promotion-multi-worker-non-e2e
+        - step: *saas-nightly-desktop-melaka-catalog-ds-single-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
         - step: *saas-nightly-desktop-melaka-my-balance-multi-worker

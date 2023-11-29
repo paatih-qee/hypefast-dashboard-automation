@@ -78,9 +78,8 @@ constructor(page) {
 
 async validateGeneralSettingPageTitle(){
     await this.page.waitForSelector(this.catalog_general_setting_page_title,{timeout:10000});
-    await expect(this.page.locator(this.catalog_general_setting_breadcrumb).nth(0)).toHaveText('Promosi Saya');
-    await expect(this.page.locator(this.catalog_general_setting_breadcrumb).nth(1)).toHaveText('Promosi Katalog Melaka');
-    await expect(this.page.locator(this.catalog_general_setting_breadcrumb).nth(2)).toHaveText('Pengaturan ');
+    await expect(this.page.locator(this.catalog_general_setting_breadcrumb).nth(0)).toHaveText('Promosi Katalog Melaka');
+    await expect(this.page.locator(this.catalog_general_setting_breadcrumb).nth(1)).toHaveText('Pengaturan ');
     await expect(this.page.locator(this.catalog_general_setting_page_title)).toHaveText('Pengaturan');
     // handling cache
     await this.page.reload();

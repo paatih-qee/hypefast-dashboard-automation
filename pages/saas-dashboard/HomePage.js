@@ -54,9 +54,10 @@ constructor(page) {
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
     this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
-    this.my_store_menu = '[data-testid="home__menu__mystore"]:visible';
+    this.my_store_menu = '[data-id="home__menu__store"]:visible';
     this.salesperson_submenu = '[data-testid="home__submenu__salesperson"]:visible';
     this.piutang_submenu = '[data-testid="home__submenu__top"]:visible';
+    this.melaka_catalog_submenu = '[data-testid="home__menu__store-catalog"]:visible';
     this.promosi_melaka_submenu = '[data-id="home__menu__promotion-melaka"]';
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible'
@@ -1662,6 +1663,17 @@ async goToTermOfPaymentMenu() {
     await this.page.click(this.my_store_menu);
     await this.page.waitForSelector(this.piutang_submenu);
     await this.page.click(this.piutang_submenu);
+}
+
+async goToMelakaCatalogMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to salesperson Menu
+    await this.page.waitForSelector(this.my_store_menu);
+    await this.page.click(this.my_store_menu);
+    await this.page.waitForSelector(this.melaka_catalog_submenu);
+    await this.page.click(this.melaka_catalog_submenu);
+    await this.page.click(this.my_store_menu);
 }
 
 async refreshPage() {

@@ -53,6 +53,10 @@ constructor(page) {
     this.promotion_melaka_catalog_card_copy_link_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__copy-link"]';
     this.promotion_melaka_catalog_card_see_order_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__see-order"]';
     this.promotion_melaka_catalog_card_no_phone_bank_account_info = '[data-testid="catalog-melaka-promotion__catalog-card__text__no-phone-bank-account"]';
+    this.shipping_method_label = '[data-testid="catalog-melaka-promotion__catalog-card__shipment-method__label"]';
+    this.shipping_method_value = '[data-testid="catalog-melaka-promotion__catalog-card__shipment-method__value"]';
+    this.payment_method_label = '[data-testid="catalog-melaka-promotion__catalog-card__payment-method__label"]';
+    this.payment_method_value = '[data-testid="catalog-melaka-promotion__catalog-card__payment-method__value"]';
     // Setting bank acount and phone number
     this.promotion_melaka_catalog_setting_icon = '[data-testid="catalog-melaka-promotion__icon__setting"]';
     this.promotion_melaka_catalog_bank_account_popup_header = '[data-testid="create-catalog-melaka-promotion_bank_account_popup__text__header"]';
@@ -314,6 +318,11 @@ async validateCatalogCard(...catalog_data) {
             await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_order_count_value).nth(index_catalog)).toHaveText('0');
             // Assert see order button
             await expect(this.page.locator(this.promotion_melaka_catalog_card_see_order_button).nth(index_catalog)).toBeEnabled();
+            // Assert payment and shipment
+            await expect(this.page.locator(this.shipping_method_label).nth(index_catalog)).toHaveText('Dibuat Pada');
+            await this.page.locator(this.shipping_method_value).nth(index_catalog).toHaveText(await catalog_data[x].shipping);
+            await expect(this.page.locator(this.payment_method_label).nth(index_catalog)).toHaveText('Dibuat Pada');
+            await this.page.locator(this.payment_method_value).nth(index_catalog).toHaveText(await catalog_data[x].payment);
         } catch (error) {
             catalog_names = await this.getCatalogsNameInList(await catalog_data[0].catalog_name);
             index_catalog = catalog_names.indexOf(await catalog_data[x].catalog_name);
@@ -855,6 +864,7 @@ async clickFilter(filter){
         default:
             break;
     }
+    await this.page.waitForTimeout(2000);
 }
 
 async validateNoCatalogData(){
