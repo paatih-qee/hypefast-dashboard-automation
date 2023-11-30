@@ -848,6 +848,39 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-1-parallel
+      name: 'Melaka Catalog DS Online and All - Smoke Test - E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-ds-smoke-test --workers=2 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-2-parallel
+      name: 'Melaka Catalog DS Manual Shipment - Smoke Test - E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-ds-2-smoke-test --workers=2 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-3-parallel
+      name: 'Melaka Catalog DS No Shipment - Smoke Test - E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-ds-3-smoke-test --workers=2 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
       name: 'Customer Analysis - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -1705,6 +1738,9 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-1-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-2-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-3-parallel
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
@@ -1822,6 +1858,9 @@ pipelines:
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-1-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-2-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-3-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-1-multi-worker

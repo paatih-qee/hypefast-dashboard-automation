@@ -55,8 +55,8 @@ constructor(page) {
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
     this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
     this.my_store_menu = '[data-id="home__menu__store"]:visible';
-    this.salesperson_submenu = '[data-testid="home__submenu__salesperson"]:visible';
-    this.piutang_submenu = '[data-testid="home__submenu__top"]:visible';
+    this.salesperson_submenu = '[data-testid="home__menu__store-salesperson"]:visible';
+    this.piutang_submenu = '[data-testid="home__menu__store-term-of-payment"]:visible';
     this.melaka_catalog_submenu = '[data-testid="home__menu__store-catalog"]:visible';
     this.promosi_melaka_submenu = '[data-id="home__menu__promotion-melaka"]';
     // -- akunku menu -- //
@@ -1653,6 +1653,7 @@ async goToSalespersonMenu() {
     await this.page.click(this.my_store_menu);
     await this.page.waitForSelector(this.salesperson_submenu);
     await this.page.click(this.salesperson_submenu);
+    await this.page.click(this.my_store_menu);
 }
 
 async goToTermOfPaymentMenu() {

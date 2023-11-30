@@ -128,7 +128,7 @@ async validateShippingMethod(shipping_method){
     await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_method)).toHaveText(method);
 }
 
-async validateShippingFee(shipping_fee){
+async validateManualShippingFee(shipping_fee){
     await this.page.waitForSelector(this.catalog_buyer_shipping_info_shipping_label);
     await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_fee)).toBeVisible();
     await expect(this.page.locator(this.catalog_buyer_shipping_info_shipping_fee)).toHaveText(shipping_fee);

@@ -203,7 +203,7 @@ test('Validate buyer select manual shipment with no shipping fee and no shipping
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee);
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
 });
 
@@ -243,7 +243,7 @@ test('Validate buyer select manual shipment with has shipping fee and no shippin
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
 });
 
@@ -283,7 +283,7 @@ test('Validate buyer select manual shipment with no shipping fee and has shippin
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
 });
 
@@ -323,7 +323,7 @@ test('Validate buyer select manual shipment with has shipping fee and has shippi
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
 });
 
@@ -363,7 +363,7 @@ test('Validate cash payment instruction ( tags: )', async ({page})=>
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee);
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes);
     await melakaCatalogBuyerShippingInfoPage.clickContinueButton();
     await melakaCatalogBuyerPaymentInfoPage.validateDefaultPaymentInfoPageHeader();
@@ -877,7 +877,7 @@ test('Validate buyer select manual shipment and cash payment when checkout catal
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
     await melakaCatalogBuyerShippingInfoPage.clickContinueButton();
     await melakaCatalogBuyerPaymentInfoPage.validateDefaultPaymentInfoPageHeader();
@@ -923,7 +923,7 @@ test('Validate buyer select manual shipment and bank transfer payment when check
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
     await melakaCatalogBuyerShippingInfoPage.clickContinueButton();
     await melakaCatalogBuyerPaymentInfoPage.validateDefaultPaymentInfoPageHeader();
@@ -969,7 +969,7 @@ test('Validate buyer select manual shipment and pembayaran tempo payment when ch
     await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
     await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
     await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
-    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee(shipping_fee)
     await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
     await melakaCatalogBuyerShippingInfoPage.clickContinueButton();
     await melakaCatalogBuyerPaymentInfoPage.validateDefaultPaymentInfoPageHeader();
