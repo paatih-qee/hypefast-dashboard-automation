@@ -72,6 +72,9 @@ const { PredefinedPromotionCreatePage } = require('./PredefinedPromotionCreatePa
 const { EditProfileBuatAkunTambahanPage } = require('./EditProfile_BuatAkunTambahanPage');
 const { ShopMonitoringListPage } = require('./ShopMonitoringListPage');
 const { ShopMonitoringDetailPage } = require('./ShopMonitoringDetailPage');
+const {SubAccountSetupPasswordPage} = require('./SubAccount_SetupPasswordPage');
+const {EditAkunTambahanPage} = require('./EditProfile_EditAkunTambahanPage');
+const {ActivityLogPage} = require('./EditProfile_ActivityLogPage');
 // partner
 const { MailtrapPage } = require('../../helper/MailtrapPage');
 const { XenditPage } = require('../../helper/XenditPage');
@@ -153,10 +156,13 @@ class SaaSDashboard {
     this.predefinedPromotionListPage = new PredefinedPromotionListPage(this.page);
     this.predefinedPromotionCreatePage = new PredefinedPromotionCreatePage(this.page);
     this.buatAkunTambahanPage = new EditProfileBuatAkunTambahanPage(this.page);
+    this.subAccountSetupPasswordPage = new SubAccountSetupPasswordPage(this.page);
+    this.editAkunTambahanPage = new EditAkunTambahanPage(this.page);
+    this.activityLogPage = new ActivityLogPage(this.page);
     this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
     this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
   }
-
+  
   getLandingPage() {
     return this.landingPage;
   }
@@ -449,6 +455,16 @@ class SaaSDashboard {
 
   getBuatAkunTambahanPage() {
     return this.buatAkunTambahanPage;
+  }
+  getSubAccountSetupPasswordPage(){
+      return this.subAccountSetupPasswordPage;
+  }
+
+  getEditAkunTambahanPage(){
+      return this.editAkunTambahanPage;
+  }
+  getActivityLogPage(){
+      return this.activityLogPage;
   }
 }
 module.exports = { SaaSDashboard };

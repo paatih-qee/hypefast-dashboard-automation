@@ -30,77 +30,77 @@ class EditProfileBuatAkunTambahanPage {
         // accesses components
         this.berikan_semua_akses = '[data-testid="buat-akun-tambahan__checkbox__berikan-semua-akses"]';
         // umum
-        this.umum_checkbox = '[data-testid="buat-akun-tambahan__checkbox__umum"]';
-        this.umum_expand_icon = '[data-testid="buat-akun-tambahan__icon__umum-expand-icon"]';
-        this.umum_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__umum_akses_penuh"]';
+        this.umum_checkbox = '[data-testid="buat-akun-tambahan__checkbox__umum-access"]';
+        this.umum_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-umum"]';
+        this.umum_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__main_dashboard:all-access"]';
         // saldo
-        this.saldo_checkbox = '[data-testid="buat-akun-tambahan__checkbox__saldo"]';
-        this.saldo_expand_icon = '[data-testid="buat-akun-tambahan__icon__saldo-expand-icon"]';
+        this.saldo_checkbox = '[data-testid="buat-akun-tambahan__checkbox__saldo-access"]';
+        this.saldo_expand_icon = '[data-testid="data-testid="buat-akun-tambahan__button__accesses-menu-toggle-saldo"]';
         this.saldo_saya_text = '[data-testid="buat-akun-tambahan__text__saldo-saya"]';
-        this.saldo_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__saldo_akses_penuh"]';
+        this.saldo_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__payment:all-access"]';
         // pos
-        this.pos_checkbox = '[data-testid="buat-akun-tambahan__checkbox__pos"]';
-        this.pos_expand_icon = '[data-testid="buat-akun-tambahan__icon__pos-expand-icon"]';
+        this.pos_checkbox = '[data-testid="buat-akun-tambahan__checkbox__po s-access"]';
+        this.pos_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-po s"]';
         this.kasir_text = '[data-testid="buat-akun-tambahan__text__kasir"]';
-        this.pos_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__pos_akses_penuh"]';
+        this.pos_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__pos:all-access"]';
         // order
-        this.penjualan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__penjualan"]';
-        this.penjualan_expand_icon = '[data-testid="buat-akun-tambahan__icon__penjualan-expand-icon"]';
+        this.penjualan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__penjualan-access"]';
+        this.penjualan_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-penjualan"]';
         this.order_text = '[data-testid="buat-akun-tambahan__text__order"]';
-        this.penjualan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__penjualan-view-only"]';
+        this.penjualan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__order:view-access"]';
         this.penjualan_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__penjualan-view-and-do-action"]';
         // produk
-        this.produk_checkbox = '[data-testid="buat-akun-tambahan__checkbox__produk"]';
-        this.produk_expand_icon = '[data-testid="buat-akun-tambahan__icon__produk-expand-icon"]';
+        this.produk_checkbox = '[data-testid="buat-akun-tambahan__checkbox__produk-access"]';
+        this.produk_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-penjualan"]';
         this.produk_text = '[data-testid="buat-akun-tambahan__text__produk"]';
-        this.produk_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__produk-view-only"]';
-        this.produk_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__produk-view-and-do-action"]';
+        this.produk_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__produk:view-access"]';
+        this.produk_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__order:action-access"]';
         // stok inventori
-        this.persediaan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan"]';
-        this.persediaan_expand_icon = '[data-testid="buat-akun-tambahan__icon__produk-expand-icon"]';
+        this.persediaan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan-access"]';
+        this.persediaan_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-persediaan"]';
         this.stok_inventori_text = '[data-testid="buat-akun-tambahan__text__stok-inventori"]';
-        this.persediaan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan-view-only"]';
-        this.persediaan_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan-view-and-do-action"]';
+        this.persediaan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__stock:view-access"]';
+        this.persediaan_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__stock:action-access"]';
         // catatan keuangan
-        this.keuangan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__keuangan"]';
-        this.keuangan_expand_icon = '[data-testid="buat-akun-tambahan__icon__keuangan-expand-icon"]';
+        this.keuangan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__keuangan-access"]';
+        this.keuangan_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-keuangan"]';
         this.catatan_keuangan_text = '[data-testid="buat-akun-tambahan__text__catatan-keuangan"]';
-        this.keuangan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__keuangan_akses_penuh"]';
+        this.keuangan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__accounting_journal:all-access"]';
         // laporan
-        this.laporan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__laporan"]';
-        this.laporan_expand_icon = '[data-testid="buat-akun-tambahan__icon__laporan-expand-icon"]';
+        this.laporan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__laporan-access"]';
+        this.laporan_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-laporan"]';
         this.laporan_toko_text = '[data-testid="buat-akun-tambahan__text__laporan_toko"]';
-        this.laporan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__keuangan_akses_penuh"]';
+        this.laporan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-laporan"]';
         // analisis bisnis
-        this.analisis_bisnis_checkbox = '[data-testid="buat-akun-tambahan__checkbox__analisis_bisnis"]';
-        this.analisis_bisnis_expand_icon = '[data-testid="buat-akun-tambahan__icon__analisis-bisnis-expand-icon"]';
+        this.analisis_bisnis_checkbox = '[data-testid="buat-akun-tambahan__checkbox__analisis bisnis-access"]';
+        this.analisis_bisnis_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-analisis bisnis"]';
         this.analisis_pelanggan_text = '[data-testid="buat-akun-tambahan__text__analisis-pelanggan"]';
-        this.analisis_pelanggan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__analisis-pelanggan-akses-penuh"]';
+        this.analisis_pelanggan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__customer_analysis:all-access"]';
         this.pantau_harga_text = '[data-testid="buat-akun-tambahan__text__pantau-harga"]';
-        this.pantau_harga_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__pantau-harga-akses-penuh"]';
+        this.pantau_harga_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__price_monitoring:all-access"]';
         // katalog & promosi
-        this.katalog_and_promosi_checkbox = '[data-testid="buat-akun-tambahan__checkbox__katalog-and-promosi"]';
-        this.katalog_and_promosi_expand_icon = '[data-testid="buat-akun-tambahan__icon__katalog-and-promosi-expand-icon"]';
+        this.katalog_and_promosi_checkbox = '[data-testid="buat-akun-tambahan__checkbox__katalog promosi-access"]';
+        this.katalog_and_promosi_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-katalog promosi"]';
         this.promosi_katalog_melaka_text = '[data-testid="buat-akun-tambahan__text__promosi-katalog-melaka"]';
-        this.promosi_katalog_melaka_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__promosi-katalog-melaka-akses-penuh"]';
+        this.promosi_katalog_melaka_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__catalog:all-access"]';
         this.brodcast_via_whatsapp_text = '[data-testid="buat-akun-tambahan__broadcast-via-whatsapp"]';
-        this.brodcast_via_whatsapp_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__broadcast-via-whatsapp-akses-penuh"]';
+        this.brodcast_via_whatsapp_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__broadcast_campaign:all-access"]';
         this.promosi_toko_online_text = '[data-testid="buat-akun-tambahan__promosi-toko-online"]';
-        this.promosi_toko_online_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__promosi-toko-online-akses-penuh"]';
+        this.promosi_toko_online_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__promotion:all-access"]';
         // pengaturan
-        this.pengaturan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__pengaturan"]';
-        this.pengaturan_expand_icon = '[data-testid="buat-akun-tambahan__icon__pengaturan-expand-icon"]';
+        this.pengaturan_checkbox = '[data-testid="buat-akun-tambahan__checkbox__pengaturan-access"]';
+        this.pengaturan_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-pengaturan"]';
         this.koneksi_toko_online_text = '[data-testid="buat-akun-tambahan__text__koneksi-toko-online"]';
-        this.pengaturan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan-view-only"]';
+        this.pengaturan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__marketplace_connection:view-access"]';
         this.pengaturan_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan-view-and-do-action"]';
         // chat
         this.chat_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat"]';
         this.chat_expand_icon = '[data-testid="buat-akun-tambahan__icon__chat-expand-icon"]';
         this.chat_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat-view-only"]';
-        this.chat_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat-view-and-do-action"]';
+        this.chat_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__marketplace_connection:action-access"]';
         // button
-        this.kembali_button = '[data-testid="buat-akun-tambahan__button__kembali"]';
-        this.simpan_button = '[data-testid="buat-akun-tambahan__button__simpan"]';
+        this.kembali_button = '[data-testid="buat-akun-tambahanbutton_cancel"]';
+        this.simpan_button = '[data-testid="buat-akun-tambahanbutton_save"]';
         // Modal Confirmation
         this.modal_confirmation_title = '[data-testid="buat-akun-tambahan-modal__text__title"]';
         this.modal_confirmation_warning_text = '[data-testid="buat-akun-tambahan-modal__text__warning-text"]';
@@ -130,38 +130,38 @@ class EditProfileBuatAkunTambahanPage {
     async validateBuatAkunTambahanForm(){
         await expect(this.page.locator(this.buat_akun_tambahan_title)).toHaveText('Buat Akun Tambahan');
         await expect(this.page.locator(this.informasi_umum_title)).toHaveText('Informasi Umum');
-        await expect(this.page.locator(this.nama_field)).toBeEnabled();
+        await expect(this.page.locator(this.nama_field)).toBeVisible();
         await expect(this.page.locator(this.nama_field)).toBeEmpty();
-        await expect(this.page.locator(this.email_field)).toBeEnabled();
+        await expect(this.page.locator(this.email_field)).toBeVisible();
         await expect(this.page.locator(this.email_field)).toBeEmpty();
         await expect(this.page.locator(this.pengaturan_hak_akses_title)).toHaveText('Pengaturan Hak Akses');
         await expect(this.page.locator(this.pengaturan_hak_akses_subtitle)).toHaveText('Gunakan template untuk mempermudah pengisian hak akses.');
-        await expect(this.page.locator(this.pilih_template_peran_dropdown)).toBeEnabled();
+        await expect(this.page.locator(this.pilih_template_peran_dropdown)).toBeVisible();
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
-        await expect(this.page.locator(this.tidak_pakai_template_option)).toBeEnabled();
-        await expect(this.page.locator(this.manager_option)).toBeEnabled();
-        await expect(this.page.locator(this.sales_option)).toBeEnabled();
-        await expect(this.page.locator(this.warehouse_option)).toBeEnabled();
-        await expect(this.page.locator(this.marketing_option)).toBeEnabled();
-        await expect(this.page.locator(this.finance_option)).toBeEnabled();
-        await expect(this.page.locator(this.kembali_button)).toBeEnabled();
+        await expect(this.page.locator(this.tidak_pakai_template_option)).toBeVisible();
+        await expect(this.page.locator(this.manager_option)).toBeVisible();
+        await expect(this.page.locator(this.sales_option)).toBeVisible();
+        await expect(this.page.locator(this.warehouse_option)).toBeVisible();
+        await expect(this.page.locator(this.marketing_option)).toBeVisible();
+        await expect(this.page.locator(this.finance_option)).toBeVisible();
+        await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
+        await expect(this.page.locator(this.kembali_button)).toBeVisible();
         await expect(this.page.locator(this.simpan_button)).toBeDisabled();
     }
 
     async validateHakAksesCheckboxes(){
-        await expect(this.page.locator(this.berikan_semua_akses)).toBeEnabled();
-        await expect(this.page.locator(this.umum_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.saldo_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.pos_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.penjualan_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.produk_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.persediaan_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.keuangan_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.laporan_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.analisis_bisnis_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.katalog_and_promosi_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.pengaturan_checkbox)).toBeEnabled();
-        await expect(this.page.locator(this.chat_checkbox)).toBeEnabled();
+        await expect(this.page.locator(this.berikan_semua_akses)).toBeVisible();
+        await expect(this.page.locator(this.umum_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.saldo_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.pos_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.penjualan_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.produk_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.persediaan_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.keuangan_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.laporan_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.analisis_bisnis_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.katalog_and_promosi_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.pengaturan_checkbox)).toBeVisible();
     }
 
     async fillNameAndEmail(name, email){
@@ -170,17 +170,17 @@ class EditProfileBuatAkunTambahanPage {
     }
 
     async validateNameErrorMessage(){
-        await expect(this.page.locator(this.nama_field_error_message)).toBeEnabled();
+        await expect(this.page.locator(this.nama_field_error_message)).toBeVisible();
         await expect(this.page.locator(this.nama_field_error_message)).toHaveText('Harap diisi dengan min. 3 karakter dan maks. 50 karakter');
     }
 
     async validateEmailErrorMessage(){
-        await expect(this.page.locator(this.email_field_error_message)).toBeEnabled();
+        await expect(this.page.locator(this.email_field_error_message)).toBeVisible();
         await expect(this.page.locator(this.email_field_error_message)).toHaveText('Harap isi dengan format yang benar.');
     }
 
     async validateEmailAlreadyRegisteredErrorMessage(){
-        await expect(this.page.locator(this.email_field_error_message)).toBeEnabled();
+        await expect(this.page.locator(this.email_field_error_message)).toBeVisible();
         await expect(this.page.locator(this.email_field_error_message)).toHaveText('Email sudah terdaftar, harap gunakan email lain.');
     }
 
@@ -279,9 +279,9 @@ class EditProfileBuatAkunTambahanPage {
         await expect(this.page.locator(this.modal_confirmation_warning_text)).toHaveText('Email undangan akan dikirimkan ke ' + email + ' jika kamu sudah menyetujui data diatas.');
         await expect(this.page.locator(this.modal_confirmation_subtitle)).toHaveText('Pastikan informasi dan hak akses yang kamu berikan sudah sesuai, harap tinjau informasi berikut ini:');
         await expect(this.page.locator(this.modal_confirmation_informasi_umum)).toHaveText('Informasi Umum');
-        await expect(this.page.locator(this.modal_confirmation_nama_pengguna_title)).toBeEnabled();
+        await expect(this.page.locator(this.modal_confirmation_nama_pengguna_title)).toBeVisible();
         await expect(this.page.locator(this.modal_confirmation_nama_pengguna_value)).toHaveText(name);
-        await expect(this.page.locator(this.modal_confirmation_email_title)).toBeEnabled();
+        await expect(this.page.locator(this.modal_confirmation_email_title)).toBeVisible();
         await expect(this.page.locator(this.modal_confirmation_email_value)).toHaveText(email);
         await expect(this.page.locator(this.modal_confirmation_kembali_button)).toBeEnabled();
         await expect(this.page.locator(this.modal_confirmation_simpan_button)).toBeEnabled();

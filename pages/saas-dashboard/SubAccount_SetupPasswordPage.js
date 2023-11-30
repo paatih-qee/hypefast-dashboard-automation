@@ -29,7 +29,7 @@ class SubAccountSetupPasswordPage {
     }
 
     async fillConfirmPassword(confirmPass){
-        await this.page.fill(this.confirm_password_field, confirmPass);
+    await this.page.fill(this.confirm_password_field, confirmPass);
     }
 
     async clickSaveButton(){
@@ -45,6 +45,10 @@ class SubAccountSetupPasswordPage {
     async validateConfirmPasswordErrorMessage(){
         await expect(this.page.locator(this.confirm_password_field_error_message)).toBeEnabled();
         await expect(this.page.locator(this.confirm_password_field_error_message)).toHaveText('Belum sesuai dengan kata sandi.');
+    }
+
+    async validateGoToMainDashboard(){
+        await expect(this.page).toHaveURL(/.\//, {timeout: 10000});
     }
 }
 

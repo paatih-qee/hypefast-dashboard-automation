@@ -226,4 +226,14 @@ class EditAkunTambahanPage {
     async clickKembaliButton(){
         await this.page.click(this.kembali_button, {timeout: 10000});
     }
+
+    async clickProductAccess(){
+        await this.page.click(this.produk_checkbox, {timeout: 10000});
+        expect(await this.page.locator(this.produk_checkbox).isChecked()).toBeTruthy();
+    }
+
+    async validateRolesTemplateIsTidakPakaiTemplate(){
+        expect(await this.page.locator(this.pilih_template_peran_dropdown).select_option('Tidak pakai template')).toBeTruthy();
+    }
 }
+module.exports = {EditAkunTambahanPage};
