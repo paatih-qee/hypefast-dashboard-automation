@@ -639,7 +639,7 @@ async cancelAddValidTokopediaConnection(url){
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_kembali_button);
     // back to marketplace connection page
-    await this.verifyMarketplaceConnectionPage();
+    await this.validateWhenHaveNoConnectionPage();
 }
 
 async addIncorrectURLTokopediaConnection(){
@@ -672,7 +672,7 @@ async addIncorrectURLTokopediaConnection(){
     // click kembali button
     await this.page.click(this.popup_marketplace_connection_kembali_button);
     // back to marketplace connection page
-    await this.verifyMarketplaceConnectionPage();
+    await this.validateWhenHaveNoConnectionPage();
 }
 
 async addAndRecheckAlreadyUsedURLTokopediaConnection(shop_url){
@@ -1246,8 +1246,8 @@ async verifyTiktokShop(...tiktok){
 async validateWhenHaveNoConnectionPage(){
     await expect(this.page.locator(this.koneksi_toko_online_title)).toHaveText('Koneksi Toko Online');
     await expect(this.page.locator(this.koneksi_toko_online_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
-    // await expect(this.page.locator(this.pilih_toko_online_title)).toHaveText('Pilih toko online yang mau Kamu koneksikan');
-    // await expect(this.page.locator(this.pilih_toko_online_subtitle)).toHaveText('Kamu bisa menambahkan hingga 5 toko online dalam 1 marketplace');
+    await expect(this.page.locator(this.pilih_toko_online_title)).toHaveText('Pilih toko online yang mau Kamu koneksikan');
+    await expect(this.page.locator(this.pilih_toko_online_subtitle)).toHaveText('Kamu bisa menambahkan hingga 5 toko online dalam 1 marketplace');
     await expect(this.page.locator(this.select_shopee_to_connect_button)).toBeVisible();
     await expect(this.page.locator(this.select_tokopedia_to_connect_button)).toBeVisible();
     await expect(this.page.locator(this.select_tiktok_to_connect_button)).toBeVisible();

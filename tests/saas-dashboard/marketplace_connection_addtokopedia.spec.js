@@ -40,7 +40,7 @@ test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-mu
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
-    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.selectTokopediaToConnect();
     await mpConnectionPage.addIncorrectURLTokopediaConnection();
 });
 
@@ -51,7 +51,7 @@ test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-m
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.verifyMarketplaceConnectOrNot('unconnected', 'Tokopedia');
-    await mpConnectionPage.clickAddNewConnection();
+    await mpConnectionPage.selectTokopediaToConnect();
     await mpConnectionPage.cancelAddValidTokopediaConnection(shop_url);
 });
 

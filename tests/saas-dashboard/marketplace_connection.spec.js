@@ -287,7 +287,7 @@ test('User validate account with no connection to any shop ( tags:@done-test @me
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
-    await mpConnectionPage.validateEmptyConnection();
+    await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
 test.skip('User validate tokopedia connection "dalam proses" ( tags: @multi-connection)', async ({page})=>
