@@ -1188,3 +1188,104 @@ test('Create a new promotion minimum order quantity with percentage discount mul
     // Validate moq promotion rule and discount type on promotion list
     await predefinedPromotionListPage.validatePromotionRuleOnPromotionList(promotion_data, discount_method_1, discount_method_2);
 });
+
+/* [Create discount purchase product percentage] */
+test('Validate minimum and maximum percentage value on custom percentage field for purchase product percentage promotion ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppp @nightly-predefined-promo-serial-ppp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_3_EMAIL'], password:process.env[env+'_PP_3_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location = 'Melaka Kasir'
+    const product = {product_name:'Bubblewrap', product_price:''};
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products custom percentage for cashier only and purchase single quantity
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    // Validate minimum and maximum percentage value on custom percentage field for purchase product percentage promotion
+    await predefinedPromotionCreatePage.validateMinimumAndMaximumPercentageValue();
+});
+
+test('Create a new promotion purchase products custom percentage for cashier only and purchase single quantity ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppp @nightly-predefined-promo-serial-ppp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_3_EMAIL'], password:process.env[env+'_PP_3_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location = 'Melaka Kasir'
+    const product = {product_name:'Bubblewrap', product_price:''};
+    const discount_method = {type:'Persentase Khusus', percentage:'10'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products custom percentage for cashier only and purchase single quantity
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate purchase product percentage promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product.product_name, discount_method);
+});
+
+test('Validate user successfully create the promotion purchased product custom percentage after user change the product ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppp @nightly-predefined-promo-serial-ppp )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_3_EMAIL'], password:process.env[env+'_PP_3_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location = 'Melaka Kasir'
+    const product = {product_name:'Bubblewrap', new_product_name:'Nail Clipper'};
+    const discount_method = {type:'Persentase Khusus', percentage:'10'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products custom percentage for cashier only and purchase single quantity
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method);
+    // Click change product button
+    await predefinedPromotionCreatePage.clickChangeProductButton();
+    await predefinedPromotionCreatePage.chooseNewProductAndValidateProductDiscountSelected(product.new_product_name);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate purchase product percentage promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product.new_product_name, discount_method);
+});
+
+

@@ -51,6 +51,23 @@ constructor(page) {
     // snackbar
     this.predefined_promotion_success_create_promotion_snackbar = '[data-testid="melaka-promo__snackbar__create-promo-success"]';
     this.predefined_promotion_failed_create_promotion_snackbar = '[data-testid="melaka-promo__snackbar__create-promo-failure"]';
+    // Choose product popup
+    this.predefined_promotion_choose_product_button = '[data-testid="melaka-promo__button__select-product"]';
+    this.predefined_promotion_edit_product_button = '[data-testid="melaka-promo__button__edit-selected-product"]';
+    this.predefined_promotion_choose_product_popup_title = '[data-testid="melaka-promo__text__choose-sku-popup-title"]';
+    this.predefined_promotion_choose_product_list_product_name = '[data-testid="melaka-promo__text__choose-sku-popup-product-name"]';
+    this.predefined_promotion_choose_product_search_field = '[data-testid="melaka-promo__field__choose-sku-popup-search"]';
+    this.predefined_promotion_choose_product_radio_button = '[data-testid="melaka-promo__checkbox__choose-sku-popup-product-radio"]';
+    this.predefined_promotion_choose_product_choose_and_save_button = '[data-testid="create-catalog-melaka-promotion__button__choose-sku-popup-save"]';
+    // Product discount selected
+    this.predefined_promotion_product_discount_selected_name = '[data-testid="melaka-promo__text__product-name"]';
+    this.predefined_promotion_product_purchased_buy_n_get_1_radio_button = '[data-testid="melaka-promo__radio__product-buy-n-get-m"]';
+    this.predefined_promotion_product_purchased_free_bundling_radio_button = '[data-testid="melaka-promo__radio__product-bundling"]';
+    this.predefined_promotion_product_purchased_percentage = '[data-testid="melaka-promo__radio__product-discount"]';
+    this.predefined_promotion_product_purchased_percentage_field = '[data-testid="melaka-promo__input__product-discount"]';
+    this.predefined_promotion_product_purchased_percentage_field__error = '[data-testid="melaka-promo__input__product-discount__error"]';
+    this.predefined_promotion_choose_product_bundling_button = '[data-testid="melaka-promo__button__select-product-bundling"]';
+    this.predefined_promotion_choose_product_list_product_bundling_name = '[data-testid="melaka-promo__text__product-name-bundling"]';
 }
 
 async inputMelakaPromotionName(promotion_data) {
@@ -290,6 +307,114 @@ async validateErrorMessageShownWhenUserInputValueSecondTierLessThanFirstTierPerc
     await expect(this.page.locator(this.predefined_promotion_create_percentage_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan persentase diskon sebelumnya.');
     await expect(this.page.locator(this.predefined_promotion_create_maximum_discount_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan maks. diskon sebelumnya.');
     await expect(this.page.locator(this.predefined_promotion_create_minimum_order_amount_field_error+`>> nth=${1}`)).toHaveText('Tidak boleh kurang atau sama dengan skema diskon sebelumnya.');
+}
+
+async clickChooseProductButton() {
+    // Click choose product button
+    await this.page.click(this.predefined_promotion_choose_product_button, {timeout:20000});
+}
+
+async clickChooseProductBundlingButton() {
+    // Click choose product bundling button
+    await this.page.click(this.predefined_promotion_choose_product_bundling_button, {timeout:20000});
+}
+
+async clickChangeProductButton() {
+    // Click change product button
+    await this.page.click(this.predefined_promotion_edit_product_button, {timeout:20000});
+}
+
+async chooseDiscountProduct(product) {
+    // Assert choose product popup title
+    await this.page.locator(this.predefined_promotion_choose_product_list_product_name).first().waitFor();
+    await expect(this.page.locator(this.predefined_promotion_choose_product_popup_title)).toHaveText('Pilih Master SKU');
+        // search spesific product
+        try {
+            await this.page.fill(this.predefined_promotion_choose_product_search_field, product)
+            await this.page.waitForSelector(`//div//*[contains(text(),"${product}")]`, {timeout:20000});
+            await expect(this.page.locator(this.predefined_promotion_choose_product_list_product_name)).toHaveText(product);
+        } catch (error) {
+            console.log('Need to wait until spesific search result is showing')
+            await this.page.waitForTimeout(4000);
+            await expect(this.page.locator(this.predefined_promotion_choose_product_list_product_name)).toHaveText(product);
+        }
+        // Choose product by click radio button
+        await this.page.click(this.predefined_promotion_choose_product_radio_button, {timeout:20000});
+        // Click save and choose button
+        await this.page.click(this.predefined_promotion_choose_product_choose_and_save_button, {timeout:20000});
+}
+
+async validateProductDiscountSelectedName(product) {
+    // Validate product discount selected name
+    await expect(this.page.locator(this.predefined_promotion_product_discount_selected_name)).toHaveText(product+' - '+product);
+}
+
+async validateProductBundlingDiscountSelectedName(product) {
+    // Validate product bundling discount selected name
+    await expect(this.page.locator(this.predefined_promotion_choose_product_list_product_bundling_name)).toHaveText(product+' - '+product);
+}
+
+async chooseProductAndValidateProductDiscountSelected(product) {
+    // Click choose product button
+    await this.clickChooseProductButton();
+    // Choose product discount
+    await this.chooseDiscountProduct(product);
+    // Validate product discount selected name
+    await this.validateProductDiscountSelectedName(product)
+}
+
+async chooseProductBundlingAndValidateProductDiscountSelected(product) {
+    // Click choose product bundling button
+    await this.clickChooseProductBundlingButton();
+    // Choose product bundling discount
+    await this.chooseDiscountProduct(product);
+    // Validate product bundling discount selected name
+    await this.validateProductBundlingDiscountSelectedName(product)
+}
+
+async chooseNewProductAndValidateProductDiscountSelected(product) {
+    // Choose product discount
+    await this.chooseDiscountProduct(product);
+    // Validate product discount selected name
+    await this.validateProductDiscountSelectedName(product)
+}
+
+async choosePurchaseProductDiscountMethod(discount_method) {
+    switch (discount_method.type) {
+        case 'Buy N Get 1':
+            await this.page.click(this.predefined_promotion_product_purchased_buy_n_get_1_radio_button, {timeout:20000});
+            break;
+        case 'Free Bundling (Gratis Produk)':
+            await this.page.click(this.predefined_promotion_product_purchased_free_bundling_radio_button, {timeout:20000});
+            break;
+        case 'Persentase Khusus':
+            await this.page.click(this.predefined_promotion_product_purchased_percentage, {timeout:20000});
+            // Input percentage field
+            await this.page.fill(this.predefined_promotion_product_purchased_percentage_field, discount_method.percentage, {timeout:50000})
+            break;
+    }
+}
+
+async validateMinimumAndMaximumPercentageValue() {
+    // Click percentage radio button
+    await this.page.click(this.predefined_promotion_product_purchased_percentage, {timeout:20000});
+    // Input empty for percentage field and validate save button is disable
+    await this.page.fill(this.predefined_promotion_product_purchased_percentage_field, '', {timeout:50000});
+    // Validate error message and save button is disable when percentage field is empty
+    await expect(this.page.locator(this.predefined_promotion_product_purchased_percentage_field__error, {timeout:20000})).toHaveText('Wajib diisi.');
+    await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
+
+    // Input zero for percentage field and validate save button is disable
+    await this.page.fill(this.predefined_promotion_product_purchased_percentage_field, '0', {timeout:50000});
+    // Validate error message and save button is disable when percentage field is zero
+    await expect(this.page.locator(this.predefined_promotion_product_purchased_percentage_field__error, {timeout:20000})).toHaveText('Min. diskon 1%.');
+    await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
+
+    // Input more than 100 for percentage field and validate save button is disable
+    await this.page.fill(this.predefined_promotion_product_purchased_percentage_field, '101', {timeout:50000});
+    // Validate error message and save button is disable when percentage field is more than 100
+    await expect(this.page.locator(this.predefined_promotion_product_purchased_percentage_field__error, {timeout:20000})).toHaveText('Maks. diskon 100%.');
+    await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
 }
 
 }

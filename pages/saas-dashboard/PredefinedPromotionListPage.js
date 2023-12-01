@@ -135,6 +135,19 @@ async validatePromotionRuleOnPromotionList(promotion_data, ...discount_method) {
     }
 }
 
+async validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product, ...discount_method) {
+    for (let x = 0; x < discount_method.length; x++)  {
+    // Validate promotion rule on promotion list
+    await expect(this.page.locator(this.predefined_promotion_list_promotion_rule, {timeout:20000}).nth(x)).toHaveText(promotion_data.promotion_rule);
+    // Click see detail button for see promotion rule detail
+    await this.page.click(this.predefined_promotion_list_promotion_see_detail_button, {timeout:20000});
+    // Validate purchase product rule
+    await expect(this.page.locator(this.predefined_promotion_list_promotion_promo_requirement, {timeout:20000}).nth(x)).toHaveText('Produk Utama: "'+product+'"');
+    // Validate percentage discount value
+    await expect(this.page.locator(this.predefined_promotion_list_promotion_discount_promo_reward, {timeout:20000}).nth(x)).toHaveText('Diskon: ' +discount_method[x].percentage+ '%');
+    }
+}
+
 }
 
 module.exports = { PredefinedPromotionListPage };
