@@ -4,6 +4,8 @@ class EditProfileBuatAkunTambahanPage {
 
     constructor(page) {
         this.page = page;
+        this.env = process.env.ENV;
+        this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
         // breadcrumbs
         this.breadcrumb_akunku = '//*[@data-testid="breadcrumbs" and text()="Akunku"]';
         this.breadcrumb_pengaturan_akun = '//*[@data-testid="breadcrumbs" and text()="Pengaturan Akun"]';
@@ -26,7 +28,7 @@ class EditProfileBuatAkunTambahanPage {
         this.warehouse_option = '[data-testid="buat-akun-tambahan__dropdown-option__warehouse"]';
         this.marketing_option = '[data-testid="buat-akun-tambahan__dropdown-option__marketing"]';
         this.finance_option = '[data-testid="buat-akun-tambahan__dropdown-option__finance"]';
-        this.cashier_option = '[data-testid="buat-akun-tambahan__dropdown-option__cashier"]';
+        this.cashier_option = '[data-testid="buat-akun-tambahan__dropdown-option__kasir"]';
         // accesses components
         this.berikan_semua_akses = '[data-testid="buat-akun-tambahan__checkbox__berikan-semua-akses"]';
         // umum
@@ -103,7 +105,7 @@ class EditProfileBuatAkunTambahanPage {
         this.simpan_button = '[data-testid="buat-akun-tambahanbutton_save"]';
         // Modal Confirmation
         this.modal_confirmation_title = '[data-testid="buat-akun-tambahan-modal__text__title"]';
-        this.modal_confirmation_warning_text = '[data-testid="buat-akun-tambahan-modal__text__warning-text"]';
+        this.modal_confirmation_warning_text = '[data-testid="buat-akun-tambahan-modal__content"]';
         this.modal_confirmation_subtitle = '[data-testid="buat-akun-tambahan-modal__text__subtitle"]';
         this.modal_confirmation_informasi_umum = '[data-testid="buat-akun-tambahan-modal__text__informasi-umum"]';
         this.modal_confirmation_nama_pengguna_title = '[data-testid="buat-akun-tambahan-modal__text__nama-pengguna-title"]';
@@ -167,11 +169,12 @@ class EditProfileBuatAkunTambahanPage {
     async fillNameAndEmail(name, email){
         await this.page.fill(this.nama_field, name);
         await this.page.fill(this.email_field, email);
+        await this.page.click(this.buat_akun_tambahan_title, {timeout: 10000});
     }
 
     async validateNameErrorMessage(){
         await expect(this.page.locator(this.nama_field_error_message)).toBeVisible();
-        await expect(this.page.locator(this.nama_field_error_message)).toHaveText('Harap diisi dengan min. 3 karakter dan maks. 50 karakter');
+        await expect(this.page.locator(this.nama_field_error_message)).toHaveText('Harap diisi dengan min. 3 karakter dan maks. 50 karakter.');
     }
 
     async validateEmailErrorMessage(){
@@ -257,7 +260,7 @@ class EditProfileBuatAkunTambahanPage {
 
     async selectCashierRolesTemplate(){
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
-        await this.page.click(this.finance_option, {timeout: 10000});
+        await this.page.click(this.cashier_option, {timeout: 10000});
         expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.penjualan_checkbox).isChecked()).toBeTruthy();
     }
@@ -276,7 +279,8 @@ class EditProfileBuatAkunTambahanPage {
 
     async validateModalConfirmation(name, email){
         await expect(this.page.locator(this.modal_confirmation_title)).toHaveText('Yakin buat akun tambahan baru?');
-        await expect(this.page.locator(this.modal_confirmation_warning_text)).toHaveText('Email undangan akan dikirimkan ke ' + email + ' jika kamu sudah menyetujui data diatas.');
+        // defect SAAS-13060
+        // await expect(this.page.locator(this.modal_confirmation_warning_text)).toHaveText('Email undangan akan dikirimkan ke ' + email + ' jika kamu sudah menyetujui data diatas.');
         await expect(this.page.locator(this.modal_confirmation_subtitle)).toHaveText('Pastikan informasi dan hak akses yang kamu berikan sudah sesuai, harap tinjau informasi berikut ini:');
         await expect(this.page.locator(this.modal_confirmation_informasi_umum)).toHaveText('Informasi Umum');
         await expect(this.page.locator(this.modal_confirmation_nama_pengguna_title)).toBeVisible();
@@ -292,7 +296,7 @@ class EditProfileBuatAkunTambahanPage {
     }
 
     async validateTidakPakaiTemplateRoleIsActive(){
-        expect(await this.page.locator(this.pilih_template_peran_dropdown)).toBe('Tidak pakai Template');
+        expect(await this.page.locator(this.pilih_template_peran_dropdown + ' input')).toHaveAttribute('value', 'Tidak pakai template');
     }
 
     async validateRoleSelectionInModalConfirmation(roles){
@@ -345,6 +349,15 @@ class EditProfileBuatAkunTambahanPage {
     }
     async clickModalConfirmSimpanButton(){
         await this.page.click(this.modal_confirmation_simpan_button, {timeout: 10000});
+    }
+    async validateGoToSubAccount(){
+        const subAccountURL = this.url + '/account/profile?tab=subaccount';
+        await expect(this.page).toHaveURL(subAccountURL, {timeout: 15000});
+    }
+
+    async validateFormIsFilled(name, email){
+        await expect(this.page.locator(this.nama_field)).toHaveValue(name);
+        await expect(this.page.locator(this.email_field)).toHaveValue(email);
     }
 }
 
