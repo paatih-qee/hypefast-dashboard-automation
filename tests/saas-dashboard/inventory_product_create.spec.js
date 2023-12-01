@@ -178,9 +178,8 @@ test('Verified user validate add product with variant form - tier 1 shopee valid
     const variant = {name:'', description:'', price:'2000', stock:'30', weight:'', product_sku:''}
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
@@ -640,9 +639,8 @@ test('Verified user validate edit product shop - validate edit melaka market for
     const melakamarket = 'Roughneck';
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // access to daftar produk page
@@ -1178,9 +1176,8 @@ test('Verified user validate hint product shop - validate hint and product link 
     const product_link = '';
 
     // saas-224 , saas-3988 , saas-3989
-    // Go to login page from landing page
-    await landingPage.goToLandingpage();
-    await landingPage.goToLoginPage();
+    // Go to login page
+    await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
     // access to daftar produk page
