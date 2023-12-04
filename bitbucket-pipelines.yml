@@ -855,7 +855,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-catalog-ds-smoke-test --workers=2 --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @melaka-catalog-ds-smoke-test --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -866,7 +866,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-catalog-ds-2-smoke-test --workers=2 --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @melaka-catalog-ds-2-smoke-test --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -877,7 +877,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @melaka-catalog-ds-3-smoke-test --workers=2 --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @melaka-catalog-ds-3-smoke-test --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**

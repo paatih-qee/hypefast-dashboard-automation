@@ -813,7 +813,7 @@ async validateExisitingFormManualEntry(entry_data){
     if ( entry_data.category === 'Sewa Kantor') {
         cat = 'Sewa Kantor / Tempat Usaha';
     }
-    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText(entry_data.category);
+    await expect(this.page.locator(this.journal_manual_form_category_value)).toHaveText(cat);
     await expect(this.page.locator(this.journal_manual_form_total_title)).toHaveText('Total');
     let input_value = await this.page.locator(this.journal_manual_form_total_field).getAttribute('value');
     await expect(input_value.replace(/\D+/g, '')).toEqual(entry_data.input);

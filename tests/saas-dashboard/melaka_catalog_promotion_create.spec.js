@@ -194,9 +194,9 @@ test('Validate open catalog link using invalid url ( tags: @melaka-regression-mc
 
 test('Create catalog product no variant with online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
-    const store_name = 'Account B'
+    const store_name = 'Catalog DS Satu'
     const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
 
@@ -233,13 +233,13 @@ test('Create catalog product no variant with online shipment ( tags: @melaka-cat
 
 test('Create catalog product with variant with online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -273,13 +273,13 @@ test('Create catalog product with variant with online shipment ( tags: @melaka-c
 
 test('Create catalog product with manual shipment and cash payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Dengan Pengiriman', payment:'Pembayaran Manual (Tunai)'}
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -316,13 +316,13 @@ test('Create catalog product with manual shipment and cash payment ( tags: @mela
 
 test('Create catalog product with manual shipment and bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -358,13 +358,13 @@ test('Create catalog product with manual shipment and bank transfer payment ( ta
 
 test('Create catalog product with manual shipment and bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -400,13 +400,13 @@ test('Create catalog product with manual shipment and bayar tempo payment ( tags
 
 test('Create catalog product with manual shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -442,13 +442,13 @@ test('Create catalog product with manual shipment and cash & bank transfer payme
 
 test('Create catalog product with manual shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -484,13 +484,13 @@ test('Create catalog product with manual shipment and cash & bayar tempo payment
 
 test('Create catalog product with manual shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -526,13 +526,13 @@ test('Create catalog product with manual shipment and bank transfer & bayar temp
 
 test('Create catalog product no variant with manual shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -568,13 +568,13 @@ test('Create catalog product no variant with manual shipment and cash, bank tran
 
 test('Create catalog product with variant with manual shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Dua'
+    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -994,13 +994,13 @@ test('Create catalog product with variant with no shipment and cash, bank transf
 
 test('Create catalog product with all custom shipment and cash payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1036,13 +1036,13 @@ test('Create catalog product with all custom shipment and cash payment ( tags: @
 
 test('Create catalog product with all custom shipment and bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1078,13 +1078,13 @@ test('Create catalog product with all custom shipment and bank transfer payment 
 
 test('Create catalog product with all custom shipment and bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1120,13 +1120,13 @@ test('Create catalog product with all custom shipment and bayar tempo payment ( 
 
 test('Create catalog product with all custom shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1162,13 +1162,13 @@ test('Create catalog product with all custom shipment and cash & bank transfer p
 
 test('Create catalog product with all custom shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1204,13 +1204,13 @@ test('Create catalog product with all custom shipment and cash & bayar tempo pay
 
 test('Create catalog product with all custom shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1246,13 +1246,13 @@ test('Create catalog product with all custom shipment and bank transfer & bayar 
 
 test('Create catalog product no variant with all custom shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1288,13 +1288,13 @@ test('Create catalog product no variant with all custom shipment and cash, bank 
 
 test('Create catalog product with variant with all custom shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
