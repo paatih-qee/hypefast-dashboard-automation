@@ -529,7 +529,8 @@ test('Landingpage - Verified logged in user access "Jadwalkan Demo" from testimo
 });
 
 //new landing page , footer section
-test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace" from footer ( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace" from footer ( tags: )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -541,13 +542,15 @@ test('Landingpage - Verified logged in user access "Integrasi Antar Marketplace"
     await landingPage.clickFooterMPIntegration();
 });
 
-test('Landingpage - Guest user access "Integrasi Antar Marketplace" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Guest user access "Integrasi Antar Marketplace" from footer( tags: )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterMPIntegration();
 });
 
-test('Landingpage - Verified logged in user access "Manajemen Inventori" from footer ( tags:@landing-footer  @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Verified logged in user access "Manajemen Inventori" from footer ( tags: )', async ({page})=>
 {
     // go to login page
     await landingPage.goToLoginPage();
@@ -559,7 +562,8 @@ test('Landingpage - Verified logged in user access "Manajemen Inventori" from fo
     await landingPage.clickFooterInventoriManajemen();
 });
 
-test('Landingpage - Guest user access "Manajemen Inventori" from footer( tags:@landing-footer  @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Guest user access "Manajemen Inventori" from footer( tags: )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterInventoriManajemen();
@@ -577,7 +581,8 @@ test('Landingpage - Verified logged in user access "Manajemen Order" from footer
     await landingPage.clickFooterOrderManajemen();
 });
 
-test('Landingpage - Guest user access "Manajemen Order" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Guest user access "Manajemen Order" from footer( tags: )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterOrderManajemen();
@@ -595,7 +600,8 @@ test('Landingpage - Verified logged in user access "Catatan Keuangan" from foote
     await landingPage.clickFooterAccountingJurnal();
 });
 
-test('Landingpage - Guest user access "Catatan Keuangan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Guest user access "Catatan Keuangan" from footer( tags: )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterAccountingJurnal();
@@ -613,7 +619,8 @@ test('Landingpage - Verified logged in user access "Analisa Pelanggan" from foot
     await landingPage.clickFooterConsumerDemographic();
 });
 
-test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Guest user access "Analisa Pelanggan" from footer( tags: )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterConsumerDemographic();
@@ -637,7 +644,8 @@ test('Landingpage - Guest user access "Ngide Jualan" from footer( tags:@landing-
     await landingPage.clickFooterSellingIdea();
 });
 
-test('Landingpage - Guest user access "tiktok icon" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+//remove tags due to changes by no code
+test('Landingpage - Guest user access "tiktok icon" from footer( tags: )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterTiktok();
