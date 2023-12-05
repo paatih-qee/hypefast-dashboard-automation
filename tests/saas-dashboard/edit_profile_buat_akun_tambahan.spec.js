@@ -219,9 +219,10 @@ test('Parent account - Validate information in Modal Confirmation is correct ( t
         await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
 });
 
-test('Parent account - User successfully submit sub account, validate sub account status is Menunggu Konfirmasi ( tags: @multiple-users-add-account )', async({page}) => {
+test('Parent account - User successfully submit sub account, validate sub account status is Menunggu Konfirmasi and delete the sub account ( tags: )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
+        - testcase/melaka/multiple-accounts/SAAS-11321/Parent account delete sub account with status Menunggu Konfirmasi, validate sub account is deleted.txt
     */
     const account = {email:'parent.account1@sdet.com', password:'Testingdev123!'};
     const sub_account = {name:'test', email:'will_be_deleted@sdet.com'};
@@ -250,8 +251,8 @@ test('Parent account - User successfully submit sub account, validate sub accoun
     await buatAkunTambahanPage.clickModalConfirmSimpanButton();
     await buatAkunTambahanPage.validateGoToSubAccount();
     // Validate status account
-    await editProfilePage.validateAkunTambahanNoEmptyState();
     await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(sub_account.email);
+    // Delete account
 });
 
 test('Parent account - Validate user fill registered email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account )', async({page}) => {

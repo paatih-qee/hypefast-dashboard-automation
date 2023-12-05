@@ -53,14 +53,20 @@ constructor(page) {
     this.terakhir_login_text = '[data-testid="subaccount-list__text__last-login-value"]';
     this.status_akun_text = '[data-testid="subaccount-list__text__status-value"]';
     this.pilih_button = '[data-testid="subaccount-list__text__select-action"]';
-    this.ubah_pengaturan_button = '[data-testid="subaccount-list____button__edit-subaccount"]';
-    this.hapus_akun_button = '[data-testid="subaccount-list____button__remove-subaccount"]';
-    this.kirim_ulang_undangan_button = '[data-testid="subaccount-list____button__resend-invitation"]';
+    this.ubah_pengaturan_button = '[data-testid="subaccount-list__button__edit-subaccount"]';
+    this.hapus_akun_button = '[data-testid="subaccount-list__button__remove-subaccount"]';
+    this.kirim_ulang_undangan_button = '[data-testid="subaccount-list__button__resend-invitation"]';
     // Disclaimer Pop Up
     this.disclaimer_title = '[data-testid="subaccount-disclaimer-popup__text__title"]';
     this.disclaimer_text_content = '[data-testid="subaccount-disclaimer-popup__text__content"]';
     this.disclaimer_button = '[data-testid="subaccount-disclaimer-popup__button__agree"]';
-
+    // Delete account modal pop up
+    this.delete_account_modal_title = '[data-testid="delete-account-modal__title"]';
+    this.delete_account_modal_content = '[data-testid="delete-account-modal__text__text-content"]';
+    this.delete_account_modal_name_value = '[data-testid="delete-account-modal__text__name-value"]';
+    this.delete_account_modal_email_value = '[data-testid="delete-account-modal__text__email-value"]';
+    this.delete_account_modal_kembali_button = '[data-testid="delete-account-modal__button__kembali-button"]';
+    this.delete_account_modal_hapus_button = '[data-testid="delete-account-modal__button__hapus-akun-tambahan"]';
 }
 
 async verifyVerifiedAccount(verified_account_data) {
@@ -367,6 +373,44 @@ async validateDisclaimerPopUp(){
     await expect(this.page.locator(this.disclaimer_text_content)).toHaveText('Anda memahami bahwa akun tambahan yang Anda buat akan sepenuhnya menjadi tanggung jawab Anda. Segala tindakan yang dilakukan oleh pengelola akun tambahan Kami anggap sebagai tindakan yang dilakukan oleh dan atas nama Anda, sehingga segala akibat yang ditimbulkan atas pengoperasian akun tambahan akan dianggap dilakukan oleh Anda selaku pemegang akun utama.');
     await expect(this.page.locator(this.disclaimer_button)).toHaveText('Mengerti dan Setuju');
     await this.page.click(this.disclaimer_button, {timeout: 10000});
+}
+
+async validateDeleteAccPopUpModal(name, email){
+    await expect(this.page.locator(this.delete_account_modal_title)).toHaveText('Hapus akun tambahan?');
+    await expect(this.page.locator(this.delete_account_modal_content)).toHaveText('Akun dengan data berikut akan dihapus dari Melaka dan akan kehilangan seluruh hak akses yang telah kamu berikan:');
+    await expect(this.page.locator(this.delete_account_modal_name_value)).toHaveText(name);
+    await expect(this.page.locator(this.delete_account_modal_email_value)).toHaveText(email);
+    await expect(this.page.locator(this.delete_account_modal_kembali_button)).toBeEnabled();
+    await expect(this.page.locator(this.delete_account_modal_save_button)).toBeEnabled({timeout: 10000});
+}
+
+async clickHapusAkunButton(){
+    await expect(this.page.locator(this.delete_account_modal_save_button)).toBeVisible();
+    await this.page.click(this.delete_account_modal_save_button, {timeout: 10000});
+}
+
+async validateAktifActionButton(email){
+    let index = await this.getIndexByEmail(email);
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+    await expect(this.page.locator(this.ubah_pengaturan_button)).toBeEnabled();
+    await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
+    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 10000});
+}
+
+async validateMenungguKonfirmasiActionButton(email){
+    let index = await this.getIndexByEmail(email);
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+    await expect(this.page.locator(this.kirim_ulang_undangan_button)).toBeEnabled();
+    await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
+    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 10000});
+}
+
+async validateUndanganKadaluwarsaActionButton(email){
+    let index = await this.getIndexByEmail(email);
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+    await expect(this.page.locator(this.kirim_ulang_undangan_button)).toBeEnabled();
+    await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
+    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 10000});
 }
 
 }

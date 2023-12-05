@@ -675,11 +675,14 @@ test('Parent account - Validate parent account have sub accounts with status Akt
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account that not have verified, validate user see sub account status is Menunggu Konfirmasi.txt
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account that have verified and set password, validate user see sub account status is Aktif.txt
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account that not have verified and invitation is expired, validate user see sub account status is Undangan Kadaluarsa.txt
+        - testcase/melaka/multiple-accounts/SAAS-11320/Parent account have sub account with status Aktif, when user click Pilih button on sub account, validate option with Ubah Pengaturan and Hapus.txt
+        - testcase/melaka/multiple-accounts/SAAS-11320/Parent account have sub account with status Menunggu Konfirmasi, when user click Pilih button on sub account, validate option with Kirim Ulang Undangan and Hapus.txt
+        - testcase/melaka/multiple-accounts/SAAS-11320/Parent account have sub account with status Undangan Kadaluarsa, when user click Pilih button on sub account, validate option with Kirim Ulang Undangan and Hapus.txt
     */
-    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
-    const subAccountWithAktifStatus = 'subaccount1akuna@mail.com';
-    const subAccountWithMenungguKonfirmasiStatus = '';
-    const subAccountWithUndanganKadaluarsaStatus = 'subaccount2akuna@mail.com';
+    const account = {email:'parent.account1@sdet.com', password:'Testingdev123!'};
+    const subAccountWithAktifStatus = 'sub.account1a@sdet.com';
+    const subAccountWithMenungguKonfirmasiStatus = 'waitconfirm@sdet.com';
+    const subAccountWithUndanganKadaluarsaStatus = 'sub.account1c@sdet.com';
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -690,10 +693,14 @@ test('Parent account - Validate parent account have sub accounts with status Akt
     await editProfilePage.validateAkunTambahanNoEmptyState();
     // Validate sub account with status Aktif
     await editProfilePage.validateStatusAkunIsAktif(subAccountWithAktifStatus);
+    await editProfilePage.validateAktifActionButton(subAccountWithAktifStatus);
     // Validate sub account with status Menunggu Konfirmasi
-    // await editProfilePage.validateStatusAkunIsAktif(subAccountWithMenungguKonfirmasiStatus);
+    await editProfilePage.clickKirimUlangUndangan(subAccountWithMenungguKonfirmasiStatus);
+    await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(subAccountWithMenungguKonfirmasiStatus);
+    await editProfilePage.validateMenungguKonfirmasiActionButton(subAccountWithMenungguKonfirmasiStatus);
     // Validate sub account with status Undangan Kadaluarsa
     await editProfilePage.validateStatusAkunIsUndanganKadaluarsa(subAccountWithUndanganKadaluarsaStatus);
+    await editProfilePage.validateUndanganKadaluwarsaActionButton(subAccountWithUndanganKadaluarsaStatus);
 
 });
 
