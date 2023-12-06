@@ -147,7 +147,7 @@ test('Validate successfully download stock report as csv ( tags: @melaka-report-
         - testcase/melaka/reporting tool/user download "laporan persediaan" when data is available as .csv file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     const data = {}
 
     await loginPage.goToLoginPage();
@@ -169,7 +169,7 @@ test('Validate successfully download stock report as xlsx ( tags: @melaka-report
         - testcase/melaka/reporting tool/user download "laporan persediaan" when data is available as .xlsx file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -190,7 +190,7 @@ test('Validate successfully download stock ages report as csv ( tags: @melaka-re
         - testcase/melaka/reporting tool/user download "laporan umur stock persediaan" when data is available as .csv file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -211,7 +211,7 @@ test('Validate successfully download stock ages report as xlsx ( tags: @melaka-r
         - testcase/melaka/reporting tool/user download "laporan umur stock persediaan" when data is available as .xlsx file.txt
     */
 
-    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_PASSWORD']}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
 
     await loginPage.goToLoginPage();

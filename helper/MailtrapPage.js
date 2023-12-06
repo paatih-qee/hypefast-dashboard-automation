@@ -109,6 +109,7 @@ async verifyEmail(email) {
     ]);
     await newPage.waitForLoadState();
     await expect(newPage).toHaveURL(/.*\/dashboard*/);
+    await newPage.waitForTimeout(5000);
     await newPage.close();
 }
 

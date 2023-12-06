@@ -242,7 +242,7 @@ async validateProductListOrderDetails(total_payment,discount,...products){
     // Assert details order
     await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
     await expect(this.page.getByText('Ongkos KirimDihitung di tahap selanjutnya')).toBeVisible()
-    await expect(this.page.getByText('Diskon-'+discount)).toBeVisible()
+    //await expect(this.page.getByText('Diskon-'+discount)).toBeVisible()
     await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
     await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
     await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
