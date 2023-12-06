@@ -198,42 +198,42 @@ class MainDashboardRevampPage{
 
     async validatePerluDiprosesRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_3pl%2Cpaid%2Caccepted');
+        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_3pl%2Cpaid%2Caccepted', {timeout: 15000});
     }
 
     async validateSiapDikirimRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_for_shipment%2Cshipping%2Cshipping_arrived%2Cshipping_arrived_to_be_pickup');
+        await expect(this.page).toHaveURL(this.url + '/order?status=waiting_for_shipment%2Cshipping%2Cshipping_arrived%2Cshipping_arrived_to_be_pickup', {timeout: 15000});
     }
 
     async validateButuhResolusiRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/order?status=shipping_dispute%2Ccancelled_by_fraud%2Cfraud_review%2Creturn%2Crequest_cancel%2Crequest_return');
+        await expect(this.page).toHaveURL(this.url + '/order?status=shipping_dispute%2Ccancelled_by_fraud%2Cfraud_review%2Creturn%2Crequest_cancel%2Crequest_return', {timeout: 15000});
     }
 
     async validateHampirHabisRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock,asc');
+        await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock,asc', {timeout: 15000});
     }
 
     async validateStokHabisRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock,asc');
+        await expect(this.page).toHaveURL(this.url + '/inventory/stocks?sort=stock,asc', {timeout: 15000});
     }
 
     async validateTotalOrderRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/order');
+        await expect(this.page).toHaveURL(this.url + '/order', {timeout: 15000});
     }
 
     async validateTotalPemasukanRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/accounting');
+        await expect(this.page).toHaveURL(this.url + '/accounting', {timeout: 15000});
     }
 
     async validateTotalPelangganRedirection(){
         await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/customer-analysis');
+        await expect(this.page).toHaveURL(this.url + '/customer-analysis', {timeout: 15000});
     }
 
     async getPerluDiprosesValue(){

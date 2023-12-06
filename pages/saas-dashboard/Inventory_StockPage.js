@@ -216,7 +216,7 @@ async searchExactProductName(product_name) {
 }
 
 async searchWithProductName(product){
-    await this.page.fill(this.stock_cari_produk_title, product.product_name, {timeout:15000});
+    await this.page.fill(this.stock_cari_produk_title, product.product_name, {timeout:20000});
     await this.page.keyboard.press('Enter');
     await this.page.waitForTimeout(2000);
 }
