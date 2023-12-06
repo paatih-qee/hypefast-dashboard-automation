@@ -864,7 +864,7 @@ async clickFilter(filter){
         default:
             break;
     }
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(3000);
 }
 
 async validateNoCatalogData(){

@@ -4,8 +4,9 @@ const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {CatalogAPI} = require('../../utils/api/api-marketing-promotion/catalog');
 const {OrderShipmentAPI} = require('../../utils/api/api-marketing-promotion/order_shipment');
 
-let apiContext1, login1, apiContext2, login2, catalog, shipping
-let saaSDashboard, melakaCatalogPromotionBuyerPage, melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env
+let apiContext1, loginPage, apiContext2, homePage, catalog, shipping
+let saaSDashboard, melakaCatalogPromotionBuyerPage, melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage,
+    melakaCatalogBuyerOrderTrackingPage, melakaCatalogBuyerDeliveryInfoPage,melakaCatalogBuyerShippingInfoPage, xenditPage, myOrderPage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -20,12 +21,15 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerCheckoutPage = saaSDashboard.getMelakaCatalogPromotionBuyerCheckoutPage();
     melakaCatalogPromotionBuyerPaymentPage = saaSDashboard.getMelakaCatalogPromotionBuyerPaymentPage();
     melakaCatalogBuyerOrderTrackingPage = saaSDashboard.getMelakaCatalogBuyerOrderTrackingPage();
+    melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
+    melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
+    xenditPage = saaSDashboard.getXenditPage();
 
     env = process.env.ENV;
 });
 
-test('Validate buyer order tracking when waiting for payment ( tags: )', async ({page})=>
+test('Validate online catalog buyer order tracking when waiting for payment ( tags: @catalog-ds )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
@@ -76,7 +80,7 @@ test('Validate buyer order tracking when expired ( tags: )', async ({page})=>
     await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingExpired(order_data);
 });
 
-test('Validate buyer order tracking when waiting for shipment ( tags: )', async ({page})=>
+test('Validate online catalog buyer order tracking when waiting for shipment ( tags: @catalog-ds )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
