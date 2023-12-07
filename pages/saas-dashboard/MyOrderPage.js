@@ -379,7 +379,7 @@ constructor(page) {
     this.my_order_detail_page_recipient_city = '[data-testid="my-order-detail-popup__text__receiver-city__value"]';
     this.my_order_detail_page_recipient_zip_code = '[data-testid="my-order-detail-popup__text__receiver-zip-code__value"]';
     this.my_order_detail_page_discount_value = '[data-testid="my-order-detail-popup__text__catalog-discount__value"]';
-    this.my_order_detail_discount_pos_value = '[data-testid="my-order-detail-popup__text__catalog-discount__value"]';
+    this.my_order_detail_discount_pos_value = '[data-testid="my-order-detail-popup__text__voucher-amount"]';
     this.order_card_marketplace_icon = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip"]';
     this.order_card_marketplace_shop_info = '[data-testid="my-order__text__order-list-marketplace-icon__tooltip__message"]';
     this.order_card_single_sync_icon = '[data-testid="my-order__sync-order-button"]';
