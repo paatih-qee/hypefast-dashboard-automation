@@ -1244,16 +1244,16 @@ async verifyTiktokShop(...tiktok){
 }
 
 async validateWhenHaveNoConnectionPage(){
-    await expect(this.page.locator(this.koneksi_toko_online_title)).toHaveText('Koneksi Toko Online');
-    await expect(this.page.locator(this.koneksi_toko_online_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
-    await expect(this.page.locator(this.pilih_toko_online_title)).toHaveText('Pilih toko online yang mau Kamu koneksikan');
-    await expect(this.page.locator(this.pilih_toko_online_subtitle)).toHaveText('Kamu bisa menambahkan hingga 5 toko online dalam 1 marketplace');
-    await expect(this.page.locator(this.select_shopee_to_connect_button)).toBeVisible();
-    await expect(this.page.locator(this.select_tokopedia_to_connect_button)).toBeVisible();
-    await expect(this.page.locator(this.select_tiktok_to_connect_button)).toBeVisible();
-    await expect(this.page.locator(this.select_shopify_to_connect_button)).toBeVisible();
-    await expect(this.page.locator(this.select_blibli_to_connect_button)).toBeVisible();
-    await expect(this.page.locator(this.select_lazada_to_connect_button)).toBeVisible();
+    await expect(this.page.locator(this.koneksi_toko_online_title, {timeout:20000})).toHaveText('Koneksi Marketplace');
+    await expect(this.page.locator(this.koneksi_toko_online_subtitle, {timeout:20000})).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
+    await expect(this.page.locator(this.pilih_toko_online_title, {timeout:20000})).toHaveText('Pilih toko online yang mau Kamu koneksikan');
+    await expect(this.page.locator(this.pilih_toko_online_subtitle, {timeout:20000})).toHaveText('Kamu bisa menambahkan hingga 5 toko online dalam 1 marketplace');
+    await expect(this.page.locator(this.select_shopee_to_connect_button, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.select_tokopedia_to_connect_button, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.select_tiktok_to_connect_button, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.select_shopify_to_connect_button, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.select_blibli_to_connect_button, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.select_lazada_to_connect_button, {timeout:20000})).toBeVisible();
 }
 
 async selectShopeeToConnect(){

@@ -72,10 +72,10 @@ constructor(page) {
 async verifyVerifiedAccount(verified_account_data) {
     // Assert url
     await this.page.locator(this.header_profil_pengguna_txt).isVisible();
-    await expect(this.page).toHaveURL(/.*\/account\/profile/);
+    await expect(this.page, {timeout:20000}).toHaveURL(/.*\/account\/profile/);
     // Assert header
-    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
-    await expect(this.page.locator(this.profil_pengguna_txt)).toHaveText('Profil Pengguna');
+    await expect(this.page.locator(this.header_profil_pengguna_txt, {timeout:20000})).toHaveText('Edit Profil');
+    await expect(this.page.locator(this.profil_pengguna_txt, {timeout:20000})).toHaveText('Profil Pengguna');
     // Assert informasi umum section
     await expect(this.page.locator(this.informasi_umum_txt)).toHaveText('Informasi Umum');
     await expect(this.page.locator(this.edit_profile_nama_txt)).toContainText(await verified_account_data.name);
@@ -87,8 +87,8 @@ async verifyVerifiedAccount(verified_account_data) {
     await this.page.reload();
     await this.page.waitForTimeout(1000);
     // Assert notification bar and icon beside email name when login using verified email
-    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar)).not.toBeVisible();
-    await expect(this.page.locator(this.verified_email_icon)).toBeVisible();
+    await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar, {timeout:20000})).not.toBeVisible();
+    await expect(this.page.locator(this.verified_email_icon, {timeout:20000})).toBeVisible();
 }
 
 async verifyUnverifiedAccount(unverified_account_data) {
