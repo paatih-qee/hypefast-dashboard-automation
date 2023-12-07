@@ -101,8 +101,8 @@ class EditProfileBuatAkunTambahanPage {
         this.chat_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat-view-only"]';
         this.chat_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__marketplace_connection:action-access"]';
         // button
-        this.kembali_button = '[data-testid="buat-akun-tambahanbutton_cancel"]';
-        this.simpan_button = '[data-testid="buat-akun-tambahanbutton_save"]';
+        this.kembali_button = '[data-testid="buat-akun-tambahan__button__cancel"]';
+        this.simpan_button = '[data-testid="buat-akun-tambahan__button__save"]';
         // Modal Confirmation
         this.modal_confirmation_title = '[data-testid="buat-akun-tambahan-modal__text__title"]';
         this.modal_confirmation_warning_text = '[data-testid="buat-akun-tambahan-modal__content"]';

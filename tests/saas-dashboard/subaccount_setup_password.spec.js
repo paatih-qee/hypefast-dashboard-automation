@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
-let saasDashboard, setupPassword, env
+let saasDashboard, setupPassword, env, mailTrap
 
 test.beforeEach(async({page}, testInfo) =>
 {
@@ -9,11 +9,12 @@ test.beforeEach(async({page}, testInfo) =>
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
     setupPassword = saasDashboard.getSubAccountSetupPasswordPage();
+    mailTrap = saasDashboard.getMailtrapPage();
 
     env = process.env.ENV;
 });
 
-test('Sub Account - User open email invitation and validate setup password page and successfully setup password ( tags: ', async({page}) => {
+test('Sub Account - User open email invitation and validate setup password page and successfully setup password ( tags: )', async({page}) => {
     
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-10018/Validate sub account email value is correct.txt
@@ -23,11 +24,12 @@ test('Sub Account - User open email invitation and validate setup password page 
         - testcase/melaka/multiple-accounts/SAAS-10018/User confirm password with different password, validate error message and simpan button is disabled.txt
         - testcase/melaka/multiple-accounts/SAAS-10018/User fill password and confirm password without error, when user click submit, validate user redirect to dashboard.txt
     */
-   const email = ''
-   // go to setup password page by mailtrap
-   
-   // validate setup password
-    await setupPassword.validateSetupPasswordPage(email);
+    const parentAccountName = 'Parent Account 1';
+    const account = {email_title: parentAccountName + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: 'sub.account1b@sdet.com'};
+    // go to setup password page by mailtrap
+    await mailTrap.subAccountSetupPassword(parentAccountName, account);
+    // validate setup password
+    await setupPassword.validateSetupPasswordPage(account.email);
     // validate input wrong 
     await setupPassword.fillPassword('abc123');
     await setupPassword.validatePasswordErrorMessage();

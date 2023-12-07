@@ -18,14 +18,14 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-users-edit-account )', async({page}) => {
+test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11320/Validate Ubah Pengaturan Akun Tambahan form page
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account, when user dont change access, validate Simpan button is disabled.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/Validate parent account cannot edit name and email of sub account.txt
     */
-    const account = {email:'parent.account1@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: 'sub.account1a@sdet.com', name: 'Sub Account 1A'};
+    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const subaccount = {email: 'sub.account2b@sdet.com', name: 'Sub Account 2B', index: 1};
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -35,11 +35,11 @@ test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-u
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateAkunTambahanNoEmptyState();
     // Click ubah pengaturan
-    await editProfilePage.clickUbahPengaturan(subaccount.email);
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
     await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
 });
 
-test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-users-edit-account )', async({page}) => {
+test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account, when user change 1 access, validate Simpan button is enabled.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account with 2 access, when parent disabled 1 access and enabled again the same access, validate Simpan button is disabled.txt
@@ -47,8 +47,8 @@ test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-user
         - testcase/melaka/multiple-accounts/SAAS-11320/User edit access by manual check, validate checkmark access.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/User edit access using roles template and change template access, validate checkmark access and template peran become Tidak pakai template.txt
     */
-    const account = {email:'parent.account1@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: 'sub.account1a@sdet.com', name: 'Sub Account 1A'};
+    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const subaccount = {email: 'sub.account2a@sdet.com', name: 'Sub Account 2A', index: 0};
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -58,7 +58,7 @@ test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-user
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateAkunTambahanNoEmptyState();
     // Click ubah pengaturan
-    await editProfilePage.clickUbahPengaturan(subaccount.email);
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
     await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
     // Edit 1 access
     await editAkunTambahan.clickProductAccess();
@@ -79,9 +79,9 @@ test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-user
 
 });
 
-test('Parent Account - User edit access based on roles, validate modal confirmation pop up is correct ( tags: @multiple-users-edit-account )', async({page}) => {
-    const account = {email:'parent.account1@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: 'sub.account1a@sdet.com', name: 'Sub Account 1A'};
+test('Parent Account - User edit access based on roles, validate modal confirmation pop up is correct ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
+    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const subaccount = {email: 'sub.account2c@sdet.com', name: 'Sub Account 2C', index: 2};
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -91,23 +91,27 @@ test('Parent Account - User edit access based on roles, validate modal confirmat
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateAkunTambahanNoEmptyState();
     // Click ubah pengaturan
-    await editProfilePage.clickUbahPengaturan(subaccount.email);
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
     await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
     // Change access to Warehouse Roles
-    await editAkunTambahan.selectWarehouseRolesTemplate();
+    await editAkunTambahan.selectSalesRolesTemplate();
     // Click save button
     await editAkunTambahan.clickSimpanButton();
     // Validate information in modal confirmation
     await editAkunTambahan.validateModalConfirmationEditAccount(subaccount.name, subaccount.email);
-    await editAkunTambahan.validateRoleSelectionInModalConfirmationEditAccount('warehouse');
+    await editAkunTambahan.validateRoleSelectionInModalConfirmationEditAccount("sales");
 })
 
-test('Parent Account - User edit 1 access, validate successfully edit access', async({page}) => {
+test('Parent Account - User edit access, validate successfully edit access ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11980/Parent account change 1 access to sub account, validate user successfully edit account.txt
+        - testcase/melaka/multiple-accounts/SAAS-11980/Parent account edit based on roles, validate access result.txt
+        - testcase/melaka/multiple-accounts/SAAS-11980/Parent account edit by manually select, validate access result.txt
+         - testcase/melaka/multiple-accounts/SAAS-11980/Parent account select roles and edit the access template, validate access result.txt
+
     */
     const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: '', name: ''};
+    const subaccount = {email: "sub.account2a@sdet.com", name: "Sub Account 2A", index: 0};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -118,30 +122,33 @@ test('Parent Account - User edit 1 access, validate successfully edit access', a
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateAkunTambahanNoEmptyState();
     // Click ubah pengaturan
-    await editProfilePage.clickUbahPengaturan(subaccount.email);
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
     await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
-});
-
-test('Parent Account - User edit based on roles, validate successfully edit access', async({page}) => {
-    /* Test Cases Link :
-        - testcase/melaka/multiple-accounts/SAAS-11980/Parent account edit based on roles, validate access result.txt
-    */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: '', name: ''};
-});
-
-test('Parent Account - User edit by manually select, validate successfully edit access', async({page}) => {
-    /* Test Cases Link :
-        - testcase/melaka/multiple-accounts/SAAS-11980/Parent account edit by manually select, validate access result.txt
-    */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: '', name: ''};
-});
-
-test('Parent Account - User edit by select template roles and edit the template, validate successfully edit access', async({page}) => {
-    /* Test Cases Link :
-        - testcase/melaka/multiple-accounts/SAAS-11980/Parent account edit by manually select, validate access result.txt
-    */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
-    const subaccount = {email: '', name: ''};
+    // Edit 1 access
+    await editAkunTambahan.clickProductAccess();
+    await editAkunTambahan.clickSimpanButton();
+    await editAkunTambahan.validateModalConfirmationEditAccount(subaccount.name, subaccount.email);
+    await editAkunTambahan.clickModalSimpanButton();
+    // Click ubah pengaturan
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
+    await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
+    // edit by select template roles and edit the template
+    await editAkunTambahan.selectWarehouseRolesTemplate();
+    await editAkunTambahan.clickProductAccess();
+    await editAkunTambahan.clickSimpanButton();
+    await editAkunTambahan.validateModalConfirmationEditAccount(subaccount.name, subaccount.email);
+    await editAkunTambahan.clickModalSimpanButton();
+    // Click ubah pengaturan
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
+    await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
+    // edit by select template roles
+    await editAkunTambahan.selectMarketingRolesTemplate();
+    await editAkunTambahan.clickSimpanButton();
+    await editAkunTambahan.validateModalConfirmationEditAccount(subaccount.name, subaccount.email);
+    await editAkunTambahan.validateRoleSelectionInModalConfirmationEditAccount('marketing');
+    await editAkunTambahan.clickModalSimpanButton();
+    // Validate marketing roles
+    await editProfilePage.clickUbahPengaturan(subaccount.index);
+    await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
+    await editAkunTambahan.validateMarketingRolesIsActive();
 });

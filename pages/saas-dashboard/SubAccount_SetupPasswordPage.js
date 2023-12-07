@@ -8,11 +8,11 @@ class SubAccountSetupPasswordPage {
         this.setup_password_title = '[data-testid="setup-password__text__title"]';
         this.setup_password_subtitle = '[data-testid="setup-password__text__subtitle"]';
         this.setup_password_email_value = '[data-testid="setup-password__text__parent-email-value"]';
-        this.password_field = '[data-testid="setup-password__field__password"]';
-        this.password_field_error_message = '[data-testid="setup-password__field__password__error"]';
-        this.confirm_password_field = '[data-testid="setup-password__field__confirm-password"]';
-        this.confirm_password_field_error_message = '[data-testid="setup-password__field__confirm-password__error"]';
-        this.save_button = '[data-testid="setup-password__button__save"]';
+        this.password_field = '[data-testid="setup-password__text-field__password"]';
+        this.password_field_error_message = '[data-testid="setup-password__text-field__password__error"]';
+        this.confirm_password_field = '[data-testid="setup-password_text-field__confirm-password"]';
+        this.confirm_password_field_error_message = '[data-testid="setup-password_text-field__confirm-password__error"]';
+        this.save_button = '[data-testid="setup-password__button__change-password"]';
     }
 
     async validateSetupPasswordPage(email){

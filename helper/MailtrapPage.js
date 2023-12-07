@@ -58,6 +58,10 @@ constructor(page) {
     this.subject_email_bank_account_confirmation = '//h1[contains(text(),"Verifikasi Penambahan Akun Tujuan Penarikan Saldo")]'
     this.banner_image = 'tr > td > div > a > img'
     this.confirmation_button = '[data-testid="email__button__verifikasi-email"]'
+
+    // Sub Account Setup Password
+    this.subject_sub_account_setup_password = '//h1[contains(text(), "Telah Mengundangmu Untuk Bergabung di Melaka!"';
+    this.confirmation_button_setup_password = '[data-testid="email__button__subaccount-setup-password"]';
 }
 
 async loginToMailtrap(inbox) {
@@ -379,6 +383,32 @@ async verifyBankAccount(bank_account, account) {
     ]);
     await newPage.waitForLoadState();
     await expect(newPage).toHaveURL(/.*\/payment\?verify=[a-zA-Z0-9-]+/);
+    await newPage.waitForTimeout(5000);
+    await newPage.close();
+}
+
+async subAccountSetupPassword(parentAccountName, account){
+    try {
+        await this.loginToMailtrap('dev env');
+    } catch (error) {
+        await this.openDevInboxWithoutLogin()
+    }
+    await this.searchEmailonInbox(await account.email_title);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    // verify email content
+    await expect(this.page.locator(this.subject_sub_account_setup_password)).toHaveText(parentAccountName + ' Telah Mengundangmu Untuk Bergabung di Melaka!');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(0)).toHaveText('Halo ' + account.name + ',');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(1)).toHaveText(parentAccountName + ' telah mengundangmu untuk mengelola toko di Melaka. Harap lakukan konfirmasi dan atur kata sandimu dengan menekan tombol dibawah ini.');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator('tr > td > p').nth(2)).toContainText('Harap lakukan konfirmasi sebelum');
+    await expect(this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button_setup_password)).toHaveText('Konfirmasi Undangan dan Atur Kata Sandi');
+    await this.page.waitForTimeout(2000);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.confirmation_button_setup_password).click()
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/setup-password\?flow=[a-zA-Z0-9-]+/);
     await newPage.waitForTimeout(5000);
     await newPage.close();
 }

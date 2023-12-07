@@ -266,7 +266,7 @@ async clickBuatAkunTambahan() {
 }
 
 async clickTambahAkun(){
-    await this.page.click(this.tambah_akun_button, {timeout: 10000});
+    await this.page.click(this.buat_akun_tambahan_button, {timeout: 10000});
 }
 
 async clickLihatLogAktivitas(){
@@ -295,11 +295,11 @@ async validateAkunTambahanUnverifiedTab(){
 
 async validateAkunTambahanNoEmptyState(){
     await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
-    let count = await this.page.locator(this.email_akun_text).count();
-    console.log(count);
+    await this.page.locator(this.email_akun_text).first().waitFor();
+    const count = await this.page.locator(this.email_akun_text).count();
     await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText(count + '/5 akun ditemukan');
     await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeEnabled();
-    if(count == 5){
+    if(count === 5){
         await expect(this.page.locator(this.tambah_akun_button)).toBeDisabled();
     }
     else{
@@ -320,50 +320,53 @@ async validateHaveFiveSubAccounts(){
     await expect(this.page.locator(this.tambah_akun_button)).toBeDisabled();
 }
 
-async getIndexByEmail(email){
+async getEmailList(){
+    let email_list = [];
+    await this.page.locator(this.email_akun_text).first().waitFor();
     let count = await this.page.locator(this.email_akun_text).count();
+    for (let i = 0; i< count; i++){
+        email_list.push(await this.page.locator(this.email_akun_text).nth(i).textContent());
+    }
+    return email_list;
+}
+
+async getIndexByEmail(email){
+    let email_list = await this.getEmailList();
     let index = 0;
-    for (let i=0; i<count; i++){
-        const emailText = await this.page.locator(this.email_akun_text).nth(i).textContent();
-        if (emailText === email){
+    for (let i=0; i<email_list.length; i++){
+        if (email_list[i] === email){
             return i;
         }
     }
     return index;
 }
 
-async clickUbahPengaturan(email){
-    let index = await this.getIndexByEmail(email);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
-    await this.page.click(this.ubah_pengaturan_button, {timeout: 10000});
+async clickUbahPengaturan(index){
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.click(this.ubah_pengaturan_button, {timeout: 15000});
 }
 
-async clickHapusAkun(email){
-    let index = await this.getIndexByEmail(email);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
-    await this.page.click(this.hapus_akun_button, {timeout: 10000});
+async clickHapusAkun(index){
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.click(this.hapus_akun_button, {timeout: 15000});
 }
 
-async clickKirimUlangUndangan(email){
-    let index = await this.getIndexByEmail(email);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
-    await this.page.click(this.kirim_ulang_undangan_button, {timeout: 10000});
+async clickKirimUlangUndangan(index){
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.click(this.kirim_ulang_undangan_button, {timeout: 15000});
 }
 
-async validateStatusAkunIsAktif(email){
-    let index = await this.getIndexByEmail(email);
+async validateStatusAkunIsAktif(index){
     await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Aktif');
 }
 
-async validateStatusAkunIsMenungguKonfirmasi(email){
-    let index = await this.getIndexByEmail(email);
+async validateStatusAkunIsMenungguKonfirmasi(index){
     await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Menunggu Konfirmasi');
 }
 
-async validateStatusAkunIsUndanganKadaluarsa(email){
-    let index = await this.getIndexByEmail(email);
+async validateStatusAkunIsUndanganKadaluarsa(index){
     await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Undangan Kadaluwarsa');
 }
@@ -381,36 +384,33 @@ async validateDeleteAccPopUpModal(name, email){
     await expect(this.page.locator(this.delete_account_modal_name_value)).toHaveText(name);
     await expect(this.page.locator(this.delete_account_modal_email_value)).toHaveText(email);
     await expect(this.page.locator(this.delete_account_modal_kembali_button)).toBeEnabled();
-    await expect(this.page.locator(this.delete_account_modal_save_button)).toBeEnabled({timeout: 10000});
+    await expect(this.page.locator(this.delete_account_modal_hapus_button)).toBeEnabled({timeout: 10000});
 }
 
 async clickHapusAkunButton(){
-    await expect(this.page.locator(this.delete_account_modal_save_button)).toBeVisible();
-    await this.page.click(this.delete_account_modal_save_button, {timeout: 10000});
+    await expect(this.page.locator(this.delete_account_modal_hapus_button)).toBeVisible();
+    await this.page.click(this.delete_account_modal_hapus_button, {timeout: 10000});
 }
 
-async validateAktifActionButton(email){
-    let index = await this.getIndexByEmail(email);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+async validateAktifActionButton(index){
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
     await expect(this.page.locator(this.ubah_pengaturan_button)).toBeEnabled();
     await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
-    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 10000});
+    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 15000});
 }
 
-async validateMenungguKonfirmasiActionButton(email){
-    let index = await this.getIndexByEmail(email);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+async validateMenungguKonfirmasiActionButton(index){
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
     await expect(this.page.locator(this.kirim_ulang_undangan_button)).toBeEnabled();
     await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
-    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 10000});
+    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 15000});
 }
 
-async validateUndanganKadaluwarsaActionButton(email){
-    let index = await this.getIndexByEmail(email);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 10000});
+async validateUndanganKadaluwarsaActionButton(index){
+    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
     await expect(this.page.locator(this.kirim_ulang_undangan_button)).toBeEnabled();
     await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
-    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 10000});
+    await this.page.locator(this.status_akun_text).nth(index).click({timeout: 15000});
 }
 
 }

@@ -328,5 +328,20 @@ class EditAkunTambahanPage {
     async validateSimpanButtonIsEnabled(){
         await expect(this.page.locator(this.simpan_button)).toBeEnabled();
     }
+
+    async clickModalSimpanButton(){
+        await this.page.click(this.modal_confirmation_simpan_button, {timeout: 10000});
+    }
+
+    async clickModalKembaliButton(){
+        await this.page.click(this.modal_confirmation_kembali_button, {timeout: 10000});
+    }
+
+    async validateMarketingRolesIsActive(){
+        expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pilih_template_peran_dropdown + ' input')).toHaveAttribute('value', 'Marketing');
+    }
 }
 module.exports = {EditAkunTambahanPage};
