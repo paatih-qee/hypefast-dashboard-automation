@@ -439,13 +439,14 @@ async selectManualPaymentOptions(options) {
 
 async validateBankTransferIsUnavailable(){
     const hint = 'Kamu belum memiliki akun bank, hubungkan akun bank di menu Saldo Saya untuk mendapatkan layanan pembayaran secara manual.'
-    await expect(this.page.locator(this.bank_transfer_payment_checkbox)).toBeDisabled();
-    await expect(this.page.locator(this.bank_transfer_payment_hint)).toHaveText(hint);
-    await expect(this.page.locator(this.bank_transfer_payment_link)).toHaveText('Hubungkan Akun Bank Sekarang');
+    await expect(this.page.getByLabel('Bank Transfer')).toBeDisabled();
+    await expect(this.page.getByText(hint)).toBeVisible();
+    await expect(this.page.getByText('Hubungkan Akun Bank Sekarang')).toBeVisible();
 }
 
 async clickHubungkanAkunBankSekarang(){
-    await this.page.locator(this.bank_transfer_payment_link).click();
+    await this.page.getByText('Hubungkan Akun Bank Sekarang').click();
+    await this.page.waitForTimeout(2000);
 }
 
 }

@@ -251,7 +251,7 @@ test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-pr
     await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
-test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
+test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -561,7 +561,7 @@ test('Parent Account - Validate Pengaturan Akun Tambahan empty state page ( tags
         - testcase/melaka/multiple-accounts/SAAS-11309/When parent account has no sub-account, when user access akun tambahan tab, validate user will see empty state.txt
         - testcase/melaka/multiple-accounts/SAAS-11309/When parent account has no sub-account, when user access akun tambahan tab, validate available user counter is 0.txt
     */
-    
+
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
@@ -577,7 +577,7 @@ test('Parent Account - Validate unverified account go to sub account management 
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11309/When user login with unverified account, validate user will see empty state and button to add sub account is disabled.txt
     */
-    
+
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
@@ -608,7 +608,7 @@ test('Parent Account - Validate sub account management have account page ( tags:
     await editProfilePage.validateDisclaimerPopUp();
     // Validate akun tambahan page when have account data
     await editProfilePage.validateAkunTambahanNoEmptyState();
-    
+
 });
 
 test('Parent account - Go to buat akun tambahan form page & log activity page from pengaturan akun empty state ( tags: @multiple-users )', async({page}) => {

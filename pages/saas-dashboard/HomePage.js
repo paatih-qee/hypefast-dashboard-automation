@@ -1607,22 +1607,12 @@ async checkFinancingBannerAndClose(){
 async goToListReportMenu() {
     // Check mobile view
     await this.checkMobileView();
-    let flag = process.env[this.env+'_NEW_SIDE_MENU'];
-    if (flag === 'TRUE'){
-        // Go to List Report Sub Menu
-        if (!await this.page.locator(this.report_list_submenu).isVisible()) {
-            await this.page.click(this.customer_analysis_menu);
-        }
-        await this.page.click(this.report_list_submenu);
-    } else {
-        // Go to List Report Sub Menu
-        let collapse = this.page.locator('[data-testid="home__menu__reports"] .rotate-0').isVisible();
-        console.log(await collapse)
-        if (await collapse) {
-            await this.page.click(this.laporan_menu);
-        }
-        await this.page.click(this.report_list_submenu);
-    }
+    // Go to salesperson Menu
+    await this.page.waitForSelector(this.customer_analysis_menu);
+    await this.page.click(this.customer_analysis_menu);
+    await this.page.waitForSelector(this.report_list_submenu);
+    await this.page.click(this.report_list_submenu);
+    await this.page.click(this.customer_analysis_menu);
 }
 
 async goToDownloadHistoryMenu() {
@@ -1641,8 +1631,15 @@ async goToMyBalanceMenu() {
     // Check mobile view
     await this.checkMobileView();
     // Go to My Balance Menu
-    await this.page.waitForSelector(this.my_balance_menu);
-    await this.page.click(this.my_balance_menu);
+    try {
+        await this.page.waitForSelector(this.my_balance_menu);
+        await this.page.click(this.my_balance_menu);
+    } catch (error) {
+        console.log('will reload, menu not loaded:', error);
+        await this.page.reload();
+        await this.page.waitForSelector(this.my_balance_menu, {timeout:10000});
+        await this.page.click(this.my_balance_menu);
+    }
 }
 
 async goToSalespersonMenu() {

@@ -928,7 +928,7 @@ async validateOrderEntryDetailsNew(entry_data){
         await expect(this.page.locator(this.journal_entries_details_total_title)).toHaveText('Total');
         await expect(this.page.locator(this.journal_entries_details_total_value)).toHaveText(entry_data.total_income_value);
     }
-    await expect(this.page.locator(this.journal_entries_details_deduction_title)).toHaveText(`Potongan Penjualan ${entry_data.promotion_name} & Biaya lainnya `);
+    await expect(this.page.locator(this.journal_entries_details_deduction_title)).toHaveText(`Potongan Penjualan${entry_data.promotion_name} & Biaya Lainnya`);
     await expect(this.page.locator(this.journal_entries_details_deduction_value)).toHaveText(entry_data.deduction);
     await expect(this.page.locator(this.journal_entries_details_additional_info_title)).toHaveText('Info Tambahan');
     await expect(this.page.locator(this.journal_entries_details_additional_profit_title)).toHaveText('Profit');

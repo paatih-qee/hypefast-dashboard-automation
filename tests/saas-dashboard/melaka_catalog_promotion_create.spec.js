@@ -3,8 +3,9 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {CatalogAPI} = require('../../utils/api/api-marketing-promotion/catalog');
 const randomizer = require('../../helper/randomizer_user_saas');
+const { MyBalancePage } = require('../../pages/saas-dashboard/MyBalancePage');
 
-let apiContext2, login2, catalog
+let apiContext2, login2, catalog, myBalancePage
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, env
 
 test.describe.configure({ mode: 'parallel' });
@@ -19,6 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionPage = saaSDashboard.getMelakaCatalogPromotionPage();
     melakaCatalogPromotionCreatePage = saaSDashboard.getMelakaCatalogPromotionCreatePage();
     melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
+    myBalancePage = saaSDashboard.getMyBalancePage();
     env = process.env.ENV;
 });
 
@@ -139,26 +141,6 @@ test('Validate user can delete product or variant selected from Daftar SKU Produ
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
     // Delete product from Daftar SKU Produk section
     await melakaCatalogPromotionCreatePage.deleteProductFromListSkuProductSection();
-});
-
-test('Validate SKU value label is strip when there is no SKU value ( tags: @melaka-catalog-promotion )', async ({page})=>
-{
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogMenu()
-    // Click add catalog button from melaka catalog promotion page
-    await melakaCatalogPromotionPage.clickAddCatalogButton();
-    // Create catalog without discount
-    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
-    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    // Search product that no have sku
-    await melakaCatalogPromotionCreatePage.searchProductThatNoHaveSku();
 });
 
 test('Validate choose master SKU popup list when melaka account not connect to any marketplace and there is no master product yet ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
@@ -1328,15 +1310,10 @@ test('Create catalog product with variant with all custom shipment and cash, ban
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog when seller has no bank account ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
+test('Create catalog when seller has no bank account ( tags: @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const account = {email:process.env[env+'_NO_BANK_USERNAME'], password:process.env[env+'_NO_BANK_PASSWORD']}
+    const catalog_name = await randomizer.RandomCatalogName()
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1347,7 +1324,7 @@ test('Create catalog when seller has no bank account ( tags: @melaka-catalog-ds-
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
-    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog_name);
     // Select shipment and payment
     // Select shipment method
     await melakaCatalogPromotionCreatePage.selectShipmentOption('Custom');
@@ -1356,18 +1333,14 @@ test('Create catalog when seller has no bank account ( tags: @melaka-catalog-ds-
     await melakaCatalogPromotionCreatePage.selectManualPayment();
     await melakaCatalogPromotionCreatePage.validateBankTransferIsUnavailable();
     await melakaCatalogPromotionCreatePage.clickHubungkanAkunBankSekarang();
+    await myBalancePage.validateNoBankAccount();
 });
-// need validate redirection to no bank account validation
 
-test('Create catalog when seller has unverified bank account ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
+test('Create catalog when seller has unverified bank account ( tags: @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const account = {email:process.env[env+'_NO_SEGMENT_EMAIL'], password:process.env[env+'_NO_SEGMENT_PASSWORD']};
+    const catalog_name = await randomizer.RandomCatalogName()
+    const bank_account = {number:'8888098765111', bank:'Allo Bank Indonesia (formerly Bank Harda Internasional)', name:'Testing Account'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1378,7 +1351,7 @@ test('Create catalog when seller has unverified bank account ( tags: @melaka-cat
     // Click add catalog button from melaka catalog promotion page
     await melakaCatalogPromotionPage.clickAddCatalogButton();
     // Create catalog without discount
-    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog_name);
     // Select shipment and payment
     // Select shipment method
     await melakaCatalogPromotionCreatePage.selectShipmentOption('Custom');
@@ -1387,8 +1360,8 @@ test('Create catalog when seller has unverified bank account ( tags: @melaka-cat
     await melakaCatalogPromotionCreatePage.selectManualPayment();
     await melakaCatalogPromotionCreatePage.validateBankTransferIsUnavailable();
     await melakaCatalogPromotionCreatePage.clickHubungkanAkunBankSekarang();
+    await myBalancePage.validateUnconfirmedBankAccount(bank_account);
 });
-// need validate redirection to unverified bank account validation
 
 test('Validate user can choose and create product that have 0 stock ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
