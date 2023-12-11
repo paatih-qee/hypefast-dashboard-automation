@@ -71,7 +71,7 @@ test('Validate product name on the product list if the product has no variant ( 
 test('Validate product name on the product list if the product has variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
-    const product = {product_name:'2010 radio', product_variant_name:'radio hitam-jumbo'};
+    const product = {product_name:'2010 radio', product_variant_name:'radio silver-mini'};
 
     // Go to login page
     await loginPage.goToLoginPage();
