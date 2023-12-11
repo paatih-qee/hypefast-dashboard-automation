@@ -1,4 +1,4 @@
-const { expect } = require("@playwright/test");
+const { expect } = require('@playwright/test');
 
 class ShopMonitoringDetailPage {
   constructor(page) {
@@ -7,18 +7,22 @@ class ShopMonitoringDetailPage {
 
     // Component of Shop Insight / Monitoring Details
 
-    // Shop Detail (Title Page) - (Dummy TestId)
-    this.shop_detail_title_page = '[data-testid="shop-insight-detail__title"]';
+    // 'Atur Kata Kunci' Add - Shop Detail
+    const aturKataKunci_testID = 'shop-insight-detail-keyword';
+    this.shop_detail_keyword_label = `[data-testid="${aturKataKunci_testID}__label"]`; //Kata Kunci
+    this.shop_detail_keyword_addButton = `[data-testid="${aturKataKunci_testID}__button__add-keyword"]`;
+    this.shop_detail_keyword_editButton = `[data-testid="${aturKataKunci_testID}__button__edit-keyword"]`;
+    this.shop_detail_keyword_value = `[data-testid="${aturKataKunci_testID}__value__keyword"]`;
 
-    // 'Atur Kata Kunci' Add & Form - (Dummy TestId)
-    this.shop_detail_keywords_add_button = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_title = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_description = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_field = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_x_button = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_kembali_button = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_simpan_button = `[data-testid="shop-insight-detail-keywords__add_button"]`;
-    this.shop_detail_keywords_snackBar = `[data-testid="shop-insight-detail-keywords__snackBar"]`;
+    //  // 'Atur Kata Kunci' Form - Shop Detail
+    const aturKataKunciModal_testId = 'shop-insight-detail-keyword-modal';
+    this.shop_detail_keyword_modal_title = `[data-testid="${aturKataKunciModal_testId}__title"]`; // Atur Kata Kunci
+    this.shop_detail_keyword_modal_description = `[data-testid="${aturKataKunciModal_testId}__text__description"]`;
+    this.shop_detail_keyword_modal_input = `[data-testid="${aturKataKunciModal_testId}__input__keyword"]`;
+    this.shop_detail_keyword_modal_error = `[data-testid="${aturKataKunciModal_testId}__error"]`;
+    this.shop_detail_keyword_simpan_button = `[data-testid="${aturKataKunciModal_testId}__button__confirm"]`;
+    this.shop_detail_keyword_kembali_button = `[data-testid="${aturKataKunciModal_testId}__button__cancel"]`;
+    this.shop_detail_keyword_snackBar = `[data-testid="${aturKataKunciModal_testId}__add_button"]`;
 
     // Sync Update Info & Button - (Dummy TestId)
     this.shop_detail_sync_latest_update = '[data-testid="shop-insight-detail-sync__latest__update"]';
@@ -83,7 +87,7 @@ class ShopMonitoringDetailPage {
     this.shop_detail_export_button = `[data-testid="shop-insight-detail__export__button"]`;
 
     // Shop Product Table Header - Shop Detail
-    const productTable_testId = "shop-insight-detail__product-list";
+    const productTable_testId = 'shop-insight-detail__product-list';
     this.shop_detail_product_table_product_summary = `[data-testid="${productTable_testId}__header__product-summary"]`;
     this.shop_detail_product_table_original_price = `[data-testid="${productTable_testId}__header__original-price"]`;
     this.shop_detail_product_table_sales_price = `[data-testid="${productTable_testId}__header__sales-price"]`;

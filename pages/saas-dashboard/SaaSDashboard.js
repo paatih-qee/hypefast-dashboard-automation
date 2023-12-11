@@ -72,9 +72,9 @@ const { PredefinedPromotionCreatePage } = require('./PredefinedPromotionCreatePa
 const { EditProfileBuatAkunTambahanPage } = require('./EditProfile_BuatAkunTambahanPage');
 const { ShopMonitoringListPage } = require('./ShopMonitoringListPage');
 const { ShopMonitoringDetailPage } = require('./ShopMonitoringDetailPage');
-const {SubAccountSetupPasswordPage} = require('./SubAccount_SetupPasswordPage');
-const {EditAkunTambahanPage} = require('./EditProfile_EditAkunTambahanPage');
-const {ActivityLogPage} = require('./EditProfile_ActivityLogPage');
+const { SubAccountSetupPasswordPage } = require('./SubAccount_SetupPasswordPage');
+const { EditAkunTambahanPage } = require('./EditProfile_EditAkunTambahanPage');
+const { ActivityLogPage } = require('./EditProfile_ActivityLogPage');
 // partner
 const { MailtrapPage } = require('../../helper/MailtrapPage');
 const { XenditPage } = require('../../helper/XenditPage');
@@ -128,6 +128,8 @@ class SaaSDashboard {
     this.priceMonitoringPage = new PriceMonitoringPage(this.page);
     this.priceMonitoring_AddKeywordPage = new PriceMonitoring_AddKeywordPage(this.page);
     this.priceMonitoring_KeywordDetailsPage = new PriceMonitoring_KeywordDetailsPage(this.page);
+    this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
+    this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
     this.promotionWhatsappPage = new PromotionWhatsappPage(this.page);
     this.promotionWhatsappPromotionPage = new PromotionWhatsapp_PromotionPage(this.page);
     this.promotionWhatsappRecipientProductPage = new PromotionWhatsapp_RecipientProductPage(this.page);
@@ -159,10 +161,8 @@ class SaaSDashboard {
     this.subAccountSetupPasswordPage = new SubAccountSetupPasswordPage(this.page);
     this.editAkunTambahanPage = new EditAkunTambahanPage(this.page);
     this.activityLogPage = new ActivityLogPage(this.page);
-    this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
-    this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
   }
-  
+
   getLandingPage() {
     return this.landingPage;
   }
@@ -456,15 +456,16 @@ class SaaSDashboard {
   getBuatAkunTambahanPage() {
     return this.buatAkunTambahanPage;
   }
-  getSubAccountSetupPasswordPage(){
-      return this.subAccountSetupPasswordPage;
+
+  getSubAccountSetupPasswordPage() {
+    return this.subAccountSetupPasswordPage;
   }
 
-  getEditAkunTambahanPage(){
-      return this.editAkunTambahanPage;
+  getEditAkunTambahanPage() {
+    return this.editAkunTambahanPage;
   }
-  getActivityLogPage(){
-      return this.activityLogPage;
+  getActivityLogPage() {
+    return this.activityLogPage;
   }
 }
 module.exports = { SaaSDashboard };
