@@ -194,6 +194,7 @@ constructor(page) {
     this.select_blibli_to_connect_button = '[data-testid = "marketplace-option__img__income-icon"]';
     this.select_lazada_to_connect_button = '[data-testid = "marketplace-option__img__lazada-icon"]';
     this.cs_melaka_link = '[data-testid = "marketplace-connection__link__cs-melaka"]';
+    this.add_chat_connection_button = '[data-testid="marketplace-connection-list__button__shopee_connect-marketplace"]';
 }
 
 async verifyMarketplaceConnectionPage(){
@@ -1269,6 +1270,13 @@ async selectTokopediaToConnect(){
 async selectTiktokToConnect(){
     await expect(this.page.locator(this.select_tiktok_to_connect_button)).toBeVisible();
     await this.page.click(this.select_tiktok_to_connect_button);
+}
+
+async validateOnlyShopConnected(shopee){
+    await expect(this.page.locator(this.connection_list_shopee_shop_name)).toHaveText(await shopee.shop_name);
+    // validate shopee shopee shop connected
+    await expect(this.page.locator(this.connection_list_shopee_mp_status)).toHaveText('Terkoneksi');
+    await expect(this.page.locator(this.add_chat_connection_button)).toBeVisible();
 }
 
 }

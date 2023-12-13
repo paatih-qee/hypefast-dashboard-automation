@@ -72,12 +72,13 @@ const { PredefinedPromotionCreatePage } = require('./PredefinedPromotionCreatePa
 const { EditProfileBuatAkunTambahanPage } = require('./EditProfile_BuatAkunTambahanPage');
 const { ShopMonitoringListPage } = require('./ShopMonitoringListPage');
 const { ShopMonitoringDetailPage } = require('./ShopMonitoringDetailPage');
-const { SubAccountSetupPasswordPage } = require('./SubAccount_SetupPasswordPage');
-const { EditAkunTambahanPage } = require('./EditProfile_EditAkunTambahanPage');
-const { ActivityLogPage } = require('./EditProfile_ActivityLogPage');
+const {SubAccountSetupPasswordPage} = require('./SubAccount_SetupPasswordPage');
+const {EditAkunTambahanPage} = require('./EditProfile_EditAkunTambahanPage');
+const {ActivityLogPage} = require('./EditProfile_ActivityLogPage');
 // partner
 const { MailtrapPage } = require('../../helper/MailtrapPage');
 const { XenditPage } = require('../../helper/XenditPage');
+const { ShopeeCrmPage } = require('./Shopee_CrmPage');
 
 class SaaSDashboard {
   constructor(page) {
@@ -161,6 +162,9 @@ class SaaSDashboard {
     this.subAccountSetupPasswordPage = new SubAccountSetupPasswordPage(this.page);
     this.editAkunTambahanPage = new EditAkunTambahanPage(this.page);
     this.activityLogPage = new ActivityLogPage(this.page);
+    this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
+    this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
+    this.shopeeCrmPage = new ShopeeCrmPage(this.page);
   }
 
   getLandingPage() {
@@ -466,6 +470,10 @@ class SaaSDashboard {
   }
   getActivityLogPage() {
     return this.activityLogPage;
+  }
+  
+  getShopeeCrmPage(){
+    return this.shopeeCrmPage;
   }
 }
 module.exports = { SaaSDashboard };

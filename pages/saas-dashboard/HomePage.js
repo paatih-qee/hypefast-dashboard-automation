@@ -30,25 +30,23 @@ class HomePage {
     this.customer_analysis_menu = '[data-testid="home__menu__analysis"]:visible';
     this.customer_analysis_submenu = '[data-testid="home__submenu__analysis"]:visible';
     // -------------- //
-    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible';
-    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible';
-    this.my_order_menu = '[data-testid="home__menu__order"]:visible';
-    this.order_submenu = '[data-testid="home__menu__order-list"]:visible';
-    this.kasir_submenu = '[data-id="home__menu__order-cashier"]:visible';
-    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible';
-    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible';
-    this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible';
-    this.accounting_journal_submenu = '[data-testid="home__submenu__journal"]:visible';
-    this.journal_indicator_menu = '[data-testid="journal__icon__indicator-menu"]:visible';
-    this.journal_indicator_hamburger = '[data-testid="journal__icon__indicator-hamburger"]:visible';
-    this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible';
-    this.price_monitoring_submenu = '[data-testid="home__submenu__price__monitoring"]:visible';
-    this.shop_monitoring_menu = '[data-testid="home__menu__shop-monitoring"]:visible';
-    this.shop_monitoring_submenu = '[data-testid="home__submenu__shop-monitoring"]:visible';
-    this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible';
-    this.promotion_whatsapp_submenu = '[data-testid="home__submenu__promotion-whatsapp"]:visible';
-    this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]';
-    this.promotion_whatsapp_submenu_baru = '//*[@data-testid="home__submenu__promotion-whatsapp"]/descendant::*[text()="Baru"]';
+    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
+    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
+    this.my_order_menu = '[data-testid="home__menu__order"]:visible'
+    this.order_submenu = '[data-testid="home__menu__order-list"]:visible'
+    this.kasir_submenu = '[data-id="home__menu__order-cashier"]:visible'
+    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
+    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
+    this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
+    this.accounting_journal_submenu = '[data-testid="home__submenu__journal"]:visible'
+    this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]:visible';
+    this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
+    this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible'
+    this.price_monitoring_submenu = '[data-testid="home__submenu__price__monitoring"]:visible'
+    this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
+    this.promotion_whatsapp_submenu = '[data-testid="home__submenu__promotion-whatsapp"]:visible'
+    this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
+    this.promotion_whatsapp_submenu_baru = '//*[@data-testid="home__submenu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
     this.melaka_catalog_promotion_submenu = '[data-testid="home__submenu__promotion-catalog"]:visible';
     this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
@@ -227,6 +225,12 @@ class HomePage {
     this.finance_banner_close = '[data-testid="__close"]';
     this.finance_banner_contact_cs = '[data-testid="dashboard-financing-modal__button__primary"]';
     this.finance_banner_close_mobile = '[data-testid="dashboard-financing-modal__button__secondary"]';
+    // chat menu
+    this.kelola_chat_menu = '[data-testid="home__menu__chat"]';
+    // inapp chat 
+    this.inapp_chat_notif = '[data-testid="inapp-chat-notification__button__open-notification"]';
+    this.inapp_chat_header = '[data-testid="inapp-chat-notification__text__header"]';
+    this.inapp_chat_no_chat_connection = '[data-testid="inapp-chat-notification__text__empty-chat-connection"]';
   }
 
   async clickEditProfileMenu() {
@@ -1682,6 +1686,25 @@ class HomePage {
   async refreshPage() {
     await this.page.reload();
   }
+
+  async clickKelolaChatMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to promosi saya
+    await this.page.waitForTimeout(2000);
+    await this.page.click(this.kelola_chat_menu);
+    return await this.page.context().waitForEvent('page');
+  }
+
+  async validateInappChatNoChatConnection(){
+    await this.page.click(this.inapp_chat_notif);
+    await expect(this.page.locator(this.inapp_chat_header)).toHaveText('Notifikasi Chat');
+    // validate no chat connection
+    await expect(this.page.locator(this.inapp_chat_no_chat_connection)).toBeVisible();
+    await expect(this.page.locator(this.inapp_chat_no_chat_connection)).toHaveText('Kamu belum memiliki koneksi chat. Untuk mendapatkan notifikasi chat koneksikan chat toko online Kamu.');
+    await this.page.click(this.inapp_chat_notif);
+  }
+
 }
 
-module.exports = { HomePage };
+module.exports = {HomePage};

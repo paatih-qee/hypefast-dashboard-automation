@@ -1,0 +1,168 @@
+const { expect } = require("@playwright/test");
+
+class ShopeeCrmPage {
+constructor(page){
+    this.page = page;
+    this.env = process.env.ENV;
+    this.shopee_chat_icon = '[data-testid="menu__shopee"]';
+    this.empty_chat_room = '[data-testid="chat-room__text__no-chat"]';
+    this.no_connection_chat = '[data-testid="chat-room__text__no-chat"]';
+    this.no_connection__title = '[data-testid="chat-no-connection_text_title"]';
+    this.koneksikan_sekarang_button = '[data-testid="chat-add-connection__button__add"]';
+    this.chat_list_name = '[data-testid="chat-room__text__customer-name"]';
+    this.chat_list_message_preview = '[data-testid="chat-room__text__message"]';
+    this.chat_list_shop_name = '[data-testid="chat-room__text__shop-name"]';
+    // chat channel list
+    this.semua_channel = '[data-testid="chat-room-channel__text__semua-channel"]';
+    this.chat_channel = '[data-testid="chat-room-channel__text__channel-';
+    // this.shopee_shop_channel_tab ='[data-testid="melaka-add-product__tab__shopee-';
+    //search
+    this.search_field = '[data-testid="chat-room__text-field__search"]';
+    //chat room
+    this.chat_room_view = '[data-testid="chat-room__scroll-container"]';
+    this.chat_room_sender_name = '[data-testid="chat-room__text__sender-name"]';
+    this.chat_room_shop_channel = '[data-testid="chat-room__text__shop-name"]';
+    this.chat_room_chat_box = '[data-testid="chat-room__text-field__chat-box"]';
+    this.chat_room_setting_icon = '[data-testid="chat-room__icon__setting"]';
+    this.chat_room_quick_msg_template = '[data-testid="chat-room__button__quick-reply+index"]';
+    this.chat_room_image_attach = '[data-testid="crm-chat__add-image"]';
+    this.chat_room_character_counter = '[data-testid="crm-chat__text__character-counter]';
+    this.chat_attached_product_name = '[data-testid="crm-chat-attached__text__product-name]';
+    this.chat_attached_product_price = '[data-testid="crm-chat-attached__text__product-price]';
+    // order tab
+    this.order_tab = '[data-testid="chat-room__tab__order"]';
+    this.order_tab_status = '[data-testid="order-list__order-status__label"]';
+    this.order_tab_order_number = '[data-testid="order-list__text__order-number"]';
+    this.order_tab_kirim_ke_chat = '[data-testid="order-list__button__send-to-chat"]';
+    this.order_tab_product_name = '[data-testid="order-list__text__product-name"]';
+    this.order_tab_product_other = '[data-testid="order-list__text__remaining-product"]';
+    this.empty_order = '[data-testid="order-list-chat__text__empty-order"]';
+    // product tab
+    this.product_tab = '[data-testid="chat-room__tab__produk"]';
+    this.product_tab_name = '[data-testid="crm-shopee-product-tab__text__product-name"]';
+    this.product_tab_harga = '[data-testid="crm-shopee-product-tab__text__product-price"]';
+    this.product_tab_kirim_ke_chat = '[data-testid="crm-shopee-product-tab__button__send-to-chat"]';
+    // quick reply
+    this.quick_message_1 = '[data-testid="crm-shopee-reply__button__quick-reply-0"]';
+    this.quick_message_2 = '[data-testid="crm-shopee-reply__button__quick-reply-1"]';
+    this.chat_room_send_button = '[data-testid="crm-chat__send-button"]';
+}
+
+async validateNoChatOpen(newTab= 'No New Tab',shop){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    // this.page = newPage === 'Guest' ? this.page : newPage
+    await expect(this.page.locator(this.shopee_chat_icon)).toBeVisible();
+    await expect(this.page.getByText('Buka percakapan di panel kiri.')).toBeVisible({timeout:5000});
+}
+
+async accessChatChannel(newTab= 'No New Tab',shopee){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    // this.page = newPage === 'Guest' ? this.page : newPage
+    await expect(this.page.getByText(await shopee.shop_name)).toBeVisible();
+    // await this.page.getByText(await shop).click();
+    await this.page.click(this.chat_channel+await shopee.shop_name+'"]');
+    await this.page.waitForTimeout(1000);
+}
+
+async validateNoChat(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    // this.page = newPage === 'Guest' ? this.page : newPage
+    await expect(this.page.locator(this.empty_chat_room)).toBeVisible();
+    await expect(this.page.locator(this.empty_chat_room)).toHaveText('Tidak ada chat.');
+
+}
+
+async validateNoConnection(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.no_connection_chat)).toBeVisible();
+    await expect(this.page.locator(this.no_connection_chat)).toHaveText('Kamu belum memiliki Koneksi Chat Shopee');
+    await expect(this.page.locator(this.koneksikan_sekarang_button)).toBeVisible();
+}
+
+async searchChatRoom(newTab= 'No New Tab', sender) {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.locator(this.search_field).isVisible();
+    await this.page.click(this.search_field);
+    await this.page.fill(this.search_field, await sender.sender_name);
+    await this.page.waitForTimeout(2000);
+}
+
+async validateChatRoomList(newTab= 'No New Tab',shop){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.chat_list_name)).toBeVisible();
+    await expect(this.page.locator(this.chat_list_shop_name)).toBeVisible();
+    await expect(this.page.locator(this.chat_list_message_preview)).toBeVisible();
+}
+
+async openChatRoom(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.click(this.chat_list_name + ">> nth=1");
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.chat_room_view)).toBeVisible();
+    await this.page.waitForTimeout(2000);
+
+}
+
+async validateOpenedChatRoom(newTab= 'No New Tab',sender){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    this.page = newPage === 'Guest' ? this.page : newPage
+    await expect(this.page.locator(this.chat_room_sender_name)).toHaveText(await sender.sender_name);
+    await expect(this.page.locator(this.chat_room_shop_channel)).toHaveText(await sender.sender_shop);
+    await expect(this.page.locator(this.chat_room_chat_box)).toBeVisible();
+    await expect(this.page.locator(this.chat_room_send_button)).toBeDisabled();
+}
+
+async accessOrderTab(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.click(this.order_tab);
+    await this.page.waitForTimeout(2000);
+}
+
+async accessProdTab(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.click(this.product_tab);
+    await this.page.waitForTimeout(2000);
+}
+
+async validateEmptyOrder(newTab= 'No New Tab',sender){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.empty_order)).toBeVisible();
+    await expect(this.page.locator(this.empty_order)).toHaveText('Kamu belum memiliki riwayat order.');
+}
+
+async getAndSendProductFirst(newTab= 'No New Tab',product){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.product_tab_name+">> nth=0")).toBeVisible();
+    product.product_name = await this.page.textContent(this.product_tab_name+">> nth=0");
+    product.product_price = await this.page.textContent(this.product_tab_harga+">> nth=0");
+    await this.page.click(this.product_tab_kirim_ke_chat+">> nth=0");
+    // validate product kirim ke chat is disabled for a while
+    await expect(this.page.locator(this.product_tab_kirim_ke_chat+">> nth=0")).toBeDisabled();
+}
+
+async sendImageAttachment(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    // await this.page.setInputFiles(this.chat_room_image_attach, '');
+    await expect(this.page.locator(this.chat_room_image_attach)).toBeVisible();
+    await this.page.locator(this.chat_room_image_attach).setInputFiles('./utils/source-files/add01.png');
+    await this.page.waitForTimeout(5000);
+}
+
+async sendQuickReply(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.quick_message_1)).toBeVisible();
+    await this.page.click(this.quick_message_1);
+    await expect(this.page.locator(this.chat_room_send_button)).toBeEnabled();
+    await this.page.click(this.chat_room_send_button);
+}
+
+async validateNoChatConnection(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.no_connection__title)).toBeVisible();
+    await expect(this.page.locator(this.no_connection__title)).toHaveText('Kamu belum memiliki Koneksi Chat Shopee');
+    await expect(this.page.locator(this.koneksikan_sekarang_button)).toBeVisible();
+}
+
+}
+
+module.exports = {ShopeeCrmPage};
