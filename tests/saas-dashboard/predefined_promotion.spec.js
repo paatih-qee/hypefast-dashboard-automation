@@ -91,7 +91,7 @@ test('Validate simpan button on create form will disable when the one of all fie
     await predefinedPromotionCreatePage.validateSaveButtonIsDisableWhenOneOfFieldOnDiscountSchemeIsEmptyMinimumOrderQuantity(promotion_data, discount_method_1, discount_method_2, promo_location);
 });
 
-test('Validate maximum tier ( tags: @predefined-promo  @smoke-predefined-promo-parallel-1 @nightly-predefined-promo-parallel-1 )', async ({page})=>
+test('Validate maximum tier ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
 {
     const account = {email:process.env[env+'_PP_100_EMAIL'], password:process.env[env+'_PP_100_PASSWORD']}
     const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}
@@ -1213,7 +1213,7 @@ test('Validate minimum and maximum percentage value on custom percentage field f
     await predefinedPromotionCreatePage.validateMinimumAndMaximumPercentageValue();
 });
 
-test('Create a new promotion purchase products custom percentage for cashier only and purchase single quantity ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppp @nightly-predefined-promo-serial-ppp )', async ({page})=>
+test('Create a new promotion purchase products custom percentage for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppp @nightly-predefined-promo-serial-ppp )', async ({page})=>
 {
     const account = {email:process.env[env+'_PP_3_EMAIL'], password:process.env[env+'_PP_3_PASSWORD']}
     const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
@@ -1233,7 +1233,7 @@ test('Create a new promotion purchase products custom percentage for cashier onl
     await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
     await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
     await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
-    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method, product);
     await predefinedPromotionCreatePage.clickSaveButton();
     await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
     /* Validate all promotion data on promotion list */
@@ -1246,7 +1246,7 @@ test('Create a new promotion purchase products custom percentage for cashier onl
     // Validate promotion order count on promotion list
     await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
     // Validate purchase product percentage promotion rule and discount type on promotion list
-    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product.product_name, discount_method);
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product, discount_method);
 });
 
 test('Validate user successfully create the promotion purchased product custom percentage after user change the product ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppp @nightly-predefined-promo-serial-ppp )', async ({page})=>
@@ -1269,7 +1269,7 @@ test('Validate user successfully create the promotion purchased product custom p
     await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
     await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
     await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
-    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method, product);
     // Click change product button
     await predefinedPromotionCreatePage.clickChangeProductButton();
     await predefinedPromotionCreatePage.chooseNewProductAndValidateProductDiscountSelected(product.new_product_name);
@@ -1285,7 +1285,778 @@ test('Validate user successfully create the promotion purchased product custom p
     // Validate promotion order count on promotion list
     await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
     // Validate purchase product percentage promotion rule and discount type on promotion list
-    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product.new_product_name, discount_method);
+    await predefinedPromotionListPage.validatePromotionProductAfterChangeProductPurchaseRuleOnPromotionList(promotion_data, product, discount_method);
 });
 
+/* [Create discount purchase product free bonus] */
+test('Create a new promotion purchase products free bonus for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-pfb @nightly-predefined-promo-serial-pfb )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_4_EMAIL'], password:process.env[env+'_PP_4_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location = 'Melaka Kasir'
+    const product = {product_name:'Gunting Kuku', product_price:''};
+    const discount_method = {type:'Buy N Get 1', min_quantity:'10'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products free bonus for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method, product);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate purchase product free bonus promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product, discount_method);
+});
 
+test('Create a new promotion purchase products free bonus for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-pfb @nightly-predefined-promo-serial-pfb )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_4_EMAIL'], password:process.env[env+'_PP_4_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog PFB'
+    const product = {product_name:'Gunting Kuku', product_price:''};
+    const discount_method = {type:'Buy N Get 1', min_quantity:'10'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products free bonus for cashier and catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method, product);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate purchase product free bonus promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product, discount_method);
+});
+
+test('Validate minumum and maximum value for minimum order quantity for free bonus promotion rule ( tags: @predefined-promo  @smoke-predefined-promo-serial-pfb @nightly-predefined-promo-serial-pfb )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_4_EMAIL'], password:process.env[env+'_PP_4_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location = 'Melaka Kasir'
+    const product = {product_name:'Gunting Kuku', product_price:''};
+    const discount_method = {type:'Buy N Get 1', min_quantity:'10'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Fill all mandatory data
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    // Validate minumum and maximum value for minimum order quantity for free bonus promotion rule
+    await predefinedPromotionCreatePage.validateMinimumAndMaximumValueForMinimumOrderQuantityFreeBonus(promotion_data, discount_method, promo_location);
+});
+
+/* [Create discount purchase product free product bundling] */
+test('Create a new promotion purchase products free product bundling for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppb @nightly-predefined-promo-serial-ppb )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_5_EMAIL'], password:process.env[env+'_PP_5_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location = 'Melaka Kasir'
+    const product = {product_name:'Jam Tangan', product_bundling_name: 'Pulpen', product_price:''};
+    const discount_method = {type:'Free Bundling', min_quantity:'10'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products free product bundling for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method, product.product_bundling_name);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate purchase product free bundling
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product, discount_method);
+});
+
+test('Create a new promotion purchase products free product bundling for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppb @nightly-predefined-promo-serial-ppb )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_5_EMAIL'], password:process.env[env+'_PP_5_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Pembelian Produk Khusus'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog Product Bundling'
+    const product = {product_name:'Jam Tangan', product_bundling_name: 'Pulpen', product_price:''};
+    const discount_method = {type:'Free Bundling', min_quantity:'10'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion purchase products free product bundling for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.chooseProductAndValidateProductDiscountSelected(product.product_name);
+    await predefinedPromotionCreatePage.choosePurchaseProductDiscountMethod(discount_method, product.product_bundling_name);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate purchase product free bundling
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionProductPurchaseRuleOnPromotionList(promotion_data, product, discount_method);
+});
+
+/* [Create discount purchase product selected payment] */
+test('Create a new promotion selected payment method with cash payment method and fixed amount discount type for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'Tunai', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with cash payment method and fixed amount discount type for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with bank transfer payment method and fixed amount discount type for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'Bank Transfer', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with bank transfer payment method and fixed amount discount type for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with invoice payment method and fixed amount discount type for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'Tempo', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with invoice payment method and fixed amount discount type for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with cash payment method and percentage discount type without maximum discount amount for cashier only for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'Tempo', type:'Percentage', percentage:'10', max_discount_amount:''}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with cash payment method and percentage discount type without maximum discount amount for cashier only for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion Selected payment method with bank transfer payment method and percentage discount type with maximum discount amount for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'Bank Transfer', type:'Percentage', percentage:'10', max_discount_amount:'5000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion Selected payment method with bank transfer payment method and percentage discount type with maximum discount amount for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with invoice payment method and percentage discount type without maximum discount amount for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'Tempo', type:'Percentage', percentage:'10', max_discount_amount:''}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with invoice payment method and percentage discount type without maximum discount amount for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with multi payment method and percentage discount type with maximum discount amount for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Melaka Kasir'
+    const discount_method = {payment_method: 'All', type:'Percentage', percentage:'10', max_discount_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with multi payment method and percentage discount type with maximum discount amount for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with cash payment method and fixed amount discount type for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'Tunai', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with cash payment method and fixed amount discount type for catalog only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with bank transfer payment method and fixed amount discount type for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'Bank Transfer', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with bank transfer payment method and fixed amount discount type for catalog only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with invoice payment method and fixed amount discount type for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'Tempo', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with invoice payment method and fixed amount discount type for catalog only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with cash payment method and percentage discount type for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'Tunai', type:'Percentage', percentage:'10', max_discount_amount:''}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with cash payment method and percentage discount type for cashier only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with bank transfer payment method and percentage discount type with maximum discount amount for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'Bank Transfer', type:'Percentage', percentage:'10', max_discount_amount:'1000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with bank transfer payment method and percentage discount type with maximum discount amount for catalog only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with invoice payment method and percentage discount type without maximum discount amount for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'Tempo', type:'Percentage', percentage:'10', max_discount_amount:''}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with invoice payment method and percentage discount type without maximum discount amount for catalog only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with multi payment method and percentage discount type with maximum discount amount for catalog only ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'All', type:'Percentage', percentage:'10', max_discount_amount:'5000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with multi payment method and percentage discount type with maximum discount amount for catalog only
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with multi payment method and fixed amount discount type for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'All', type:'Fixed Amount', fixed_amount:'2000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with multi payment method and fixed amount discount type for cashier and catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with multi method and percentage discount type without maximum discount amount for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'All', type:'Percentage', percentage:'10', max_discount_amount:''}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with multi method and percentage discount type without maximum discount amount for cashier and catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});
+
+test('Create a new promotion selected payment method with multi payment method and percentage discount type with maximum discount amount for cashier and catalog ( tags: @predefined-promo  @smoke-predefined-promo-serial-ppay @nightly-predefined-promo-serial-ppay )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_6_EMAIL'], password:process.env[env+'_PP_6_PASSWORD']}
+    const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Promo Pembayaran'}
+    const promo_location_1 = 'Melaka Kasir'
+    const promo_location_2 = 'Catalog Selected Payment'
+    const discount_method = {payment_method: 'All', type:'Percentage', percentage:'10', max_discount_amount:'5000'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Create a new promotion selected payment method with multi payment method and percentage discount type with maximum discount amount for cashier and catalog
+    await predefinedPromotionListPage.clickAddNewPromotion();
+    await predefinedPromotionCreatePage.inputMelakaPromotionName(promotion_data);
+    await predefinedPromotionCreatePage.inputMelakaPromoLocation(promo_location_1, promo_location_2);
+    await predefinedPromotionCreatePage.chooseMelakaPromotionRule(promotion_data);
+    await predefinedPromotionCreatePage.choosePaymentMethod(discount_method);
+    await predefinedPromotionCreatePage.clickSaveButton();
+    await predefinedPromotionCreatePage.validateSuccessCreatePromotionSnackbarShown();
+    /* Validate all promotion data on promotion list */
+    // Validate promotion name on promotion list
+    await predefinedPromotionListPage.validatePromotionNameOnPromotionList(promotion_data);
+    // Validate promotion created date on promotion list
+    await predefinedPromotionListPage.validateCreatedDateOnPromotionList(promotion_data);
+    // Validate promotion location on promotion list
+    await predefinedPromotionListPage.validatePromotionLocationOnPromotionList(promo_location_1, promo_location_2);
+    // Validate promotion order count on promotion list
+    await predefinedPromotionListPage.validateOrderCountOnPromotionList(promotion_data);
+    // Validate selected payment method
+    // promotion rule and discount type on promotion list
+    await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
+});

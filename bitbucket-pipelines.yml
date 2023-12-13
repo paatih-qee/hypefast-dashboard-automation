@@ -637,6 +637,83 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-multi-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Form Validation'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-mov-single-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Minimum Order Value'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-serial-mov --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-moq-single-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Minimum Order Quantity'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-serial-moq --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-ppp-single-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Product Percentage'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-serial-ppp --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-pfb-single-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Product Free Bonus'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-serial-pfb --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-ppb-single-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Product Free Product Bundling'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-serial-ppb --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-predefined-promotion-ppay-single-worker
+      name: 'Predefined Promotion - Desktop - Create Discount Selected Payment'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-predefined-promo-serial-ppay --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -1222,6 +1299,83 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-multi-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Form Validation'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-mov-single-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Minimum Order Value'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-serial-mov --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-moq-single-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Minimum Order Quantity'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-serial-moq --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppp-single-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Product Percentage'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-serial-ppp --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Product Free Bonus'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-serial-pfb --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Product Free Product Bundling'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-serial-ppb --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
+      name: 'Predefined Promotion - Smoke Test - Create Discount Selected Payment'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-predefined-promo-serial-ppay --worker=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1683,6 +1837,13 @@ pipelines:
         - step: *saas-nightly-phone-melaka-point-of-sales-2-multi-worker
         - step: *saas-nightly-desktop-melaka-point-of-sales-multi-worker
         - step: *saas-nightly-desktop-melaka-salesperson-multi-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-multi-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-mov-single-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-moq-single-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-ppp-single-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-pfb-single-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-ppb-single-worker
+        - step: *saas-nightly-desktop-melaka-predefined-promotion-ppay-single-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1751,6 +1912,13 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-salesperson
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-mov-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-moq-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppp-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -1870,6 +2038,13 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
         - step: *e2e-test-saas-dashboard-smoke-test-salesperson
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-mov-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-moq-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppp-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

@@ -68,6 +68,13 @@ constructor(page) {
     this.predefined_promotion_product_purchased_percentage_field__error = '[data-testid="melaka-promo__input__product-discount__error"]';
     this.predefined_promotion_choose_product_bundling_button = '[data-testid="melaka-promo__button__select-product-bundling"]';
     this.predefined_promotion_choose_product_list_product_bundling_name = '[data-testid="melaka-promo__text__product-name-bundling"]';
+    this.predefined_promotion_minimum_quantity_order_field = '[data-testid="melaka-promo__field__minimum-product-quantity"]';
+    this.predefined_promotion_minimum_quantity_order_field__error = '[data-testid="melaka-promo__field__minimum-product-quantity__error"]';
+    this.predefined_promotion_product_purchased_product_name_reward = '[data-testid="melaka-promo__text__product-name-reward"]';
+    // Selected payment
+    this.predefined_promotion_selected_payment_cash = '[data-testid="melaka-promo__checkbox__payment-cash"]';
+    this.predefined_promotion_selected_payment_transfer_bank = '[data-testid="melaka-promo__checkbox__payment-transfer"]';
+    this.predefined_promotion_selected_payment_invoice = '[data-testid="melaka-promo__checkbox__payment-invoice"]';
 }
 
 async inputMelakaPromotionName(promotion_data) {
@@ -379,13 +386,18 @@ async chooseNewProductAndValidateProductDiscountSelected(product) {
     await this.validateProductDiscountSelectedName(product)
 }
 
-async choosePurchaseProductDiscountMethod(discount_method) {
+async choosePurchaseProductDiscountMethod(discount_method, product) {
     switch (discount_method.type) {
         case 'Buy N Get 1':
             await this.page.click(this.predefined_promotion_product_purchased_buy_n_get_1_radio_button, {timeout:20000});
+            // Input quantity order minimum
+            await this.page.fill(this.predefined_promotion_minimum_quantity_order_field, discount_method.min_quantity, {timeout:50000})
+            await expect(this.page.locator(this.predefined_promotion_product_purchased_product_name_reward)).toHaveText(product.product_name+' - '+product.product_name);
             break;
-        case 'Free Bundling (Gratis Produk)':
+        case 'Free Bundling':
             await this.page.click(this.predefined_promotion_product_purchased_free_bundling_radio_button, {timeout:20000});
+            // Click chooose product bundling button and select product bundling
+            await this.chooseProductBundlingAndValidateProductDiscountSelected(product);
             break;
         case 'Persentase Khusus':
             await this.page.click(this.predefined_promotion_product_purchased_percentage, {timeout:20000});
@@ -417,6 +429,83 @@ async validateMinimumAndMaximumPercentageValue() {
     await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
 }
 
+async validateMinimumAndMaximumValueForMinimumOrderQuantityFreeBonus() {
+    await this.page.click(this.predefined_promotion_product_purchased_buy_n_get_1_radio_button, {timeout:20000});
+    // Input quantity order minimum
+    await this.page.fill(this.predefined_promotion_minimum_quantity_order_field, '', {timeout:50000})
+    // Validate error message and save button is disable when percentage field is empty
+    await expect(this.page.locator(this.predefined_promotion_minimum_quantity_order_field__error, {timeout:20000})).toHaveText('Wajib diisi.');
+    await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
+    // Input zero for percentage field and validate save button is disable
+    await this.page.fill(this.predefined_promotion_minimum_quantity_order_field, '0', {timeout:50000});
+    // Validate error message and save button is disable when percentage field is zero
+    await expect(this.page.locator(this.predefined_promotion_minimum_quantity_order_field__error, {timeout:20000})).toHaveText('Min. Pembelian 1.');
+    await expect(this.page.locator(this.predefined_promotion_create_save_button, {timeout:20000})).toBeDisabled();
+}
+
+async chooseSelectedPaymentDiscountMethod(discount_method) {
+    switch (discount_method.type) {
+        case 'Buy N Get 1':
+            await this.page.click(this.predefined_promotion_product_purchased_buy_n_get_1_radio_button, {timeout:20000});
+            // Input quantity order minimum
+            await this.page.fill(this.predefined_promotion_minimum_quantity_order_field, discount_method.min_quantity, {timeout:50000})
+            await expect(this.page.locator(this.predefined_promotion_product_purchased_product_name_reward)).toHaveText(product.product_name+' - '+product.product_name);
+            break;
+        case 'Free Bundling':
+            await this.page.click(this.predefined_promotion_product_purchased_free_bundling_radio_button, {timeout:20000});
+            // Click chooose product bundling button and select product bundling
+            await this.chooseProductBundlingAndValidateProductDiscountSelected(product);
+            break;
+        case 'Persentase Khusus':
+            await this.page.click(this.predefined_promotion_product_purchased_percentage, {timeout:20000});
+            // Input percentage field
+            await this.page.fill(this.predefined_promotion_product_purchased_percentage_field, discount_method.percentage, {timeout:50000})
+            break;
+    }
+}
+
+async choosePaymentMethod(discount_method) {
+    switch (discount_method.payment_method) {
+        case 'Tunai':
+            await this.page.click(this.predefined_promotion_selected_payment_cash, {timeout:20000});
+            break;
+        case 'Bank Transfer':
+            await this.page.click(this.predefined_promotion_selected_payment_transfer_bank, {timeout:20000});
+            break;
+        case 'Tempo':
+            await this.page.click(this.predefined_promotion_selected_payment_invoice, {timeout:20000});
+            break;
+        case 'All':
+            // Click cash payment method checkbox
+            await this.page.click(this.predefined_promotion_selected_payment_cash, {timeout:20000});
+            // Click bank transfer payment method checkbox
+            await this.page.click(this.predefined_promotion_selected_payment_transfer_bank, {timeout:20000});
+            // Click invoice payment method checkbox
+            await this.page.click(this.predefined_promotion_selected_payment_invoice, {timeout:20000});
+            break;
+    }
+    // Choose discount method
+    await this.chooseDiscountTypePaymentMethod(discount_method);
+}
+
+async chooseDiscountTypePaymentMethod(discount_method) {
+    switch (discount_method.type) {
+        case 'Fixed Amount':
+            await this.page.click(this.predefined_promotion_create_discount_method_fixed_amount_radio_button, {timeout:20000});
+            // Input fixed amount
+            await this.page.fill(this.predefined_promotion_create_fixed_amount_field, discount_method.fixed_amount, {timeout:50000})
+            break;
+        case 'Percentage':
+            // Choose discount type
+            await this.page.click(this.predefined_promotion_create_discount_method_percentage_radio_button, {timeout:20000});
+            // Input percentage field
+            await this.page.fill(this.predefined_promotion_create_percentage_field, discount_method.percentage, {timeout:50000})
+            // Input maximum discount amount
+            await this.page.fill(this.predefined_promotion_create_maximum_discount_field, discount_method.max_discount_amount, {timeout:50000})
+            break;
+    }
+}
+    
 }
 
 module.exports = { PredefinedPromotionCreatePage };
