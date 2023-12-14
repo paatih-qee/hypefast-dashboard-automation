@@ -199,7 +199,7 @@ constructor(page) {
 
 async verifyMarketplaceConnectionPage(){
     await this.page.waitForSelector(this.marketplace_connection_title);
-    await expect(this.page.locator(this.marketplace_connection_title)).toHaveText('Koneksi Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_title)).toHaveText('Koneksi Marketplace');
     await expect(this.page.locator(this.marketplace_connection_subtitle)).toHaveText('Toko online yang telah terkoneksi akan tampil disini.');
     try {
         await expect(this.page.locator(this.add_new_marketplace_button)).toBeVisible();
@@ -215,7 +215,8 @@ async verifyMarketplaceConnectionListHeader(){
     await expect(this.page.locator(this.marketplace_connection_list_toko_online_header)).toHaveText('Toko Online');
     //await expect(this.page.locator(this.marketplace_connection_list_toko_name_header)).toHaveText('Toko');
     await expect(this.page.locator(this.marketplace_connection_list_url_slug_header)).toHaveText('URL Slug Toko');
-    await expect(this.page.locator(this.marketplace_connection_list_status_header)).toHaveText('Status');
+    await expect(this.page.locator(this.marketplace_connection_list_status_header+">> nth=0")).toHaveText('Status Manajemen Toko');
+    await expect(this.page.locator(this.marketplace_connection_list_status_header+">> nth=1")).toHaveText('Status Manajemen Chat');
     await expect(this.page.locator(this.marketplace_connection_list_action_header)).toHaveText('Aksi');
 }
 
@@ -223,7 +224,7 @@ async verifyNoMarketplaceConnected(){
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionPage();
     // verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('0 toko online sudah terkoneksi');
     // verify no data
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_title)).toHaveText('Belum ada toko online terkoneksi')
@@ -246,7 +247,7 @@ async verifyMarketplaceConnectOrNot(state, marketplace_name){
         const total_list = await this.page.locator(this.marketplace_connection_list_toko_name).count();
         // verify marketplace connection list title
         await expect(total_list).toBeLessThanOrEqual(1);
-        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
         if (state === 'connected'){
             await expect(this.page.locator(this.marketplace_connection_list_toko_online)).toHaveText(marketplace_name, {ignoreCase: true, timeout:10000});
         } else if (state  === 'unconnected'){
@@ -282,7 +283,7 @@ async verifyMarketplaceConnectedforUnverifiedUser(){
     //await this.page.click(this.add_new_marketplace_button);
     //await expect(this.page.locator(this.add_new_marketplace_tooltip)).toHaveText('Lakukan verifikasi akun Melaka untuk menambah toko online.');
     // verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText('0 toko online sudah terkoneksi');
     // verify no data
     await expect(this.page.locator(this.marketplace_connection_list_empty_marketplace_title)).toHaveText('Belum ada toko online terkoneksi')
@@ -393,7 +394,7 @@ async verifyListMarketplaceConnected(...marketplaces){
     // get marketplace list
     let total_connected = (total_list).toString();
     // verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
     // verify marketplace lists
@@ -431,7 +432,7 @@ async verifyTokopediaStatusInProcess(shop_name,url){
     let total_connected = (total_list - 1).toString();
     let index = marketplaces.indexOf('Tokopedia');
     // verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected+' toko online sudah terkoneksi');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
@@ -447,7 +448,7 @@ async verifyTokopediaStatusInProcess(shop_name,url){
 // popup add connection page
 async verifyFirstDisplayAddConnectionPopup(){
     await this.page.waitForSelector(this.popup_marketplace_connection_title);
-    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan Marketplace Kamu');
     await expect(this.page.locator(this.popup_marketplace_connection_subtitle)).toHaveText('Toko online apa yang mau kamu koneksikan?');
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown)).toBeVisible();
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeDisabled();
@@ -456,7 +457,7 @@ async verifyFirstDisplayAddConnectionPopup(){
 
 async verifyFirstDisplayAddConnectionPopupHaveNoConnection(){
     await this.page.waitForSelector(this.popup_marketplace_connection_title);
-    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan toko online');
+    await expect(this.page.locator(this.popup_marketplace_connection_title)).toHaveText('Koneksikan Marketplace Kamu');
     await expect(this.page.locator(this.popup_marketplace_connection_subtitle)).toHaveText('Toko online apa yang mau kamu koneksikan?');
     await expect(this.page.locator(this.popup_marketplace_connection_toko_online_dropdown)).toBeVisible();
     await expect(this.page.locator(this.popup_marketplace_connection_lanjutkan_button)).toBeEnabled();
@@ -867,7 +868,7 @@ async validateTotalConnectedStores() {
 
 async connectionDeletion(marketplace, action) {
     // Verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
 
     // Click button of Aksi then Hapus
     // await this.page.click(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action);
@@ -890,7 +891,7 @@ async connectionDeletion(marketplace, action) {
     if (action.toLowerCase() === 'batalkan') {
         // Validate Batalkan button is work then should validate Daftar Toko Online Page is visible
         await this.page.click(this.popup_delete_connection_cancel_button);
-        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     } else if (action.toLowerCase() === 'hapus') {
         await this.page.click(this.popup_delete_connection_hapus_button);
     } else {
@@ -903,7 +904,7 @@ async connectionDeletionTiktokConnected(marketplace, action) {
     //let index = marketplace_list.indexOf(await marketplace.name);
 
     // Verify marketplace connection list title
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
 
     //await this.page.click(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action);
     await this.page.click(this.connection_list_tiktok_delete);
@@ -1198,7 +1199,7 @@ async verifyTokopediaShop(...tokopedia){
     let tokped_list = await this.getTokopediapedList();
     let total_tokped = tokped_list.length;
 
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
     // verify marketplace lists
@@ -1215,7 +1216,7 @@ async verifyShopeeShop(...shopee){
     let shopee_list = await this.getShopeeList();
     let total_shopee = shopee_list.length;
 
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
     // verify marketplace lists
@@ -1232,7 +1233,7 @@ async verifyTiktokShop(...tiktok){
     let tiktok_list = await this.getTiktokList();
     let total_tiktok = tiktok_list.length;
 
-    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Toko Online');
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
     // verify marketplace connection page header
     await this.verifyMarketplaceConnectionListHeader();
     // verify marketplace lists
