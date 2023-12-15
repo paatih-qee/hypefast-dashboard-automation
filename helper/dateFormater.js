@@ -98,7 +98,7 @@ function getTomorrowDateTime() {
     const hours = tomorrow.getHours().toString().padStart(2, "0");
     const minutes = tomorrow.getMinutes().toString().padStart(2, "0");
 
-    return `${dayOfWeek}, ${day} ${month} ${year} pukul ${hours}:${minutes}`;
+    return `${dayOfWeek}, ${day} ${month} ${year} pukul`;
   }
 
 module.exports = {formatDate,formatTime,DefaultDate, getCurrentMonth, getCurrentYear, hintFilterAccjur, getCurrentMonth3Digits,formatDateWith3DigitMonth,generateDateAgo,getTomorrowDateTime}

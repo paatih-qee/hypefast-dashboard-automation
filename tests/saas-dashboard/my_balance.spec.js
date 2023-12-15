@@ -274,7 +274,7 @@ test('Validate success edit current bank account ( tags: @melaka-my-balance @smo
 
     const account = {email:process.env[env+'_DUMMY_BALANCE_7_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_7_PASSWORD']}
     const account_name = {email: account.email, name: process.env[env+'_DUMMY_BALANCE_7_NAME']}
-    const bank_account = {bank:'Bank Rakyat Indonesia (BRI)', number:'4567874444', name:'Dummy Balance 7'}
+    const bank_account = {bank:'Bank Rakyat Indonesia (BRI)', number:'456787444', name:'Dummy Balance 7'}
     const query = 'BRI'
     const bank_account_edited = {bank:'Bank Central Asia (BCA)', number:'456787433', name:'Dummy Balance 7 Edited'}
     const query_edited = 'BCA'
