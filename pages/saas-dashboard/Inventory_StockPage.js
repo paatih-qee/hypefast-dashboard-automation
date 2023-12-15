@@ -23,6 +23,7 @@ constructor(page) {
     // Lihat Pergerakan Stok
     this.stock_lihat_pergerakan_stok_title = '[data-testid="stock-see-stock-movement__text__title"]';
     this.stock_lihat_pergerakan_stok_icon = '[data-testid="stock-see-stock-movement__image__icon"]';
+    this.stock_lihat_pergerakan_stok_icon_disabled = '[data-testid="stock-see-stock-movement__image__icon-disabled"]';
     this.stock_pemetaan_stok_button = '[data-testid="stock-stock-mapping__text__button"]';
     this.stock_tambah_stok_baru_button = '[data-testid="stock-add-new-stock__text__button"]';
     this.stock_kurangi_stok_button = '[data-testid="stock-reduce-stock__text__button"]';
@@ -187,7 +188,7 @@ async validateLihatPergerakanStok(state) {
         await expect(this.page.locator(this.stock_lihat_pergerakan_stok_icon)).toBeEnabled();
     } else {
         await expect(this.page.locator(this.stock_lihat_pergerakan_stok_title)).toBeDisabled();
-        await expect(this.page.locator(this.stock_lihat_pergerakan_stok_icon)).toBeDisabled();
+        await expect(this.page.locator(this.stock_lihat_pergerakan_stok_icon_disabled)).toBeDisabled();
     }
 }
 

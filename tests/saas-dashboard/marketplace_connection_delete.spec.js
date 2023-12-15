@@ -91,7 +91,7 @@ test.skip("Shopee Delete - Can't Delete Connection if have active promotion ( ta
     await promotionPage.deleteSinglePromotion()
 });
 
-test('Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('[Defect - SAAS-13631] Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
     /**
      * 

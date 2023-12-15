@@ -574,7 +574,7 @@ test('Verified user validate edit product shop - validate edit tokopedia form (t
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('[BUG - SAAS-13646] Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto shopee ended 02' , description:'', price:'', stock:'', weight:'', product_sku:'ASE02', min_purchase:''}
     const shopee = 'Adii Shop';
