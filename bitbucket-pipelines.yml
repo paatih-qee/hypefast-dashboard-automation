@@ -1970,6 +1970,9 @@ pipelines:
     melaka-feature-promotion-whatsapp:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-promotion-whatsapp
+    melaka-feature-stock-serial:
+      - step: *install-dependencies
+      - step: *e2e-test-saas-dashboard-smoke-test-serial-usability-stock
     melaka-feature-catalog:
         - step: *install-dependencies
         - parallel:
