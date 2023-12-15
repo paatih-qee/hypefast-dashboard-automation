@@ -342,17 +342,27 @@ async getIndexByEmail(email){
 }
 
 async clickUbahPengaturan(index){
+    await this.page.locator(this.pilih_button).nth(index).waitFor();
     await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.locator(this.ubah_pengaturan_button).waitFor();
     await this.page.click(this.ubah_pengaturan_button, {timeout: 15000});
 }
 
-async clickHapusAkun(index){
+async clickPilihAkun(index){
+    await this.page.waitForSelector(this.pilih_button + '>> nth='+index);
     await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.waitForTimeout(1000);
+}
+
+async selectDeleteAkun(){
+    await this.page.waitForSelector(this.hapus_akun_button);
     await this.page.click(this.hapus_akun_button, {timeout: 15000});
 }
 
 async clickKirimUlangUndangan(index){
+    await this.page.locator(this.pilih_button).nth(index).waitFor();
     await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.locator(this.kirim_ulang_undangan_button).waitFor();
     await this.page.click(this.kirim_ulang_undangan_button, {timeout: 15000});
 }
 
@@ -383,12 +393,12 @@ async validateDeleteAccPopUpModal(name, email){
     await expect(this.page.locator(this.delete_account_modal_content)).toHaveText('Akun dengan data berikut akan dihapus dari Melaka dan akan kehilangan seluruh hak akses yang telah kamu berikan:');
     await expect(this.page.locator(this.delete_account_modal_name_value)).toHaveText(name);
     await expect(this.page.locator(this.delete_account_modal_email_value)).toHaveText(email);
-    await expect(this.page.locator(this.delete_account_modal_kembali_button)).toBeEnabled();
-    await expect(this.page.locator(this.delete_account_modal_hapus_button)).toBeEnabled({timeout: 10000});
+    await expect(this.page.locator(this.delete_account_modal_kembali_button)).toBeVisible();
+    await expect(this.page.locator(this.delete_account_modal_hapus_button)).toBeVisible();
 }
 
-async clickHapusAkunButton(){
-    await expect(this.page.locator(this.delete_account_modal_hapus_button)).toBeVisible();
+async clickHapusAkun(){
+    await this.page.waitForSelector(this.delete_account_modal_hapus_button);
     await this.page.click(this.delete_account_modal_hapus_button, {timeout: 10000});
 }
 

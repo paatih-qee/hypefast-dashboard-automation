@@ -1273,6 +1273,14 @@ async selectTiktokToConnect(){
     await this.page.click(this.select_tiktok_to_connect_button);
 }
 
+async validateAllButtonAreDisabled(){
+    await expect(this.page.locator(this.add_new_marketplace_button)).toBeDisabled();
+    await expect(this.page.locator(this.connection_list_tokopedia_delete)).toBeDisabled();
+    await expect(this.page.locator(this.connection_list_shopee_delete)).toBeDisabled();
+    await expect(this.page.locator(this.connection_list_tokopedia_delete)).toBeDisabled();
+    await expect(this.page.locator(this.connection_list_tiktok_delete)).toBeDisabled();
+}
+    
 async validateOnlyShopConnected(shopee){
     await expect(this.page.locator(this.connection_list_shopee_shop_name)).toHaveText(await shopee.shop_name);
     // validate shopee shopee shop connected

@@ -4064,6 +4064,16 @@ async validateMinAndMaxZipCodeField(recipient_data) {
     await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
     await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
 }
+
+async validateButtonsInOrderMenuAreDisabled(){
+    await expect(this.page.locator(this.my_order_export_data_button)).toBeDisabled();
+    await expect(this.page.locator(this.sync_order_button)).toBeDisabled();
+    await expect(this.page.locator(this.my_order_detail_order_button).first()).toBeDisabled();
+    await this.page.click(this.sent_tab, {timeout: 10000});
+    await expect(this.page.locator(this.cancel_button).first()).toBeDisabled();
+    await expect(this.page.locator(this.cancel_button).first()).toBeDisabled();
+    await expect(this.page.locator(this.print_shipping_label_button).first()).toBeDisabled();
+}
     
 }
 

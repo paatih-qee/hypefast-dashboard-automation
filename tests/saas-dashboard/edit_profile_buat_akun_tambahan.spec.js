@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
-let saasDashboard, editProfilePage, loginPage, homePage, buatAkunTambahanPage, env
+let saasDashboard, editProfilePage, loginPage, homePage, buatAkunTambahanPage, env, mailTrap, setupPassword
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -14,6 +14,8 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saasDashboard.getLoginPage();
     homePage = saasDashboard.getHomePage();
     buatAkunTambahanPage = saasDashboard.getBuatAkunTambahanPage();
+    mailTrap = saasDashboard.getMailtrapPage();
+    setupPassword = saasDashboard.getSubAccountSetupPasswordPage();
     env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
@@ -251,7 +253,7 @@ test('Parent account - Validate user fill registered email fields for Buat Akun 
     await buatAkunTambahanPage.validateEmailAlreadyRegisteredErrorMessage();
 });
 
-test('Parent account - User successfully submit sub account, validate sub account status is Menunggu Konfirmasi and delete the sub account ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - User successfully submit sub account, validate sub account status is Menunggu Konfirmasi and delete the sub account ( tags: )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
         - testcase/melaka/multiple-accounts/SAAS-11321/Parent account delete sub account with status Menunggu Konfirmasi, validate sub account is deleted.txt
@@ -286,4 +288,83 @@ test('Parent account - User successfully submit sub account, validate sub accoun
     await editProfilePage.clickHapusAkun(sub_account.index);
     await editProfilePage.validateDeleteAccPopUpModal(sub_account.name, sub_account.email);
     await editProfilePage.clickHapusAkunButton();
+});
+
+test('Sub Account - User add sub account until setup password page validate sub account success login and then user delete sub account ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+    
+    /* Test Cases Link:
+        - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
+        - testcase/melaka/multiple-accounts/SAAS-11321/Parent account delete sub account with status Menunggu Konfirmasi, validate sub account is deleted.txt
+        - testcase/melaka/multiple-accounts/SAAS-10018/Validate sub account email value is correct.txt
+        - testcase/melaka/multiple-accounts/SAAS-10018/User fill password with combination alphabet and number but less than 8 chars, validate error message and simpan button is disabled.txt
+        - testcase/melaka/multiple-accounts/SAAS-10018/User fill password using with more than 8 chars but alphabet only, validate error message and simpan button is disabled.txt
+        - testcase/melaka/multiple-accounts/SAAS-10018/User fill password using with more than 8 chars but number only, validate error message and simpan button is disabled.txt
+        - testcase/melaka/multiple-accounts/SAAS-10018/User confirm password with different password, validate error message and simpan button is disabled.txt
+        - testcase/melaka/multiple-accounts/SAAS-10018/User fill password and confirm password without error, when user click submit, validate user redirect to dashboard.txt
+    */
+    test.slow();
+    const parentAccount = {name: 'Parent Account 2', email: 'parent.account2@sdet.com', password: 'Testingdev123!'};
+    const sub_account = {name: 'tes submit', email: 'tes.submit@sdet.com', index: 3};
+    const account = {email_title: parentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: 'tes.submit@sdet.com', name: 'tes submit'};
+    // // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(parentAccount.email, parentAccount.password);
+    await homePage.clickEditProfileMenu();
+    // Click akun tambahan tab
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateAkunTambahanNoEmptyState();
+    // Click Tambah Akun button
+    await editProfilePage.clickTambahAkun();
+    // Validate empty state form
+    await buatAkunTambahanPage.validateBuatAkunTambahanForm();
+    await buatAkunTambahanPage.validateHakAksesCheckboxes();
+    // Fill name and email fields
+    await buatAkunTambahanPage.fillNameAndEmail(sub_account.name, sub_account.email);
+    // Select warehouse template role
+    await buatAkunTambahanPage.selectWarehouseRolesTemplate();
+    // Click simpan button
+    await buatAkunTambahanPage.clickSimpanButton();
+    // Validate information in modal confirmation
+    await buatAkunTambahanPage.validateModalConfirmation(sub_account.name, sub_account.email);
+    await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
+    await buatAkunTambahanPage.clickModalConfirmSimpanButton();
+    // this step to handle Defect SAAS-13217
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickLogoutButton();
+    // go to setup password page by mailtrap
+    const newTab = await mailTrap.subAccountSetupPassword(parentAccount.name, account);
+    // validate setup password
+    await setupPassword.validateSetupPasswordPage(newTab, account.email);
+    // validate input wrong 
+    await setupPassword.fillPassword(newTab, 'abc123');
+    await setupPassword.validatePasswordErrorMessage(newTab);
+    await setupPassword.fillPassword(newTab, 'abcdefghijkl');
+    await setupPassword.validatePasswordErrorMessage(newTab);
+    await setupPassword.fillPassword(newTab, '123456789');
+    await setupPassword.validatePasswordErrorMessage(newTab);
+    await setupPassword.fillPassword(newTab, 'abcd1234');
+    await setupPassword.fillConfirmPassword(newTab, '!@#$%asa1234');
+    await setupPassword.validateConfirmPasswordErrorMessage(newTab);
+    // input correct password and go to main dashboard
+    await setupPassword.fillPassword(newTab, 'Testingdev123!');
+    await setupPassword.fillConfirmPassword(newTab, 'Testingdev123!');
+    await setupPassword.clickSaveButton(newTab);
+    await setupPassword.validateGoToMainDashboard(newTab);
+    await setupPassword.closePage(newTab);
+    // login as parent
+    await loginPage.goToLoginPage();
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickLogoutButton();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(parentAccount.email, parentAccount.password);
+    await homePage.clickEditProfileMenu();
+    // Click akun tambahan tab
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateAkunTambahanNoEmptyState();
+    await editProfilePage.validateStatusAkunIsAktif(sub_account.index);
+    // Delete account
+    await editProfilePage.clickPilihAkun(sub_account.index);
+    await editProfilePage.selectDeleteAkun();
+    await editProfilePage.validateDeleteAccPopUpModal(sub_account.name, sub_account.email);
+    await editProfilePage.clickHapusAkun();
 });

@@ -286,6 +286,13 @@ async validateSearchNotFound(product){
     await expect(this.page.locator(this.search_not_found)).toHaveText('Maaf, tidak ada hasil yang ditampilkan');
 }
 
+async validateAllButtonsAreDisabled(){
+    await expect(this.page.locator(this.product_list_add_new_button)).toBeDisabled();
+    // Unfinished task
+    // await expect(this.page.locator(this.product_list_sync_button)).toBeDisabled();
+    await expect(this.page.locator(this.product_list_action_button).first()).toBeDisabled();
+}
+
 }
     
 module.exports = {InventoryProductPage};

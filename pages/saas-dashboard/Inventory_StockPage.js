@@ -786,5 +786,12 @@ async goToStockPage(){
     await this.page.waitForTimeout(3000);
 }
 
+async validateAllButtonAreDisabled() {
+    await expect(this.page.locator(this.stock_lihat_pergerakan_stok_title)).toBeDisabled();
+    await expect(this.page.locator(this.stock_pilih_button).first()).toBeDisabled();
+    // Unfinished task
+    //await expect(this.page.locator(this.stock_sinkronisasi_button)).toBeDisabled();
+}
+
 }
 module.exports = {InventoryStockPage};
