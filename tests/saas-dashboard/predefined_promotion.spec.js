@@ -2060,3 +2060,20 @@ test('Create a new promotion selected payment method with multi payment method a
     // promotion rule and discount type on promotion list
     await predefinedPromotionListPage.validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, discount_method);
 });
+
+test('Validate user can change the status promotion ( tags: @predefined-promo  @smoke-predefined-promo-parallel @nightly-predefined-promo-parallel )', async ({page})=>
+{
+    const account = {email:process.env[env+'_PP_7_EMAIL'], password:process.env[env+'_PP_7_PASSWORD']}
+    const promotion_data = {promotion_name: 'Promo Melaka Gajian'}
+    
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to melaka promotion page
+    await homePage.goToMelakaPromotionSubMenu();
+    // Validate user can change the status promotion from Inactive to Active
+    await predefinedPromotionListPage.setToggle('Aktif', promotion_data.promotion_name);
+    // Validate user can change the status promotion from Inactive to Active
+    await predefinedPromotionListPage.setToggle('Non Aktif', promotion_data.promotion_name);
+});

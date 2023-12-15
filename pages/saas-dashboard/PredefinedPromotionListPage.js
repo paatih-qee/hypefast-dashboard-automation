@@ -21,6 +21,15 @@ constructor(page) {
     this.predefined_promotion_list_promotion_discount_promo_reward = '[data-testid="melaka-promo-table__text__promo-reward"]';
     this.predefined_promotion_list_promotion_see_detail_button = '[data-testid="melaka-promo-table__button__promo-see-detail"]';
     this.predefined_promotion_list_promotion_total_order_count = '[data-testid="melaka-promo-table__text__orders-count"]';
+    this.predefined_promotion_list_promotion_total_order_count = '[data-testid="melaka-promo-table__text__orders-count"]';
+    this.predefined_promotion_list_promotion_promotion_status_label = '[data-testid="melaka-promo-table__text_promo-active-status-label"]';
+    this.predefined_promotion_list_promotion_promotion_status_toggle = '[data-testid="melaka-promo-table"]';
+    this.predefined_promotion_list_promotion_change_confirmation_popup_title = '[data-testid="melaka-promo-table-active-modal__text__title"]';
+    this.predefined_promotion_list_promotion_change_confirmation_popup_description = '[data-testid="melaka-promo-table-active-modal__text__confirmation"]';
+    this.predefined_promotion_list_promotion_change_confirmation_popup_promotion_name = '[data-testid="melaka-promo-table-active-modal__text__promo-title"]';
+    this.predefined_promotion_list_promotion_change_confirmation_popup_active_button = '[data-testid="melaka-promo-table-active-modal__button__toggle-promo-active"]';
+    this.predefined_promotion_list_promotion_change_confirmation_cancel_button = '[data-testid="melaka-promo-table-active-modal__button__close"]';
+    this.predefined_promotion_list_promotion_change_success_snackbar = '[data-testid="melaka-promo__snackbar__toggle-promo-success__message"]';
 }
 
 async clickAddNewPromotion() {
@@ -220,6 +229,35 @@ async validatePromotionSelectedPaymentRuleOnPromotionList(promotion_data, ...dis
     }
 }
 }
+
+async setToggle(status, promo_name) {
+    // Click toggle promotion status
+    await this.page.click(this.predefined_promotion_list_promotion_promotion_status_toggle, {timeout:20000});
+    if (status === 'Aktif') {
+        // Validate confirmation change status content popup content
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_title, {timeout:20000})).toHaveText('Aktifkan Promosi');
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_description, {timeout:20000})).toHaveText('Apakah kamu yakin ingin mengaktifkan promosi:');
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_promotion_name, {timeout:20000})).toHaveText(promo_name);
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_active_button, {timeout:20000})).toHaveText('Ya, Aktifkan Sekarang');
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_active_button, {timeout:20000})).toBeEnabled();
+        // Click active promotion button
+        await this.page.click(this.predefined_promotion_list_promotion_change_confirmation_popup_active_button, {timeout:20000});
+    } else {
+        // Validate confirmation change status content popup content
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_title, {timeout:20000})).toHaveText('Non Aktifkan Promosi');
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_description, {timeout:20000})).toHaveText('Apakah kamu yakin ingin menon-aktifkan promosi:');
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_promotion_name, {timeout:20000})).toHaveText(promo_name);
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_active_button, {timeout:20000})).toHaveText('Ya, Non-Aktifkan Sekarang');
+        await expect(this.page.locator(this.predefined_promotion_list_promotion_change_confirmation_popup_active_button, {timeout:20000})).toBeEnabled();
+        // Click inactive promotion button
+        await this.page.click(this.predefined_promotion_list_promotion_change_confirmation_popup_active_button, {timeout:20000});
+    }
+    // Validate success snackbar is shown
+    await expect(this.page.locator(this.predefined_promotion_list_promotion_change_success_snackbar, {timeout:20000})).toBeVisible();
+    // Validate status promotion on promotion list
+    await expect(this.page.locator(this.predefined_promotion_list_promotion_promotion_status_label, {timeout:20000})).toHaveText(status);   
+}
+
 }
 
 module.exports = { PredefinedPromotionListPage };
