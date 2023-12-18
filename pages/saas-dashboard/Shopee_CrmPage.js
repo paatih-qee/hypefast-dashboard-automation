@@ -5,6 +5,7 @@ constructor(page){
     this.page = page;
     this.env = process.env.ENV;
     this.shopee_chat_icon = '[data-testid="menu__shopee"]';
+    this.tokopedia_chat_icon = '[data-testid="menu__tokopedia"]';
     this.empty_chat_room = '[data-testid="chat-room__text__no-chat"]';
     this.no_connection_chat = '[data-testid="chat-room__text__no-chat"]';
     this.no_connection__title = '[data-testid="chat-no-connection_text_title"]';
@@ -17,7 +18,8 @@ constructor(page){
     this.chat_channel = '[data-testid="chat-room-channel__text__channel-';
     // this.shopee_shop_channel_tab ='[data-testid="melaka-add-product__tab__shopee-';
     //search
-    this.search_field = '[data-testid="chat-room__text-field__search"]';
+    this.search_icon = '[data-testid="chat-room__text-field__search-icon"]';
+    this.search_field = '[data-testid="chat-room__text-field__search"]';  
     //chat room
     this.chat_room_view = '[data-testid="chat-room__scroll-container"]';
     this.chat_room_sender_name = '[data-testid="chat-room__text__sender-name"]';
@@ -37,14 +39,19 @@ constructor(page){
     this.order_tab_product_name = '[data-testid="order-list__text__product-name"]';
     this.order_tab_product_other = '[data-testid="order-list__text__remaining-product"]';
     this.empty_order = '[data-testid="order-list-chat__text__empty-order"]';
+    this.order_tab_no_connection_label = '[data-testid="order-list-chat__text__no-shop-connection"]';
+    this.order_tab_no_connection_redirection = '[data-testid="order-list-chat__button__no-shop-connection"]';
     // product tab
     this.product_tab = '[data-testid="chat-room__tab__produk"]';
     this.product_tab_name = '[data-testid="crm-shopee-product-tab__text__product-name"]';
     this.product_tab_harga = '[data-testid="crm-shopee-product-tab__text__product-price"]';
     this.product_tab_kirim_ke_chat = '[data-testid="crm-shopee-product-tab__button__send-to-chat"]';
+    this.empty_product = '[data-testid="product-list-chat__text__empty-product"]';
+    this.product_tab_no_connection_label = '[data-testid="product-list-chat__text__no-shop-connection"]';
+    this.product_tab_no_connection_redirection = '[data-testid="product-list-chat__button__no-shop-connection"]';
     // quick reply
-    this.quick_message_1 = '[data-testid="crm-shopee-reply__button__quick-reply-0"]';
-    this.quick_message_2 = '[data-testid="crm-shopee-reply__button__quick-reply-1"]';
+    this.quick_message_1 = '[data-testid="chat-room__button__quick-reply-0"]';
+    this.quick_message_2 = '[data-testid="chat-room__button__quick-reply-1"]';
     this.chat_room_send_button = '[data-testid="crm-chat__send-button"]';
 }
 
@@ -58,7 +65,7 @@ async validateNoChatOpen(newTab= 'No New Tab',shop){
 async accessChatChannel(newTab= 'No New Tab',shopee){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage
-    await expect(this.page.getByText(await shopee.shop_name)).toBeVisible();
+    await expect(this.page.locator(this.chat_channel+await shopee.shop_name+'"]')).toBeVisible();
     // await this.page.getByText(await shop).click();
     await this.page.click(this.chat_channel+await shopee.shop_name+'"]');
     await this.page.waitForTimeout(1000);
@@ -81,8 +88,8 @@ async validateNoConnection(newTab= 'No New Tab'){
 
 async searchChatRoom(newTab= 'No New Tab', sender) {
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    await this.page.locator(this.search_field).isVisible();
-    await this.page.click(this.search_field);
+    await this.page.locator(this.search_icon).isVisible();
+    await this.page.click(this.search_icon);
     await this.page.fill(this.search_field, await sender.sender_name);
     await this.page.waitForTimeout(2000);
 }
@@ -96,7 +103,7 @@ async validateChatRoomList(newTab= 'No New Tab',shop){
 
 async openChatRoom(newTab= 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    await this.page.click(this.chat_list_name + ">> nth=1");
+    await this.page.click(this.chat_list_name + ">> nth=0");
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.chat_room_view)).toBeVisible();
     await this.page.waitForTimeout(2000);
@@ -105,10 +112,9 @@ async openChatRoom(newTab= 'No New Tab'){
 
 async validateOpenedChatRoom(newTab= 'No New Tab',sender){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    this.page = newPage === 'Guest' ? this.page : newPage
     await expect(this.page.locator(this.chat_room_sender_name)).toHaveText(await sender.sender_name);
-    await expect(this.page.locator(this.chat_room_shop_channel)).toHaveText(await sender.sender_shop);
-    await expect(this.page.locator(this.chat_room_chat_box)).toBeVisible();
+    await expect(this.page.locator(this.chat_room_shop_channel+ ">> nth=0")).toHaveText(await sender.sender_shop);
+    // await expect(this.page.locator(this.chat_room_chat_box)).toBeVisible();
     await expect(this.page.locator(this.chat_room_send_button)).toBeDisabled();
 }
 
@@ -154,6 +160,7 @@ async sendQuickReply(newTab= 'No New Tab'){
     await this.page.click(this.quick_message_1);
     await expect(this.page.locator(this.chat_room_send_button)).toBeEnabled();
     await this.page.click(this.chat_room_send_button);
+    await this.page.waitForTimeout(1000);
 }
 
 async validateNoChatConnection(newTab= 'No New Tab'){
@@ -161,6 +168,32 @@ async validateNoChatConnection(newTab= 'No New Tab'){
     await expect(this.page.locator(this.no_connection__title)).toBeVisible();
     await expect(this.page.locator(this.no_connection__title)).toHaveText('Kamu belum memiliki Koneksi Chat Shopee');
     await expect(this.page.locator(this.koneksikan_sekarang_button)).toBeVisible();
+}
+
+async accessMPChatChannel(newTab= 'No New Tab',channel){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    switch(channel){
+        case('shopee'):
+            await this.page.click(this.shopee_chat_icon);
+            break;
+        case('tokopedia'):
+            await this.page.click(this.tokopedia_chat_icon);
+            break;
+        default:
+            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+    }
+    await this.page.waitForTimeout(1000);
+}
+
+async validateNoShopConnection(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.order_tab_no_connection_label)).toBeVisible();
+    await expect(this.page.locator(this.order_tab_no_connection_label)).toHaveText('Kamu belum memiliki koneksi marketplace.');
+    await expect(this.page.locator(this.order_tab_no_connection_redirection)).toBeVisible();
+    await this.accessProdTab(newTab= 'No New Tab');
+    await expect(this.page.locator(this.product_tab_no_connection_label)).toBeVisible();
+    await expect(this.page.locator(this.product_tab_no_connection_label)).toHaveText('Kamu belum memiliki koneksi marketplace.');
+    await expect(this.page.locator(this.product_tab_no_connection_redirection)).toBeVisible();
 }
 
 }

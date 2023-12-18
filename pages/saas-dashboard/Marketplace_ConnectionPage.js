@@ -1288,6 +1288,13 @@ async validateOnlyShopConnected(shopee){
     await expect(this.page.locator(this.add_chat_connection_button)).toBeVisible();
 }
 
+async validateOnlyChatConnected(shopee){
+    await expect(this.page.locator(this.connection_list_shopee_shop_name)).toHaveText(await shopee.shop_name);
+    // validate shopee shopee shop connected
+    await expect(this.page.locator(this.connection_list_shopee_mp_status)).toHaveText('Terkoneksi');
+    await expect(this.page.locator(this.add_chat_connection_button)).toBeVisible();
+}
+
 }
 
 module.exports = {MarketplaceConnectionPage};

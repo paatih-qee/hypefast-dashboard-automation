@@ -231,6 +231,7 @@ class HomePage {
     this.inapp_chat_notif = '[data-testid="inapp-chat-notification__button__open-notification"]';
     this.inapp_chat_header = '[data-testid="inapp-chat-notification__text__header"]';
     this.inapp_chat_no_chat_connection = '[data-testid="inapp-chat-notification__text__empty-chat-connection"]';
+    this.inapp_chat_no_new_chat = '[data-testid="inapp-chat-notification__text__empty-connection"]';
   }
 
   async clickEditProfileMenu() {
@@ -1903,6 +1904,15 @@ class HomePage {
     // validate no chat connection
     await expect(this.page.locator(this.inapp_chat_no_chat_connection)).toBeVisible();
     await expect(this.page.locator(this.inapp_chat_no_chat_connection)).toHaveText('Kamu belum memiliki koneksi chat. Untuk mendapatkan notifikasi chat koneksikan chat toko online Kamu.');
+    await this.page.click(this.inapp_chat_notif);
+  }
+
+  async validateInappChatNoNotif(){
+    await this.page.click(this.inapp_chat_notif);
+    await expect(this.page.locator(this.inapp_chat_header)).toHaveText('Notifikasi Chat');
+    // validate no chat connection
+    await expect(this.page.locator(this.inapp_chat_no_new_chat)).toBeVisible();
+    await expect(this.page.locator(this.inapp_chat_no_new_chat)).toHaveText('Tidak ada notifikasi');
     await this.page.click(this.inapp_chat_notif);
   }
 

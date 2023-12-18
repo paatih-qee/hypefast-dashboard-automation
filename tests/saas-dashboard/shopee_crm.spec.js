@@ -137,7 +137,7 @@ test('User connect chat, validate send image attachment ( tags: @crm-error )', a
     // validate chat image
 });
 
-test('User connect chat, validate send quick reply( tags: @crm-done )', async ({page})=>
+test('User connect chat, validate send quick reply( tags:@crm-test @crm-done )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const sender = {sender_name:'abdullatifrizky',sender_shop:'Adii Shop'};
@@ -148,14 +148,15 @@ test('User connect chat, validate send quick reply( tags: @crm-done )', async ({
     const newTab = await homePage.clickKelolaChatMenu();
     await shopeeCrmPage.validateNoChatOpen(newTab);
     // search chat , still on defer task
-    //await shopeeCrmPage.searchChatRoom(newTab, sender)
+    await shopeeCrmPage.searchChatRoom(newTab, sender)
     // open chat
     await shopeeCrmPage.openChatRoom(newTab);
+    await shopeeCrmPage.validateOpenedChatRoom(newTab, sender);
     await shopeeCrmPage.sendQuickReply(newTab);
     // validate last chat using quick reply image
 });
 
-test('User only connect to 1 shopee shop , no chat connection ( tags: @crm-done )', async ({page})=>
+test('User only connect to 1 shopee shop , no chat connection ( tags:@crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
 {
     const account = {email:'shopeeshoponly@sdet.com', password:'Testingdev123!'};
     const shopee = {name:'Shopee', shop_name:'tokohptest47', url:'/shop/1031865065'};
@@ -172,10 +173,11 @@ test('User only connect to 1 shopee shop , no chat connection ( tags: @crm-done 
     await shopeeCrmPage.validateNoChatConnection(newTab, shopee);
 });
 
-test('User only connect to 1 shopee chat , no shop connection ( tags: @crm-done )', async ({page})=>
+test('User only connect to 1 shopee chat , no shop connection ( tags:@crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
 {
     const account = {email:'shopeechatonly@sdet.com', password:'Testingdev123!'};
     const shopee = {name:'Shopee', shop_name:'tokohptest47', url:'/shop/1031865065'};
+    const sender = {sender_name:'abdullatifrizky',sender_shop:'tokohptest47'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
@@ -185,7 +187,11 @@ test('User only connect to 1 shopee chat , no shop connection ( tags: @crm-done 
     const newTab = await homePage.clickKelolaChatMenu();
     await shopeeCrmPage.validateNoChatOpen(newTab);
     // user access channel
+    await shopeeCrmPage.accessMPChatChannel(newTab, 'shopee')
     await shopeeCrmPage.accessChatChannel(newTab, shopee);
+    await shopeeCrmPage.searchChatRoom(newTab, sender)
+    await shopeeCrmPage.openChatRoom(newTab);
+    await shopeeCrmPage.validateOpenedChatRoom(newTab, sender);
     await shopeeCrmPage.validateNoShopConnection(newTab, shopee);
 });
 
