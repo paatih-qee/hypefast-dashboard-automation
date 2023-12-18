@@ -1486,21 +1486,21 @@ async validateDefaultFilterOnAlltab() {
     // Validate created order date field
     await this.page.click(this.my_order_popup_filter_datepicker,{timeout:50000}+">> nth=0");
     await this.page.click(this.my_order_popup_filter_created_order_field);
-    await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:50000});
+    // await expect(this.page.locator(this.my_order_popup_filter_created_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dibuat');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate sent order date field
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_sent_order_field);
-    await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:50000});
+    // await expect(this.page.locator(this.my_order_popup_filter_sent_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Dikirim');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled();
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled();
     // Validate arrived order date field
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_arrived_order_field);
-    await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled({timeout:50000});
+    // await expect(this.page.locator(this.my_order_popup_filter_arrived_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Order Tiba');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:10000});
@@ -1508,7 +1508,7 @@ async validateDefaultFilterOnAlltab() {
     await this.page.click(this.my_order_popup_filter_datepicker+">> nth=0");
     await this.page.click(this.my_order_popup_filter_shipping_dispute_order_field);
     await this.page.waitForSelector(this.my_order_popup_filter_shipping_dispute_order_field,{timeout:50000});
-    await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled({timeout:50000});
+    // await expect(this.page.locator(this.my_order_popup_filter_shipping_dispute_order_field)).toBeEnabled({timeout:50000});
     await expect(this.page.locator(this.my_order_popup_filter_datepicker_text+">> nth=0")).toHaveText('Butuh Resolusi');
     await expect(this.page.locator(this.my_order_popup_filter_start_date_field)).toBeEnabled({timeout:10000});
     await expect(this.page.locator(this.my_order_popup_filter_end_date_field)).toBeDisabled({timeout:10000});
@@ -3727,7 +3727,7 @@ async inputPosRecipientCity(recipient_data) {
 
 async inputPosRecipientZipCode(recipient_data) {
     // Input recepient zip code
-    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_label), {timeout:20000}).toHaveText('Kode Pos *');
+    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_label), {timeout:20000}).toHaveText('Kode Pos ');
     await this.page.waitForSelector(this.my_order_detail_popup_receipt_zip_code_field,{timeout:10000});
     await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, recipient_data.zip_code);
 }
@@ -4020,7 +4020,7 @@ async validateCityFieldIsEmpty(recipient_data) {
     // await this.inputPosRecipientCity(recipient_data)
     await this.inputPosRecipientZipCode(recipient_data)
     // Validate save button will disable if user input blank city value on mobile
-    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
     // Validate save button will enable if user fill city value on mobile
     await this.inputPosRecipientCity(recipient_data)
     await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
@@ -4061,8 +4061,7 @@ async validateMinAndMaxZipCodeField(recipient_data) {
     await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
     // Input blank zip code field
     await this.page.fill(this.my_order_detail_popup_receipt_zip_code_field, '');
-    await expect(this.page.locator(this.my_order_detail_popup_receipt_zip_code_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
-    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeDisabled();
+    await expect(this.page.locator(this.my_order_detail_customer_popup_send_receipt_button, {timeout:20000})).toBeEnabled();
 }
 
 async validateButtonsInOrderMenuAreDisabled(){

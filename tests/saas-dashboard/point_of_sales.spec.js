@@ -27,6 +27,7 @@ test.beforeEach(async({page}, testInfo)=>
 test('Validate default product list if there are product available ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -34,6 +35,8 @@ test('Validate default product list if there are product available ( tags: @poin
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate default plus button is enable and minus button is disable on mobile
     await pointOfSalesProductListpage.validateDefaultProductList();
 });
@@ -41,6 +44,7 @@ test('Validate default product list if there are product available ( tags: @poin
 test('Validate total order price after user select product and add quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
@@ -50,12 +54,15 @@ test('Validate total order price after user select product and add quantity ( ta
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
 });
 
 test('Validate product name on the product list if the product has no variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>{
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_name = 'Tong Kuning'
 
     // Go to login page
@@ -64,6 +71,8 @@ test('Validate product name on the product list if the product has no variant ( 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate product name on the product list if the product there is no variant
     await pointOfSalesProductListpage.validateProductNameIfThereIsNoVariantOnTheProductList(product_name);
 });
@@ -71,6 +80,7 @@ test('Validate product name on the product list if the product has no variant ( 
 test('Validate product name on the product list if the product has variant ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product = {product_name:'2010 radio', product_variant_name:'radio silver-mini'};
 
     // Go to login page
@@ -79,6 +89,8 @@ test('Validate product name on the product list if the product has variant ( tag
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate product name on the product list if the product there is no variant
     await pointOfSalesProductListpage.validateProductNameIfThereIsVariantOnTheProductList(product);
 });
@@ -86,6 +98,7 @@ test('Validate product name on the product list if the product has variant ( tag
 test('Validate empty product list state will shown when there is no product on master product ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_NO_PRODUCT_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_NO_PRODUCT_PASSWORD']}
+    const open_cashier_balance = '1000'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -93,6 +106,8 @@ test('Validate empty product list state will shown when there is no product on m
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate empty product list state will shown when there is no product on master product
     await pointOfSalesProductListpage.validateEmptyStateNoProductList();
 });
@@ -100,6 +115,7 @@ test('Validate empty product list state will shown when there is no product on m
 test('Validate preview and pay now button will be enable when user has added product quantity ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_MULTI_ACCOUNT_EMAIL'], password:process.env[env+'_SAAS_MULTI_ACCOUNT_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -108,6 +124,8 @@ test('Validate preview and pay now button will be enable when user has added pro
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate empty product list state will shown when there is no product on master product
     await pointOfSalesProductListpage.validatePreviewAndPayButtonIsEnable(product_variant);
 });
@@ -115,6 +133,7 @@ test('Validate preview and pay now button will be enable when user has added pro
 test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_3 = {product_name:'', product_price:'', quantity:'1'}
@@ -129,10 +148,12 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewPopup(payment_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6);
 });
@@ -140,6 +161,7 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
 test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
@@ -149,10 +171,12 @@ test('Validate system will be redirected to the product list when user remove al
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate system will be redirected to the product list when user remove all product list
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingSingleDelete();
 });
@@ -160,6 +184,7 @@ test('Validate system will be redirected to the product list when user remove al
 test('Validate system will be redirected to the product list when user remove all product list using bulk delete from preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
@@ -169,16 +194,19 @@ test('Validate system will be redirected to the product list when user remove al
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate system will be redirected to the product list when user remove all product list
     await pointOfSalesProductListpage.validateUserRemoveAllCartUsingBulkDelete();
 });
 
 test('Validate system will be redirected to the product list when user refresh preview popup ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>{
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
@@ -188,10 +216,12 @@ test('Validate system will be redirected to the product list when user refresh p
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate system will be redirected to the product list when user refresh preview popup
     await pointOfSalesProductListpage.validateUserRefreshPreviewPopup();
 });
@@ -199,6 +229,7 @@ test('Validate system will be redirected to the product list when user refresh p
 test('Validate after user remove product total price order value decrease following changes of product list ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
@@ -208,10 +239,12 @@ test('Validate after user remove product total price order value decrease follow
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate after user remove product total price order value decrease following changes of product list
     await pointOfSalesProductListpage.validateTotalOrderPriceWillBeDecrease(product_variant_2);
     // Validate preview button is enable
@@ -221,6 +254,7 @@ test('Validate after user remove product total price order value decrease follow
 test('Validate if the input three char text of product name on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const search_key = 'Ton'
 
     // Go to login page
@@ -229,6 +263,8 @@ test('Validate if the input three char text of product name on the search field 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
     await pointOfSalesProductListpage.searchProduct(search_key);
     // Validate if the input three char text of product name on the search field then search results will appear according to the contain that the user input
@@ -256,6 +292,7 @@ test('[Defect SAAS-9657] Validate if the input full sku number on the search fie
 test('Validate the total number of found product on hint is shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const search_key = 'Tong Kuning'
 
     // Go to login page
@@ -264,6 +301,8 @@ test('Validate the total number of found product on hint is shown ( tags: @point
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
     await pointOfSalesProductListpage.searchProduct(search_key);
     // Validate the total number of found product on hint is shown
@@ -273,6 +312,7 @@ test('Validate the total number of found product on hint is shown ( tags: @point
 test('Validate filter empty state of product not found will shown ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const search_key_invalid_variant_name = 'Tnsdjhsdu'
     const search_key_invalid_product_name = 'xxxase3'
     const search_key_invalid_sku = '6523tx-2626'
@@ -283,6 +323,8 @@ test('Validate filter empty state of product not found will shown ( tags: @point
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate empty state of product not found will shown if user input invalid variant name
     await pointOfSalesProductListpage.searchProduct(search_key_invalid_variant_name);
     await pointOfSalesProductListpage.validateProductNotFoundState();
@@ -314,6 +356,7 @@ test('[Defect SAAS-9652] Validate if the input full product name and variant on 
 test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
+    const open_cashier_balance = '1000'
     const search_key_by_product_name = 'Kupon Timezone'
 
     // Go to login page
@@ -322,6 +365,8 @@ test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
     await pointOfSalesProductListpage.searchProduct(search_key_by_product_name);
     // Validate label no stock on product card list
@@ -355,6 +400,7 @@ test('Unverified user cannot access the cashier menu and hit direct order url ( 
 test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -363,10 +409,12 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Go to other info popup
     await pointOfSalesProductListpage.validateMaximumCharacterNotes();
 });
@@ -374,6 +422,7 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
 test('Validate user can change payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data_1 = {method:'Tunai', spesific_payment:'No Spesific'}
     const payment_data_2 = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris'}
@@ -384,10 +433,12 @@ test('Validate user can change payment method ( tags: @point-of-sales  @smoke-po
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data_1, product_variant_1);
     // Choose cash payment method
@@ -399,6 +450,7 @@ test('Validate user can change payment method ( tags: @point-of-sales  @smoke-po
 test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
@@ -412,10 +464,12 @@ test('Validate successfully created order using cash payment method and add new 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -446,6 +500,7 @@ test('Validate successfully created order using cash payment method and add new 
 test('Validate successfully created order using cash payment method and existing regular customer without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -459,10 +514,12 @@ test('Validate successfully created order using cash payment method and existing
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -491,6 +548,7 @@ test('Validate successfully created order using cash payment method and existing
 test('Validate successfully created order using cash payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -504,10 +562,12 @@ test('Validate successfully created order using cash payment method and general 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -536,6 +596,7 @@ test('Validate successfully created order using cash payment method and general 
 test('Validate successfully created order using other payment method and add new regular customer without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
@@ -549,10 +610,12 @@ test('Validate successfully created order using other payment method and add new
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -579,6 +642,7 @@ test('Validate successfully created order using other payment method and add new
 test('Validate successfully created order using other payment method and existing regular customer with notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -592,10 +656,12 @@ test('Validate successfully created order using other payment method and existin
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -624,6 +690,7 @@ test('Validate successfully created order using other payment method and existin
 test('Validate successfully created order using other payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -637,10 +704,12 @@ test('Validate successfully created order using other payment method and general
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -667,6 +736,7 @@ test('Validate successfully created order using other payment method and general
 test('Validate submit order button on payment page ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General'}
@@ -678,10 +748,12 @@ test('Validate submit order button on payment page ( tags: @point-of-sales )', a
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -697,6 +769,7 @@ test('Validate submit order button on payment page ( tags: @point-of-sales )', a
 test('Validate total amount will be reset after user back from bayar page to order preview cart page and back to payment page ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General'}
@@ -708,10 +781,12 @@ test('Validate total amount will be reset after user back from bayar page to ord
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -727,6 +802,7 @@ test('Validate total amount will be reset after user back from bayar page to ord
 test('Validate user will be redirected to product list after user click create new order button ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -738,10 +814,12 @@ test('Validate user will be redirected to product list after user click create n
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -759,6 +837,7 @@ test('Validate user will be redirected to product list after user click create n
 test('Validate plus icon button will disable when user add quantity and already met with the maximum stock of product on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_data = {product_name:'Product stock always 5', product_price:'', quantity:'5'}
 
     // Go to login page
@@ -767,13 +846,15 @@ test('Validate plus icon button will disable when user add quantity and already 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search product by product name
     await pointOfSalesProductListpage.searchProduct(product_data.product_name);
     // Validate plus icon button will disable when user add quantity and already met with the maximum stock of product on mobile
     await pointOfSalesProductListpage.validatePlusButtonWillDisable(product_data);
 });
 
-test('Validate user successfully create order using cash payment method after user click pay now button from product list on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('[Deprecated] Validate user successfully create order using cash payment method after user click pay now button from product list on mobile ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -791,8 +872,8 @@ test('Validate user successfully create order using cash payment method after us
     await homePage.goToCashierMenu();
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -822,7 +903,7 @@ test('Validate user successfully create order using cash payment method after us
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate user successfully create order using other payment method after user click pay now button from product list on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('[Deprecated] Validate user successfully create order using other payment method after user click pay now button from product list on mobile ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -840,8 +921,8 @@ test('Validate user successfully create order using other payment method after u
     await homePage.goToCashierMenu();
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -870,6 +951,7 @@ test('Validate user successfully create order using other payment method after u
 test('Validate tunai payment method still selected after user change payment from tunai to other payment then click back button on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
@@ -880,10 +962,12 @@ test('Validate tunai payment method still selected after user change payment fro
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate tunai payment method still selected after user change payment from tunai to other payment then click back button on mobile
@@ -893,6 +977,7 @@ test('Validate tunai payment method still selected after user change payment fro
 test('Validate receipt order using tunai payment order and user input value of amount more than total order amount and the status order is complete on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:''}
@@ -904,10 +989,12 @@ test('Validate receipt order using tunai payment order and user input value of a
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
     // Add new general customer
@@ -925,6 +1012,7 @@ test('Validate receipt order using tunai payment order and user input value of a
 test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', no_order_numeric:''}
@@ -936,10 +1024,12 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
     // Add new regular customer
@@ -1062,6 +1152,7 @@ test('Validate seller phone number if the seller has a phone number on receipt p
 test('Validate default discount type fixed amount is selected and discount fixed amount field and can change discount type shown on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -1070,10 +1161,12 @@ test('Validate default discount type fixed amount is selected and discount fixed
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate default discount type is fixed amount
     await pointOfSalesProductListpage.validateDefaultDiscountType();
     // Validate user can change discount type from percentage to fixed amount
@@ -1085,6 +1178,7 @@ test('Validate default discount type fixed amount is selected and discount fixed
 test('Validate user can change discount type from fixed amount to percentage and percentage field is shown on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -1093,10 +1187,12 @@ test('Validate user can change discount type from fixed amount to percentage and
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate default discount type is fixed amount
     await pointOfSalesProductListpage.validateDefaultDiscountType();
 });
@@ -1104,6 +1200,7 @@ test('Validate user can change discount type from fixed amount to percentage and
 test('Validate maximum value discount for fixed amount and percentage on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -1112,10 +1209,14 @@ test('Validate maximum value discount for fixed amount and percentage on mobile 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType('Percentage');
     // Validate maximum value discount for percentage
@@ -1129,6 +1230,7 @@ test('Validate maximum value discount for fixed amount and percentage on mobile 
 test('Create order using cash payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -1142,16 +1244,20 @@ test('Create order using cash payment method with discount percentage ( tags: @p
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -1178,6 +1284,7 @@ test('Create order using cash payment method with discount percentage ( tags: @p
 test('Create order using other payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1191,10 +1298,12 @@ test('Create order using other payment method with discount percentage ( tags: @
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -1203,6 +1312,8 @@ test('Create order using other payment method with discount percentage ( tags: @
     await pointOfSalesProductListpage.inputNotes(recipient_data.notes);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -1227,6 +1338,7 @@ test('Create order using other payment method with discount percentage ( tags: @
 test('Create order using cash payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -1240,16 +1352,20 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -1276,6 +1392,7 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
 test('Create order using other payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1289,10 +1406,12 @@ test('Create order using other payment method with discount fixed amount ( tags:
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -1301,6 +1420,8 @@ test('Create order using other payment method with discount fixed amount ( tags:
     await pointOfSalesProductListpage.inputNotes(recipient_data.notes);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -1325,8 +1446,10 @@ test('Create order using other payment method with discount fixed amount ( tags:
 test('Validate field discount will be reset after user click remove icon on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const discount_data = {type:'Percentage', value:'5', discount_price:''}
 
     // Go to login page
@@ -1335,12 +1458,18 @@ test('Validate field discount will be reset after user click remove icon on mobi
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
+    // Input discount and validate total payment
+    await pointOfSalesProductListpage.inputDiscountAndValidateTotalPayment(discount_data, payment_data);
     // Validate discount percentage value is reset
     await pointOfSalesProductListpage.validateDiscountValueWillBeResetAfterUserRemoveProduct(discount_data.type);
 });
@@ -1348,6 +1477,7 @@ test('Validate field discount will be reset after user click remove icon on mobi
 test('Validate fixed amount and percentage field allow for integer only on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
@@ -1357,19 +1487,24 @@ test('Validate fixed amount and percentage field allow for integer only on mobil
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate for fixed amount field only allowed input integer only
     await pointOfSalesProductListpage.validateDiscountFieldOnlyAllowIntegerOnly('Fixed Amount');
     // Validate for percentage field only allowed input integer only
     await pointOfSalesProductListpage.validateDiscountFieldOnlyAllowIntegerOnly('Percentage');
 });
 
-test('Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('[deprecated] Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
@@ -1381,31 +1516,40 @@ test('Validate total order price become normal after user input fixed amount dis
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Choose fixed amount discount type
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
     await pointOfSalesProductListpage.inputDiscountAndValidateTotalPayment(discount_data, payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Choose percentage discount type
     await pointOfSalesProductListpage.chooseDiscountType('Percentage');
+    // Click back from promotion and discount applied popup
+    await pointOfSalesProductListpage.clickBackFromPromotionAndDiscountAppliedPopup();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Click continue button from preview button
-    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
-    // Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile
-    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // // Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile
+    // await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
 });
 
-test('Validate total order price become normal after user input percentage discount and change to fixed amount discount on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('[deprecated] Validate total order price become normal after user input percentage discount and change to fixed amount discount on mobile ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
@@ -1417,10 +1561,12 @@ test('Validate total order price become normal after user input percentage disco
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Choose payment method
@@ -1442,6 +1588,7 @@ test('Validate total order price become normal after user input percentage disco
 test('Validate successfully order from pos when the total product price is zero after user input discount one hundred percent on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1455,10 +1602,12 @@ test('Validate successfully order from pos when the total product price is zero 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -1467,6 +1616,8 @@ test('Validate successfully order from pos when the total product price is zero 
     await pointOfSalesProductListpage.inputNotes(recipient_data.notes);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -1491,6 +1642,7 @@ test('Validate successfully order from pos when the total product price is zero 
 test('Validate search result suggestion will shown when user input minimum three character ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
@@ -1501,10 +1653,12 @@ test('Validate search result suggestion will shown when user input minimum three
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate search result suggestion will shown when user input minimum three character on receipt form other info
@@ -1514,6 +1668,7 @@ test('Validate search result suggestion will shown when user input minimum three
 test('Validate minimum and maximum character of name field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1525,10 +1680,12 @@ test('Validate minimum and maximum character of name field on add recipient form
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate minimum and maximum character of name field on add recipient form on other info
@@ -1538,6 +1695,7 @@ test('Validate minimum and maximum character of name field on add recipient form
 test('Validate minimum and maximum character of phone number field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1549,10 +1707,12 @@ test('Validate minimum and maximum character of phone number field on add recipi
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate minimum and maximum character of phone number field on add recipient form on thank you page
@@ -1562,6 +1722,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
 test('Validate minimum and maximum character of email field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1573,10 +1734,12 @@ test('Validate minimum and maximum character of email field on add recipient for
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate minimum and maximum character of email field on add recipient form on other info
@@ -1586,6 +1749,7 @@ test('Validate minimum and maximum character of email field on add recipient for
 test('Validate minimum and maximum character of address field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1597,19 +1761,22 @@ test('Validate minimum and maximum character of address field on add recipient f
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate minimum and maximum character of address field on add recipient form on other info
     await pointOfSalesProductListpage.validateMinAndMaxAddressFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate save button will disable if user input blank city value on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate save button will enable if user input blank city value on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1621,10 +1788,12 @@ test('Validate save button will disable if user input blank city value on mobile
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate save button will disable if user input blank city value on receipt form other info
@@ -1634,6 +1803,7 @@ test('Validate save button will disable if user input blank city value on mobile
 test('Validate minimum and maximum character of zip code field on add recipient form ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1645,10 +1815,12 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Validate minimum and maximum character of zip code field on add recipient form on other info
@@ -1672,6 +1844,7 @@ test('Validate pos blanket will shown when user access cashier menu on mobile ph
 test('Validate scan icon will shown beside search field on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1679,6 +1852,8 @@ test('Validate scan icon will shown beside search field on mobile ( tags: @point
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate scan icon will shown beside search field on mobile
     await pointOfSalesProductListpage.validateIconScanner();
 });
@@ -1686,6 +1861,7 @@ test('Validate scan icon will shown beside search field on mobile ( tags: @point
 test('Validate existing cart not resetting and still on the cart when user open scan camera and click back from camera scanner on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -1694,6 +1870,8 @@ test('Validate existing cart not resetting and still on the cart when user open 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
     // Validate total order price after user select product and add quantity after open camera scan
@@ -1709,6 +1887,7 @@ test('Validate existing cart not resetting and still on the cart when user open 
 test('Validate user will redirected to the camera scanner when user go to preview cart popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
 
@@ -1718,6 +1897,8 @@ test('Validate user will redirected to the camera scanner when user go to previe
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
     // Validate total order price after user select product and add quantity after open camera scan
@@ -1725,7 +1906,7 @@ test('Validate user will redirected to the camera scanner when user go to previe
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1);
     await pointOfSalesProductListpage.validateTotalNumberOfProductAndQuantityOnProductList(product_variant_1);
     // Go to preview cart popup
-    await pointOfSalesProductListpage.clickPreviewButton();
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
     // Click back from preview cart popup
@@ -1734,9 +1915,10 @@ test('Validate user will redirected to the camera scanner when user go to previe
     await pointOfSalesProductListpage.validateCameraScannerOpened();
 });
 
-test('Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('[deprecated] Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
@@ -1745,6 +1927,8 @@ test('Validate user will redirected to the camera scanner when user go to paymen
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
     // Validate total order price after user select product and add quantity after open camera scan
@@ -1754,14 +1938,15 @@ test('Validate user will redirected to the camera scanner when user go to paymen
     // Go to payment popup
     await pointOfSalesProductListpage.clickPayNowButton();
     // Click back from payment popup
-    await pointOfSalesProductListpage.clickBackFromPaymentPopup();
-    // Validate scanner camera will be opened
-    await pointOfSalesProductListpage.validateCameraScannerOpened();
+    // await pointOfSalesProductListpage.clickBackFromPaymentPopup();
+    // // Validate scanner camera will be opened
+    // await pointOfSalesProductListpage.validateCameraScannerOpened();
 });
 
 test('Validate user will redirected to the product list when user go to preview cart popup pass through the product list entry point on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
@@ -1771,19 +1956,22 @@ test('Validate user will redirected to the product list when user go to preview 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Click back from preview cart popup
     await pointOfSalesProductListpage.clickBackFromPreviewPopup();
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('[deprecated] Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
@@ -1793,6 +1981,8 @@ test('Validate user will redirected to the product list when user go to payment 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
     // Go to payment popup
@@ -1806,6 +1996,7 @@ test('Validate user will redirected to the product list when user go to payment 
 test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
@@ -1821,10 +2012,12 @@ test('Validate successfully created order using invoice payment method and add n
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -1868,6 +2061,7 @@ test('Validate successfully created order using invoice payment method and add n
 test('Validate successfully created order using invoice payment method and existing regular customer with notes and confirm the payment using other payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -1883,10 +2077,12 @@ test('Validate successfully created order using invoice payment method and exist
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -1927,6 +2123,7 @@ test('Validate successfully created order using invoice payment method and exist
 test('Validate successfully created order using invoice payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -1940,10 +2137,12 @@ test('Validate successfully created order using invoice payment method and gener
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -1973,6 +2172,7 @@ test('Validate successfully created order using invoice payment method and gener
 test('Validate receipt page when user create order using invoice payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
@@ -1984,10 +2184,12 @@ test('Validate receipt page when user create order using invoice payment method 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
     // Add new regular customer
@@ -2015,6 +2217,7 @@ test('Validate receipt page when user create order using invoice payment method 
 test('Create order using invoice payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -2028,16 +2231,20 @@ test('Create order using invoice payment method with discount percentage ( tags:
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -2066,6 +2273,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
 test('Create order using invoice payment method with discount fixed amount ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -2079,16 +2287,20 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrder(recipient_data);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -2116,6 +2328,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
 test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2130,10 +2343,12 @@ test('Validate successfully created order and add new regular customer from than
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2168,6 +2383,7 @@ test('Validate successfully created order and add new regular customer from than
 test('Validate successfully created order and choose regular customer from thank you page and validate receipt page on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
     const recipient_data1 = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -2183,10 +2399,12 @@ test('Validate successfully created order and choose regular customer from thank
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
     // Add new general customer
@@ -2234,6 +2452,7 @@ test('Validate successfully created order and choose regular customer from thank
 test('Validate successfully created order and regular customer is selected then change customer button not visible on thankyou page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -2245,10 +2464,12 @@ test('Validate successfully created order and regular customer is selected then 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -2268,6 +2489,7 @@ test('Validate successfully created order and regular customer is selected then 
 test('Validate search result suggestion will shown when user input minimum three character on add recipient popup thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2279,10 +2501,12 @@ test('Validate search result suggestion will shown when user input minimum three
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2302,6 +2526,7 @@ test('Validate search result suggestion will shown when user input minimum three
 test('Validate minimum and maximum character of name field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2314,10 +2539,12 @@ test('Validate minimum and maximum character of name field on add recipient form
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2337,6 +2564,7 @@ test('Validate minimum and maximum character of name field on add recipient form
 test('Validate minimum and maximum character of phone number field on add recipient form on than you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2349,10 +2577,12 @@ test('Validate minimum and maximum character of phone number field on add recipi
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2372,6 +2602,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
 test('Validate minimum and maximum character of email field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2384,10 +2615,12 @@ test('Validate minimum and maximum character of email field on add recipient for
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2407,6 +2640,7 @@ test('Validate minimum and maximum character of email field on add recipient for
 test('Validate minimum and maximum character of address field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2419,10 +2653,12 @@ test('Validate minimum and maximum character of address field on add recipient f
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2442,6 +2678,7 @@ test('Validate minimum and maximum character of address field on add recipient f
 test('Validate save button will disable if user input blank city value on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2454,10 +2691,12 @@ test('Validate save button will disable if user input blank city value on add re
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2477,6 +2716,7 @@ test('Validate save button will disable if user input blank city value on add re
 test('Validate minimum and maximum character of zip code field on add recipient form on thank you page mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
@@ -2489,10 +2729,12 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2512,6 +2754,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
 test('Validate user can edit notes when the status order is complete ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya', new_notes:'Test update notes'}
@@ -2525,10 +2768,12 @@ test('Validate user can edit notes when the status order is complete ( tags: @po
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -2565,6 +2810,7 @@ test('Validate user can edit notes when the status order is complete ( tags: @po
 test('Validate user can edit notes when the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya', new_notes:'Test update notes'}
@@ -2578,10 +2824,12 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -2619,6 +2867,7 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
 test('Validate notes not change after user edit notes and user cancel edit notes and validate maximum character for notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya', new_notes:'Test update notes'}
@@ -2632,10 +2881,12 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -2670,6 +2921,7 @@ test('Validate notes not change after user edit notes and user cancel edit notes
 test('Validate user can send receipt from order detail when the order already has receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
     // const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'A**** S******'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
@@ -2685,10 +2937,12 @@ test('Validate user can send receipt from order detail when the order already ha
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
     // Add new regular customer
@@ -2728,6 +2982,7 @@ test('Validate user can send receipt from order detail when the order already ha
 test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
@@ -2743,10 +2998,12 @@ test('Validate user can send receipt from order detail when the order already ha
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
     // Add new general customer
@@ -2789,6 +3046,7 @@ test('Validate user can send receipt from order detail when the order already ha
 test('Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
@@ -2801,10 +3059,12 @@ test('Validate user can send receipt from order detail when the order already ha
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
     // Add new regular customer
@@ -2842,6 +3102,7 @@ test('Validate user can send receipt from order detail when the order already ha
 test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is outstanding ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:''}
@@ -2855,10 +3116,12 @@ test('Validate user can send receipt from order detail when the order already ha
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new general customer
@@ -2896,6 +3159,7 @@ test('Validate user can send receipt from order detail when the order already ha
 test('Validate send receipt button will not shown on order detail when the status order from pos is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
@@ -2909,10 +3173,12 @@ test('Validate send receipt button will not shown on order detail when the statu
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -2943,6 +3209,7 @@ test('Validate send receipt button will not shown on order detail when the statu
 test('Validate send receipt button will not shown on order detail when the status order from pos is completed ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -2956,10 +3223,12 @@ test('Validate send receipt button will not shown on order detail when the statu
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
-    // Click preview button
-    await pointOfSalesProductListpage.clickPreviewButton();
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
@@ -3107,6 +3376,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
 test('Create order using cash payment method with discount percentage on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -3120,6 +3390,8 @@ test('Create order using cash payment method with discount percentage on desktop
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
     // Validate preview cart popop
@@ -3128,6 +3400,8 @@ test('Create order using cash payment method with discount percentage on desktop
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -3154,6 +3428,7 @@ test('Create order using cash payment method with discount percentage on desktop
 test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
@@ -3167,6 +3442,8 @@ test('Validate successfully created order using other payment method and existin
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
     // Validate preview cart popop
@@ -3197,6 +3474,7 @@ test('Validate successfully created order using other payment method and existin
 test('Create order using invoice payment method with discount fixed amount on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
@@ -3210,6 +3488,8 @@ test('Create order using invoice payment method with discount fixed amount on de
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
     // Validate preview cart popop
@@ -3218,6 +3498,8 @@ test('Create order using invoice payment method with discount fixed amount on de
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
     // Validate user can change discount type from fixed amount to percentage
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // Input discount and validate total payment
@@ -3245,6 +3527,7 @@ test('Create order using invoice payment method with discount fixed amount on de
 test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
@@ -3260,6 +3543,8 @@ test('Validate successfully created order using invoice payment method and add n
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
     // Validate preview cart popop

@@ -17,8 +17,7 @@ constructor(page) {
     this.cashier_product_list_product_price = '[data-testid="order-cashier__text__list_product-price"]';
     this.cashier_product_list_total_product_counter = '[data-testid="order-cashier__text__total-product-quantity"]';
     this.cashier_product_list_total_order_price = '[data-testid="order-cashier__text__total-price"]';
-    this.cashier_product_list_preview_button = '[data-testid="order-cashier__button__preview"]';
-    this.cashier_product_list_pay_now_button = '[data-testid="order-cashier__button__pay-now"]';
+    this.cashier_product_list_continue_button = '[data-testid="order-cashier__button__preview"]';
     this.cashier_product_list_no_data_icon = '[data-testid="order-cashier__no-data__icon"]';
     this.cashier_product_list_no_data_title = '[data-testid="order-cashier__no-data__title"]';
     this.cashier_product_list_no_data_description = '[data-testid="order-cashier__no-data__description"]';
@@ -38,14 +37,23 @@ constructor(page) {
     this.cashier_preview_single_delete_icon = '[data-testid="order-cashier__button__preview-cart-delete-item"]';
     this.cashier_preview_payment_method_label = '[data-testid="order-cashier__text__preview-payment-method-label"]';
     this.cashier_preview_change_payment_method_button = '[data-testid="order-cashier__button__preview-select-payment-method"]';
-    this.cashier_preview_discount_fix_amount_radio_button = '[data-testid="order-cashier__radio__preview-select-amount"]';
-    this.cashier_preview_discount_percentage_radio_button = '[data-testid="order-cashier__radio__preview-select-percentage"]';
-    this.cashier_preview_fixed_amount_discount_field = '[data-testid="order-cashier__field__preview-input-amount"]';
-    this.cashier_preview_percentage_discount_field = '//*[@class="text-disabled border-neutral-N300 enabled:text-he peer block w-full rounded border p-4 text-base leading-6 placeholder-transparent enabled:focus:outline-none enabled:focus:ring-1 pr-12 enabled:focus:border-blue-B700 enabled:focus:ring-blue-B700 h-9 rounded-2xl p-2.5"]';
-    this.cashier_preview_purchase_label = '[data-testid="order-cashier__text__preview-total-purchase-label"]';
-    this.cashier_preview_total_purchase_price = '[data-testid="order-cashier__text__preview-total-purchase-price"]';
-    this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]';
+    this.cashier_preview_discount_create_discount_button = '[data-testid="__button__primary-action"]';
+    this.cashier_preview_discount_popup_close = '[data-testid="__close"]';
+    this.cashier_preview_discount_fix_amount_radio_button = '[data-testid="cashier-discount-form__radio__preview-select-amount"]';
+    this.cashier_preview_discount_percentage_radio_button = '[data-testid="cashier-discount-form__radio__preview-select-percentage"]';
+    this.cashier_preview_fixed_amount_discount_field = '[data-testid="cashier-discount-form__field__preview-input-amount"]';
+    this.cashier_preview_percentage_discount_field = '[data-testid="cashier-discount-form__field__preview-input-discount"]';
     this.cashier_preview_close_button = '[data-testid="order-cashier__button__preview-close-button"]';
+    this.cashier_preview_additional_info = '[data-testid="order-cashier__text__preview-additional-info-label"]';
+    this.cashier_preview_additional_info_button = '[data-testid="order-cashier__text__preview-additional-info-label"]~button';
+    this.cashier_preview_promo_discount = '[data-testid="order-cashier__text__preview-promo-discount-label"]';
+    this.cashier_preview_promo_discount_button = '[data-testid="order-cashier__text__preview-promo-discount-label"]~button';
+    this.cashier_preview_order_amount_label = '[data-testid="order-cashier-pricing__text__preview-total-price-label"]';
+    this.cashier_preview_order_amount_value = '[data-testid="order-cashier-pricing__text__preview-total-price-amount"]';
+    this.cashier_preview_order_amount_detail_button = '[data-testid="order-cashier-pricing__text__preview-total-price-amount"]~div';
+    this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]';
+    this.cashier_preview_save_discount_button = '[data-testid="cashier-discount-form__button__submit-discount"]';
+    this.cashier_preview_price_detail_close_button = '[data-testid="order-cashier-pricing__close"]';
     // Other info popup
     this.cashier_other_info_notes_label = '[data-testid="order-cashier__text__other-info-recipient-notes-label"]';
     this.cashier_other_info_notes_field = '[data-testid="order-cashier__field__other-info-note"]';
@@ -54,7 +62,8 @@ constructor(page) {
     this.cashier_add_recipient_popup_title = '[data-testid="order-cashier__text__add-recipient-modal-title"]';
     this.cashier_add_recipient_popup_information = '[data-testid="order-cashier__text__add-recipient-modal-message"]';
     this.cashier_add_recipient_form_title = '[data-testid="order-cashier__text__add-recipient-modal-form-title"]';
-    this.cashier_other_info_recipient_name = '[data-testid="order-cashier__text__other-info-recipient-name"]';
+    this.cashier_other_info_recipient_name_general = '[data-testid="order-cashier__text__other-info-recipient-general"]';
+    this.cashier_other_info_recipient_name_regular = '[data-testid="order-cashier__text__other-info-recipient-name"]';
     this.cashier_other_info_recipient_phone_number = '[data-testid="order-cashier__text__other-info-recipient-phone-number"]';
     this.cashier_other_info_recipient_save_button = '[data-testid="order-cashier__button__other-info-save"]';
     // Recipient popup
@@ -195,6 +204,35 @@ constructor(page) {
     // Desktop product list
     this.desktop_cashier_product_list_product = '[data-testid="order-cashier__button__list_product"]';
     this.desktop_cashier_product_list_other_info_arrow = '[data-testid="order-cashier__button__preview-other-info"]';
+    // Open cashier
+    this.cashier_product_list_open_cashier_popup_title = '[data-testid="order-cashier__text__opening-session-title"]';
+    this.cashier_product_list_open_cashier_popup_description = '[data-testid="order-cashier__text__opening-session-description"]';
+    this.cashier_product_list_open_cashier_popup_info = '[data-testid="order-cashier__text__opening-session-field-info"]';
+    this.cashier_product_list_open_cashier_popup_balance_input_field = '[data-testid="order-cashier__field__opening-session-balance-input"]';
+    this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button = '[data-testid="order-cashier__button__opening-session-submit"]';
+    this.cashier_product_list_open_cashier_popup_success_open_cashier_snackbar = '[data-testid="cashier-order__notification__create-session-success__message"]';
+}
+
+async validateOpenCashierDefaultPopup() {
+    // Validate title open cashier popup
+    await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_title), {timeout:20000}).toHaveText('Kas Pembukaan')
+    // Validate description open cashier popup
+    await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_description), {timeout:20000}).toHaveText('Silahkan masukkan jumlah kas awal atau masukkan Rp 0 jika tidak ada kas awal.')
+    // Validate info open cashier popup
+    await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_info), {timeout:20000}).toHaveText('Kas Pembukaan (Boleh diisi Rp 0)')
+    // Validate open cashier balance field is visible
+    await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_balance_input_field, {timeout:50000})).toBeVisible();
+    // Validate save and open cashier button is disable
+    await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button, {timeout:50000})).toBeVisible();
+}
+
+async openCashier(open_cashier_balance) {
+    // Input open cashier balance 
+    await this.page.fill(this.cashier_product_list_open_cashier_popup_balance_input_field, open_cashier_balance, {timeout:50000});
+    // Click save and open cashier button
+    await this.page.click(this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button, {timeout:20000});
+    // Validate success open cashier snackbar
+    await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_success_open_cashier_snackbar, {timeout:20000})).toBeVisible();
 }
 
 async validateDefaultProductList() {
@@ -252,8 +290,7 @@ async validateProductPriceVisibleOnProductList() {
 
 async validateDefaultPreviewAndPayButtonProductList() {
     // Validate default preview and pay now button
-    await expect(this.page.locator(this.cashier_product_list_preview_button, {timeout:50000})).toBeDisabled();
-    await expect(this.page.locator(this.cashier_product_list_pay_now_button, {timeout:50000})).toBeDisabled();
+    await expect(this.page.locator(this.cashier_product_list_continue_button, {timeout:50000})).toBeDisabled();
 }
 
 async validateTotalQuantityAndOrderPriceProductListOnDesktop(...products) {
@@ -353,7 +390,7 @@ async validateTotalNumberOfProductAndQuantityOnProductList(...products) {
     }
 
     // Validate the total number of products and total quantity on product list
-    await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText(get_total_product+' produk - '+qty+' qty')
+    await expect(this.page.locator(this.cashier_product_list_total_product_counter)).toHaveText(get_total_product+' produk - '+qty+' barang')
 }
 
 async searchProduct(search_value) {
@@ -393,12 +430,11 @@ async validatePreviewAndPayButtonIsEnable(...products) {
     // Validate choose product and add quantity
     await this.chooseProductAndAddQuantityOnProductList(...products);
     // Validate preview and pay now button is enable after user add quantity
-    await expect(this.page.locator(this.cashier_product_list_preview_button)).toBeEnabled();
-    await expect(this.page.locator(this.cashier_product_list_pay_now_button)).toBeEnabled();
+    await expect(this.page.locator(this.cashier_product_list_continue_button)).toBeEnabled();
 }
 
-async clickPreviewButton() {
-    await this.page.locator(this.cashier_product_list_preview_button).click();
+async clickContinueButton() {
+    await this.page.locator(this.cashier_product_list_continue_button).click();
 }
 
 async validatePreviewPopup(payment_data,...products) {
@@ -428,9 +464,7 @@ async validateHeaderPreviewPopup() {
     // Validate header title popup
     await expect(this.page.locator(this.cashier_preview_title)).toHaveText('Detail Order');
     await expect(this.page.locator(this.cashier_preview_bulk_delete_button)).toHaveText('Hapus');
-    await expect(this.page.locator(this.cashier_preview_other_info_text+">> nth=1")).toHaveText('Info lainnya');
     // Validate all quantity on each product
-    // await this.validateQuantitySelectedOnPreviewPage();
     await this.validateQuantitySelectedOnPreviewPage();
 }
 
@@ -458,9 +492,9 @@ async validateTotalPriceOnPreviewPage(payment_data, ...products) {
     // Calculate total product per price x quantity
     var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
     // Validate the total order price on product list
-    await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+total_order_price_expected);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText('Rp '+total_order_price_expected);
     // Save total price
-    payment_data.total_payment = await this.page.textContent(this.cashier_preview_total_purchase_price);
+    payment_data.total_payment = await this.page.textContent(this.cashier_preview_order_amount_value);
 }
 
 async validateProductNameSelectedOnPreviewPage(...products) {
@@ -487,10 +521,12 @@ async validateFooterPreviewPopup() {
     // Validate footer preview order cart popup
     await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('Tunai');
     await expect(this.page.locator(this.cashier_preview_bulk_delete_button)).toHaveText('Hapus');
-    await expect(this.page.locator(this.cashier_preview_other_info_text+">> nth=1")).toHaveText('Info lainnya');
-    await expect(this.page.locator(this.cashier_preview_discount_fix_amount_radio_button)).toBeChecked();
-    await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).not.toBeChecked();
-    await expect(this.page.locator(this.cashier_preview_fixed_amount_discount_field)).toBeVisible();
+    await expect(this.page.locator(this.cashier_preview_additional_info)).toHaveText('Informasi Tambahan');
+    await expect(this.page.locator(this.cashier_preview_additional_info_button)).toBeEnabled();
+    await expect(this.page.locator(this.cashier_preview_promo_discount)).toHaveText('Promosi & Diskon');
+    await expect(this.page.locator(this.cashier_preview_promo_discount_button)).toBeEnabled();
+    await expect(this.page.locator(this.cashier_preview_order_amount_label)).toHaveText('Total Belanja');
+    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toBeVisible();
     await expect(this.page.locator(this.cashier_preview_continue_button)).toBeEnabled();
 }
 
@@ -520,7 +556,7 @@ async validateTotalOrderPriceWillBeDecrease(...products) {
     await this.page.click(this.cashier_preview_single_delete_icon);
     var total_order_price_expected = await this.calculateTotalOrderPrice(...products);
     // Validate the total order price decrease after remove one product selected on preview popup on product list
-    await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+total_order_price_expected);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText('Rp '+total_order_price_expected);
 }
 
 async validateSearchResult(key) {
@@ -573,8 +609,8 @@ async goToOtherInfoPopup() {
 async validateMaximumCharacterNotes() {
     const note_max_char_exceed = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for note'
     const note_max_char_expected = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for not'
-    // Click other info popup
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Validate max character notes is 200
     await expect(this.page.locator(this.cashier_other_info_notes_label)).toHaveText('Catatan Order (Opsional)');
     await this.page.fill(this.cashier_other_info_notes_field, note_max_char_exceed);
@@ -593,8 +629,8 @@ async validatePreviewOrderCartPopup(payment_data, ...products) {
 }
 
 async chooseGeneralCustomerAndUseForOrder(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     // Choose general customer
@@ -624,13 +660,13 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data) {
 }
 
 async goToOtherInfoPopupOnDesktop() {
-    // Click other info popup on desktop
-    await this.page.click(this.desktop_cashier_product_list_other_info_arrow, {timeout:20000});
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
 }
 
 async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     // Search existing recipient
@@ -647,8 +683,8 @@ async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
 }
 
 async validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptOrderInfo() {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     // Search recipient using two and three character
@@ -672,8 +708,8 @@ async validateSearchResultSuggesstionWhenUserInputThreeChar() {
 }
 
 async validateMinAndMaxNameFieldOnOtherInfo(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
@@ -707,8 +743,8 @@ async validateMinAndMaxNameField(recipient_data) {
 }
 
 async validateMinAndMaxPhoneNumberFieldOnOtherInfo(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
@@ -757,8 +793,8 @@ async validateMinAndMaxPhoneNumberField(recipient_data) {
 }
 
 async validateMinAndMaxEmailFieldOnOtherInfo(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
@@ -792,8 +828,8 @@ async validateMinAndMaxEmailField(recipient_data) {
 }
 
 async validateMinAndMaxAddressFieldOnOtherInfo(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
@@ -827,8 +863,8 @@ async validateMinAndMaxAddressField(recipient_data) {
 }
 
 async validateCityFieldIsEmptyOnOtherInfo(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
@@ -844,16 +880,16 @@ async validateCityFieldIsEmpty(recipient_data) {
     await this.inputPosRecipientAddress(recipient_data)
     // await this.inputPosRecipientCity(recipient_data)
     await this.inputPosRecipientZipCode(recipient_data)
-    // Validate save button will disable if user input blank city value on mobile
-    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    // Validate save button will enable if user input blank city value on mobile
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
     // Validate save button will enable if user fill city value on mobile
     await this.inputPosRecipientCity(recipient_data)
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
 }
 
 async validateMinAndMaxZipCodeFieldOnOtherInfo(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
@@ -887,13 +923,12 @@ async validateMinAndMaxZipCodeField(recipient_data) {
     await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
     // Input blank zip code field
     await this.page.fill(this.cashier_add_recipient_zip_code_field, '');
-    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_error, {timeout:20000})).toHaveText('Wajib diisi.')
-    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeDisabled();
+    await expect(this.page.locator(this.cashier_add_recipient_save_button, {timeout:20000})).toBeEnabled();
 }
 
 async addNewRegularCustomer(recipient_data) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     // Validate recipient popup header
@@ -943,8 +978,8 @@ async addNewRegularCustomerAndUseForOrder(recipient_data) {
     await this.addNewRegularCustomer(recipient_data);
     // Select new recipient
     await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
-    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
-    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    await expect(this.page.locator(this.cashier_other_info_recipient_name_regular+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_other_info_recipient_name_regular+">> nth=0");
     // Validate recipent name on other info popup
     await this.validateLabelRecipientOnOtherInfo(recipient_data);
     // Click save button from other info popup
@@ -955,8 +990,8 @@ async addNewRegularCustomerAndUseForOrderOnDesktop(recipient_data) {
     await this.addNewRegularCustomerOnDesktop(recipient_data);
     // Select new recipient
     await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
-    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
-    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    await expect(this.page.locator(this.cashier_other_info_recipient_name_regular+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_other_info_recipient_name_regular+">> nth=0");
     // Validate recipent name on other info popup
     await this.validateLabelRecipientOnOtherInfo(recipient_data);
     // Click save button from other info popup
@@ -970,7 +1005,7 @@ async validateLabelRecipientOnOtherInfo(recipient_data) {
             break;
         case 'Regular':
             // Validate recipent name on other info popup
-            await expect(this.page.locator(this.cashier_other_info_recipient_name, {timeout:20000})).toHaveText(recipient_data.name);
+            await expect(this.page.locator(this.cashier_other_info_recipient_name_regular, {timeout:20000})).toHaveText(recipient_data.name);
             await expect(this.page.locator(this.cashier_other_info_recipient_phone_number, {timeout:20000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
             break;
     }
@@ -1018,7 +1053,7 @@ async inputPosRecipientCity(recipient_data) {
 
 async inputPosRecipientZipCode(recipient_data) {
     // Input recepient zip code
-    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_label), {timeout:20000}).toHaveText('Kode Pos *');
+    await expect(this.page.locator(this.cashier_add_recipient_zip_code_field_label), {timeout:20000}).toHaveText('Kode Pos ');
     await this.page.waitForSelector(this.cashier_add_recipient_zip_code_field,{timeout:10000});
     await this.page.fill(this.cashier_add_recipient_zip_code_field, recipient_data.zip_code);
 }
@@ -1159,7 +1194,7 @@ async validateSubmitOrderButton(total_payment) {
 async validateTotalAmountInputtedWillBeReset(payment_data) {
     var default_receive_amount = 'Rp 0'
     // Validate total price on payment popup same with preview popup
-    await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value, {timeout:20000})).toHaveText(payment_data);
     // Click exact amount button
     await this.clickExactAmountButton(payment_data);
     // Click back button from payment page
@@ -1173,7 +1208,7 @@ async validateTotalAmountInputtedWillBeReset(payment_data) {
 
 async inputAmountOnPaymentPageAndSubmit(payment_data) {
     // Validate total price on payment popup same with preview popup
-    await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value, {timeout:20000})).toHaveText(payment_data);
     // Click exact amount button
     await this.clickExactAmountButton(payment_data);
     // Click submit payment button
@@ -1214,13 +1249,13 @@ async validateSuccessTransactionTitle(payment_data) {
     // Validate success transaction title
     switch (payment_data.method) {
         case 'Tunai':
-            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:20000})).toHaveText('Transaksi Sukses');
+            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:50000})).toHaveText('Transaksi Sukses');
             break;
         case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
-            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:20000})).toHaveText('Transaksi Sukses');
+            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:50000})).toHaveText('Transaksi Sukses');
             break;
         case 'Invoice/Kasbon':
-            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:20000})).toHaveText('Transaksi Diproses');
+            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:50000})).toHaveText('Transaksi Diproses');
             break;
     }
 }
@@ -1314,8 +1349,8 @@ async validateAfterClickCreateNewOrderButton() {
 }
 
 async inputNotes(notes) {
-    // Click other info
-    await this.goToOtherInfoPopup();
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Input notes
     await this.page.fill(this.cashier_other_info_notes_field, notes);
     // Click save button from other info popup
@@ -1349,7 +1384,7 @@ async clickBackFromPreviewPopup() {
 }
 
 async clickPayNowButton() {
-    await this.page.click(this.cashier_product_list_pay_now_button, {timeout:20000});
+    await this.page.click(this.cashier_product_list_continue_button, {timeout:20000});
 }
 
 async clickBackFromPaymentPopup() {
@@ -1379,7 +1414,7 @@ async inputAmountOnPaymentPageGreaterThanTotalPaymentAndSubmit(payment_data) {
     var total_payment = payment_data.total_payment
     var amount = 'Rp 1.000.000'
     // Validate total price on payment popup same with preview popup
-    await expect(this.page.locator(this.cashier_payment_popup_total_price, {timeout:20000})).toHaveText(payment_data.total_payment);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value, {timeout:20000})).toHaveText(payment_data.total_payment);
     // Input amount greater than total payment
     await this.page.click(this.cashier_payment_popup_key_one_numpad, {timeout:20000});
     await this.page.click(this.cashier_payment_popup_key_zero_numpad, {timeout:20000});
@@ -1440,21 +1475,21 @@ async clickSeeReceiptOrderButton() {
 
 async validateReceiptContent(recipient_data, payment_data, seller_data, ...products) {
     // Validate receipt seller shop name on receipt order page
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_title_text)).toHaveText('Nama Toko');
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_value)).toHaveText(seller_data.shop_name);
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_title_text, {timeout:20000})).toHaveText('Nama Toko');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_value, {timeout:20000})).toHaveText(seller_data.shop_name);
     // Validate receipt seller phone number on receipt order page
     if (seller_data.seller_phone_number === '') {
         await expect(this.page.locator(this.cashier_transaction_order_receipt_content_seller_phone_number)).not.toBeVisible();
     } else {
-        await expect(this.page.locator(this.cashier_transaction_order_receipt_content_seller_phone_number)).toHaveText(seller_data.seller_phone_number);
+        await expect(this.page.locator(this.cashier_transaction_order_receipt_content_seller_phone_number, {timeout:20000})).toHaveText(seller_data.seller_phone_number);
     }
     // Validate receipt no order on receipt order page
     await expect(this.page.locator(this.cashier_transaction_order_receipt_content_order_no_label)).toHaveText('No. Order');
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_order_no_value)).toHaveText(payment_data.no_order);
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_order_no_value, {timeout:20000})).toHaveText(payment_data.no_order);
     // Validate receipt recipient data on receipt order page
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_label)).toHaveText('Pelanggan');
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_name_value)).toHaveText(recipient_data.name);
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_phone_number_value)).toHaveText(recipient_data.phone_number.replace("0", "+62"));
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_label, {timeout:20000})).toHaveText('Pelanggan');
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_name_value, {timeout:20000})).toHaveText(recipient_data.name);
+    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_recipient_phone_number_value, {timeout:50000})).toHaveText(recipient_data.phone_number.replace("0", "+62"));
     // Validate transaction date on receipt order page
     /* await expect(this.page.locator(this.cashier_transaction_order_receipt_content_transaction_date_label)).toBeVisible(); Defect - https://hypefast-it.atlassian.net/browse/SAAS-11191 */
     /* await expect(this.page.locator(this.cashier_transaction_order_receipt_content_transaction_date_value)).toBeVisible(); Defect - https://hypefast-it.atlassian.net/browse/SAAS-11191 */
@@ -1612,10 +1647,23 @@ async goBackFromBrowser() {
 }
 
 async validateDefaultDiscountType() {
+    // Click promo discount button from preview popup
+    this.page.click(this.cashier_preview_promo_discount_button, {timeout:20000})
+    // Click create discount button
+    this.page.click(this.cashier_preview_discount_create_discount_button, {timeout:20000})
     // Default fixed amount discount type is selected
     await expect(this.page.locator(this.cashier_preview_discount_fix_amount_radio_button)).toBeChecked();
     // Default percentage discount type is not selected
     await expect(this.page.locator(this.cashier_preview_discount_percentage_radio_button)).not.toBeChecked();
+    // Click close button from discount popup
+    this.page.click(this.cashier_preview_discount_popup_close+">> nth=1", {timeout:20000})
+}
+
+async openDiscountOnTheFlyPopup() {
+    // Click promo discount button from preview popup
+    this.page.click(this.cashier_preview_promo_discount_button, {timeout:20000})
+    // Click create discount button
+    this.page.click(this.cashier_preview_discount_create_discount_button, {timeout:20000})
 }
 
 async chooseDiscountType(discount_type) {
@@ -1638,7 +1686,7 @@ async chooseDiscountType(discount_type) {
 async validateMaxDiscount(discount_type) {
     switch (discount_type) {
         case 'Fixed Amount':
-            var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_total_purchase_price);
+            var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_order_amount_value);
             var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
             var get_fixed_amaount_value_greater_than_total_discount = get_total_payment_before_discount_int + 100
             
@@ -1666,7 +1714,7 @@ async validateMaxDiscount(discount_type) {
 
 async inputDiscountAndValidateTotalPayment(discount_data, payment_data) {
     // Get total payment before discount
-    var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_total_purchase_price);
+    var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_order_amount_value);
     var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
 
     switch (discount_data.type) {
@@ -1689,15 +1737,31 @@ async inputDiscountAndValidateTotalPayment(discount_data, payment_data) {
             break;
     }
 
+    // Click save discount button
+    this.page.click(this.cashier_preview_save_discount_button, {timeout:20000})
+    // Click back from promotion and discount applied popup
+    this.page.click(this.cashier_preview_discount_popup_close, {timeout:20000})
+    // Open price detail popup
+    this.page.click(this.cashier_preview_order_amount_detail_button, {timeout:20000})
     // Validate total payment after discount
-    await expect(this.page.locator(this.cashier_preview_total_purchase_price)).toHaveText('Rp '+get_total_payment_after_discount_str);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText('Rp '+get_total_payment_after_discount_str);
     // Save total price after discount
-    payment_data.total_payment = await this.page.textContent(this.cashier_preview_total_purchase_price);
+    payment_data.total_payment = await this.page.textContent(this.cashier_preview_order_amount_value);
+    // Click close price detail button
+    this.page.click(this.cashier_preview_price_detail_close_button, {timeout:20000})
+    await this.page.waitForTimeout(3000);
+}
+
+async clickBackFromPromotionAndDiscountAppliedPopup() {
+    // Click close button from discount popup
+    this.page.click(this.cashier_preview_discount_popup_close+">> nth=1", {timeout:20000})
 }
 
 async validateDiscountValueWillBeResetAfterUserRemoveProduct(discount_type) {
     // Remove one of product selected product on preview page
     await this.page.click(this.cashier_preview_single_delete_icon);
+    // Open discount on the fly popup
+    await this.openDiscountOnTheFlyPopup();
     // Validate discount percentage value is reset
     await this.chooseDiscountType(discount_type);
 }
@@ -1806,8 +1870,8 @@ async addNewRegularCustomerFromThankYouPageAndUseForOrder(recipient_data) {
     await this.addNewRegularCustomerFromThankYouPage(recipient_data);
     // Select new recipient
     await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
-    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
-    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    await expect(this.page.locator(this.cashier_transaction_sucess_regular_recipient_name+">> nth=0")).toHaveText(recipient_data.name);
+    await this.page.click(this.cashier_transaction_sucess_regular_recipient_name+">> nth=0");
     // Validate recipent name on thank you page
     await this.validateLabelRecipientOnThankYouPage(recipient_data);
     // Validate change customer button will be hidden after user create and choose new regular customer

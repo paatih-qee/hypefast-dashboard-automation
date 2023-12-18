@@ -53,7 +53,7 @@ class HomePage {
     this.report_list_submenu = '[data-testid="home__submenu__reports_list"]:visible';
     this.download_history_submenu = '[data-testid="home__submenu__reports_history"]:visible';
     this.my_balance_menu = '[data-testid="home__menu__payment"]:visible';
-    this.my_store_menu = '[data-id="home__menu__store"]:visible';
+    this.my_store_menu = '[data-testid="home__menu__store"]:visible';
     this.salesperson_submenu = '[data-testid="home__menu__store-salesperson"]:visible';
     this.piutang_submenu = '[data-testid="home__menu__store-term-of-payment"]:visible';
     this.melaka_catalog_submenu = '[data-testid="home__menu__store-catalog"]:visible';
@@ -1111,7 +1111,8 @@ class HomePage {
     // Check mobile view
     await this.checkMobileView();
     // Go to cashier page
-    await this.page.click(this.my_order_menu);
+    await this.page.waitForSelector(this.my_store_menu);
+    await this.page.click(this.my_store_menu);
     await this.page.click(this.kasir_submenu);
   }
 
