@@ -352,6 +352,13 @@ class SaaSDashboard {
     return this.priceMonitoring_KeywordDetailsPage;
   }
 
+  getShopMonitoringListPage() {
+    return this.shopMonitoringListPage;
+  }
+  getShopMonitoringDetailPage() {
+    return this.shopMonitoringDetailPage;
+  }
+
   getPromotionWhatsappPage() {
     return this.promotionWhatsappPage;
   }
@@ -474,11 +481,11 @@ class SaaSDashboard {
     return this.activityLogPage;
   }
 
-  getNoAccessInfoPage(){
+  getNoAccessInfoPage() {
     return this.noAccessInfoPage;
   }
-  
-  getShopeeCrmPage(){
+
+  getShopeeCrmPage() {
     return this.shopeeCrmPage;
   }
 }

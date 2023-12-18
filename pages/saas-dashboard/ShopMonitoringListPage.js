@@ -401,6 +401,22 @@ class ShopMonitoringListPage {
     await this.page.reload();
   }
 
+  async goToDetailsByRow(url_link_text) {
+    let index = await this.getSpecificUrl(url_link_text);
+    if (index !== -1) {
+      await this.page.waitForSelector(this.shop_insight_entry_button_detail);
+      await this.page.click(`${this.shop_insight_entry_status}:nth(${index})`);
+    } else {
+      console.log('Index not found');
+    }
+  }
+  async goToDetailsByLihatDetailAction() {
+    await this.page.click(this.shop_insight_entry_button_pilih);
+    await this.page.waitForSelector(this.shop_insight_entry_button_detail);
+    await expect(this.page.locator(this.shop_insight_entry_button_detail)).toHaveText('Lihat Detail');
+    await this.page.click(this.shop_insight_entry_button_detail);
+  }
+
   // <------------------------------------ CRUD Section End ---------------------------------------->
 }
 

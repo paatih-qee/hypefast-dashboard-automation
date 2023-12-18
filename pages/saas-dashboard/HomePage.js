@@ -30,23 +30,25 @@ class HomePage {
     this.customer_analysis_menu = '[data-testid="home__menu__analysis"]:visible';
     this.customer_analysis_submenu = '[data-testid="home__submenu__analysis"]:visible';
     // -------------- //
-    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible'
-    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible'
-    this.my_order_menu = '[data-testid="home__menu__order"]:visible'
-    this.order_submenu = '[data-testid="home__menu__order-list"]:visible'
-    this.kasir_submenu = '[data-id="home__menu__order-cashier"]:visible'
-    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible'
-    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible'
-    this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible'
-    this.accounting_journal_submenu = '[data-testid="home__submenu__journal"]:visible'
-    this.journal_indicator_menu= '[data-testid="journal__icon__indicator-menu"]:visible';
-    this.journal_indicator_hamburger= '[data-testid="journal__icon__indicator-hamburger"]:visible';
-    this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible'
-    this.price_monitoring_submenu = '[data-testid="home__submenu__price__monitoring"]:visible'
-    this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible'
-    this.promotion_whatsapp_submenu = '[data-testid="home__submenu__promotion-whatsapp"]:visible'
-    this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
-    this.promotion_whatsapp_submenu_baru = '//*[@data-testid="home__submenu__promotion-whatsapp"]/descendant::*[text()="Baru"]'
+    this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible';
+    this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible';
+    this.my_order_menu = '[data-testid="home__menu__order"]:visible';
+    this.order_submenu = '[data-testid="home__menu__order-list"]:visible';
+    this.kasir_submenu = '[data-id="home__menu__order-cashier"]:visible';
+    this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible';
+    this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible';
+    this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible';
+    this.accounting_journal_submenu = '[data-testid="home__submenu__journal"]:visible';
+    this.journal_indicator_menu = '[data-testid="journal__icon__indicator-menu"]:visible';
+    this.journal_indicator_hamburger = '[data-testid="journal__icon__indicator-hamburger"]:visible';
+    this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible';
+    this.price_monitoring_submenu = '[data-testid="home__submenu__price__monitoring"]:visible';
+    this.shop_monitoring_menu = '[data-testid="home__menu__shop-monitoring"]:visible';
+    this.shop_monitoring_submenu = '[data-testid="home__submenu__shop-monitoring"]:visible';
+    this.promotion_whatsapp_menu = '[data-testid="home__menu__promotion-whatsapp"]:visible';
+    this.promotion_whatsapp_submenu = '[data-testid="home__submenu__promotion-whatsapp"]:visible';
+    this.promotion_whatsapp_menu_baru = '//*[@data-testid="home__menu__promotion-whatsapp"]/descendant::*[text()="Baru"]';
+    this.promotion_whatsapp_submenu_baru = '//*[@data-testid="home__submenu__promotion-whatsapp"]/descendant::*[text()="Baru"]';
     this.melaka_catalog_promotion_menu = '[data-testid="home__menu__promotion-catalog"]:visible';
     this.melaka_catalog_promotion_submenu = '[data-testid="home__submenu__promotion-catalog"]:visible';
     this.laporan_menu = '[data-testid="home__menu__reports"]:visible';
@@ -227,7 +229,7 @@ class HomePage {
     this.finance_banner_close_mobile = '[data-testid="dashboard-financing-modal__button__secondary"]';
     // chat menu
     this.kelola_chat_menu = '[data-testid="home__menu__chat"]';
-    // inapp chat 
+    // inapp chat
     this.inapp_chat_notif = '[data-testid="inapp-chat-notification__button__open-notification"]';
     this.inapp_chat_header = '[data-testid="inapp-chat-notification__text__header"]';
     this.inapp_chat_no_chat_connection = '[data-testid="inapp-chat-notification__text__empty-chat-connection"]';
@@ -1689,36 +1691,36 @@ class HomePage {
     await this.page.reload();
   }
 
-  async validateManagerRoleAccessMenu(){
+  async validateManagerRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
-    await this.page.click(this.my_store_menu, {timeout: 10000});
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
     await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_menu)).toBeVisible();
-    await this.page.click(this.manajemen_inventory_menu), {timeout: 10000};
+    await this.page.click(this.manajemen_inventory_menu), { timeout: 10000 };
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
-    await this.page.click(this.customer_analysis_menu, {timeout: 10000});
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.accounting_journal_submenu)).toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
     await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
-    await this.page.click(this.promosi_saya_menu, {timeout: 10000});
+    await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
     await expect(this.page.locator(this.promotion_whatsapp_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_toko_online_submenu)).toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).toBeVisible();
   }
 
-  async validateSalesRoleAccessMenu(){
+  async validateSalesRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
-    await this.page.click(this.my_store_menu, {timeout: 10000});
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
     await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).toBeVisible();
@@ -1726,7 +1728,7 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
-    await this.page.click(this.customer_analysis_menu, {timeout: 10000});
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
@@ -1737,17 +1739,17 @@ class HomePage {
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
   }
 
-  async validateWarehouseRoleAccessMenu(){
+  async validateWarehouseRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).not.toBeVisible();
     await expect(this.page.locator(this.kasir_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).toBeVisible();
-    await this.page.click(this.manajemen_inventory_menu), {timeout: 10000};
+    await this.page.click(this.manajemen_inventory_menu), { timeout: 10000 };
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).toBeVisible();
-    await this.page.click(this.customer_analysis_menu, {timeout: 10000});
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
@@ -1759,11 +1761,11 @@ class HomePage {
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
   }
 
-  async validateMarketingRoleAccessMenu(){
+  async validateMarketingRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
-    await this.page.click(this.my_store_menu, {timeout: 10000});
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
     await expect(this.page.locator(this.kasir_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
@@ -1771,26 +1773,26 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
-    await this.page.click(this.customer_analysis_menu, {timeout: 10000});
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
     await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
-    await this.page.click(this.promosi_saya_menu, {timeout: 10000});
+    await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
     await expect(this.page.locator(this.promotion_whatsapp_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_toko_online_submenu)).toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
   }
 
-  async validateFinanceRoleAccessMenu(){
+  async validateFinanceRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).not.toBeVisible();
     await expect(this.page.locator(this.kasir_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
-    await this.page.click(this.customer_analysis_menu, {timeout: 10000});
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.accounting_journal_submenu)).toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
@@ -1801,11 +1803,11 @@ class HomePage {
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
   }
 
-  async validateCashierRoleAccessMenu(){
+  async validateCashierRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
-    await this.page.click(this.my_store_menu, {timeout: 10000});
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
     await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).toBeVisible();
@@ -1821,74 +1823,74 @@ class HomePage {
     await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
-    await this.page.click(this.my_store_menu, {timeout: 10000});
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
   }
 
-  async goToBerandaURL(){
+  async goToBerandaURL() {
     const pageUrl = this.url + '/';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToSaldoSayaURL(){
+  async goToSaldoSayaURL() {
     const pageUrl = this.url + '/payment';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToKasirURL(){
+  async goToKasirURL() {
     const pageUrl = this.url + '/cashier';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToKatalogURL(){
+  async goToKatalogURL() {
     const pageUrl = this.url + '/catalog';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToOrderURL(){
+  async goToOrderURL() {
     const pageUrl = this.url + '/order';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToProductURL(){
+  async goToProductURL() {
     const pageUrl = this.url + '/inventory/products';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToStockURL(){
+  async goToStockURL() {
     const pageUrl = this.url + '/inventory/stocks';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToCatatanKeuanganURL(){
+  async goToCatatanKeuanganURL() {
     const pageUrl = this.url + '/accounting';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToLaporanTokoURL(){
+  async goToLaporanTokoURL() {
     const pageUrl = this.url + '/reports/list';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToAnalisisPelangganURL(){
+  async goToAnalisisPelangganURL() {
     const pageUrl = this.url + '/customer-analysis';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToPantauHargaURL(){
+  async goToPantauHargaURL() {
     const pageUrl = this.url + '/price-monitoring';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToBroadcastViaWhatsappURL(){
+  async goToBroadcastViaWhatsappURL() {
     const pageUrl = this.url + '/promotion/broadcast-campaign';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 
-  async goToKoneksiTokoOnlineURL(){
+  async goToKoneksiTokoOnlineURL() {
     const pageUrl = this.url + '/marketplace-connections';
-    await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
-  
+
   async clickKelolaChatMenu() {
     // Check mobile view
     await this.checkMobileView();
@@ -1898,7 +1900,7 @@ class HomePage {
     return await this.page.context().waitForEvent('page');
   }
 
-  async validateInappChatNoChatConnection(){
+  async validateInappChatNoChatConnection() {
     await this.page.click(this.inapp_chat_notif);
     await expect(this.page.locator(this.inapp_chat_header)).toHaveText('Notifikasi Chat');
     // validate no chat connection
@@ -1907,7 +1909,7 @@ class HomePage {
     await this.page.click(this.inapp_chat_notif);
   }
 
-  async validateInappChatNoNotif(){
+  async validateInappChatNoNotif() {
     await this.page.click(this.inapp_chat_notif);
     await expect(this.page.locator(this.inapp_chat_header)).toHaveText('Notifikasi Chat');
     // validate no chat connection
@@ -1915,7 +1917,6 @@ class HomePage {
     await expect(this.page.locator(this.inapp_chat_no_new_chat)).toHaveText('Tidak ada notifikasi');
     await this.page.click(this.inapp_chat_notif);
   }
-
 }
 
-module.exports = {HomePage};
+module.exports = { HomePage };
