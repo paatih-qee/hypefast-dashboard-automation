@@ -41,7 +41,7 @@ test('User open the order list page without marketplace connection and verify in
     // Validate user can access other menu
     await homePage.clickEditProfileMenu();
     // Go to my order page
-    await homePage.gotoMyOrderSubmenu();
+    await homePage.goToMyOrderMenu();
     // Validate no marketplace connected popup in the order page
     await myOrderPage.verifyNoMPConnected();
     // Validate redirected to mp connection page after click goto
@@ -105,7 +105,7 @@ test('Unverified user cannot access the order menu and hit direct order url ( ta
     // Update email using random email and verify email success updated in edit profile page
     await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
     // Go to my order page
-    await homePage.gotoMyOrderSubmenu();
+    await homePage.goToMyOrderMenu();
     await homePage.seeUnverifiedPopupNotification();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
@@ -974,7 +974,7 @@ test('Validate default selecting after click my Order menu is in all tab ( tags:
     // Search order based on valid order id in particular tab
     await myOrderPage.selectSpesificTab('Selesai');
     // Go to my order page
-    await homePage.gotoMyOrderSubmenu();
+    await homePage.goToMyOrderMenu();
     // Validate default selecting is in "Semua" tab
     await myOrderPage.validateDefaultTab();
 });
