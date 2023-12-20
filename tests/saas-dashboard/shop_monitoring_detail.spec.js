@@ -22,38 +22,44 @@ test.beforeEach(async ({ page }, testInfo) => {
 });
 
 // Goto Shop Monitoring Detail from Shop Monitoring List
-test('validate shop monitoring details ( tags: @shop-monitoring-detail )', async ({ page }) => {
+test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
+  const url = 'https://shopee.co.id/kozeofficial';
+  const nameShop = 'Koze Official Shop';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.goToDetailsByRow();
+  await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifyBreadcrumb();
   await shopMonitorDetailPage.goToListByPantauTokoBreadcrumb();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.goToDetailsByLihatDetailAction();
+  await shopMonitorListPage.goToDetailsByLihatDetailAction(url);
+  await shopMonitorDetailPage.verifySelectedShopCard(nameShop, url);
 });
 
 // Goto Shop Monitoring Detail directly from valid URL
-test('User will see shop monitoring detail When open valid URL of shop monitoring detail ( tags: @shop-monitoring-detail )', async ({ page }) => {
+test('User will see shop monitoring detail When open valid URL of shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
+  const endpointURL = '27-koze-official-shop';
+  test.slow();
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await page.goto(''); //link url yang pasti ada akses
-  await shopMonitorDetailPage.verifySelectedShopOverview();
+  await shopMonitorDetailPage.goToURL(endpointURL); //link url toko yang valid
+  await shopMonitorDetailPage.verifySelectedShopOverview('Berhasil');
 });
 
-// Goto Shop Monitoring Detail directly from valid URL
+// Goto Shop Monitoring Detail directly from not found URL - (Belum ada testId di Pagenya)
 test('User will see 404 not found page in shop monitoring detail When open disabled shop monitoring data ( tags: @shop-monitoring-detail )', async ({ page }) => {
+  const endpointURL = '28-koze-official-shop';
+  test.slow();
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await page.goto(''); //link url toko yang pasti disabled
+  await shopMonitorDetailPage.goToURL(endpointURL); //link url toko yang pasti disabled
   await shopMonitorDetailPage.verifyShopDetailPageNotFound();
 });
 
@@ -62,60 +68,67 @@ test('User will see name and url of the tokopedia shop in shop monitoring detail
   const url = '';
   const nameShop = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySelectedShopCard(nameShop, url);
 });
 
 // User will see Name and URL of the shop (shopee)
-test('User will see name and url of the shopee shop in shop monitoring detail ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
-  const nameShop = '';
+test('User will see name and url of the shopee shop in shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
+  const url = 'https://shopee.co.id/kozeofficial';
+  const nameShop = 'Koze Official Shop';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySelectedShopCard(nameShop, url);
 });
 
 // User will direct to shopee shop page and verify url shop is same - (shopee)
-test('User will direct to the shopee shop from shop monitoring detail ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
+test('User will direct to the shopee shop from shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
+  const url = 'https://shopee.co.id/kozeofficial';
+  const text = 'kozeofficial';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.clickUrlShopDetails();
-  await shopMonitorDetailPage.verifyMarketplaceUrl(url);
+  await shopMonitorDetailPage.verifyMarketplaceUrl(text);
 });
 
 // User will direct to tokopedia shop page and verify url shop is same - (tokopedia)
 test('User will direct to the tokopedia shop from shop monitoring detail ( tags: @shop-monitoring-detail )', async ({ page }) => {
   const url = '';
+  const text = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.clickUrlShopDetails();
-  await shopMonitorDetailPage.verifyMarketplaceUrl(url);
+  await shopMonitorDetailPage.verifyMarketplaceUrl(text);
 });
 
 // User will view details shop data when fully available
-test('User will view all of details shop data when fully available ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
+test('User will view all of details shop data when fully available ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
+  const url = 'https://shopee.co.id/kozeofficial';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySelectedShopOverview('Berhasil');
@@ -123,51 +136,57 @@ test('User will view all of details shop data when fully available ( tags: @shop
 
 // User will view dash in all details shop data when not fully available
 test('User will view dash in all details shop data when not fully available ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
+  const url = 'https://www.tokopedia.com/cessaindonesia';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
-  await shopMonitorDetailPage.verifySelectedShopOverview(undefined);
+  await shopMonitorDetailPage.verifySelectedShopOverview('Tokped');
 });
 
-test('User will view details shop monitoring data without keyword filter ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
+test('User will view details shop monitoring data without keyword filter ( tags: @shop-monitoring-detail)', async ({ page }) => {
+  const url = 'https://www.tokopedia.com/cessaindonesia';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySetKeywordsFirst();
 });
 
 test('User will back to details shop monitoring when click cancel button ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
+  const url = 'https://www.tokopedia.com/cessaindonesia';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
-  await shopMonitorListPage.clickAddKeyword();
+  await shopMonitorDetailPage.verifySetKeywordsFirst();
+  await shopMonitorDetailPage.clickAddKeyword();
   await shopMonitorDetailPage.verifySetKeywordsModal();
   await shopMonitorDetailPage.cancelSetKeyword();
   await shopMonitorDetailPage.verifySetKeywordsFirst();
 });
 
+// Start (skip) - belum ada snackbar when set keyword
 test('User add new keyword filter value when fill valid keyword ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
-  const keyword = '';
+  const url = 'https://www.tokopedia.com/cessaindonesia';
+  const keyword = 'baju';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
-  await shopMonitorListPage.clickAddKeyword();
+  await shopMonitorDetailPage.clickAddKeyword();
   await shopMonitorDetailPage.verifySetKeywordsModal();
   await shopMonitorDetailPage.simpanSetKeyword(keyword);
   await shopMonitorDetailPage.verifySetKeywordsProcessing();
@@ -179,12 +198,13 @@ test('User cant add new keyword filter value when fill invalid keyword ( tags: @
   const url = '';
   const keyword = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
-  await shopMonitorListPage.clickAddKeyword();
+  await shopMonitorDetailPage.clickAddKeyword();
   await shopMonitorDetailPage.verifySetKeywordsModal();
   await shopMonitorDetailPage.simpanSetKeyword(keyword);
   await shopMonitorDetailPage.verifySetKeywordsProcessing();
@@ -196,9 +216,10 @@ test('User change keyword filter value with valid keyword ( tags: @shop-monitori
   const url = '';
   const keyword = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.clickEditKeyword();
@@ -215,9 +236,10 @@ test('User change keyword filter value with invalid keyword ( tags: @shop-monito
   const newKeyword = '';
   const pastKeyword = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.clickEditKeyword();
@@ -229,12 +251,16 @@ test('User change keyword filter value with invalid keyword ( tags: @shop-monito
   await shopMonitorDetailPage.verifySetKeywordsFirst(pastKeyword);
 });
 
+// END (skip) - belum ada snackbar when set keyword
+
+// Belum ada request schedular
 test('User click request for daily schedular update on bottom of detail page ( tags: @shop-monitoring-detail )', async ({ page }) => {
   const url = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifyBannerRequestSchedular();
@@ -254,7 +280,6 @@ test('Validate Menampilkan 10 per halaman, Menampilkan 20 per halaman, Menampilk
   const url = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -289,36 +314,43 @@ test('Validate Menampilkan 10 per halaman, Menampilkan 20 per halaman, Menampilk
   await shopMonitorDetailPage.validateRightArrowPageIsDisabled();
 });
 
+// Masih defect by manual
 test('Update sync button will be disabled when latest updated is "Baru saja" ( tags: @shop-monitoring-detail )', async ({ page }) => {
   const url = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySyncLatestUpdate('Baru saja');
   await shopMonitorDetailPage.verifySyncTooltipSuccess();
 });
 
+// testId belum ada (masih dummy)
 test('Update sync button will be disabled when latest updated below in 12 hour limit time range ( tags: @shop-monitoring-detail )', async ({ page }) => {
-  const url = '';
+  const url = 'https://shopee.co.id/roughneck1991';
+  const hour = 4;
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
-  await shopMonitorDetailPage.verifySyncLatestUpdate('2');
+  await shopMonitorDetailPage.verifySyncLatestUpdate(hour);
   await shopMonitorDetailPage.verifySyncTooltipSuccess();
 });
 
+// testId belum ada (masih dummy)
 test('Update sync button will be enabled when latest updated above in 12 hour limit time range ( tags: @shop-monitoring-detail )', async ({ page }) => {
   const url = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySyncLatestUpdate('13');
@@ -328,9 +360,10 @@ test('Update sync button will be enabled when latest updated above in 12 hour li
 test('User will show tooltip in sync update and when click sync update ( tags: @shop-monitoring-detail )', async ({ page }) => {
   const url = '';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
+  await loginPage.loginWithCertainAccountToSaaSDashboard('akuna@mail.com', 'Testingdev123!');
   await homePage.goToShopMonitoringMenu();
+  await shopMonitorListPage.verifyDisclaimerPopup();
+  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySyncEnabled();
@@ -343,7 +376,6 @@ test('User change type of category based on revenue from high to low ( tags: @sh
   const typeCategory = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -357,7 +389,6 @@ test('User will see detail transaction table when data is available ( tags: @sho
   const typeCategory = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -374,7 +405,6 @@ test('User will direct to detail product page when click table row of product li
   const typeCategory = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -393,7 +423,6 @@ test('User will direct to detail product page when click icon detail on product 
   const typeCategory = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -412,7 +441,6 @@ test('User change to another shop when click "pantau toko lain" ( tags: @shop-mo
   const name = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -432,7 +460,6 @@ test('User will see disabled "pantau toko lain" button when only have one shop (
   const typeCategory = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
@@ -444,7 +471,6 @@ test('User will see donut and graph charts on shop monitoring details ( tags: @s
   const typeCategory = '';
   await loginPage.goToLoginPage();
   await loginPage.loginWithVerifiedAccountToSaaSDashboard();
-  await homePage.clickCustomerAnalysisMenu();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);

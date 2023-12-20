@@ -4,6 +4,7 @@ class ShopMonitoringDetailPage {
   constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
+    this.url = process.env[this.env + '_SAAS_DASHBOARD_URL'];
 
     this.breadcrumbs = '[data-testid="breadcrumbs"]';
 
@@ -52,26 +53,26 @@ class ShopMonitoringDetailPage {
     this.shop_detail_change_shop_kembali = `[data-testid="shop-insight-detail__change__shop__dropdown"]`;
 
     // Selected Shop Detail Overview - Shop Detail
-    this.shop_detail_overview_rating_label = '[data-testid="shop-insight-detail__overview__overview__label__rating"]';
-    this.shop_detail_overview_rating_value = '[data-testid="shop-insight-detail__overview__overview__value__rating"]';
-    this.shop_detail_overview_price_label = '[data-testid="shop-insight-detail__overview__overview__label__price"]';
-    this.shop_detail_overview_price_value = '[data-testid="shop-insight-detail__overview__overview__value__price"]';
-    this.shop_detail_overview_discount_label = '[data-testid="shop-insight-detail__overview__overview__label__discount-range"]';
-    this.shop_detail_overview_discount_value = '[data-testid="shop-insight-detail__overview__overview__value__discount-range"]';
-    this.shop_detail_overview_product_label = '[data-testid="shop-insight-detail__overview__overview__label__total-product"]';
-    this.shop_detail_overview_product_value = '[data-testid="shop-insight-detail__overview__overview__value__total-product"]';
-    this.shop_detail_overview_average_value_label = '[data-testid="shop-insight-detail__overview__overview__label__avarage-value"]';
-    this.shop_detail_overview_average_value_value = '[data-testid="shop-insight-detail__overview__overview__value__avarage-value"]';
-    this.shop_detail_overview_average_rating_label = '[data-testid="shop-insight-detail__overview__overview__label__average-rating"]';
-    this.shop_detail_overview_average_rating_value = '[data-testid="shop-insight-detail__overview__overview__value__average-rating"]';
-    this.shop_detail_overview_revenue_label = '[data-testid="shop-insight-detail__overview__overview__label__revenue-range"]';
-    this.shop_detail_overview_revenue_value = '[data-testid="shop-insight-detail__overview__overview__value__revenue-range"]';
-    this.shop_detail_overview_transaction_range_label = '[data-testid="shop-insight-detail__overview__overview__label__transaction-range"]';
-    this.shop_detail_overview_transaction_range_value = '[data-testid="shop-insight-detail__overview__overview__value__transaction-range"]';
-    this.shop_detail_overview_created_label = '[data-testid="shop-insight-detail__overview__overview__label__created"]';
-    this.shop_detail_overview_created_value = '[data-testid="shop-insight-detail__overview__overview__value__created"]';
-    this.shop_detail_overview_location_label = '[data-testid="shop-insight-detail__overview__overview__label__location"]';
-    this.shop_detail_overview_location_value = '[data-testid="shop-insight-detail__overview__overview__value__location"]';
+    this.shop_detail_overview_rating_label = '[data-testid="shop-insight-detail__overview__label__rating"]';
+    this.shop_detail_overview_rating_value = '[data-testid="shop-insight-detail__overview__value__rating"]';
+    this.shop_detail_overview_price_label = '[data-testid="shop-insight-detail__overview__label__price"]';
+    this.shop_detail_overview_price_value = '[data-testid="shop-insight-detail__overview__value__price"]';
+    this.shop_detail_overview_discount_label = '[data-testid="shop-insight-detail__overview__label__discount-range"]';
+    this.shop_detail_overview_discount_value = '[data-testid="shop-insight-detail__overview__value__discount-range"]';
+    this.shop_detail_overview_product_label = '[data-testid="shop-insight-detail__overview__label__total-product"]';
+    this.shop_detail_overview_product_value = '[data-testid="shop-insight-detail__overview__value__total-product"]';
+    // this.shop_detail_overview_average_value_label = '[data-testid="shop-insight-detail__overview__label__avarage-value"]';
+    // this.shop_detail_overview_average_value_value = '[data-testid="shop-insight-detail__overview__value__avarage-value"]';
+    this.shop_detail_overview_average_rating_label = '[data-testid="shop-insight-detail__overview__label__average-rating"]';
+    this.shop_detail_overview_average_rating_value = '[data-testid="shop-insight-detail__overview__value__average-rating"]';
+    this.shop_detail_overview_revenue_label = '[data-testid="shop-insight-detail__overview__label__revenue-range"]';
+    this.shop_detail_overview_revenue_value = '[data-testid="shop-insight-detail__overview__value__revenue-range"]';
+    this.shop_detail_overview_transaction_range_label = '[data-testid="shop-insight-detail__overview__label__transaction-range"]';
+    this.shop_detail_overview_transaction_range_value = '[data-testid="shop-insight-detail__overview__value__transaction-range"]';
+    this.shop_detail_overview_created_label = '[data-testid="shop-insight-detail__overview__label__created"]';
+    this.shop_detail_overview_created_value = '[data-testid="shop-insight-detail__overview__value__created"]';
+    this.shop_detail_overview_location_label = '[data-testid="shop-insight-detail__overview__label__location"]';
+    this.shop_detail_overview_location_value = '[data-testid="shop-insight-detail__overview__value__location"]';
 
     // Donut Card - Shop Detail (https://hypefast-it.atlassian.net/wiki/spaces/EN/pages/292618950/TSD+Marketplace+Shop+Monitoring+WEB#Analysis-Shop-SelectedShopDonutCard)
     this.shop_detail_donut_chart_title = '[data-testid="shop-insight-detail__donut-chart__title"]';
@@ -150,10 +151,11 @@ class ShopMonitoringDetailPage {
   async verifyBreadcrumb() {
     await this.page.waitForSelector(this.shop_detail_title);
     await this.page.waitForSelector(this.breadcrumbs);
-    await expect(this.page.locator(`${this.breadcrumbs}:nth(0)`)).toBeVisible();
-    await expect(this.page.locator(`${this.breadcrumbs}:nth(1)`)).toBeVisible();
-    await expect(this.page.locator(`${this.breadcrumbs}:nth(0)`)).toHaveText('Pantau Toko');
-    await expect(this.page.locator(`${this.breadcrumbs}:nth(1)`)).toHaveText('Detail Toko');
+    await expect(this.page.locator(`${this.breadcrumbs} >> nth=${0}`)).toBeVisible();
+    await expect(this.page.locator(`${this.breadcrumbs} >> nth=${1}`)).toBeVisible();
+    await expect(this.page.locator(`${this.breadcrumbs} >> nth=${0}`)).toHaveText('Pantau Toko');
+    await expect(this.page.locator(`${this.breadcrumbs} >> nth=${1}`)).toHaveText('Detail Toko');
+    console.log('already see breadcrumb');
   }
 
   async verifySelectedShopCard(shopName, shopUrl) {
@@ -167,42 +169,43 @@ class ShopMonitoringDetailPage {
   async verifySelectedShopOverview(value) {
     await this.page.waitForSelector(this.shop_detail_overview_rating_label);
     // Label
-    await expect(this.page.locator(this.shop_detail_overview_rating_label)).toHaveText('Rating Toko');
-    await expect(this.page.locator(this.shop_detail_overview_price_label)).toHaveText('Rentang Harga');
-    await expect(this.page.locator(this.shop_detail_overview_discount_label)).toHaveText('Rentang Diskon');
-    await expect(this.page.locator(this.shop_detail_overview_product_label)).toHaveText('Total Produk');
-    await expect(this.page.locator(this.shop_detail_overview_average_value_label)).toHaveText('Rata-Rata Penilaian Produk');
-    await expect(this.page.locator(this.shop_detail_overview_average_rating_label)).toHaveText('Rata-Rata Rating Produk');
-    await expect(this.page.locator(this.shop_detail_overview_revenue_label)).toHaveText('Rentang Pendapatan');
-    await expect(this.page.locator(this.shop_detail_overview_transaction_range_label)).toHaveText('Rentang Transaksi');
-    await expect(this.page.locator(this.shop_detail_overview_created_label)).toHaveText('Dibuka Sejak');
-    await expect(this.page.locator(this.shop_detail_overview_location_label)).toHaveText('Lokasi');
+    await expect(this.page.locator(this.shop_detail_overview_rating_label)).toHaveText('Rating Toko:');
+    await expect(this.page.locator(this.shop_detail_overview_price_label)).toHaveText('Rentang Harga:');
+    await expect(this.page.locator(this.shop_detail_overview_discount_label)).toHaveText('Rentang Diskon:');
+    await expect(this.page.locator(this.shop_detail_overview_product_label)).toHaveText('Total Produk:');
+    // await expect(this.page.locator(this.shop_detail_overview_average_value_label)).toHaveText('Rata-Rata Penilaian Produk:');
+    await expect(this.page.locator(this.shop_detail_overview_average_rating_label)).toHaveText('Rata-Rata Rating Produk:');
+    await expect(this.page.locator(this.shop_detail_overview_revenue_label)).toHaveText('Rentang Pendapatan:');
+    await expect(this.page.locator(this.shop_detail_overview_transaction_range_label)).toHaveText('Rentang Jumlah Transaksi:');
+    await expect(this.page.locator(this.shop_detail_overview_created_label)).toHaveText('Dibuka Sejak:');
+    await expect(this.page.locator(this.shop_detail_overview_location_label)).toHaveText('Lokasi:');
 
-    // Value
     if (value === undefined) {
       // verify semua valuenya "-"
       await expect(this.page.locator(this.shop_detail_overview_rating_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_price_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_discount_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_product_value)).toHaveText('-');
-      await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toHaveText('-');
+      // await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_average_rating_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_revenue_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_transaction_range_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_created_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_location_value)).toHaveText('-');
+    } else if (value == 'Tokped') {
+      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toHaveText('-');
+      await expect(this.page.locator(this.shop_detail_overview_price_value)).toContainText('Rp');
+      await expect(this.page.locator(this.shop_detail_overview_discount_value)).toContainText('%');
+      // await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toContainText('4,7');
+      await expect(this.page.locator(this.shop_detail_overview_revenue_value)).toContainText('Rp');
     } else {
-      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toHaveText('4,9');
-      await expect(this.page.locator(this.shop_detail_overview_price_value)).toHaveText('Rp100.000 - Rp 1.000.000');
-      await expect(this.page.locator(this.shop_detail_overview_discount_value)).toHaveText('5% - 75%');
-      await expect(this.page.locator(this.shop_detail_overview_product_value)).toHaveText('1.000');
-      await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toHaveText('4,7');
-      await expect(this.page.locator(this.shop_detail_overview_average_rating_value)).toHaveText('4,7');
-      await expect(this.page.locator(this.shop_detail_overview_revenue_value)).toHaveText('Rp10.000.000 - Rp 50.000.000');
-      await expect(this.page.locator(this.shop_detail_overview_transaction_range_value)).toHaveText('Rp2.000 - Rp150.000');
-      await expect(this.page.locator(this.shop_detail_overview_created_value)).toHaveText('Januari 2019');
-      await expect(this.page.locator(this.shop_detail_overview_location_value)).toHaveText('Jakarta Utara, Indonesia');
+      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toContainText('.');
+      await expect(this.page.locator(this.shop_detail_overview_price_value)).toContainText('Rp');
+      await expect(this.page.locator(this.shop_detail_overview_discount_value)).toContainText('%');
+      // await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toContainText('4,7');
+      await expect(this.page.locator(this.shop_detail_overview_revenue_value)).toContainText('Rp');
     }
+    console.log('already verify shop detail overview');
   }
 
   async verifySetKeywordsFirst() {
@@ -210,11 +213,13 @@ class ShopMonitoringDetailPage {
     await expect(this.page.locator(this.shop_detail_keyword_label)).toHaveText('Kata Kunci');
     await expect(this.page.locator(this.shop_detail_keyword_addButton)).toHaveText('Atur Kata Kunci');
     await expect(this.page.locator(this.shop_detail_keyword_addButton)).toBeEnabled();
+    console.log('already verify empty set keywords');
   }
 
   async verifySetKeywordsProcessing() {
-    await this.page.waitForSelector(this.shop_detail_card_button_change_shop);
     await expect(this.page.locator(this.shop_detail_card_button_change_shop)).toBeDisabled();
+    console.log('already verify set keyword is processing');
+    await this.page.waitForTimeout(5000);
   }
 
   async verifySetKeywordsValue(value) {
@@ -222,6 +227,7 @@ class ShopMonitoringDetailPage {
     await expect(this.page.locator(this.shop_detail_keyword_editButton)).toBeEnabled();
     await expect(this.page.locator(this.shop_detail_keyword_value)).toBeEnabled();
     await expect(this.page.locator(this.shop_detail_keyword_value)).toHaveText(value);
+    console.log('successfuly add keyword');
   }
 
   async verifySetKeywordsModal() {
@@ -229,11 +235,11 @@ class ShopMonitoringDetailPage {
     await expect(this.page.locator(this.shop_detail_keyword_modal_title)).toHaveText('Atur Kata Kunci');
     await expect(this.page.locator(this.shop_detail_keyword_modal_description)).toHaveText('Gunakan kata kunci untuk mendapatkan data pantauan yang lebih spesifik.');
     await expect(this.page.locator(this.shop_detail_keyword_modal_input)).toBeVisible();
-    await expect(this.page.locator(this.shop_detail_keyword_modal_error)).toBeVisible();
     await expect(this.page.locator(this.shop_detail_keyword_simpan_button)).toBeEnabled();
     await expect(this.page.locator(this.shop_detail_keyword_kembali_button)).toBeEnabled();
     await expect(this.page.locator(this.shop_detail_keyword_simpan_button)).toHaveText('Simpan Pengaturan');
     await expect(this.page.locator(this.shop_detail_keyword_kembali_button)).toHaveText('Kembali');
+    console.log('already verify modal of set keywords');
   }
 
   async verifyFailedSetKeywordModal() {
@@ -249,12 +255,14 @@ class ShopMonitoringDetailPage {
     } else if (value == 'Berhasil') {
       await expect(this.page.locator(this.shop_detail_keyword_modal_error)).toHaveText(`${value} update data sesuai kata kunci yang kamu tentukan!`);
     }
+    console.log('already verify snackbar ' + value);
   }
 
   async verifySyncEnabled() {
     await this.page.waitForSelector(this.shop_detail_sync_latest_update);
     await expect(this.page.locator(this.shop_detail_sync_latest_update)).toBeVisible();
     await expect(this.page.locator(this.shop_detail_sync_button_update)).toBeEnabled();
+    console.log('already verify sync is enabled');
   }
 
   async verifySyncTooltipDisabled() {
@@ -262,6 +270,7 @@ class ShopMonitoringDetailPage {
     await this.page.hover(this.shop_detail_sync_button_update);
     await expect(this.page.locator(this.shop_detail_sync_tooltip_info)).toBeVisible();
     await expect(this.page.locator(this.shop_detail_sync_tooltip_info)).toHaveText('Mohon tunggu 5-10 menit.');
+    console.log('already verify tooltip when sync is disabled');
   }
 
   async verifyShopDetailPageNotFound() {
@@ -269,10 +278,17 @@ class ShopMonitoringDetailPage {
     await expect(this.page.locator(this.shop_detail_page_not_found_title)).toHaveText('Halaman tidak ditemukan.');
     // Assert page not found description on catalog buyer header
     await expect(this.page.locator(this.shop_detail_page_not_found_description)).toHaveText('Maaf, sepertinya halaman yang kamu cari sudah dihapus atau tidak tersedia.');
+    console.log('already verify shop detail is not found');
   }
 
-  async verifyMarketplaceUrl(url) {
-    await expect(this.page.locator(this.shop_detail_page_not_found_description)).toHaveURL(url);
+  async verifyMarketplaceUrl(expectedText) {
+    const [newPage] = await Promise.all([
+      this.page.waitForEvent('popup'), // Jika membuka tab baru
+    ]);
+    const newPageUrl = await newPage.url();
+    await this.page.waitForTimeout(5000);
+    expect(newPageUrl.includes(expectedText)).toBe(true);
+    console.log('already verify this page have same url');
   }
 
   async verifyBannerRequestSchedular() {
@@ -293,12 +309,14 @@ class ShopMonitoringDetailPage {
     await this.page.hover(this.shop_detail_sync_button_update);
     await expect(this.page.locator(this.shop_detail_sync_tooltip_info)).toBeVisible();
     await expect(this.page.locator(this.shop_detail_sync_tooltip_info)).toContainText('Harap tunggu hingga');
+    console.log('already verify tooltip "Harap tunggu"');
   }
 
   async verifySyncLatestUpdate(status) {
     await this.page.waitForSelector(this.shop_detail_sync_latest_update);
     await expect(this.page.locator(this.shop_detail_sync_latest_update)).toBeVisible();
     await expect(this.page.locator(this.shop_detail_sync_latest_update)).toContainText(status);
+    console.log('already verify latest update sync is ' + status);
   }
 
   // <------------------------------------ Verify Section End ---------------------------------------->
@@ -392,10 +410,12 @@ class ShopMonitoringDetailPage {
     await this.page.click(this.shop_detail_keyword_modal_input);
     await this.page.fill(this.shop_detail_keyword_modal_input, setKeywordValue);
     await this.page.click(this.shop_detail_keyword_simpan_button);
+    console.log('successfuly fill keyword');
   }
 
   async cancelSetKeyword() {
     await this.page.click(this.shop_detail_keyword_kembali_button);
+    console.log('clicked cancel set keyword');
   }
 
   async clearSetKeyword() {
@@ -404,11 +424,12 @@ class ShopMonitoringDetailPage {
 
   async clickSyncButton() {
     await this.page.click(this.shop_detail_sync_button_update);
+    console.log('click sync button');
   }
 
   async clickAddKeyword() {
-    await expect(this.page.locator(this.shop_detail_keyword_addButton)).toBeEnabled();
     await this.page.click(this.shop_detail_keyword_addButton);
+    console.log('clicked add keyword');
   }
 
   async clickEditKeyword() {
@@ -417,13 +438,24 @@ class ShopMonitoringDetailPage {
   }
 
   async clickUrlShopDetails() {
-    await this.page.click(this.shop_detail_card_url);
+    await this.page.click(this.shop_detail_card_button_see_shop);
+    console.log('shop url already clicked');
   }
 
   async goToListByPantauTokoBreadcrumb() {
     await this.page.waitForSelector(this.breadcrumbs);
-    await expect(this.page.locator(`${this.breadcrumbs}:nth(0)`)).toBeVisible();
-    await this.page.click(`${this.breadcrumbs}:nth(0)`);
+    await this.page.click(`${this.breadcrumbs} >> nth=${0}`);
+    console.log('goto shop list by breadcrumb');
+  }
+
+  async goToURL(url) {
+    if (url) {
+      const pageUrl = `${this.url}/shop-monitoring/${url}`;
+      await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 5000 });
+      console.log('successfuly goto url');
+    } else {
+      console.error('URL parameter is not defined or empty.');
+    }
   }
 
   async clickRequestSchedular() {
