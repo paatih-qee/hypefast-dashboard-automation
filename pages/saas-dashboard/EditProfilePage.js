@@ -73,7 +73,7 @@ class EditProfilePage {
     await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page, { timeout: 20000 }).toHaveURL(/.*\/account\/profile/);
     // Assert header
-    await expect(this.page.locator(this.header_profil_pengguna_txt, { timeout: 20000 })).toHaveText('Edit Profil');
+    await expect(this.page.locator(this.header_profil_pengguna_txt, { timeout: 20000 })).toHaveText('Pengaturan Akun');
     await expect(this.page.locator(this.profil_pengguna_txt, { timeout: 20000 })).toHaveText('Profil Pengguna');
     // Assert informasi umum section
     await expect(this.page.locator(this.informasi_umum_txt)).toHaveText('Informasi Umum');
@@ -95,7 +95,7 @@ class EditProfilePage {
     await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
-    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
+    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Pengaturan Akun');
     await expect(this.page.locator(this.profil_pengguna_txt)).toHaveText('Profil Pengguna');
     // Assert informasi umum section
     await expect(this.page.locator(this.informasi_umum_txt)).toHaveText('Informasi Umum');
@@ -178,7 +178,7 @@ class EditProfilePage {
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
     await this.page.locator(this.header_profil_pengguna_txt).isVisible();
-    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
+    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Pengaturan Akun');
     await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
     // Assert new email already updated in edit profile page
     await expect(this.page.locator(this.email_user_text)).toContainText(await account_data.email);
@@ -198,7 +198,7 @@ class EditProfilePage {
     await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/edit-profil/);
     // Assert header
-    await expect(this.page.locator(this.header_profil_pengguna_txt)).toContainText('Edit Profil');
+    await expect(this.page.locator(this.header_profil_pengguna_txt)).toContainText('Pengaturan Akun');
     await expect(this.page.locator(this.profil_pengguna_txt)).toContainText('Profil Pengguna');
     // Assert password
     await expect(this.page.locator(this.password_user_text)).toBeVisible();
@@ -224,7 +224,7 @@ class EditProfilePage {
     await this.page.locator(this.header_profil_pengguna_txt).isVisible();
     await expect(this.page).toHaveURL(/.*\/account\/profile/);
     // Assert header
-    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Edit Profil');
+    await expect(this.page.locator(this.header_profil_pengguna_txt)).toHaveText('Pengaturan Akun');
     await expect(this.page.locator(this.profil_pengguna_txt)).toHaveText('Profil Pengguna');
     // Assert informasi umum section
     await expect(this.page.locator(this.informasi_umum_txt)).toHaveText('Informasi Umum');
