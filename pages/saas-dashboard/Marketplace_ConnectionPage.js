@@ -1,9 +1,11 @@
 const { expect } = require("@playwright/test");
+const { HomePage } = require("./HomePage");
 
 class MarketplaceConnectionPage {
 constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
+    this.home = new HomePage(this.page);
     // snackbar
     this.snackbar_positive = '[data-testid="marketplace-connection__snackbar__positive"]';
     this.snackbar_negative= '[data-testid="marketplace-connection__snackbar__negative"]';
@@ -1293,6 +1295,11 @@ async validateOnlyChatConnected(shopee){
     // validate shopee shopee shop connected
     await expect(this.page.locator(this.connection_list_shopee_mp_status)).toHaveText('Terkoneksi');
     await expect(this.page.locator(this.add_chat_connection_button)).toBeVisible();
+}
+
+async validateUnverifiedMPConnectionPage(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.home.checkNotificationReminder();
 }
 
 }

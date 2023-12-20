@@ -1,9 +1,11 @@
 const { expect } = require("@playwright/test");
+const { HomePage } = require("./HomePage");
 
 class ShopeeCrmPage {
 constructor(page){
     this.page = page;
     this.env = process.env.ENV;
+    this.home = new HomePage(this.page);
     this.shopee_chat_icon = '[data-testid="menu__shopee"]';
     this.tokopedia_chat_icon = '[data-testid="menu__tokopedia"]';
     this.empty_chat_room = '[data-testid="chat-room__text__no-chat"]';
@@ -13,6 +15,7 @@ constructor(page){
     this.chat_list_name = '[data-testid="chat-room__text__customer-name"]';
     this.chat_list_message_preview = '[data-testid="chat-room__text__message"]';
     this.chat_list_shop_name = '[data-testid="chat-room__text__shop-name"]';
+    this.chat_list_content_preview = '[data-testid="chat-room__product__message"]';
     // chat channel list
     this.semua_channel = '[data-testid="chat-room-channel__text__semua-channel"]';
     this.chat_channel = '[data-testid="chat-room-channel__text__channel-';
@@ -62,12 +65,13 @@ async validateNoChatOpen(newTab= 'No New Tab',shop){
     await expect(this.page.getByText('Buka percakapan di panel kiri.')).toBeVisible({timeout:5000});
 }
 
-async accessChatChannel(newTab= 'No New Tab',shopee){
+async accessChatChannel(newTab= 'No New Tab',shop){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     // this.page = newPage === 'Guest' ? this.page : newPage
-    await expect(this.page.locator(this.chat_channel+await shopee.shop_name+'"]')).toBeVisible();
+    await this.page.waitForTimeout(1000);
+    await this.page.waitForSelector(this.chat_channel+shop+'"]');
     // await this.page.getByText(await shop).click();
-    await this.page.click(this.chat_channel+await shopee.shop_name+'"]');
+    await this.page.click(this.chat_channel+shop+'"]');
     await this.page.waitForTimeout(1000);
 }
 
@@ -88,10 +92,20 @@ async validateNoConnection(newTab= 'No New Tab'){
 
 async searchChatRoom(newTab= 'No New Tab', sender) {
     this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.page.waitForTimeout(2000);
     await this.page.locator(this.search_icon).isVisible();
     await this.page.click(this.search_icon);
     await this.page.fill(this.search_field, await sender.sender_name);
-    await this.page.waitForTimeout(2000);
+    // try 
+    try {
+        // get promotion name on promotion list
+        await expect(this.page.locator(this.chat_list_name+ ">> nth=1")).not.toBeVisible({timeout:5000});
+        await expect(this.page.locator(this.chat_list_name+">> nth =0")).toHaveText(await sender.sender_name);
+    } catch (error) {
+        console.log('Need to wait until spesific search result is showing')
+        await this.page.waitForTimeout(4000);
+        await expect(this.page.locator(this.chat_list_name+">> nth =0")).toHaveText(await sender.sender_name);
+    }
 }
 
 async validateChatRoomList(newTab= 'No New Tab',shop){
@@ -107,14 +121,13 @@ async openChatRoom(newTab= 'No New Tab'){
     await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.chat_room_view)).toBeVisible();
     await this.page.waitForTimeout(2000);
-
 }
 
 async validateOpenedChatRoom(newTab= 'No New Tab',sender){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     await expect(this.page.locator(this.chat_room_sender_name)).toHaveText(await sender.sender_name);
     await expect(this.page.locator(this.chat_room_shop_channel+ ">> nth=0")).toHaveText(await sender.sender_shop);
-    // await expect(this.page.locator(this.chat_room_chat_box)).toBeVisible();
+    await expect(this.page.locator(this.chat_room_chat_box)).toBeVisible();
     await expect(this.page.locator(this.chat_room_send_button)).toBeDisabled();
 }
 
@@ -144,6 +157,9 @@ async getAndSendProductFirst(newTab= 'No New Tab',product){
     await this.page.click(this.product_tab_kirim_ke_chat+">> nth=0");
     // validate product kirim ke chat is disabled for a while
     await expect(this.page.locator(this.product_tab_kirim_ke_chat+">> nth=0")).toBeDisabled();
+    // validate chat preview sent product
+    await expect(this.page.locator(this.chat_list_content_preview)).toBeVisible();
+    await expect(this.page.locator(this.chat_list_content_preview)).toHaveText('[Produk]');
 }
 
 async sendImageAttachment(newTab= 'No New Tab'){
@@ -159,6 +175,20 @@ async sendQuickReply(newTab= 'No New Tab'){
     await expect(this.page.locator(this.quick_message_1)).toBeVisible();
     await this.page.click(this.quick_message_1);
     await expect(this.page.locator(this.chat_room_send_button)).toBeEnabled();
+    await this.page.click(this.chat_room_send_button);
+    await this.page.waitForTimeout(1000);
+}
+
+async validateEditChatQuick(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    const quick1 = await this.page.textContent(this.quick_message_1);
+    await this.page.fill(this.chat_room_chat_box, 'test chat');
+    await expect(this.page.locator(this.quick_message_1)).toBeVisible();
+    await expect(this.page.locator(this.chat_room_chat_box)).toHaveValue('test chat');
+    await this.page.click(this.quick_message_1);
+    await expect(this.page.locator(this.chat_room_send_button)).toBeEnabled();
+    await expect(this.page.locator(this.chat_room_chat_box)).toHaveValue(quick1);
+    await this.page.fill(this.chat_room_chat_box, 'test chat');
     await this.page.click(this.chat_room_send_button);
     await this.page.waitForTimeout(1000);
 }
@@ -194,6 +224,11 @@ async validateNoShopConnection(newTab= 'No New Tab'){
     await expect(this.page.locator(this.product_tab_no_connection_label)).toBeVisible();
     await expect(this.page.locator(this.product_tab_no_connection_label)).toHaveText('Kamu belum memiliki koneksi marketplace.');
     await expect(this.page.locator(this.product_tab_no_connection_redirection)).toBeVisible();
+}
+
+async validateUnverifiedChatPage(newTab= 'No New Tab'){
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await this.home.checkNotificationReminder();
 }
 
 }

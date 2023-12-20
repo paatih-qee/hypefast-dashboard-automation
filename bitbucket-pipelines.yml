@@ -318,6 +318,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-crm-shopee-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Multi Connection Multi Workers'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @crm-shopee-nightly-paralel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-voucher-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -900,6 +911,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @melaka-smoke-test-connection-paralel --retries=1 --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-crm-shopee-smoke-test-multi-worker
+      name: 'connection multi - Smoke Test - E2E multi connection'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @crm-shopee-smoke-paralel --retries=1 --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1844,6 +1866,7 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-predefined-promotion-pfb-single-worker
         - step: *saas-nightly-desktop-melaka-predefined-promotion-ppb-single-worker
         - step: *saas-nightly-desktop-melaka-predefined-promotion-ppay-single-worker
+        - step: *saas-nightly-desktop-crm-shopee-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1919,6 +1942,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
+        - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -2048,6 +2072,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
+        - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:
