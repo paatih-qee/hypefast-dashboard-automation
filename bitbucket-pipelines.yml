@@ -725,6 +725,28 @@ steps:
      artifacts:
        - playwright-report/**
        - test-results/**
+  - step: &saas-nightly-desktop-shop-monitoring-list-multi-worker
+     name: 'E2E Test - Nightly Shop Monitoring List  Multi Workers'
+     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     caches:
+       - playwright
+       - node
+     script:
+       - npx playwright test --grep @nighly-shop-monitoring-list --retries=1 --project=desktop --reporter=line,html
+     artifacts:
+       - playwright-report/**
+       - test-results/**
+  - step: &saas-nightly-desktop-shop-monitoring-detail-multi-worker
+     name: 'E2E Test - Nightly Shop Monitoring Detail  Multi Workers'
+     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     caches:
+       - playwright
+       - node
+     script:
+       - npx playwright test --grep @nighly-shop-monitoring-detail --retries=1 --project=desktop --reporter=line,html
+     artifacts:
+       - playwright-report/**
+       - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
@@ -1398,6 +1420,28 @@ steps:
      artifacts:
        - playwright-report/**
        - test-results/**
+  - step: &e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
+     name: 'Shop Monitoring List - Smoke Test'
+     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     caches:
+       - playwright
+       - node
+     script:
+       - npx playwright test --grep @smoke-shop-monitoring-list --project=desktop --retries=1 --reporter=line,html
+     artifacts:
+       - playwright-report/**
+       - test-results/**
+  - step: &e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
+     name: 'Shop Monitoring Detail - Smoke Test'
+     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     caches:
+       - playwright
+       - node
+     script:
+       - npx playwright test --grep @smoke-shop-monitoring-detail --project=desktop --retries=1 --reporter=line,html
+     artifacts:
+       - playwright-report/**
+       - test-results/**
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1913,6 +1957,8 @@ pipelines:
         - step: *saas-nightly-desktop-sub-account-management-multi-worker
         - step: *saas-nightly-desktop-sub-account-flow-and-access-management-multi-worker
         - step: *saas-nightly-desktop-crm-shopee-multi-worker
+        - step: *saas-nightly-desktop-shop-monitoring-list-multi-worker
+        - step: *saas-nightly-desktop-shop-monitoring-detail-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -1991,6 +2037,8 @@ pipelines:
         - step: *saas-smoke-test-desktop-sub-account-management-multi-worker
         - step: *saas-smoke-test-desktop-sub-account-flow-and-access-management-multi-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
+        - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
+        - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -2050,6 +2098,11 @@ pipelines:
         - parallel:
           - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
           - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
+    melaka-feature-shop-monitoring:
+      - step: *install-dependencies
+      - parallel:
+          - step: *saas-nightly-desktop-shop-monitoring-list-multi-worker
+          - step: *saas-nightly-desktop-shop-monitoring-detail-multi-worker
     melaka-flaky-test-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-check-flaky
@@ -2121,6 +2174,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
+        - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
+        - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:
