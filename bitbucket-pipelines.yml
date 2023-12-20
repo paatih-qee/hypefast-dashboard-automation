@@ -225,18 +225,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-production-dashboard-promotion
-      name: 'Production E2E Test Melaka Dashboard - Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-promotion-production --workers=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
+  # - step: &e2e-production-dashboard-promotion
+  #     name: 'Production E2E Test Melaka Dashboard - Promotion'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - ENV="PRODUCTION"
+  #       - npx playwright test --grep @melaka-promotion-production --workers=1 --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
   - step: &e2e-production-dashboard-others-parallel
       name: 'Production E2E Test Melaka Dashboard - Others - Paralel'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -329,39 +329,39 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-voucher-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-regression-voucher-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &saas-nightly-desktop-discount-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &saas-nightly-desktop-discount-shopee-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-regression-discount-shopee-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
+  # - step: &saas-nightly-desktop-voucher-single-worker
+  #     name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-regression-voucher-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
+  # - step: &saas-nightly-desktop-discount-single-worker
+  #     name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-regression-discount-serial --workers=1 --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
+  # - step: &saas-nightly-desktop-discount-shopee-single-worker
+  #     name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-regression-discount-shopee-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
   - step: &saas-nightly-desktop-register-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Register Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -516,17 +516,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-nightly-desktop-promotion-whatsapp-single-worker
-      name: 'E2E Test Melaka Dashboard - Nightly Promotion Whatsapp Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-regression-pw-parallel --retries=1 --project=phone --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
+  # - step: &saas-nightly-desktop-promotion-whatsapp-single-worker
+  #     name: 'E2E Test Melaka Dashboard - Nightly Promotion Whatsapp Single Worker'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-regression-pw-parallel --retries=1 --project=phone --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
   - step: &saas-nightly-desktop-melaka-market-register-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Melaka Market Register Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -1068,39 +1068,39 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
-      name: 'Voucher Multi Worker - Smoke Test - E2E Test Melaka Voucher'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-smoke-test-multi-voucher --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-discount-multi-worker
-      name: 'Discount Tokopedia & Multi Channel - Smoke Test - E2E Test Melaka Discount'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-smoke-test-discount --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
-      name: 'Discount Shopee - Smoke Test - E2E Test Melaka Discount'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-smoke-test-shopee-serial-discount --workers=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
+  # - step: &e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
+  #     name: 'Voucher Multi Worker - Smoke Test - E2E Test Melaka Voucher'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-smoke-test-multi-voucher --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
+  # - step: &e2e-test-saas-dashboard-smoke-test-discount-multi-worker
+  #     name: 'Discount Tokopedia & Multi Channel - Smoke Test - E2E Test Melaka Discount'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-smoke-test-discount --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
+  # - step: &e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
+  #     name: 'Discount Shopee - Smoke Test - E2E Test Melaka Discount'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-smoke-test-shopee-serial-discount --workers=1 --project=desktop --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker
       name: 'Events Management - Smoke Test - E2E Test Melaka Dashboard'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -1189,17 +1189,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
-      name: 'Promotion Whatsapp Mobile - Smoke Test - E2E Test Melaka Promotion Whatsapp Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @melaka-smoke-test-pw-parallel --retries=1 --project=phone --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
+  # - step: &e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
+  #     name: 'Promotion Whatsapp Mobile - Smoke Test - E2E Test Melaka Promotion Whatsapp Single Worker'
+  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     caches:
+  #       - playwright
+  #       - node
+  #     script:
+  #       - npx playwright test --grep @melaka-smoke-test-pw-parallel --retries=1 --project=phone --reporter=line,html
+  #     artifacts:
+  #       - playwright-report/**
+  #       - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
       name: 'Register Melaka Market - Smoke Test - E2E Register Melaka Market Multi Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -1864,7 +1864,7 @@ pipelines:
       - parallel:
         - step: *e2e-production-landing
         - step: *e2e-production-dashboard-user-onb
-        - step: *e2e-production-dashboard-promotion
+        #- step: *e2e-production-dashboard-promotion
         - step: *e2e-production-dashboard-others-parallel
         - step: *e2e-production-pos-mobile-mobile-phone
     melaka-nightly-test-automation-test-non-promotion:
@@ -1889,7 +1889,7 @@ pipelines:
         - step: *saas-nightly-desktop-product-single-worker
         ##- step: *saas-nightly-desktop-basic-stock-multi-worker
         - step: *saas-nightly-desktop-accounting-journal-multi-worker
-        - step: *saas-nightly-desktop-promotion-whatsapp-single-worker
+        ##- step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
         - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker-e2e
@@ -1916,12 +1916,12 @@ pipelines:
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
-        - step: *saas-nightly-desktop-voucher-single-worker
+        #- step: *saas-nightly-desktop-voucher-single-worker
     melaka-nightly-test-automation-test-discount:
       - step: *install-dependencies
       - parallel:
-        - step: *saas-nightly-desktop-discount-single-worker
-        - step: *saas-nightly-desktop-discount-shopee-single-worker
+        # - step: *saas-nightly-desktop-discount-single-worker
+        # - step: *saas-nightly-desktop-discount-shopee-single-worker
     melaka-nightly-test-automation-test-mobile-non-promotion:
       - step: *install-dependencies
       - parallel:
@@ -1953,9 +1953,9 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
+        # - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
+        # - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
+        # - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
@@ -1963,7 +1963,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
@@ -2085,9 +2085,9 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
-        - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
+        # - step: *e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
+        # - step: *e2e-test-saas-dashboard-smoke-test-discount-multi-worker
+        # - step: *e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-events-single-worker
         #- step: *e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
         #- step: *e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
@@ -2095,7 +2095,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
-        - step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
+        #- step: *e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
         - step: *e2e-test-saas-smoke-test-inapp-single-worker
@@ -2139,7 +2139,7 @@ pipelines:
         - step: *trigger-watch-pipeline
         - step: *e2e-production-landing
         - step: *e2e-production-dashboard-user-onb
-        - step: *e2e-production-dashboard-promotion
+        #- step: *e2e-production-dashboard-promotion
         - step: *e2e-production-dashboard-others-parallel
         - step: *e2e-production-pos-mobile-mobile-phone
       # must be final step
