@@ -556,7 +556,7 @@ test('Edit Profile - Register new account and change email then open old email v
     await editProfilePage.verifyVerifiedAccountAfterChangeEmail(update_email_data, new_user1);
 });
 
-test('Parent Account - Validate Pengaturan Akun Tambahan empty state page ( tags: @multiple-users-list @sub-account-management )', async({page}) =>{
+test('Parent Account - Validate Pengaturan Akun Tambahan empty state page ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) =>{
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11309/When parent account has no sub-account, when user access akun tambahan tab, validate user will see empty state.txt
         - testcase/melaka/multiple-accounts/SAAS-11309/When parent account has no sub-account, when user access akun tambahan tab, validate available user counter is 0.txt
@@ -573,7 +573,7 @@ test('Parent Account - Validate Pengaturan Akun Tambahan empty state page ( tags
     await editProfilePage.validateAkunTambahanTabEmptyState();
 });
 
-test('Parent Account - Validate unverified account go to sub account management empty state page ( tags: @multiple-users-list @sub-account-management )', async({page}) =>{
+test('Parent Account - Validate unverified account go to sub account management empty state page ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) =>{
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11309/When user login with unverified account, validate user will see empty state and button to add sub account is disabled.txt
     */
@@ -590,7 +590,7 @@ test('Parent Account - Validate unverified account go to sub account management 
 
 });
 
-test('Parent Account - Validate sub account management have account page ( tags: @multiple-users-list @sub-account-management )', async({page}) => {
+test('Parent Account - Validate sub account management have account page ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have 1 sub account, validate page having sub account.txt
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account with less than 5, when user access Akun Tambahan tab, validate user see Tambah Akun button.txt
@@ -642,7 +642,7 @@ test.skip('Parent account - Go to buat akun tambahan form page & log activity pa
 
 });
 
-test('Parent account - Go to buat akun tambahan form page & log activity page from pengaturan akun when having sub account ( tags: @multiple-users-list @sub-account-management )', async({page}) => {
+test('Parent account - Go to buat akun tambahan form page & log activity page from pengaturan akun when having sub account ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account, when user access Akun Tambahan tab and click Tambah Akun button, validate user redirect to Buat Akun Tambahan page.txt
         - testcase/melaka/multiple-accounts/SAAS-11309/Parent account have sub account, when user access Akun Tambahan tab and click Lihat Log Aktivitas button, validate user go to Log Aktivitas button.txt
@@ -672,7 +672,7 @@ test('Parent account - Go to buat akun tambahan form page & log activity page fr
     await activityLogPage.validateLogActivityPage();
 });
 
-test('Parent account - Validate parent account have sub accounts with status Aktif, Menunggu Konfirmasi, and Undangan Kadaluarsa ( tags: @multiple-users-list @sub-account-management )', async({page}) => {
+test('Parent account - Validate parent account have sub accounts with status Aktif, Menunggu Konfirmasi, and Undangan Kadaluarsa ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account that not have verified, validate user see sub account status is Menunggu Konfirmasi.txt
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have sub account that have verified and set password, validate user see sub account status is Aktif.txt
@@ -680,6 +680,7 @@ test('Parent account - Validate parent account have sub accounts with status Akt
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account have sub account with status Aktif, when user click Pilih button on sub account, validate option with Ubah Pengaturan and Hapus.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account have sub account with status Menunggu Konfirmasi, when user click Pilih button on sub account, validate option with Kirim Ulang Undangan and Hapus.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account have sub account with status Undangan Kadaluarsa, when user click Pilih button on sub account, validate option with Kirim Ulang Undangan and Hapus.txt
+        - testcase/melaka/multiple-accounts/SAAS-11322/Validate sub account status is changed to Menunggu Konfirmasi, when parent account resend email invitation for sub account with status Undangan Kadaluarsa.txt
     */
     const account = {email:'parent.account1@sdet.com', password:'Testingdev123!'};
     const subAccountWithAktifStatus = {email: 'sub.account1a@sdet.com', index: 0};
@@ -696,13 +697,15 @@ test('Parent account - Validate parent account have sub accounts with status Akt
     // Validate sub account with status Aktif
     await editProfilePage.validateStatusAkunIsAktif(subAccountWithAktifStatus.index);
     // Validate sub account with status Menunggu Konfirmasi
+    await editProfilePage.validateStatusAkunIsUndanganKadaluarsa(subAccountWithMenungguKonfirmasiStatus.index);
+    await editProfilePage.clickKirimUlangUndangan(subAccountWithMenungguKonfirmasiStatus.index);
     await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(subAccountWithMenungguKonfirmasiStatus.index);
     // Validate sub account with status Undangan Kadaluarsa
     await editProfilePage.validateStatusAkunIsUndanganKadaluarsa(subAccountWithUndanganKadaluarsaStatus.index);
 
 });
 
-test('Parent account - Validate Pengaturan Akun tab when having 5 sub accounts ( tags: @multiple-users-list @sub-account-management )', async({page}) => {
+test('Parent account - Validate Pengaturan Akun tab when having 5 sub accounts ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account have 5 sub accounts, validate Tambah Akun button will be disabled.txt
         - testcase/melaka/multiple-accounts/SAAS-11310/Parent account has 5 sub account, when user access Akun Tambahan tab, validate Tambah Akun button is disabled
@@ -720,7 +723,7 @@ test('Parent account - Validate Pengaturan Akun tab when having 5 sub accounts (
 
 });
 
-test('Parent Account - User resend email for sub account with status Undangan Kedaluwarsa, validate status changed to Menunggu Konfirmasi ( tags: @multiple-users-list @sub-account-management )', async({page}) => {
+test('Parent Account - User resend email for sub account with status Undangan Kedaluwarsa, validate status changed to Menunggu Konfirmasi ( tags: )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11322/Validate sub account status is changed to Menunggu Konfirmasi, when parent account resend email invitation for sub account with status Undangan Kadaluarsa.txt
     */

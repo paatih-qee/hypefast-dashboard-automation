@@ -1642,6 +1642,50 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-sub-account-management-multi-worker
+      name: 'Nightly Sub Account Management'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-sub-account-management-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-smoke-test-desktop-sub-account-management-multi-worker
+      name: 'Sub Account Management - Smoke Test'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-sub-account-management-parallel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-sub-account-flow-and-access-management-multi-worker
+      name: 'Nightly Sub Account Flow and Access Management'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-sub-account-flow-and-access-management --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-smoke-test-desktop-sub-account-flow-and-access-management-multi-worker
+      name: 'Sub Account Flow and Access Management - Smoke Test'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-test-sub-account-flow-and-access-management --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # Cleanup Discount Job
   - step: &cleanup-promotion
       name: 'Cleanup Promotions'
@@ -1866,6 +1910,8 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-predefined-promotion-pfb-single-worker
         - step: *saas-nightly-desktop-melaka-predefined-promotion-ppb-single-worker
         - step: *saas-nightly-desktop-melaka-predefined-promotion-ppay-single-worker
+        - step: *saas-nightly-desktop-sub-account-management-multi-worker
+        - step: *saas-nightly-desktop-sub-account-flow-and-access-management-multi-worker
         - step: *saas-nightly-desktop-crm-shopee-multi-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
@@ -1942,6 +1988,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
+        - step: *saas-smoke-test-desktop-sub-account-management-multi-worker
+        - step: *saas-smoke-test-desktop-sub-account-flow-and-access-management-multi-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies

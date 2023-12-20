@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
+test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-users-edit-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11320/Validate Ubah Pengaturan Akun Tambahan form page
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account, when user dont change access, validate Simpan button is disabled.txt
@@ -39,7 +39,7 @@ test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-u
     await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
 });
 
-test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
+test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-users-edit-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account, when user change 1 access, validate Simpan button is enabled.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account with 2 access, when parent disabled 1 access and enabled again the same access, validate Simpan button is disabled.txt
@@ -79,7 +79,7 @@ test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-user
 
 });
 
-test('Parent Account - User edit access based on roles, validate modal confirmation pop up is correct ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
+test('Parent Account - User edit access based on roles, validate modal confirmation pop up is correct ( tags: @multiple-users-edit-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
     const subaccount = {email: 'sub.account2c@sdet.com', name: 'Sub Account 2C', index: 2};
     // Go to login page
@@ -102,7 +102,7 @@ test('Parent Account - User edit access based on roles, validate modal confirmat
     await editAkunTambahan.validateRoleSelectionInModalConfirmationEditAccount("sales");
 })
 
-test('Parent Account - User edit access, validate successfully edit access ( tags: @multiple-users-edit-account @sub-account-management )', async({page}) => {
+test('Parent Account - User edit access, validate successfully edit access ( tags: @multiple-users-edit-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11980/Parent account change 1 access to sub account, validate user successfully edit account.txt
         - testcase/melaka/multiple-accounts/SAAS-11980/Parent account edit based on roles, validate access result.txt

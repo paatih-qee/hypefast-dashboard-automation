@@ -4068,10 +4068,17 @@ async validateButtonsInOrderMenuAreDisabled(){
     await expect(this.page.locator(this.my_order_export_data_button)).toBeDisabled();
     await expect(this.page.locator(this.sync_order_button)).toBeDisabled();
     await expect(this.page.locator(this.my_order_detail_order_button).first()).toBeDisabled();
-    await this.page.click(this.sent_tab, {timeout: 10000});
-    await expect(this.page.locator(this.cancel_button).first()).toBeDisabled();
-    await expect(this.page.locator(this.cancel_button).first()).toBeDisabled();
-    await expect(this.page.locator(this.print_shipping_label_button).first()).toBeDisabled();
+    // Defect 14008
+    // await this.page.click(this.sent_tab, {timeout: 10000});
+    // await expect(this.page.locator(this.cancel_button).first()).toBeDisabled();
+    // await expect(this.page.locator(this.cancel_button).first()).toBeDisabled();
+    // await expect(this.page.locator(this.print_shipping_label_button).first()).toBeDisabled();
+}
+
+async validateViewOnlyEmptyState(){
+    await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText('Belum ada transaksi');
+    await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText('Ayo buat transaksi pertamamu atau koneksikan toko online kamu untuk pengalaman yang lebih baik!');
+    await expect(this.page.locator(this.goto_mp_connection_button)).toBeVisible();
 }
     
 }

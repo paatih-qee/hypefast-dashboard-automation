@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Parent account - Validate Buat Akun Tambahan empty state form page, access from empty state Akun Tambahan tab ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Validate Buat Akun Tambahan empty state form page, access from empty state Akun Tambahan tab ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11314/User go to Buat Akun Tambahan page, validate empty state page.txt
     */
@@ -40,7 +40,7 @@ test('Parent account - Validate Buat Akun Tambahan empty state form page, access
     await buatAkunTambahanPage.validateHakAksesCheckboxes();
 });
 
-test('Parent account - Validate user fill name and email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Validate user fill name and email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11314/Validate user can fill name with minimum 3 chars.txt
         - testcase/melaka/multiple-accounts/SAAS-11314/Validate user can fill name with less than 50 chars.txt
@@ -82,7 +82,7 @@ test('Parent account - Validate user fill name and email fields for Buat Akun Ta
 
 });
 
-test('Parent account - Validate data reset when click Kembali button in Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Validate data reset when click Kembali button in Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11314/User fill name and email, when user click kembali, validate data is not saved.txt
         - testcase/melaka/multiple-accounts/SAAS-11314/User fill name and email, when user click kembali and click Tambah Akun button, validate data will be reset.txt
@@ -116,7 +116,7 @@ test('Parent account - Validate data reset when click Kembali button in Buat Aku
     await buatAkunTambahanPage.validateBuatAkunTambahanForm();
 });
 
-test('Parent account - Validate user choose all template roles ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Validate user choose all template roles ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11315/User click template peran dropdown, validate user see option (Tidak pakai template, Manager, Sales, Warehouse, Marketing, Finance, Cashier).txt
         - testcase/melaka/multiple-accounts/SAAS-11315/User choose Manager as template, validate user will see checkmark on all access.txt
@@ -160,7 +160,7 @@ test('Parent account - Validate user choose all template roles ( tags: @multiple
     await buatAkunTambahanPage.clickBerikanSemuaAkses();
 });
 
-test('Parent account - Edit roles template, validate roles template become Tidak Pakai Template ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Edit roles template, validate roles template become Tidak Pakai Template ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11315/User choose roles template, when user edit the template access, validate roles template become 'Tidak pakai template'.txt
         - testcase/melaka/multiple-accounts/SAAS-11315/User can choose access using manual check.txt
@@ -189,7 +189,7 @@ test('Parent account - Edit roles template, validate roles template become Tidak
     await buatAkunTambahanPage.validateTidakPakaiTemplateRoleIsActive();
 });
 
-test('Parent account - Validate information in Modal Confirmation is correct ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Validate information in Modal Confirmation is correct ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11315/User fills name, email (not yet registered), and choose 1 access, validate see simpan button is enabled.txt
         - testcase/melaka/multiple-accounts/SAAS-11315/User fills name, email (not yet registered), and choose 1 access, validate the information in confirmation pop up.txt
@@ -221,7 +221,7 @@ test('Parent account - Validate information in Modal Confirmation is correct ( t
         await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
 });
 
-test('Parent account - Validate user fill registered email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Parent account - Validate user fill registered email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
         - testcase/melaka/multiple-accounts/SAAS-11316/Parent account input same sub account that they already added, validate account cannot be submitted.txt
@@ -290,7 +290,7 @@ test('Parent account - User successfully submit sub account, validate sub accoun
     await editProfilePage.clickHapusAkunButton();
 });
 
-test('Sub Account - User add sub account until setup password page validate sub account success login and then user delete sub account ( tags: @multiple-users-add-account @sub-account-management )', async({page}) => {
+test('Sub Account - User add sub account until setup password page validate sub account success login and then user delete sub account ( tags: @multiple-users-add-account @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     
     /* Test Cases Link:
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt

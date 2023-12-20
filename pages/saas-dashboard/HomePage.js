@@ -1117,6 +1117,8 @@ class HomePage {
     await this.page.waitForSelector(this.my_store_menu);
     await this.page.click(this.my_store_menu);
     await this.page.click(this.kasir_submenu);
+    // adjust sidebar not automatically closed
+    await this.page.click(this.my_store_menu);
   }
 
   async goToMelakaPromotionSubMenu() {
@@ -1723,7 +1725,7 @@ class HomePage {
     await this.page.click(this.my_store_menu, { timeout: 10000 });
     await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).toBeVisible();
-    await expect(this.page.locator(this.my_order_menu)).toBeVisible();
+    await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_menu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();

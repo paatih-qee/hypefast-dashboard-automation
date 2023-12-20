@@ -259,6 +259,7 @@ async validateCanNotInputEmptyPhoneNumber() {
 
 async goToAkunTambahanTab() {
     await this.page.locator(this.akun_tambahan_tab).nth(1).click({timeout: 10000});
+    await this.page.waitForTimeout(2000);
 }
 
 async clickBuatAkunTambahan() {
@@ -350,7 +351,7 @@ async clickUbahPengaturan(index){
 
 async clickPilihAkun(index){
     await this.page.waitForSelector(this.pilih_button + '>> nth='+index);
-    await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
+    await this.page.locator(this.pilih_button + '>> nth='+index).click({timeout: 15000});
     await this.page.waitForTimeout(1000);
 }
 
@@ -360,23 +361,26 @@ async selectDeleteAkun(){
 }
 
 async clickKirimUlangUndangan(index){
-    await this.page.locator(this.pilih_button).nth(index).waitFor();
+    await this.page.waitForSelector(this.pilih_button + '>> nth='+index);
     await this.page.locator(this.pilih_button).nth(index).click({timeout: 15000});
-    await this.page.locator(this.kirim_ulang_undangan_button).waitFor();
+    await this.page.waitForSelector(this.kirim_ulang_undangan_button);
     await this.page.click(this.kirim_ulang_undangan_button, {timeout: 15000});
 }
 
 async validateStatusAkunIsAktif(index){
+    await this.page.waitForSelector(this.status_akun_text + '>> nth='+index);
     await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Aktif');
 }
 
 async validateStatusAkunIsMenungguKonfirmasi(index){
+    await this.page.waitForSelector(this.status_akun_text + '>> nth='+index);
     await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Menunggu Konfirmasi');
 }
 
 async validateStatusAkunIsUndanganKadaluarsa(index){
+    await this.page.waitForSelector(this.status_akun_text + '>> nth='+index);
     await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
     await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Undangan Kadaluwarsa');
 }

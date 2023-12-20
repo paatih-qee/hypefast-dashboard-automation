@@ -7,13 +7,14 @@ class NoAccessInfoPage {
         this.no_access_info_page_image = '[data-testid="no-access-info__img__img-no-access-info"]';
         this.no_access_info_text_title = '[data-testid="no-access-info__text__title"]';
         this.no_access_info_text_subtitle = '[data-testid="no-access-info__text__subtitle"]';
-        this.no_access_info_button_kembali = '[data-testid="no-access-info__kembali-ke-halaman-sebelumnya"]';
+        this.no_access_info_button_kembali = '[data-testid="no-access-info__button__kembali-ke-halaman-sebelumnya"]';
     }
 
     async validateNoAccessInfoPage(){
         await expect(this.page.locator(this.no_access_info_page_image)).toBeVisible();
         await expect(this.page.locator(this.no_access_info_text_title)).toHaveText('Kamu tidak memiliki akses ke halaman !');
         await expect(this.page.locator(this.no_access_info_text_subtitle)).toHaveText('Hubungi akun yang mengundangmu untuk memberikan akses.');
+        await this.page.waitForSelector(this.no_access_info_button_kembali);
         await expect(this.page.locator(this.no_access_info_button_kembali)).toBeVisible();
     }
 

@@ -197,6 +197,7 @@ constructor(page) {
     this.select_lazada_to_connect_button = '[data-testid = "marketplace-option__img__lazada-icon"]';
     this.cs_melaka_link = '[data-testid = "marketplace-connection__link__cs-melaka"]';
     this.add_chat_connection_button = '[data-testid="marketplace-connection-list__button__shopee_connect-marketplace"]';
+    this.select_shop_container = '[data-testid="marketplace-option__div__marketplace-icon-container"]';
 }
 
 async verifyMarketplaceConnectionPage(){
@@ -1295,6 +1296,12 @@ async validateOnlyChatConnected(shopee){
     // validate shopee shopee shop connected
     await expect(this.page.locator(this.connection_list_shopee_mp_status)).toHaveText('Terkoneksi');
     await expect(this.page.locator(this.add_chat_connection_button)).toBeVisible();
+}
+
+async validateEmptyStateAllButtonsAreDisabled(){
+    await expect(this.page.locator(this.select_shop_container).nth(0)).toHaveClass(/cursor-not-allowed opacity-40/);
+    await expect(this.page.locator(this.select_shop_container).nth(1)).toHaveClass(/cursor-not-allowed opacity-40/);
+    await expect(this.page.locator(this.select_shop_container).nth(2)).toHaveClass(/cursor-not-allowed opacity-40/);
 }
 
 async validateUnverifiedMPConnectionPage(newTab= 'No New Tab'){

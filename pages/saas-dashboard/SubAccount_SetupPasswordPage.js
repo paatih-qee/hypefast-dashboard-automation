@@ -20,7 +20,8 @@ class SubAccountSetupPasswordPage {
         await this.page.locator(this.setup_password_title).waitFor();
         // Defect SAAS-13575
         // await expect(this.page.locator(this.setup_password_title)).toHaveText("Atur Kata Sandi");
-        await this.page.reload();
+        await this.page.waitForTimeout(3000);
+        //await this.page.reload();
         await expect(this.page.locator(this.setup_password_subtitle)).toHaveText("Masukkan kata sandimu untuk email: " + email);
         await expect(this.page.locator(this.password_field)).toBeEnabled();
         await expect(this.page.locator(this.confirm_password_field)).toBeEnabled();
@@ -39,8 +40,11 @@ class SubAccountSetupPasswordPage {
 
     async clickSaveButton(newTab = 'No New Tab'){
         this.page = newTab !== 'No New Tab' ? newTab : this.page
+        await this.page.waitForSelector(this.save_button);
         await expect(this.page.locator(this.save_button)).toHaveText('Tentukan Kata Sandi dan Lanjut');
         await this.page.click(this.save_button, {timeout: 10000});
+        // wait for loading
+        await this.page.waitForTimeout(5000);
     }
     
     async validatePasswordErrorMessage(newTab = 'No New Tab'){
@@ -57,6 +61,8 @@ class SubAccountSetupPasswordPage {
 
     async validateGoToMainDashboard(newTab = 'No New Tab'){
         this.page = newTab !== 'No New Tab' ? newTab : this.page
+        await this.page.waitForTimeout(2000);
+        await this.page.reload();
         await expect(this.page).toHaveURL(/.\//, {timeout: 10000});
     }
 

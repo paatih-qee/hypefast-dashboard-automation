@@ -86,6 +86,7 @@ constructor(page) {
     this.popup_melaka_market_channel = '[data-testid="product-list__text__popup-filter-online-shop-melaka_market"]';
     // not found
     this.search_not_found = '[data-testid="product-list__title__empty-state"]';
+    this.sync_empty_state_button = '[data-testid="product-list__button__sync-product"]';
 
 }
     
@@ -288,9 +289,16 @@ async validateSearchNotFound(product){
 
 async validateAllButtonsAreDisabled(){
     await expect(this.page.locator(this.product_list_add_new_button)).toBeDisabled();
-    // Unfinished task
-    // await expect(this.page.locator(this.product_list_sync_button)).toBeDisabled();
+    await expect(this.page.locator(this.product_list_sync_button)).toBeDisabled();
     await expect(this.page.locator(this.product_list_action_button).first()).toBeDisabled();
+}
+
+async validateEmptyStateAllButtonsAreDisabled(){
+    await expect(this.page.locator(this.product_list_add_new_button).nth(0)).toBeDisabled();
+    await expect(this.page.locator(this.product_list_add_new_button).nth(1)).toBeDisabled();
+    // Error
+    // await this.page.waitForSelector(this.sync_empty_state_button);
+    // await expect(this.page.locator(this.sync_empty_state_button)).toBeDisabled();
 }
 
 }

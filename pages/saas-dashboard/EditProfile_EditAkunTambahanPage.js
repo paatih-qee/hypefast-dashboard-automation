@@ -162,8 +162,7 @@ class EditAkunTambahanPage {
         expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
-        // Impacted from other menu
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
     }
@@ -179,8 +178,7 @@ class EditAkunTambahanPage {
         expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pilih_template_peran_dropdown + ' input')).toHaveAttribute('value', 'Manager');
@@ -193,8 +191,7 @@ class EditAkunTambahanPage {
         expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
         await this.page.click(this.katalog_and_promosi_expand_icon, {timeout: 10000});
         expect(await this.page.locator(this.promosi_katalog_melaka_akses_penuh_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pilih_template_peran_dropdown + ' input')).toHaveAttribute('value', 'Sales');
     }
@@ -214,8 +211,7 @@ class EditAkunTambahanPage {
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.marketing_option, {timeout: 10000});
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pilih_template_peran_dropdown + ' input')).toHaveAttribute('value', 'Marketing');
     }

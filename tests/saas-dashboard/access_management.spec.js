@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Sub Account - User login as Manager Role, validate the accesses ( tags: @access-management )', async({page}) => {
+test('Sub Account - User login as Manager Role, validate the accesses ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -36,7 +36,7 @@ test('Sub Account - User login as Manager Role, validate the accesses ( tags: @a
 
 });
 
-test('Sub Account - User login as Sales Role, validate the accesses ( tags: @access-management )', async({page}) => {
+test('Sub Account - User login as Sales Role, validate the accesses ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11327/Sub account have Saldo Saya page access, validate sub account can see Saldo Saya menu in sidebar.txt
         - testcase/melaka/multiple-accounts/SAAS-11335/Sub account have Laporan Toko page access, validate sub account can see Laporan Toko menu in sidebar.txt
@@ -83,7 +83,7 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @acc
 
 });
 
-test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: @access-management )', async({page}) => {
+test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -120,7 +120,7 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Sub Account - User login as Marketing Role, validate the accesses ( tags: @access-management )', async({page}) => {
+test('Sub Account - User login as Marketing Role, validate the accesses ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -159,7 +159,7 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Sub Account - User login as Finance Role, validate the accesses ( tags: @access-management )', async({page}) => {
+test('Sub Account - User login as Finance Role, validate the accesses ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -196,7 +196,7 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @a
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @access-management )', async({page}) => {
+test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -234,7 +234,7 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @a
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Parent account revoke accesses, validate sub account accesses is updated ( tags: @access-management )', async({page}) => {
+test('Parent account revoke accesses (Main Features), validate sub account accesses is updated ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -294,15 +294,11 @@ test('Parent account revoke accesses, validate sub account accesses is updated (
 
 });
 
-test('Sub account with view only accesses, validate all button in not empty state pages will be disabled ( tags: @access-management )', async({page}) => {
+test('Sub account with view only accesses, validate all button in not empty state pages will be disabled ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
 
     const sub_account = {email: 'sub.viewonly@sdet.com', password: 'Testingdev123!'};
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
-    // Go to Order menu
-    await homePage.goToMyOrderMenu();
-    // Validate button are disabled
-    await orderPage.validateButtonsInOrderMenuAreDisabled();
     // Go to Order menu
     await homePage.goToMyOrderMenu();
     // Validate button are disabled
@@ -320,6 +316,25 @@ test('Sub account with view only accesses, validate all button in not empty stat
     await koneksiTokoOnline.validateAllButtonAreDisabled();
 });
 
-test('Sub account with view only accesses, validate all button in empty state pages will be disabled ( tags: )', async({page}) => {
+test('Sub account with view only accesses, validate all button in empty state pages will be disabled ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
 
+    const sub_account = {email: 'sub.viewonlyempty@sdet.com', password: 'Testingdev123!'};
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
+    // Go to Order menu
+    await homePage.goToMyOrderMenu();
+    // Validate button are disabled
+    await orderPage.validateViewOnlyEmptyState();
+    // Go to Produk menu
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // Validate button are disabled
+    await productPage.validateEmptyStateAllButtonsAreDisabled();
+    // Go to Stok Inventori menu
+    await homePage.goToStockSubmenu();
+    await stockListPage.validateEmptyStateAllButtonsAreDisabled();
+    // Go to Koneksi Toko Online
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Components are not read as disabled
+    await koneksiTokoOnline.validateEmptyStateAllButtonsAreDisabled();
 });
