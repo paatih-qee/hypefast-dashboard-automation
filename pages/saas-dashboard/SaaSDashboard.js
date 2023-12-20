@@ -79,7 +79,7 @@ const { NoAccessInfoPage } = require('./NoAccessInfoPage');
 // partner
 const { MailtrapPage } = require('../../helper/MailtrapPage');
 const { XenditPage } = require('../../helper/XenditPage');
-const { ShopeeCrmPage } = require('./Shopee_CrmPage');
+const { MelakaCrmPage } = require('./Melaka_CrmPage');
 
 class SaaSDashboard {
   constructor(page) {
@@ -166,7 +166,7 @@ class SaaSDashboard {
     this.noAccessInfoPage = new NoAccessInfoPage(this.page);
     this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
     this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
-    this.shopeeCrmPage = new ShopeeCrmPage(this.page);
+    this.melakaCrmPage = new MelakaCrmPage(this.page);
   }
 
   getLandingPage() {
@@ -485,8 +485,8 @@ class SaaSDashboard {
     return this.noAccessInfoPage;
   }
 
-  getShopeeCrmPage() {
-    return this.shopeeCrmPage;
+  getMelakaCrmPage() {
+    return this.melakaCrmPage;
   }
 }
 module.exports = { SaaSDashboard };

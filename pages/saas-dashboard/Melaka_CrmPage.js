@@ -1,7 +1,7 @@
 const { expect } = require("@playwright/test");
 const { HomePage } = require("./HomePage");
 
-class ShopeeCrmPage {
+class MelakaCrmPage {
 constructor(page){
     this.page = page;
     this.env = process.env.ENV;
@@ -233,4 +233,4 @@ async validateUnverifiedChatPage(newTab= 'No New Tab'){
 
 }
 
-module.exports = {ShopeeCrmPage};
+module.exports = {MelakaCrmPage};

@@ -1,9 +1,9 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-const { ShopeeCrmPage } = require('../../pages/saas-dashboard/Shopee_CrmPage');
+const { MelakaCrmPage } = require('../../pages/saas-dashboard/Melaka_CrmPage');
 let env = process.env.ENV;
 
-let saaSDashboard, loginPage, homePage, mpConnectionPage, promotionPage, shopeeCrmPage
+let saaSDashboard, loginPage, homePage, mpConnectionPage, promotionPage, melakaCrmPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -16,7 +16,7 @@ test.beforeEach(async({page}, testInfo)=>
     homePage = saaSDashboard.getHomePage();
     mpConnectionPage = saaSDashboard.getMarketplaceConnectionPage();
     promotionPage = saaSDashboard.getPromotionPage();
-    shopeeCrmPage = saaSDashboard.getShopeeCrmPage();
+    melakaCrmPage = saaSDashboard.getMelakaCrmPage();
     await loginPage.goToLoginPage();
 });
 
@@ -35,11 +35,11 @@ test('User connect to shopee chat and validate chat page( tags: @crm-shopee-nigh
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.validateFiveShopeeShop();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
-    await shopeeCrmPage.accessChatChannel(newTab, shop3);
-    await shopeeCrmPage.validateNoChat(newTab);
-    await shopeeCrmPage.accessChatChannel(newTab, shop4);
-    await shopeeCrmPage.validateNoChatConnection(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.accessChatChannel(newTab, shop3);
+    await melakaCrmPage.validateNoChat(newTab);
+    await melakaCrmPage.accessChatChannel(newTab, shop4);
+    await melakaCrmPage.validateNoChatConnection(newTab);
 });
 
 test('User validate connect to shopee chat, but have no chat( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done)', async ({page})=>
@@ -55,9 +55,9 @@ test('User validate connect to shopee chat, but have no chat( tags: @crm-shopee-
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.validateFiveShopeeShop();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
-    await shopeeCrmPage.accessChatChannel(newTab, shop3);
-    await shopeeCrmPage.validateNoChat(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.accessChatChannel(newTab, shop3);
+    await melakaCrmPage.validateNoChat(newTab);
 });
 
 test('User connect to more than 1 shopee chat and shop, validate channel that not connect to chat( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
@@ -73,9 +73,9 @@ test('User connect to more than 1 shopee chat and shop, validate channel that no
     await homePage.clickKoneksiTokoOnlineMenu();
     await mpConnectionPage.validateFiveShopeeShop();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
-    await shopeeCrmPage.accessChatChannel(newTab, shop4);
-    await shopeeCrmPage.validateNoChatConnection(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.accessChatChannel(newTab, shop4);
+    await melakaCrmPage.validateNoChatConnection(newTab);
 });
 
 test('User connect chat, validate chat room list with empty order ( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
@@ -86,13 +86,13 @@ test('User connect chat, validate chat room list with empty order ( tags: @crm-s
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.clickKoneksiTokoOnlineMenu();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
     // search chat, still on defer task
-    await shopeeCrmPage.searchChatRoom(newTab, sender)
+    await melakaCrmPage.searchChatRoom(newTab, sender)
     // open chat
-    await shopeeCrmPage.openChatRoom(newTab);
-    await shopeeCrmPage.validateOpenedChatRoom(newTab, sender);
-    await shopeeCrmPage.validateEmptyOrder(newTab);
+    await melakaCrmPage.openChatRoom(newTab);
+    await melakaCrmPage.validateOpenedChatRoom(newTab, sender);
+    await melakaCrmPage.validateEmptyOrder(newTab);
 });
 
 test('User connect chat, validate chat room list and product tab ( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
@@ -105,14 +105,14 @@ test('User connect chat, validate chat room list and product tab ( tags: @crm-sh
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     //await homePage.clickKoneksiTokoOnlineMenu();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
-    await shopeeCrmPage.accessChatChannel(newTab, shop);
+    await melakaCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.accessChatChannel(newTab, shop);
     // search chat , still on defer task
-    await shopeeCrmPage.searchChatRoom(newTab, sender)
+    await melakaCrmPage.searchChatRoom(newTab, sender)
     // open chat
-    await shopeeCrmPage.openChatRoom(newTab);
-    await shopeeCrmPage.accessProdTab(newTab);
-    await shopeeCrmPage.getAndSendProductFirst(newTab, product);
+    await melakaCrmPage.openChatRoom(newTab);
+    await melakaCrmPage.accessProdTab(newTab);
+    await melakaCrmPage.getAndSendProductFirst(newTab, product);
     // validate chat product
 });
 
@@ -125,12 +125,12 @@ test('User connect chat, validate send image attachment ( tags: @crm-error )', a
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     //await homePage.clickKoneksiTokoOnlineMenu();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
     // search chat , still on defer task
-    // await shopeeCrmPage.searchChatRoom(newTab, sender)
+    // await melakaCrmPage.searchChatRoom(newTab, sender)
     // open chat
-    await shopeeCrmPage.openChatRoom(newTab);
-    await shopeeCrmPage.sendImageAttachment(newTab);
+    await melakaCrmPage.openChatRoom(newTab);
+    await melakaCrmPage.sendImageAttachment(newTab);
     // validate chat image
 });
 
@@ -143,13 +143,13 @@ test('User connect chat, validate send quick reply( tags: @crm-shopee-nightly @c
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     //await homePage.clickKoneksiTokoOnlineMenu();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
     // search chat , still on defer task
-    await shopeeCrmPage.searchChatRoom(newTab, sender)
+    await melakaCrmPage.searchChatRoom(newTab, sender)
     // open chat
-    await shopeeCrmPage.openChatRoom(newTab);
-    await shopeeCrmPage.validateOpenedChatRoom(newTab, sender);
-    await shopeeCrmPage.sendQuickReply(newTab);
+    await melakaCrmPage.openChatRoom(newTab);
+    await melakaCrmPage.validateOpenedChatRoom(newTab, sender);
+    await melakaCrmPage.sendQuickReply(newTab);
     // validate last chat using quick reply image
 });
 
@@ -162,13 +162,13 @@ test('User connect chat, validate using quick reply and edit quick reply( tags: 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     //await homePage.clickKoneksiTokoOnlineMenu();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
     // search chat , still on defer task
-    await shopeeCrmPage.searchChatRoom(newTab, sender)
+    await melakaCrmPage.searchChatRoom(newTab, sender)
     // open chat
-    await shopeeCrmPage.openChatRoom(newTab);
-    await shopeeCrmPage.validateOpenedChatRoom(newTab, sender);
-    await shopeeCrmPage.validateEditChatQuick(newTab);
+    await melakaCrmPage.openChatRoom(newTab);
+    await melakaCrmPage.validateOpenedChatRoom(newTab, sender);
+    await melakaCrmPage.validateEditChatQuick(newTab);
     // validate last chat using quick reply image
 });
 
@@ -184,10 +184,10 @@ test('User only connect to 1 shopee shop , no chat connection ( tags:@crm-shopee
     await mpConnectionPage.validateOnlyShopConnected(shopee);
     await homePage.validateInappChatNoChatConnection();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
     // user access channel
-    await shopeeCrmPage.accessChatChannel(newTab, shop);
-    await shopeeCrmPage.validateNoChatConnection(newTab, shopee);
+    await melakaCrmPage.accessChatChannel(newTab, shop);
+    await melakaCrmPage.validateNoChatConnection(newTab, shopee);
 });
 
 test('User only connect to 1 shopee chat , no shop connection ( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
@@ -203,14 +203,14 @@ test('User only connect to 1 shopee chat , no shop connection ( tags: @crm-shope
     await mpConnectionPage.validateOnlyChatConnected(shopee);
     await homePage.validateInappChatNoNotif();
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateNoChatOpen(newTab);
+    await melakaCrmPage.validateNoChatOpen(newTab);
     // user access channel
-    await shopeeCrmPage.accessMPChatChannel(newTab, 'shopee')
-    await shopeeCrmPage.accessChatChannel(newTab, shop);
-    await shopeeCrmPage.searchChatRoom(newTab, sender)
-    await shopeeCrmPage.openChatRoom(newTab);
-    await shopeeCrmPage.validateOpenedChatRoom(newTab, sender);
-    await shopeeCrmPage.validateNoShopConnection(newTab, shopee);
+    await melakaCrmPage.accessMPChatChannel(newTab, 'shopee')
+    await melakaCrmPage.accessChatChannel(newTab, shop);
+    await melakaCrmPage.searchChatRoom(newTab, sender)
+    await melakaCrmPage.openChatRoom(newTab);
+    await melakaCrmPage.validateOpenedChatRoom(newTab, sender);
+    await melakaCrmPage.validateNoShopConnection(newTab, shopee);
 });
 
 test('Unverified user access chat page ( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
@@ -223,6 +223,6 @@ test('Unverified user access chat page ( tags: @crm-shopee-nightly-paralel @crm-
     // validate only connect to shopee shop no chat
     await mpConnectionPage.validateUnverifiedMPConnectionPage(shopee);
     const newTab = await homePage.clickKelolaChatMenu();
-    await shopeeCrmPage.validateUnverifiedChatPage(newTab);
+    await melakaCrmPage.validateUnverifiedChatPage(newTab);
 });
 
