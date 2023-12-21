@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
 });
 
 // validate connect to shopee chat and shopee shop
-test('User connect to shopee chat and validate chat page( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done  )', async ({page})=>
+test('User connect to shopee chat and validate chat page( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done  )', async ({page})=>
 {
     /* Test Cases Link :
         
@@ -42,7 +42,7 @@ test('User connect to shopee chat and validate chat page( tags: @crm-shopee-nigh
     await melakaCrmPage.validateNoChatConnection(newTab);
 });
 
-test('User validate connect to shopee chat, but have no chat( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done)', async ({page})=>
+test('User validate connect to shopee chat, but have no chat( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done)', async ({page})=>
 {
     /* Test Cases Link :
         
@@ -60,7 +60,7 @@ test('User validate connect to shopee chat, but have no chat( tags: @crm-shopee-
     await melakaCrmPage.validateNoChat(newTab);
 });
 
-test('User connect to more than 1 shopee chat and shop, validate channel that not connect to chat( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User connect to more than 1 shopee chat and shop, validate channel that not connect to chat( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     /* Test Cases Link :
         
@@ -78,7 +78,7 @@ test('User connect to more than 1 shopee chat and shop, validate channel that no
     await melakaCrmPage.validateNoChatConnection(newTab);
 });
 
-test('User connect chat, validate chat room list with empty order ( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User connect chat, validate chat room list with empty order ( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const sender = {sender_name:'abdullatifrizky',sender_shop:'Adii Shop'}
@@ -95,7 +95,7 @@ test('User connect chat, validate chat room list with empty order ( tags: @crm-s
     await melakaCrmPage.validateEmptyOrder(newTab);
 });
 
-test('User connect chat, validate chat room list and product tab ( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User connect chat, validate chat room list and product tab ( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     const account = {email:'multia@sdet.com', password:'Testingdev123!'};
     const sender = {sender_name:'abdullatifrizky',sender_shop:'Hype 11'};
@@ -134,7 +134,7 @@ test('User connect chat, validate send image attachment ( tags: @crm-error )', a
     // validate chat image
 });
 
-test('User connect chat, validate send quick reply( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User connect chat, validate send quick reply( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const sender = {sender_name:'abdullatifrizky',sender_shop:'Adii Shop'};
@@ -153,7 +153,7 @@ test('User connect chat, validate send quick reply( tags: @crm-shopee-nightly @c
     // validate last chat using quick reply image
 });
 
-test('User connect chat, validate using quick reply and edit quick reply( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User connect chat, validate using quick reply and edit quick reply( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const sender = {sender_name:'abdullatifrizky',sender_shop:'Adii Shop'};
@@ -172,7 +172,7 @@ test('User connect chat, validate using quick reply and edit quick reply( tags: 
     // validate last chat using quick reply image
 });
 
-test('User only connect to 1 shopee shop , no chat connection ( tags:@crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User only connect to 1 shopee shop , no chat connection ( tags:@crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     const account = {email:'shopeeshoponly@sdet.com', password:'Testingdev123!'};
     const shopee = {name:'Shopee', shop_name:'tokohptest47', url:'/shop/1031865065'};
@@ -190,7 +190,7 @@ test('User only connect to 1 shopee shop , no chat connection ( tags:@crm-shopee
     await melakaCrmPage.validateNoChatConnection(newTab, shopee);
 });
 
-test('User only connect to 1 shopee chat , no shop connection ( tags: @crm-shopee-nightly @crm-shopee-smoke @crm-done )', async ({page})=>
+test('User only connect to 1 shopee chat , no shop connection ( tags: @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
 {
     const account = {email:'shopeechatonly@sdet.com', password:'Testingdev123!'};
     const shopee = {name:'Shopee', shop_name:'tokohptest47', url:'/shop/1031865065'};
