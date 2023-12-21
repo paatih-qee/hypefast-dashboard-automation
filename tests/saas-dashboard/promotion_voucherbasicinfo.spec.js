@@ -35,7 +35,7 @@ test('Voucher - Verify dropdown list toko online value ( tags: @melaka-voucher @
     await voucherBasicInfoPage.verifyOnlineShopDropdownlistValue();
 });
 
-test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
+test('Voucher - Validate blank field error on create voucher form page ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
@@ -268,7 +268,7 @@ test('Voucher - Verify prefix code ( tags: @melaka-voucher @melaka-create-vouche
     await voucherBasicInfoPage.verifyPrefixCode();
 });
 
-test('Voucher - Verify date picker validation ( tags: @melaka-voucher @melaka-create-voucher-non-trx @melaka-regression-serial )', async ({page})=>
+test('Voucher - Verify date picker validation ( tags: @melaka-voucher @melaka-create-voucher-non-trx )', async ({page})=>
 {
     // Login using verified email
     await loginPage.loginWithPromotionVoucherAccount();
