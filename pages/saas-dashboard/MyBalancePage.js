@@ -235,7 +235,7 @@ async validateNoBankAccount(){
 async validateConfirmedBankAccount(data){
     try {
         // bank account
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(5000);
         await this.page.waitForSelector(this.bank_account_section_edit_button, {timeout:15000});
         await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
         await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
@@ -261,6 +261,7 @@ async validateConfirmedBankAccount(data){
 
 async validateUnconfirmedBankAccount(data){
     // bank account
+    await this.page.waitForTimeout(5000);
     await this.page.waitForSelector(this.bank_account_section_title);
     await expect(this.page.locator(this.bank_account_section_title)).toHaveText('Akun Bank Tujuan Penarikan');
     await expect(this.page.locator(this.bank_account_section_account_number)).toHaveText(data.number);
@@ -314,6 +315,7 @@ async clickAddBankAccount(){
 
 async clickEditBankAccount(){
     await this.page.waitForSelector(this.bank_account_section_edit_button);
+    await this.page.waitForTimeout(2000);
     await this.page.click(this.bank_account_section_edit_button);
 }
 

@@ -60,12 +60,12 @@ constructor(page) {
     this.online_shipment_radio_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-method__online"] ~ label span';
     this.custom_shipment_radio_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-method__custom"] ~ label span';
     this.manual_shipment_checkbox = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual"]';
-    this.manual_shipment_fee = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-shipping__manual-fee"]';
-    this.manual_shipment_notes = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-shipping__manual-notes"]';
+    this.manual_shipment_fee = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual__shipment-fee"]';
+    this.manual_shipment_notes = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual__delivery-note"]';
     this.no_shipment_checkbox = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__no_shipment"]';
     this.manual_shipment_checkbox_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual__text"]';
     this.no_shipment_checkbox_label = '[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__no_shipment__text"]';
-    this.manual_shipment_fee_hint ='[data-testid="catalog-melaka-promotion_buyer_checkout__manual-shipping__manual-fee__hint"]';
+    this.manual_shipment_fee_hint ='[data-testid="create-catalog-melaka-promotion__input__catalog-delivery-type__manual__shipment-fee__error"]';
 
     // catalog payment
     this.payment_section = '[data-testid="create-catalog-melaka-promotion__input-label__catalog-payment-method"]';
