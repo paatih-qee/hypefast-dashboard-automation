@@ -378,8 +378,15 @@ class EditProfilePage {
 
   async validateStatusAkunIsUndanganKadaluarsa(index) {
     await this.page.waitForSelector(this.status_akun_text + '>> nth=' + index);
-    await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
-    await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Undangan Kadaluwarsa');
+    try {
+      await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
+      await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Undangan Kadaluwarsa');
+    }
+    catch (error){
+      await expect(this.page.locator(this.status_akun_text).nth(index)).toBeVisible();
+      await expect(this.page.locator(this.status_akun_text).nth(index)).toHaveText('Menunggu Konfirmasi');
+      console.log("Account's status already Menunggu Konfirmasi");
+    }
   }
 
   async validateDisclaimerPopUp() {

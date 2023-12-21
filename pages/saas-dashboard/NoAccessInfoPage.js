@@ -11,6 +11,7 @@ class NoAccessInfoPage {
     }
 
     async validateNoAccessInfoPage(){
+        await this.page.waitForSelector(this.no_access_info_page_image);
         await expect(this.page.locator(this.no_access_info_page_image)).toBeVisible();
         await expect(this.page.locator(this.no_access_info_text_title)).toHaveText('Kamu tidak memiliki akses ke halaman !');
         await expect(this.page.locator(this.no_access_info_text_subtitle)).toHaveText('Hubungi akun yang mengundangmu untuk memberikan akses.');
