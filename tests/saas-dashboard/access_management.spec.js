@@ -1,7 +1,9 @@
-const {test} = require('@playwright/test');
+const {test, request} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
+const {SubAccountAPI} = require('../../utils/api/api-sub-account/sub_account');
 
-let saasDashboard, loginPage, homePage, noAccessInfoPage, editProfilePage, editAkunTambahan, journalPage, orderPage, productPage, stockListPage, koneksiTokoOnline, env
+let saasDashboard, loginPage, homePage, noAccessInfoPage, editProfilePage, editAkunTambahan, journalPage, orderPage, productPage, stockListPage, koneksiTokoOnline, env, apiContext, login
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -56,7 +58,7 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @acc
     await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
     await homePage.validateSalesRoleAccessMenu();
     // Go to PoS
-    await homePage.goToCashierMenu();
+    await homePage.clickCashierMenuAndCloseTokoSayaMenu();
     // Go to Laporan Toko
     await homePage.goToListReportMenu();
     // Go to Analisis Pelanggan
@@ -206,7 +208,7 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @a
     await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
     await homePage.validateCashierRoleAccessMenu();
     // Go to PoS
-    await homePage.goToCashierMenu();
+    await homePage.clickCashierMenuAndCloseTokoSayaMenu();
     // Go to Order menu
     await homePage.goToMyOrderMenu();
     // Hit URL for not have access
@@ -240,8 +242,13 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     */
     
     test.slow()
-    const sub_account = {email: 'sub.account4b@sdet.com', password: 'Testingdev123!', index: 1, name: 'Sub Account 4B'};
+    const sub_account = {email: 'sub.account4b@sdet.com', password: 'Testingdev123!', index: 1, name: 'Sub Account 4B', user_id: 'ba4ae78e-9f8e-4511-a513-749601ba1c45'};
     const parent_account = {email: 'parent.account4@sdet.com', password: 'Testingdev123!'};
+
+    apiContext = await request.newContext();
+    login = new SaasAPIBase(apiContext);
+    const subAccountAPI = new SubAccountAPI(apiContext);
+    const cookies = await login.loginViaAPI(parent_account.email, parent_account.password);
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(parent_account.email, parent_account.password);
@@ -273,26 +280,9 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKoneksiTokoOnlineURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    // Get timeout exceed, will try different approach
-    
-    // Logout and login to parent account
-    // await homePage.clickEditProfileMenu();
-    // await editProfilePage.clickLogoutButton();
-    // await loginPage.loginWithCertainAccountToSaaSDashboard(parent_account.email, parent_account.password);
-    // // Click akun tambahan tab
-    // await editProfilePage.goToAkunTambahanTab();
-    // await editProfilePage.validateAkunTambahanNoEmptyState();
-    // // Give back access
-    // await editProfilePage.clickUbahPengaturan(sub_account.index);
-    // await editAkunTambahan.validateUbahAkunTambahanForm(sub_account.name, sub_account.email);
-    // // Change access to Manager Roles
-    // await editAkunTambahan.selectManagerRolesTemplate();
-    // // Click save button
-    // await editAkunTambahan.clickSimpanButton();
-    // // Validate information in modal confirmation
-    // await editAkunTambahan.validateModalConfirmationEditAccount(sub_account.name, sub_account.email);
-    // await editAkunTambahan.validateRoleSelectionInModalConfirmationEditAccount("manager");
-    // await editAkunTambahan.clickModalSimpanButton();
+
+    // Hit API to change access data
+    const response = await subAccountAPI.editSubAccountAccessToAllAccess(cookies, sub_account.user_id);
 
 });
 

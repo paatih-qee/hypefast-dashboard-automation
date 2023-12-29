@@ -9,9 +9,9 @@ constructor(page) {
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
     //locators
-    this.goto_mp_connection_button = '[data-testid="no-connection-popup__button__goto-mp-connection"]';
-    this.no_marketplace_popup_title = '[data-testid="no-connection-popup__text__title"]';
-    this.no_marketplace_popup_content = '[data-testid="no-connection-popup__text__content"]';
+    this.goto_mp_connection_button = '[data-testid="no-transaction-popup__button__goto-mp-connection"]';
+    this.no_marketplace_popup_title = '[data-testid="no-transaction-popup__text__title"]';
+    this.no_marketplace_popup_content = '[data-testid="no-transaction-popup__text__content"]';
     this.download_data_button = '[data-testid="my-order__button__download-data"]';
     this.sync_order_button = '[data-testid="my-order__button__sync-order"]';
     this.packaging_speed_label = '[data-testid="my-order__text__packaging-speed__label"]';
@@ -4076,6 +4076,7 @@ async validateButtonsInOrderMenuAreDisabled(){
 }
 
 async validateViewOnlyEmptyState(){
+    await this.page.waitForSelector(this.no_marketplace_popup_title);
     await expect(this.page.locator(this.no_marketplace_popup_title)).toHaveText('Belum ada transaksi');
     await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText('Ayo buat transaksi pertamamu atau koneksikan toko online kamu untuk pengalaman yang lebih baik!');
     await expect(this.page.locator(this.goto_mp_connection_button)).toBeVisible();

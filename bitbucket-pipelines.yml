@@ -1697,7 +1697,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-smoke-test-desktop-sub-account-management-multi-worker
+  - step: &e2e-test-saas-dashboard-smoke-test-sub-account-management-multi-worker
       name: 'Sub Account Management - Smoke Test'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
@@ -1719,7 +1719,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &saas-smoke-test-desktop-sub-account-flow-and-access-management-multi-worker
+  - step: &e2e-test-saas-dashboard-smoke-test-sub-account-flow-and-access-management-multi-worker
       name: 'Sub Account Flow and Access Management - Smoke Test'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
@@ -2034,8 +2034,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
-        - step: *saas-smoke-test-desktop-sub-account-management-multi-worker
-        - step: *saas-smoke-test-desktop-sub-account-flow-and-access-management-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-sub-account-management-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-sub-account-flow-and-access-management-multi-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
@@ -2171,6 +2171,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
         - step: *e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-sub-account-management-multi-worker
+        - step: *e2e-test-saas-dashboard-smoke-test-sub-account-flow-and-access-management-multi-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker

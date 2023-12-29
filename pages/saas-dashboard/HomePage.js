@@ -1117,6 +1117,15 @@ class HomePage {
     await this.page.waitForSelector(this.my_store_menu);
     await this.page.click(this.my_store_menu);
     await this.page.click(this.kasir_submenu);
+  }
+
+  async clickCashierMenuAndCloseTokoSayaMenu(){
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to cashier page
+    await this.page.waitForSelector(this.my_store_menu);
+    await this.page.click(this.my_store_menu);
+    await this.page.click(this.kasir_submenu);
     // adjust sidebar not automatically closed
     await this.page.click(this.my_store_menu);
   }
