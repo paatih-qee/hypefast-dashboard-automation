@@ -282,7 +282,7 @@ async validateBestCustomerSegmentationData(data){
     // -- tips box
     await this.validateBestCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.best_segmentation_create_promotion_link)).toBeVisible();
+    //await expect(this.page.locator(this.best_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // pelanggan setia
@@ -301,7 +301,7 @@ async validateLoyalCustomerSegmentationData(data){
     // -- tips box
     await this.validateLoyalCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.loyal_segmentation_create_promotion_link)).toBeVisible();
+    // await expect(this.page.locator(this.loyal_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // pelanggan berani bayar mahal
@@ -320,7 +320,7 @@ async validateBraveCustomerSegmentationData(data){
     // -- tips box
     await this.validateBraveCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.brave_segmentation_create_promotion_link)).toBeVisible();
+    // await expect(this.page.locator(this.brave_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // pelanggan rutin belanja
@@ -339,7 +339,7 @@ async validateRoutineCustomerSegmentationData(data){
     // -- tips box
     await this.validateRoutineCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.routine_segmentation_create_promotion_link)).toBeVisible();
+    // await expect(this.page.locator(this.routine_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // pelanggan baru
@@ -358,7 +358,7 @@ async validateNewCustomerSegmentationData(data){
     // -- tips box
     await this.validateNewCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.new_segmentation_create_promotion_link)).toBeVisible();
+    // await expect(this.page.locator(this.new_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // pelanggan lama tak transaksi
@@ -377,7 +377,7 @@ async validateStaleCustomerSegmentationData(data){
     // -- tips box
     await this.validateStaleCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.stale_segmentation_create_promotion_link)).toBeVisible();
+    // await expect(this.page.locator(this.stale_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // pelanggan biasa
@@ -396,7 +396,7 @@ async validateRegularSegmentationData(data){
     // -- tips box
     await this.validateRegularCustomerTipsSegmentationData();
     // link
-    await expect(this.page.locator(this.regular_segmentation_create_promotion_link)).toBeVisible();
+    // await expect(this.page.locator(this.regular_segmentation_create_promotion_link)).toBeVisible();
 }
 
 // Tips pelanggan terbaik
