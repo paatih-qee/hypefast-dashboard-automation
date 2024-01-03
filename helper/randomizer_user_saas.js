@@ -128,4 +128,9 @@ const RandomProductName = async ()  => {
     return product_name;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName};
+const RandomChat = async ()  => {
+    const product_name = "Autochat"+Math.random().toString(36).substring(3,9)+""
+    return product_name;
+}
+
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat};

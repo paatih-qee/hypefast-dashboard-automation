@@ -329,6 +329,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-crm-tokopedia-multi-worker
+      name: 'E2E Test Melaka Dashboard - Nightly CRM Tokopedia Multi Workers'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @crm-tokopedia-nightly --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # - step: &saas-nightly-desktop-voucher-single-worker
   #     name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
   #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
@@ -944,6 +955,17 @@ steps:
         - node
       script:
         - npx playwright test --grep @crm-shopee-smoke-paralel --retries=1 --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-crm-tokopedia-smoke-test-multi-worker
+      name: 'connection multi - Smoke Test - E2E CRM Tokopedia'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @crm-tokopedia-smoke --retries=1 --workers=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1957,6 +1979,7 @@ pipelines:
         - step: *saas-nightly-desktop-sub-account-management-multi-worker
         - step: *saas-nightly-desktop-sub-account-flow-and-access-management-multi-worker
         - step: *saas-nightly-desktop-crm-shopee-multi-worker
+        - step: *saas-nightly-desktop-crm-tokopedia-multi-worker
         - step: *saas-nightly-desktop-shop-monitoring-list-multi-worker
         - step: *saas-nightly-desktop-shop-monitoring-detail-multi-worker
     melaka-nightly-test-automation-test-voucher:
@@ -2037,6 +2060,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-sub-account-management-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-sub-account-flow-and-access-management-multi-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
+        - step: *e2e-test-saas-crm-tokopedia-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
     melaka-mobile-smoke-test-automation-test:
@@ -2174,6 +2198,7 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-sub-account-management-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-sub-account-flow-and-access-management-multi-worker
         - step: *e2e-test-saas-crm-shopee-smoke-test-multi-worker
+        - step: *e2e-test-saas-crm-tokopedia-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
       # must be final step

@@ -161,7 +161,7 @@ constructor(page) {
     this.connection_list_tokopedia_expired_connection = '[data-testid="marketplace-connection-list__label_tokopedia_expired-connection"]';
     this.connection_list_tokopedia_primary = '[data-testid="marketplace-connection-list__label__tokopedia_primary-shop"]';
     this.connection_list_tokopedia_icon = '[data-testid="marketplace-connection-list__icon__tokopedia"]';
-    this.connection_list_tokopedia_mp_status = '[data-testid="marketplace-connection-list__text__tokopedia_marketplace_status"]';
+    this.connection_list_tokopedia_mp_status = '[data-testid="marketplace-connection-list__text__tokopedia_marketplace-status"]';
     this.connection_list_tokopedia_url = '[data-testid="marketplace-connection-list__text__tokopedia_shop-url-slug"]';
     this.connection_list_tokopedia_copy_url = '[data-testid="marketplace-connection-list__button__tokopedia_copy-url"]';
     this.connection_list_tokopedia_delete = '[data-testid="marketplace-connection-list__button__tokopedia_delete-connection"]:visible';
@@ -1308,6 +1308,15 @@ async validateUnverifiedMPConnectionPage(newTab= 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.home.checkNotificationReminder();
 }
+
+async validateStatusTokopediaMarketplaceAndChatConnection(index, status) {
+    await expect(this.page.locator(this.connection_list_tokopedia_mp_status+`>> nth=${index}`)).toHaveText(status);
+}
+
+async validateThereIsNoTokopediaMarketplaceConnection() {
+    await expect(this.page.locator(this.connection_list_tokopedia_mp_status)).not.toBeVisible();
+}
+
 
 }
 

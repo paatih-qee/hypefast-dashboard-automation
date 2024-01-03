@@ -11,6 +11,7 @@ constructor(page){
     this.empty_chat_room = '[data-testid="chat-room__text__no-chat"]';
     this.no_connection_chat = '[data-testid="chat-room__text__no-chat"]';
     this.no_connection__title = '[data-testid="chat-no-connection_text_title"]';
+    this.no_connection_description = '[data-testid="chat-add-connection_text_title"]';
     this.koneksikan_sekarang_button = '[data-testid="chat-add-connection__button__add"]';
     this.chat_list_name = '[data-testid="chat-room__text__customer-name"]';
     this.chat_list_message_preview = '[data-testid="chat-room__text__message"]';
@@ -80,7 +81,6 @@ async validateNoChat(newTab= 'No New Tab'){
     // this.page = newPage === 'Guest' ? this.page : newPage
     await expect(this.page.locator(this.empty_chat_room)).toBeVisible();
     await expect(this.page.locator(this.empty_chat_room)).toHaveText('Tidak ada chat.');
-
 }
 
 async validateNoConnection(newTab= 'No New Tab'){
@@ -95,16 +95,16 @@ async searchChatRoom(newTab= 'No New Tab', sender) {
     await this.page.waitForTimeout(2000);
     await this.page.locator(this.search_icon).isVisible();
     await this.page.click(this.search_icon);
-    await this.page.fill(this.search_field, await sender.sender_name);
+    await this.page.fill(this.search_field, sender);
     // try 
     try {
         // get promotion name on promotion list
         await expect(this.page.locator(this.chat_list_name+ ">> nth=1")).not.toBeVisible({timeout:5000});
-        await expect(this.page.locator(this.chat_list_name+">> nth =0")).toHaveText(await sender.sender_name);
+        await expect(this.page.locator(this.chat_list_name+">> nth =0")).toHaveText(sender);
     } catch (error) {
         console.log('Need to wait until spesific search result is showing')
         await this.page.waitForTimeout(4000);
-        await expect(this.page.locator(this.chat_list_name+">> nth =0")).toHaveText(await sender.sender_name);
+        await expect(this.page.locator(this.chat_list_name+">> nth =0")).toHaveText(sender);
     }
 }
 
@@ -145,8 +145,8 @@ async accessProdTab(newTab= 'No New Tab'){
 
 async validateEmptyOrder(newTab= 'No New Tab',sender){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
-    await expect(this.page.locator(this.empty_order)).toBeVisible();
-    await expect(this.page.locator(this.empty_order)).toHaveText('Kamu belum memiliki riwayat order.');
+    await expect(this.page.locator(this.empty_order, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.empty_order, {timeout:20000})).toHaveText('Kamu belum memiliki riwayat order.');
 }
 
 async getAndSendProductFirst(newTab= 'No New Tab',product){
@@ -193,24 +193,27 @@ async validateEditChatQuick(newTab= 'No New Tab'){
     await this.page.waitForTimeout(1000);
 }
 
-async validateNoChatConnection(newTab= 'No New Tab'){
+async validateNoChatConnection(newTab= 'No New Tab', channel){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
+    // Validate no connection state
     await expect(this.page.locator(this.no_connection__title)).toBeVisible();
-    await expect(this.page.locator(this.no_connection__title)).toHaveText('Kamu belum memiliki Koneksi Chat Shopee');
-    await expect(this.page.locator(this.koneksikan_sekarang_button)).toBeVisible();
+    await expect(this.page.locator(this.no_connection__title)).toHaveText('Kamu belum memiliki Koneksi Chat '+ channel);
+    await expect(this.page.locator(this.no_connection_description)).toHaveText('Ayo hubungkan sekarang untuk chat dengan pelangganmu secara langsung di Melaka Chat');
+    // Validate connect now button is enable
+    await expect(this.page.locator(this.koneksikan_sekarang_button)).toBeEnabled();
 }
 
 async accessMPChatChannel(newTab= 'No New Tab',channel){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     switch(channel){
-        case('shopee'):
-            await this.page.click(this.shopee_chat_icon);
+        case('Shopee'):
+        await this.page.click(this.shopee_chat_icon, {timeout:20000});
             break;
-        case('tokopedia'):
-            await this.page.click(this.tokopedia_chat_icon);
+        case('Tokopedia'):
+        await this.page.click(this.tokopedia_chat_icon, {timeout:20000});
             break;
         default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
+            throw Error('Please input : Shopee, Tokopedia, Tiktok, or Melaka');
     }
     await this.page.waitForTimeout(1000);
 }
@@ -229,6 +232,55 @@ async validateNoShopConnection(newTab= 'No New Tab'){
 async validateUnverifiedChatPage(newTab= 'No New Tab'){
     this.page = newTab !== 'No New Tab' ? newTab : this.page
     await this.home.checkNotificationReminder();
+}
+
+async validateTokopediaShopChannelShown(newTab= 'No New Tab', shop_name) {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    await expect(this.page.locator(this.chat_channel+shop_name+'"]', {timeout:20000})).toBeVisible();
+}
+
+async validateHeaderChatRoom(newTab= 'No New Tab', shop_name, buyer_name) {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
+    await expect(this.page.locator(this.chat_room_sender_name, {timeout:20000})).toHaveText(buyer_name);
+    await expect(this.page.locator(this.chat_room_shop_channel+ ">> nth=0")).toHaveText(shop_name);
+}
+
+async validateSendChatButtonWillDisableWhenReplyChatBoxIsEmpty(newTab= 'No New Tab') {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
+    // Validate send chat button is disable
+    await expect(this.page.locator(this.chat_room_send_button, {timeout:20000})).toBeDisabled();
+}
+
+async validateSendChatButtonWillEnableWhenReplyChatBoxIsNotEmpty(newTab= 'No New Tab') {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    const chat_text = 'Hallo'
+
+    // Input chat on reply chat text area
+    await this.page.fill(this.chat_room_chat_box, chat_text, {timeout:50000})
+    // Validate send chat button is enable
+    await expect(this.page.locator(this.chat_room_send_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateEmptyProduct(newTab= 'No New Tab') {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+    
+    // Click product tab on chat room list
+    await this.accessProdTab(newTab= 'No New Tab')
+    // Validate empty product state 
+    await expect(this.page.locator(this.empty_product, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.empty_product, {timeout:20000})).toHaveText('Kamu belum memiliki data produk.');
+}
+
+async replyBuyerChat(newTab= 'No New Tab', chat_text) {
+    this.page = newTab !== 'No New Tab' ? newTab : this.page
+
+    // Validate user can reply buyer chat using free text
+    await this.page.fill(this.chat_room_chat_box, chat_text);
+    await this.page.click(this.chat_room_send_button);
+    // Validate new reply chat shown on chat room
+    await expect(this.page.locator(`//div[@class="flex flex-col gap-2 p-2 rounded-tl-xl rounded-tr-xl rounded-bl-xl bg-neutral-100"]//following::p[contains(text(),"${chat_text}")]`, {timeout:50000})).toBeVisible();
 }
 
 }
