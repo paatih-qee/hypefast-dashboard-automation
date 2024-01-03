@@ -271,9 +271,10 @@ test('Validate if the input three char text of product name on the search field 
     await pointOfSalesProductListpage.validateSearchResult(search_key);
 });
 
-test('[Defect SAAS-9657] Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales )', async ({page})=>
+test('Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const search_key_by_sku = 'SOF-H-34294'
     const product_name = 'Soft Case Handphone - Hitam Merah'
 
@@ -283,6 +284,8 @@ test('[Defect SAAS-9657] Validate if the input full sku number on the search fie
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
     await pointOfSalesProductListpage.searchProduct(search_key_by_sku);
     // Validate if the input full sku number on the search field then search results will appear according to the contain that the user input
@@ -336,9 +339,10 @@ test('Validate filter empty state of product not found will shown ( tags: @point
     await pointOfSalesProductListpage.validateProductNotFoundState();
 });
 
-test('[Defect SAAS-9652] Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales )', async ({page})=>
+test('Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input ( tags: @point-of-sales @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
     const search_key_by_product_name = 'Soft Case Handphone - Hitam Merah'
 
     // Go to login page
@@ -347,6 +351,8 @@ test('[Defect SAAS-9652] Validate if the input full product name and variant on 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
     await pointOfSalesProductListpage.searchProduct(search_key_by_product_name);
     // Validate if the input full product name and variant on the search field then search results will appear according to the contain that the user input
