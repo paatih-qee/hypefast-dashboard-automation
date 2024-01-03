@@ -2000,7 +2000,7 @@ test('Validate successfully created order using invoice payment method and add n
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
@@ -2036,7 +2036,7 @@ test('Validate successfully created order using invoice payment method and add n
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2045,17 +2045,10 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    // Confirm payment using cash payment method
-    await myOrderPage.choosePaymentConfirmation(confirm_payment_method);
-    // Input amount on payment page
-    await myOrderPage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
-    // Validate pos order outstanding change to completed on oms page after confirmation payment
-    await myOrderPage.selectSpesificTab('Semua');
-    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListAfterPaymentConfirmationPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetail(channel, recipient_data, payment_data.no_order, payment_data.new_status_order);
-    await myOrderPage.validatePaymentMethodOnOrderDetail(confirm_payment_method)
-    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
+    // Validate pos order shown on piutang page and click tandai lunas button
+        // TODO
+    // Validate user will see entry in the Accounting Journal as Pembayaran Piutang POS
+        // TODO
 });
 
 test('Validate successfully created order using invoice payment method and existing regular customer with notes and confirm the payment using other payment method ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
@@ -2065,7 +2058,7 @@ test('Validate successfully created order using invoice payment method and exist
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'E-Wallet, Kartu / Bank Transfer & Lainnya'
@@ -2101,7 +2094,7 @@ test('Validate successfully created order using invoice payment method and exist
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2109,15 +2102,10 @@ test('Validate successfully created order using invoice payment method and exist
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    // Confirm payment using cash payment method
-    await myOrderPage.choosePaymentConfirmation(confirm_payment_method);
-    // Validate pos order outstanding change to completed on oms page after confirmation payment
-    await myOrderPage.selectSpesificTab('Semua');
-    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListAfterPaymentConfirmationPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetail(channel, recipient_data, payment_data.no_order, payment_data.new_status_order);
-    await myOrderPage.validatePaymentMethodOnOrderDetail(confirm_payment_method)
-    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
+    // Validate pos order shown on piutang page and click tandai lunas button
+        // TODO
+    // Validate user will see entry in the Accounting Journal as Pembayaran Piutang POS
+        // TODO
 });
 
 test('Validate successfully created order using invoice payment method and general customer ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
@@ -2127,7 +2115,7 @@ test('Validate successfully created order using invoice payment method and gener
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
 
@@ -2159,7 +2147,7 @@ test('Validate successfully created order using invoice payment method and gener
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2175,7 +2163,7 @@ test('Validate receipt page when user create order using invoice payment method 
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     // Go to login page
@@ -2221,7 +2209,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
@@ -2259,7 +2247,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2277,7 +2265,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
@@ -2315,7 +2303,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -2814,7 +2802,7 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya', new_notes:'Test update notes'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
 
@@ -2848,7 +2836,7 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -3043,13 +3031,13 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(existing_recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('[Deprecated] Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
     const channel = 'Point of Sales 1 Account'
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
@@ -3163,7 +3151,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
 
     test.slow();
@@ -3197,7 +3185,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -3478,7 +3466,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0'}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Kasir'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
@@ -3514,7 +3502,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -3531,7 +3519,7 @@ test('Validate successfully created order using invoice payment method and add n
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
+    const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Kasir'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
@@ -3565,7 +3553,7 @@ test('Validate successfully created order using invoice payment method and add n
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
     await myOrderPage.selectSpesificTab('Selesai');
-    await myOrderPage.selectSpesificChildTab('Belum Lunas');
+    await myOrderPage.selectSpesificChildTab('Order Selesai');
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
@@ -3574,14 +3562,8 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
-    // Confirm payment using cash payment method
-    await myOrderPage.choosePaymentConfirmationOnDesktop(confirm_payment_method);
-    // Input amount on payment page
-    await myOrderPage.inputAmountOnPaymentPageAndSubmitOnDesktop(payment_data.total_payment);
-    // Validate pos order outstanding change to completed on oms page after confirmation payment
-    await myOrderPage.selectSpesificTab('Semua');
-    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListAfterPaymentConfirmationPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientAfterPaymentConfirmationPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data.no_order, payment_data.new_status_order);
-    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
+    // Validate pos order shown on piutang page and click tandai lunas button
+        // TODO
+    // Validate user will see entry in the Accounting Journal as Pembayaran Piutang POS
+        // TODO
 });
