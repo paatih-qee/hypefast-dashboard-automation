@@ -81,6 +81,14 @@ constructor(page) {
     this.cash_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__cash__label"]';
     this.bank_transfer_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__bank_transfer__label"]';
     this.top_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__term_of_payment__label"]';
+
+    // pickup handling
+    this.pickup_radio_button = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__pick-up"]'
+    this.dropoff_radio_button = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__drop-off"]'
+    this.pickup_label = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__pick-up"] + label'
+    this.dropoff_label = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__drop-off"] + label'
+    this.shipping_provider_dropdown = '[data-testid="create-catalog-melaka-promotion__shipping__dropdown"] input'
+    this.shipping_provider_dropdown_label = '[data-testid="create-catalog-melaka-promotion__shipping__dropdown"] input + label'
 }
 
 async validateDefaultCatalogCreatePage() {
@@ -447,6 +455,48 @@ async validateBankTransferIsUnavailable(){
 async clickHubungkanAkunBankSekarang(){
     await this.page.getByText('Hubungkan Akun Bank Sekarang').click();
     await this.page.waitForTimeout(2000);
+}
+
+async selectPackageHandoverOption(option){
+    await this.page.waitForSelector(this.pickup_radio_button);
+    await expect(this.page.locator(this.pickup_radio_button)).toBeEnabled();
+    await expect(this.page.locator(this.dropoff_radio_button)).toBeEnabled();
+    await expect(this.page.locator(this.pickup_label)).toHaveText('Pick Up');
+    await expect(this.page.locator(this.dropoff_label)).toHaveText('Drop Off');
+    await expect(this.page.getByText('Kurir dari jasa pengiriman akan menjemput pesanan yang mau kamu kirim.')).toBeVisible();
+    await expect(this.page.getByText('Kamu perlu untuk mengantar pesanan yang mau dikirim ke lokasi drop off jasa pengiriman.')).toBeVisible();
+    await expect(this.page.locator(this.dropoff_label)).toHaveText('Drop Off');
+    switch (option) {
+        case ('Pickup'):
+            await this.page.locator(this.pickup_radio_button).click();
+            break;
+        case ('Drop-off'):
+            await this.page.locator(this.dropoff_radio_button).click();
+            break;
+        default:
+            throw Error('Please input : Pickup or Drop-off');
+    }
+}
+
+async checkShippingProvider(shipping_provider){
+    const total = shipping_provider.length;
+
+    for (const option of shipping_provider) {
+        await this.page.getByRole('option', { name: option }).getByRole('checkbox').check();
+    }
+    await expect(this.page.locator(shipping_provider_dropdown)).toHaveAttribute('value',`${total} jasa pengiriman terpilih`)
+}
+
+async selectShippingProviderOption(shipping_provider){
+    await this.page.waitForSelector(this.shipping_provider_dropdown)
+    await this.page.click(this.shipping_provider_dropdown);
+
+    if (shipping_provider === 'Pilih Semua'){
+        await this.page.getByLabel('Pilih Semua').check();
+        await expect(this.page.locator(this.shipping_provider_dropdown)).toHaveAttribute('value','8 jasa pengiriman terpilih');
+    } else {
+        await this.checkShippingProvider(shipping_provider);
+    }
 }
 
 }
