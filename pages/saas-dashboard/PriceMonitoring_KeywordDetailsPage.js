@@ -7,7 +7,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    // Pantau Harga Page
+    // Pantau Kata Kunci Page
     // -- page title
     this.breadcrum_price_monitoring = '[data-testid="breadcrumbs"]';
     this.price_monitoring_keyword_details_page_title = '[data-testid="price-monitoring-details__text__title"]';
@@ -75,7 +75,7 @@ async validateKeywordDetailsPageDefault(){
     // top of page
     // -- page title
     await this.page.waitForSelector(this.price_monitoring_keyword_details_page_title);
-    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Harga');
+    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Kata Kunci');
     await expect(this.page.locator(this.breadcrum_price_monitoring).nth(1)).toHaveText('Detail Keyword');
     await expect(this.page.locator(this.price_monitoring_keyword_details_page_title)).toHaveText('Detail Keyword');
     await expect(this.page.locator(this.filter_period)).toBeVisible();

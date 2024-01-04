@@ -7,7 +7,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    // Pantau Harga Page
+    // Pantau Kata Kunci Page
     // --- Add keyword pages --- //
     this.breadcrum_price_monitoring = '[data-testid="breadcrumbs"]';
     // Import Forms
@@ -43,7 +43,7 @@ async validateAddKeywordPriceMonitoringPage(){
     // top of page
     // --- Add keyword pages --- //
     await this.page.waitForSelector(this.price_monitoring_add_keyword_page_title);
-    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Harga');
+    await expect(this.page.locator(this.breadcrum_price_monitoring).nth(0)).toHaveText('Pantau Kata Kunci');
     await expect(this.page.locator(this.breadcrum_price_monitoring).nth(1)).toHaveText('Tambah Keyword');
     await expect(this.page.locator(this.price_monitoring_add_keyword_page_title)).toHaveText('Tambah Keyword');
     // --- download section
@@ -81,7 +81,7 @@ async validateFileTemplateInstructions(){
     await expect(this.page.locator(this.template_instructions).nth(2)).toHaveText(instructions3);
     await expect(this.page.locator(this.template_instructions).nth(3)).toHaveText(instructions4);
     await expect(this.page.locator(this.template_instructions).nth(4)).toHaveText(instructions5);
-    await expect(this.page.locator(this.template_instructions).nth(5)).toHaveText(instructions6+notification);
+    await expect(this.page.locator(this.template_instructions).nth(5)).toHaveText(instructions6);
     await expect(this.page.locator(this.template_instructions).nth(6)).toHaveText(instructions7);
     await expect(this.page.locator(this.template_instructions).nth(7)).toHaveText(instructions8);
     await this.page.click(this.template_instructions_collapse_expand_icon);

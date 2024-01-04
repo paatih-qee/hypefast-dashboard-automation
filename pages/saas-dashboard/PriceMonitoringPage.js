@@ -7,11 +7,11 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
-    // Pantau Harga Page
+    // Pantau Kata Kunci Page
     // -- page title
     this.price_monitoring_page_title = '[data-testid="price-monitoring__text__title"]';
     this.price_monitoring_description = '[data-testid="price-monitoring__text__subtitle"]';
-    this.price_monitoring_page_title = `//div/span[contains(text(),"Pantau Harga") and not(contains(text(),"Daftar"))]`;
+    this.price_monitoring_page_title = `//div/span[contains(text(),"Pantau Kata Kunci") and not(contains(text(),"Daftar"))]`;
     this.price_monitoring_description = 'text="Tambahkan keyword nama Produk, Melaka akan membantu memantau harganya di Marketplace"';
     // -- add keyword button
     this.add_keyword_button = '[data-testid="price-monitoring__button-add-keyword"]';
@@ -75,7 +75,7 @@ constructor(page) {
 async validatePriceMonitoringPage(){
     // top of page
     await this.page.waitForSelector(this.price_monitoring_page_title);
-    await expect(this.page.locator(this.price_monitoring_page_title)).toHaveText('Pantau Harga');
+    await expect(this.page.locator(this.price_monitoring_page_title)).toHaveText('Pantau Kata Kunci');
     await expect(this.page.locator(this.price_monitoring_description)).toHaveText('Tambahkan keyword nama Produk, Melaka akan membantu memantau harganya di Marketplace');
     await expect(this.page.locator(this.add_keyword_button)).toHaveText('Tambah Keyword');
     await expect(this.page.locator(this.add_keyword_button)).toBeEnabled();
@@ -91,7 +91,7 @@ async validateNoKeyword(){
     // -- keyword list section TODO
     await this.page.waitForSelector(this.keyword_list_title);
     await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
-    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
+    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Kata Kunci');
     // -- keyword list no keyword
     await expect(this.page.locator(this.no_keyword_list_image)).toBeVisible();
     await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Belum ada daftar pantauan harga.');
@@ -336,7 +336,7 @@ async validateKeywordDeleted(){
     // -- keyword list section TODO
     await this.page.waitForSelector(this.keyword_list_title);
     await expect(this.page.locator(this.keyword_list_icon)).toBeVisible();
-    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Harga');
+    await expect(this.page.locator(this.keyword_list_title)).toHaveText('Daftar Pantau Kata Kunci');
     // -- keyword list no keyword
     await expect(this.page.locator(this.no_keyword_list_image)).toBeVisible();
     await expect(this.page.locator(this.no_keyword_list_info)).toHaveText('Maaf, tidak ada hasil sesuai pencarianUbah pencarian untuk menampilkan data.');

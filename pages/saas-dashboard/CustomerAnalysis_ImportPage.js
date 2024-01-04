@@ -102,7 +102,7 @@ async validateSelectedMarketplace(marketplace){
             break;
         case ('offline'):
             await this.page.waitForSelector(this.chips_offline)
-            await expect(this.page.locator(this.chips_offline)).toHaveText('Offline');
+            await expect(this.page.locator(this.chips_offline)).toHaveText('Kasir');
             await expect(this.page.locator(this.chips_offline)).toHaveAttribute('aria-current','true');
             break;
         default:
