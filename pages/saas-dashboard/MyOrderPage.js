@@ -2585,7 +2585,7 @@ async contactCsToCancel() {
     // Click order detail button
     await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
     // await this.page.locator(this.my_order_detail_contact_cs_button).click();
-    let redirected_url = `https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin+Melaka%2C+saya+ingin+bertanya+mengenai+order+1543646.&type=phone_number&app_absent=0`
+    let redirected_url = `https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin+Melaka%2C+saya+ingin+bertanya+mengenai+order+1590315.&type=phone_number&app_absent=0`
     const [page2] = await Promise.all([
         this.page.waitForEvent('popup'),
         this.page.click(this.my_order_detail_contact_cs_button)
@@ -3548,7 +3548,7 @@ async cancelInputNewNotes(old_notes_value, new_notes_value) {
 async validateMaximumCharacterNotes() {
     const note_max_char_exceed = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for note'
     const note_max_char_expected = 'Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for notes is 200 Maximum char for not'
-    
+
     // Cancel edit notes
     await this.page.click(this.my_order_detail_popup_edit_notes_button, {timeout:20000});
     // Validate max character notes is 200
@@ -3781,7 +3781,7 @@ async clickSendReminderButtonWhenOrderHasReceiptData(recipient_data, payment_dat
     await this.clickSendreminderButtonFromOrderDetail();
     // Validate content on reminder confirmation send reminder popup
     await this.validateReminderConfirmationPopupContent(recipient_data, payment_data);
-    // Whatsapp page will be opened after user click send reminder button on reminder confirmation send reminder popup  
+    // Whatsapp page will be opened after user click send reminder button on reminder confirmation send reminder popup
     const [page2] = await Promise.all([
         this.page.waitForEvent('popup'),
         this.page.click(this.my_order_detail_popup_confirmation_send_reminder_button)
@@ -3842,7 +3842,7 @@ async clickSendReminderButtonWhenOrderHasNoReceiptData(recipient_data, payment_d
     await this.page.click(this.my_order_detail_popup_confirmation_send_reminder_button, {timeout:20000});
     // Validate reminder confirmation popup content
     await this.validateReminderConfirmationPopupContent(recipient_data, payment_data)
-    // Whatsapp page will be opened after user click send reminder button on reminder confirmation send reminder popup  
+    // Whatsapp page will be opened after user click send reminder button on reminder confirmation send reminder popup
     const [page2] = await Promise.all([
         this.page.waitForEvent('popup'),
         this.page.click(this.my_order_detail_popup_confirmation_send_reminder_button)
@@ -4081,7 +4081,7 @@ async validateViewOnlyEmptyState(){
     await expect(this.page.locator(this.no_marketplace_popup_content)).toHaveText('Ayo buat transaksi pertamamu atau koneksikan toko online kamu untuk pengalaman yang lebih baik!');
     await expect(this.page.locator(this.goto_mp_connection_button)).toBeVisible();
 }
-    
+
 }
 
 module.exports = {MyOrderPage};

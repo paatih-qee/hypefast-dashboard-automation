@@ -47,7 +47,7 @@ test('Validate user can access oms when user has minimum 1 order from promotion 
 test('Validate cancel validation for melaka catalog promotion order ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
-    const order_id_mcp_unpaid = '1543646'
+    const order_id_mcp_unpaid = '1590315'
 
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

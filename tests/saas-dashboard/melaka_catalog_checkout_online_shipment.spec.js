@@ -949,7 +949,7 @@ test('Validate buyer online shipment catalog select shipping method ( tags: @non
     const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Ninja STANDARD';
+    const shipping_option = 'Anteraja REG';
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
@@ -984,7 +984,7 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Ninja STANDARD';
+    const shipping_option = 'Anteraja REG';
     const discount = 'Rp 1.000'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
@@ -1028,7 +1028,7 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Ninja STANDARD';
+    const shipping_option = 'Anteraja REG';
     const discount = 'Rp 1.000'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
@@ -1074,7 +1074,7 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Ninja STANDARD';
+    const shipping_option = 'Anteraja REG';
     const discount = 'Rp 1.000'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
