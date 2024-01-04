@@ -21,7 +21,7 @@ test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melak
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
-    const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Pemetaan Produk (Live)', 'Daftar Webinar', 'Ngide Jualan'];
+    const listMenu = ['Beranda', 'Demografis Pembeli', 'Promosi Saya', 'Daftar Produk', 'Daftar Webinar', 'Ngide Jualan'];
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     // await homePage.validateExpiredMarketplaceNotificationFromMenu(listMenu, tiktok['name']);
