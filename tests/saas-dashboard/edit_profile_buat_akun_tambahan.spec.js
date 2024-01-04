@@ -221,7 +221,7 @@ test('Parent account - Validate information in Modal Confirmation is correct ( t
         await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
 });
 
-test('Parent account - Validate user fill registered email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
+test('[Defect-14285] Parent account - Validate user fill registered email fields for Buat Akun Tambahan form page ( tags: @multiple-users-add-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
         - testcase/melaka/multiple-accounts/SAAS-11316/Parent account input same sub account that they already added, validate account cannot be submitted.txt
