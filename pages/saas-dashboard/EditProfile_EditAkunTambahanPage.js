@@ -30,7 +30,7 @@ class EditAkunTambahanPage {
         this.warehouse_option = '[data-testid="ubah-akun-tambahan__dropdown-option__warehouse"]';
         this.marketing_option = '[data-testid="ubah-akun-tambahan__dropdown-option__marketing"]';
         this.finance_option = '[data-testid="ubah-akun-tambahan__dropdown-option__finance"]';
-        this.cashier_option = '[data-testid="ubah-akun-tambahan__dropdown-option__kasir"]';
+        this.cashier_option = '[data-testid="ubah-akun-tambahan__dropdown-option__cashier"]';
         // accesses components
         this.berikan_semua_akses = '[data-testid="ubah-akun-tambahan__checkbox__berikan-semua-akses"]';
         // umum
@@ -82,6 +82,7 @@ class EditAkunTambahanPage {
         this.analisis_pelanggan_akses_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__customer_analysis:all-access"]';
         this.pantau_harga_text = '[data-testid="ubah-akun-tambahan__text__pantau-harga"]';
         this.pantau_harga_akses_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__price_monitoring:all-access"]';
+        this.pantau_toko_akses_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__shop_monitoring:all-access"]';
         // katalog & promosi
         this.katalog_and_promosi_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__katalog promosi-access"]';
         this.katalog_and_promosi_expand_icon = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-katalog promosi"]';

@@ -28,7 +28,7 @@ class EditProfileBuatAkunTambahanPage {
         this.warehouse_option = '[data-testid="buat-akun-tambahan__dropdown-option__warehouse"]';
         this.marketing_option = '[data-testid="buat-akun-tambahan__dropdown-option__marketing"]';
         this.finance_option = '[data-testid="buat-akun-tambahan__dropdown-option__finance"]';
-        this.cashier_option = '[data-testid="buat-akun-tambahan__dropdown-option__kasir"]';
+        this.cashier_option = '[data-testid="buat-akun-tambahan__dropdown-option__cashier"]';
         // accesses components
         this.berikan_semua_akses = '[data-testid="buat-akun-tambahan__checkbox__berikan-semua-akses"]';
         // umum
@@ -80,6 +80,7 @@ class EditProfileBuatAkunTambahanPage {
         this.analisis_pelanggan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__customer_analysis:all-access"]';
         this.pantau_harga_text = '[data-testid="buat-akun-tambahan__text__pantau-harga"]';
         this.pantau_harga_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__price_monitoring:all-access"]';
+        this.pantau_toko_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__shop_monitoring:all-access"]';
         // katalog & promosi
         this.katalog_and_promosi_checkbox = '[data-testid="buat-akun-tambahan__checkbox__katalog promosi-access"]';
         this.katalog_and_promosi_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-katalog promosi"]';
@@ -99,7 +100,7 @@ class EditProfileBuatAkunTambahanPage {
         this.chat_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat"]';
         this.chat_expand_icon = '[data-testid="buat-akun-tambahan__icon__chat-expand-icon"]';
         this.chat_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat-view-only"]';
-        this.chat_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__marketplace_connection:action-access"]';
+        this.chat_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat-access"]';
         // button
         this.kembali_button = '[data-testid="buat-akun-tambahan__button__cancel"]';
         this.simpan_button = '[data-testid="buat-akun-tambahan__button__save"]';
@@ -161,8 +162,7 @@ class EditProfileBuatAkunTambahanPage {
         await expect(this.page.locator(this.persediaan_checkbox)).toBeVisible();
         await expect(this.page.locator(this.keuangan_checkbox)).toBeVisible();
         await expect(this.page.locator(this.laporan_checkbox)).toBeVisible();
-        // impacted other feature
-        // await expect(this.page.locator(this.analisis_bisnis_checkbox)).toBeVisible();
+        await expect(this.page.locator(this.analisis_bisnis_checkbox)).toBeVisible();
         await expect(this.page.locator(this.katalog_and_promosi_checkbox)).toBeVisible();
         await expect(this.page.locator(this.pengaturan_checkbox)).toBeVisible();
     }
@@ -198,10 +198,10 @@ class EditProfileBuatAkunTambahanPage {
         expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.chat_akses_penuh_checkbox).isChecked()).toBeTruthy();
     }
 
     async selectManagerRolesTemplate(){
@@ -215,7 +215,7 @@ class EditProfileBuatAkunTambahanPage {
         expect(await this.page.locator(this.persediaan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.keuangan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
+        // Need confirmation on this access
         // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
@@ -228,8 +228,7 @@ class EditProfileBuatAkunTambahanPage {
         expect(await this.page.locator(this.pos_checkbox).isChecked()).toBeTruthy();
         await this.page.click(this.katalog_and_promosi_expand_icon, {timeout: 10000});
         expect(await this.page.locator(this.promosi_katalog_melaka_akses_penuh_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
     }
 
@@ -247,8 +246,7 @@ class EditProfileBuatAkunTambahanPage {
         await this.page.click(this.pilih_template_peran_dropdown, {timeout: 10000});
         await this.page.click(this.marketing_option, {timeout: 10000});
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
-        // impacted from other feature
-        // expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
     }
 
@@ -284,8 +282,7 @@ class EditProfileBuatAkunTambahanPage {
 
     async validateModalConfirmation(name, email){
         await expect(this.page.locator(this.modal_confirmation_title)).toHaveText('Yakin buat akun tambahan baru?');
-        // defect SAAS-13060
-        // await expect(this.page.locator(this.modal_confirmation_warning_text)).toHaveText('Email undangan akan dikirimkan ke ' + email + ' jika kamu sudah menyetujui data diatas.');
+        await expect(this.page.locator(this.modal_confirmation_warning_text)).toHaveText('Email undangan akan dikirimkan ke ' + email + ' jika kamu sudah menyetujui data diatas.');
         await expect(this.page.locator(this.modal_confirmation_subtitle)).toHaveText('Pastikan informasi dan hak akses yang kamu berikan sudah sesuai, harap tinjau informasi berikut ini:');
         await expect(this.page.locator(this.modal_confirmation_informasi_umum)).toHaveText('Informasi Umum');
         await expect(this.page.locator(this.modal_confirmation_nama_pengguna_title)).toBeVisible();
