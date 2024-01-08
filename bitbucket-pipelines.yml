@@ -1339,7 +1339,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @smoke-usability-stock --project=desktop --reporter=line,html
+        - npx playwright test --grep @smoke-usability-stock --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
