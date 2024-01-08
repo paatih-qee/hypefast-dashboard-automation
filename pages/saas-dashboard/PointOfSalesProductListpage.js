@@ -1972,6 +1972,25 @@ async validateMinAndMaxZipCodeFieldOnThankYouPage(recipient_data) {
     await this.validateMinAndMaxZipCodeField(recipient_data);
 }
 
+async validateCustomerPhoneNumberAlreadyExist(recipient_data, phone_number_1, phone_number_2, phone_number_3) {
+    // Click additional info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.click(this.cashier_add_recipient_add_new_button, {timeout:20000});
+    // Validate customer phone number already exist using format 0xx
+    await this.inputPosRecipientName(recipient_data)
+    await this.page.waitForSelector(this.cashier_add_recipient_phone_number_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, phone_number_1);
+    await this.page.click(this.cashier_add_recipient_email_field, {timeout:20000});
+    // Validate customer phone number already exist using format 62xx
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, phone_number_2);
+    await this.page.click(this.cashier_add_recipient_email_field, {timeout:20000});
+    // Validate customer phone number already exist using format +62xx
+    await this.page.fill(this.cashier_add_recipient_phone_number_field, phone_number_3);
+    await this.page.click(this.cashier_add_recipient_email_field, {timeout:20000});
+}   
+
 }
 
 

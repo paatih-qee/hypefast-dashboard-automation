@@ -3650,3 +3650,27 @@ test('Validate user can input return quanitity greater than order quantity ( tag
     // Validate user can input return quanitity greater than order quantity
     await myOrderPage.inputReturnQuantityGreaterThanOrderQuantity(product_variant.quantity, payment_data.total_payment);
 });
+
+test('Validate user pos will failed to add new customer phone number with any format if the phone number already exist and user will see failed snackbar when user change focus to another field ( tags: @point-of-sales )', async ({page})=>
+{
+    // Skeleton for story SAAS-14214
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number_1:'08817572174', phone_number_2:'628817572174',phone_number_3:'+628817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
+    // Validate user pos will failed to add new customer phone number with format 0xx if the phone number already exist and user will see failed snackbar when user change focus to another field
+    await pointOfSalesProductListpage.validateCustomerPhoneNumberAlreadyExist(recipient_data, recipient_data.phone_number_1, recipient_data.phone_number_2, recipient_data.phone_number_3);
+});
