@@ -497,7 +497,7 @@ test('Validate successfully created order using cash payment method and add new 
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -545,7 +545,7 @@ test('Validate successfully created order using cash payment method and existing
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -593,7 +593,7 @@ test('Validate successfully created order using cash payment method and general 
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -639,7 +639,7 @@ test('Validate successfully created order using other payment method and add new
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -687,7 +687,7 @@ test('Validate successfully created order using other payment method and existin
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -733,7 +733,7 @@ test('Validate successfully created order using other payment method and general
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -903,7 +903,7 @@ test('[Deprecated] Validate user successfully create order using cash payment me
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -948,7 +948,7 @@ test('[Deprecated] Validate user successfully create order using other payment m
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -1281,7 +1281,7 @@ test('Create order using cash payment method with discount percentage ( tags: @p
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -1335,7 +1335,7 @@ test('Create order using other payment method with discount percentage ( tags: @
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -1389,7 +1389,7 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -1443,7 +1443,7 @@ test('Create order using other payment method with discount fixed amount ( tags:
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -1639,7 +1639,7 @@ test('Validate successfully order from pos when the total product price is zero 
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2046,7 +2046,7 @@ test('Validate successfully created order using invoice payment method and add n
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validatePaymentMethodOnOrderDetail(payment_data.method)
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
@@ -2104,7 +2104,7 @@ test('Validate successfully created order using invoice payment method and exist
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2157,7 +2157,7 @@ test('Validate successfully created order using invoice payment method and gener
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2257,7 +2257,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2313,7 +2313,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2368,7 +2368,7 @@ test('Validate successfully created order and add new regular customer from than
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data1, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data1, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2437,7 +2437,7 @@ test('Validate successfully created order and choose regular customer from thank
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data1, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data1, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2789,7 +2789,7 @@ test('Validate user can edit notes when the status order is complete ( tags: @po
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2846,7 +2846,7 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2902,7 +2902,7 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -2956,7 +2956,7 @@ test('Validate user can send receipt from order detail when the order already ha
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     // Validate user can send receipt order from order detail
     await myOrderPage.clickSendReceiptButtonWhenOrderHasReceiptData();
     // Get order id numeric
@@ -3017,7 +3017,7 @@ test('Validate user can send receipt from order detail when the order already ha
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
@@ -3076,7 +3076,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     // Validate user can send reminder order from order detail
     await myOrderPage.clickSendReminderButtonWhenOrderHasReceiptData(recipient_data, payment_data);
     // Get order id numeric
@@ -3133,7 +3133,7 @@ test('Validate user can send receipt from order detail when the order already ha
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     // Validate user can send reminder order from order detail
     await myOrderPage.clickSendReminderButtonWhenOrderHasNoReceiptData(recipient_data, payment_data);
     // Get order id numeric
@@ -3195,7 +3195,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     // Validate action button on order detail when the status order is outstanding
     await myOrderPage.validateActionButtonOnOrderDetail(payment_data.status_order);
 });
@@ -3242,7 +3242,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
     // Validate action button on order detail when the status order is completed
     await myOrderPage.validateActionButtonOnOrderDetail(payment_data.status_order);
 });
@@ -3572,4 +3572,81 @@ test('Validate successfully created order using invoice payment method and add n
         // TODO
     // Validate user will see entry in the Accounting Journal as Pembayaran Piutang POS
         // TODO
+});
+
+test('Validate user can return the order ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai',new_status_order:'Order Telah Diretur', payment_changes:'Rp 0'}
+    const channel = 'Point of Sales 1 Account'
+    const discount_data = {type:'', value:'', discount_price:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant);
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
+    // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant);
+    // Add new regular customer
+    await pointOfSalesProductListpage.addNewRegularCustomerAndUseForOrder(recipient_data);
+    // Add notes for pos order
+    await pointOfSalesProductListpage.inputNotes(recipient_data.notes);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Return order
+    await myOrderPage.clickReturnButtonFromOrderList();
+    await myOrderPage.validateDefaultReturnPopup(channel, payment_data.no_order, product_variant.product_name, product_variant.product_price, product_variant.quantity, payment_data.total_payment);
+    await myOrderPage.returnTheOrder(product_variant.quantity, payment_data.total_payment)
+    // Validate status order after success return the order
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListAfterSuccessReturnOrderPointOfSales(payment_data, product_variant);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.new_status_order);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.new_status_order);
+});
+
+test('Validate user can input return quanitity greater than order quantity ( tags: @point-of-sales @nightly-point-of-sales-1 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const product_variant = {product_name:'', product_price:'', quantity:'1'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'827128D5-54FF-429A-86F8-A9A4D2B92D12', status_order:'Order Selesai',new_status_order:'Order Telah Diretur', payment_changes:'Rp 0'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    // Return order
+    await myOrderPage.clickReturnButtonFromOrderList();
+    // Validate user can input return quanitity greater than order quantity
+    await myOrderPage.inputReturnQuantityGreaterThanOrderQuantity(product_variant.quantity, payment_data.total_payment);
 });

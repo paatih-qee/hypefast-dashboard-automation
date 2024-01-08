@@ -476,6 +476,24 @@ constructor(page) {
     this.my_order_detail_popup_send_reminder_due_date_value = '[data-testid="my-order__text__send-reminder-modal-invoice-due-at-value"]:visible';
     this.my_order_detail_popup_confirmation_send_reminder_button = '[data-testid="my-order__button__send-reminder-modal-send"]:visible';
     this.my_order_list_pay_button = '[data-testid="my-order__secondary-action-button"]>span';
+    // Return popup
+    this.my_order_list_return_button = '[data-testid="my-order__tertiary-action-button"]';
+    this.my_order_popup_return_store_name = '[data-testid="my-order-popup-return__text__store-name__value"]';
+    this.my_order_popup_return_store_channel = '[data-testid="my-order-popup-return__text__store-channel__value"]';
+    this.my_order_popup_return_order_no = '[data-testid="my-order-popup-return__text__order-number"]';
+    this.my_order_popup_return_product_name = '[data-testid="my-order-popup-return__text__product-name__value"]';
+    this.my_order_popup_return_product_variant_name = '[data-testid="my-order-popup-return__text__variant-name__value"]';
+    this.my_order_popup_return_sku_label = '[data-testid="my-order-popup-return__text__variant-sku__label"]';
+    this.my_order_popup_return_sku_value = '[data-testid="my-order-popup-return__text__variant-sku__value"]';
+    this.my_order_popup_return_price_and_qty = '[data-testid="my-order-popup-return__text__variant-price-quantity__value"]';
+    this.my_order_popup_return_returned_stock_field = '[data-testid="my-order-popup-return__field__returned-stock"]';
+    this.my_order_popup_return_returned_stock_field_error = '[data-testid="my-order-popup-return__field__returned-stock__error"]';
+    this.my_order_popup_return_delete_variant_button = '[data-testid="my-order-popup-return__button__delete-variant"]';
+    this.my_order_popup_return_return_amount_field_label = '[data-testid="my-order-popup-returnfield__total-value-label"]';
+    this.my_order_popup_return_return_amount_field_value = '[data-testid="my-order-popup-returnfield__total-value"]';
+    this.my_order_popup_return_total_income_hint = '[data-testid="my-order-popup-returnfield__total-value-hint"]';
+    this.my_order_popup_return_button= '[data-testid="my-order-popup-return__button__return"]';
+    this.my_order_popup_return_back_button= '[data-testid="my-order-popup-return__button__back"]';
 }
 
 async directlyGoToMyOrderPage() {
@@ -3214,7 +3232,16 @@ async validateOrderListAfterPaymentConfirmationPointOfSales(payment_data) {
     await expect(this.page.locator(this.order_list_product_order_price_value)).toHaveText(payment_data.total_payment);
 }
 
-async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data) {
+async validateOrderListAfterSuccessReturnOrderPointOfSales(payment_data) {
+    // Validate status order
+    await expect(this.page.locator(this.order_list_status)).toHaveText(payment_data.new_status_order);
+    // Validate no order
+    await expect(this.page.locator(this.order_list_orderid)).toHaveText(payment_data.no_order);
+    // Validate total order price
+    await expect(this.page.locator(this.order_list_product_order_price_value)).toHaveText(payment_data.total_payment);
+}
+
+async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, status_order) {
     // Click see detail order button
     await this.page.locator(this.my_order_detail_order_button+">> nth=0", {timeout:20000}).click();
     // Click expand order button
@@ -3224,7 +3251,7 @@ async validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, paymen
     // Validate no order on order detail
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
     // Validate status order
-    await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(payment_data.status_order);
+    await expect(this.page.locator(this.my_order_detail_popup_status_order)).toHaveText(status_order);
     // Validate notes
     if (recipient_data.notes === '-') {
         await expect(this.page.locator(this.my_order_detail_popup_notes)).not.toBeVisible();
@@ -3506,6 +3533,20 @@ async validateOrderHistoryPointOfSalesOnOrderDetail(status_order) {
             await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
             // Validate order history outstanding
             await expect(this.page.locator(this.my_order_detail_history_outstanding)).toHaveText('Belum Lunas');
+            break;
+        case 'Order Telah Diretur':
+            // Validate order history created
+            await expect(this.page.locator(this.my_order_detail_history_order_created)).toBeVisible();
+            // Validate order history waiting for payment
+            await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
+            // Validate order history paid
+            await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();
+            // Validate order history sent
+            await expect(this.page.locator(this.my_order_detail_history_shipping)).toBeVisible();
+            // Validate order history completed
+            await expect(this.page.locator(this.my_order_detail_history_completed)).toBeVisible();
+            // Validate order history return
+            await expect(this.page.locator(this.my_order_detail_history_return)).toBeVisible();
             break;
     }
 }
@@ -4116,6 +4157,63 @@ async validateViewOnlyEmptyState(){
     await expect(this.page.locator(this.goto_mp_connection_button)).toBeVisible();
 }
 
+async clickReturnButtonFromOrderList() {
+    // Click retur button from order list
+    await this.page.click(this.my_order_list_return_button, {timeout:20000});
+}
+
+async validateDefaultReturnPopup(channel, order_no, product_name, product_price, qty, total_payment) {
+    const product_name_cust = product_name.split("-")[0].slice(0, -1);
+    const variant_name_cust = product_name.split("-")[1].slice(1);
+
+    // Validate channel store
+    await expect(this.page.locator(this.my_order_popup_return_store_channel, {timeout:20000})).toHaveText('Offline');
+    await expect(this.page.locator(this.my_order_popup_return_store_name, {timeout:20000})).toHaveText(channel);
+    // Validate order number
+    await expect(this.page.locator(this.my_order_popup_return_order_no, {timeout:20000})).toHaveText('No. Order: '+order_no);
+    // Validate product detail
+    await expect(this.page.locator(this.my_order_popup_return_product_name, {timeout:20000})).toHaveText(product_name_cust);
+    await expect(this.page.locator(this.my_order_popup_return_product_variant_name, {timeout:20000})).toHaveText(variant_name_cust);
+    await expect(this.page.locator(this.my_order_popup_return_sku_label, {timeout:20000})).toHaveText('SKU');
+    await expect(this.page.locator(this.my_order_popup_return_sku_value, {timeout:20000})).toBeVisible();
+    await expect(this.page.locator(this.my_order_popup_return_price_and_qty, {timeout:20000})).toHaveText(product_price+' x'+qty);
+    // Validate return stock field is visible
+    await expect(this.page.locator(this.my_order_popup_return_returned_stock_field, {timeout:20000})).toBeVisible();
+    // Validate remove product variant icon is visible
+    await expect(this.page.locator(this.my_order_popup_return_delete_variant_button, {timeout:20000})).toBeVisible();
+    // Validate return amount field is visible
+    await expect(this.page.locator(this.my_order_popup_return_return_amount_field_label, {timeout:20000})).toHaveText('Total Uang Diretur');
+    await expect(this.page.locator(this.my_order_popup_return_return_amount_field_value, {timeout:20000})).toBeVisible();
+    // Validate total income hint
+    await expect(this.page.locator(this.my_order_popup_return_total_income_hint, {timeout:20000})).toHaveText('Total pendapatan ' + total_payment);
+    // Validate return and back button
+    await expect(this.page.locator(this.my_order_popup_return_button, {timeout:20000})).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_return_back_button, {timeout:20000})).toBeEnabled();
+}
+
+async returnTheOrder(return_quantity, return_amount) {
+    // Input return order quantity per product
+    await this.page.fill(this.my_order_popup_return_returned_stock_field, return_quantity, {timeout:50000})
+    // Input total return order amount
+    await this.page.fill(this.my_order_popup_return_return_amount_field_value, return_amount, {timeout:50000})
+    // Click return button from return popup
+    await this.page.click(this.my_order_popup_return_button, {timeout:20000});
+}
+
+async inputReturnQuantityGreaterThanOrderQuantity(return_quantity, return_amount) {
+    let quantity_int = parseInt(return_quantity);
+    let quantity_acc = quantity_int + 1
+    let quantity_str = quantity_acc.toString();
+    
+    // Input return order quantity per product
+    await this.page.fill(this.my_order_popup_return_returned_stock_field, quantity_str, {timeout:50000})
+    // Validate error message will shown
+    await expect(this.page.locator(this.my_order_popup_return_returned_stock_field_error, {timeout:20000})).toHaveText('Stok wajib kurang atau sama dengan dari stok yang tersedia.');
+    // Validate return and back button
+    await expect(this.page.locator(this.my_order_popup_return_button, {timeout:20000})).toBeDisabled();
+    await expect(this.page.locator(this.my_order_popup_return_back_button, {timeout:20000})).toBeEnabled();
+}
+    
 }
 
 module.exports = {MyOrderPage};
