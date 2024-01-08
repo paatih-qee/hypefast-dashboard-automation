@@ -55,7 +55,7 @@ test('Validate online catalog buyer order tracking when waiting for payment ( ta
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
     await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
-    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails(total_payment,discount,product_1, product_2, product_3)
+    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('Online Shipment',total_payment,discount,product_1, product_2, product_3)
     await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3);
     await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
     await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
@@ -106,7 +106,7 @@ test('Validate online catalog buyer order tracking when waiting for shipment ( t
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
     await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
-    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails(total_payment,discount,product_1, product_2, product_3)
+    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('Online Shipment',total_payment,discount,product_1, product_2, product_3)
     await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3);
     await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
     await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();

@@ -55,6 +55,7 @@ const { MelakaCatalogPromotionBuyerPaymentPage } = require('./MelakaCatalogPromo
 const { MelakaCatalogGeneralSettingPage } = require('./MelakaCatalogGeneralSettingPage');
 const { MelakaCatalogBuyerDeliveryInfoPage } = require('./MelakaCatalogBuyerDeliveryInfoPage');
 const { MelakaCatalogBuyerShippingInfoPage } = require('./MelakaCatalogBuyerShippingInfoPage');
+const { MelakaCatalogBuyerPaymentInfoPage } = require('./MelakaCatalogBuyerPaymentInfoPage');
 const { MelakaCatalogBuyerOrderTrackingPage } = require('./MelakaCatalogBuyerOrderTrackingPage');
 const { ReportListPage } = require('./ReportListPage');
 const { ReportDownloadHistoryPage } = require('./ReportDownloadHistoryPage');
@@ -144,6 +145,7 @@ class SaaSDashboard {
     this.melakaCatalogGeneralSettingPage = new MelakaCatalogGeneralSettingPage(this.page);
     this.melakaCatalogBuyerDeliveryInfoPage = new MelakaCatalogBuyerDeliveryInfoPage(this.page);
     this.melakaCatalogBuyerShippingInfoPage = new MelakaCatalogBuyerShippingInfoPage(this.page);
+    this.melakaCatalogBuyerPaymentInfoPage = new MelakaCatalogBuyerPaymentInfoPage(this.page);
     this.melakaCatalogBuyerOrderTrackingPage = new MelakaCatalogBuyerOrderTrackingPage(this.page);
     this.reportListPage = new ReportListPage(this.page);
     this.reportDownloadHistoryPage = new ReportDownloadHistoryPage(this.page);
@@ -405,6 +407,10 @@ class SaaSDashboard {
 
   getMelakaCatalogBuyerShippingInfoPage() {
     return this.melakaCatalogBuyerShippingInfoPage;
+  }
+
+  getMelakaCatalogBuyerPaymentInfoPage() {
+    return this.melakaCatalogBuyerPaymentInfoPage;
   }
 
   getMelakaCatalogBuyerOrderTrackingPage() {

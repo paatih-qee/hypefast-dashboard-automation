@@ -572,13 +572,24 @@ steps:
         - playwright-report/**
         - test-results/**
   - step: &saas-nightly-desktop-melaka-catalog-ds-single-worker
-      name: 'Nightly - Melaka Catalog DS'
+      name: 'Nightly - Melaka Catalog DS Single Worker'
       image: mcr.microsoft.com/playwright:v1.37.0-jammy
       caches:
         - playwright
         - node
       script:
         - npx playwright test --grep @melaka-catalog-ds-nigtly --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-catalog-ds-multi-worker
+      name: 'Nightly - Melaka Catalog DS Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-ds-multi-nigtly --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1958,9 +1969,6 @@ pipelines:
         ##- step: *saas-nightly-desktop-promotion-whatsapp-single-worker
         - step: *saas-nightly-desktop-melaka-market-register-multi-worker
         - step: *saas-nightly-mobile-price-monitoring-multi-worker
-        - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker-e2e
-        - step: *saas-nightly-desktop-melaka-catalog-promotion-multi-worker-non-e2e
-        - step: *saas-nightly-desktop-melaka-catalog-ds-single-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-multi-worker
         - step: *saas-nightly-desktop-melaka-reporting-tool-single-worker
         - step: *saas-nightly-desktop-melaka-my-balance-multi-worker
@@ -1991,6 +1999,13 @@ pipelines:
       - parallel:
         # - step: *saas-nightly-desktop-discount-single-worker
         # - step: *saas-nightly-desktop-discount-shopee-single-worker
+    melaka-nightly-test-automation-test-catalog:
+      - step: *install-dependencies
+      - parallel:
+        - step: *saas-nightly-desktop-melaka-catalog-promotion-single-worker-e2e
+        - step: *saas-nightly-desktop-melaka-catalog-promotion-multi-worker-non-e2e
+        - step: *saas-nightly-desktop-melaka-catalog-ds-single-worker
+        - step: *saas-nightly-desktop-melaka-catalog-ds-multi-worker
     melaka-nightly-test-automation-test-mobile-non-promotion:
       - step: *install-dependencies
       - parallel:

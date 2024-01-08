@@ -56,8 +56,8 @@ constructor(page) {
     this.catalog_buyer_salesperson_results = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__result"]';
     this.catalog_buyer_no_salesperson_no_list = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson__no_list"]';
     // custom shipment radio
-    this.catalog_buyer_manual_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__manual-shipment"]';
-    this.catalog_buyer_no_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__no-shipment"]';
+    this.catalog_buyer_manual_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__manual"]';
+    this.catalog_buyer_no_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__no_shipment"]';
 }
 
 async validateDefaultDeliveryInfoPageHeader(){
@@ -180,12 +180,16 @@ async inputRecipientAddress(address, province_query, city_query){
     await expect(this.page.getByText('Wajib diisi.0/100')).not.toBeVisible();
     await expect(this.page.getByPlaceholder('Pilih provinsi terlebih dahulu')).toBeVisible();
     await this.page.getByLabel('Pilih Provinsi*').click();
+    await this.page.waitForTimeout(1000);
     await this.page.getByTestId('undefined__search__field').click();
     await this.page.getByTestId('undefined__search__field').fill(province_query);
+    await this.page.waitForTimeout(1000);
     await this.page.getByRole('option', { name: address.province }).locator('span').nth(1).click();
     await this.page.getByLabel('Kota/Kabupaten*', { exact: true }).click();
+    await this.page.waitForTimeout(1000);
     await this.page.getByTestId('undefined__search__field').click();
     await this.page.getByTestId('undefined__search__field').fill(city_query);
+    await this.page.waitForTimeout(1000);
     await this.page.getByRole('option', { name: address.city }).locator('span').first().click();
     await this.page.getByLabel('Kode Pos*').click();
     await this.page.getByLabel('Kode Pos*').fill(address.zipcode);
@@ -212,11 +216,15 @@ async clickContinueButton(){
     await this.page.click(this.catalog_buyer_delivery_info_continue_button);
 }
 
-async validateProductListOrderDetails(total_payment,discount,...products){
+async validateProductListOrderDetails(shipment,total_payment,discount,...products){
     await expect(this.page.getByRole('heading', { name: 'Detail Pesanan' })).toBeVisible();
     // get product name in list
     let total_product = products.length
     let subtotal = 0
+    let more_product = total_product - 3
+    if (total_product > 3) {
+        await this.page.getByRole('button', { name: `Lihat ${more_product} produk lainnya` }).click();
+    }
     // verify products
     for (let x = 0; x < total_product; x++)  {
         let product_name = await products[x].product_name+' - '+products[x].product_variant
@@ -231,8 +239,18 @@ async validateProductListOrderDetails(total_payment,discount,...products){
         await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
         subtotal = subtotal + subItemTotalInt
     }
+    let adminFeeInt = 0
+    if (shipment === 'No Shipment'){
+        await expect(this.page.getByText('Ongkos KirimDiterima Di Tempat')).toBeVisible();
+        await expect(this.page.getByText('Pastikan barang segera diberikan kepada Pembeli')).toBeVisible();
+    } else if (shipment === 'Manual Shipment'){
+        await expect(this.page.getByText('Ongkos Kirim')).toBeVisible();
+        await expect(this.page.locator('span.body-b3.text-he').nth(1)).toBeVisible();
+    }else {
+        await expect(this.page.getByText('Ongkos KirimDihitung di tahap selanjutnya')).toBeVisible()
+        adminFeeInt = Math.round(subtotal * 0.0299)
+    }
 
-    let adminFeeInt = Math.round(subtotal * 0.0299)
     let discountString = discount.replace(/[^\d]/g, ''); // Remove non-numeric characters
     let discountInt = parseInt(discountString, 10); // Parse the string as an integer
     let adminFeeString = `Rp ${adminFeeInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
@@ -241,8 +259,57 @@ async validateProductListOrderDetails(total_payment,discount,...products){
     let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     // Assert details order
     await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
-    await expect(this.page.getByText('Ongkos KirimDihitung di tahap selanjutnya')).toBeVisible()
-    //await expect(this.page.getByText('Diskon-'+discount)).toBeVisible()
+    await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
+    await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
+    await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
+    return total_payment = totalPaymentString
+}
+
+async validateProductListOrderDetailsManualWithShippingFee(shipment,total_payment,discount,shipping_fee,...products){
+    await expect(this.page.getByRole('heading', { name: 'Detail Pesanan' })).toBeVisible();
+    // get product name in list
+    let total_product = products.length
+    let subtotal = 0
+    let more_product = total_product - 3
+    if (total_product >= 3) {
+        await this.page.getByRole('button', { name: `Lihat ${more_product} produk lainnya` }).click();
+    }
+    // verify products
+    for (let x = 0; x < total_product; x++)  {
+        let product_name = await products[x].product_name+' - '+products[x].product_variant
+        let price_qty = await products[x].product_price+' x'+products[x].quantity
+        let price = await products[x].product_price
+        let priceString = price.replace(/[^\d]/g, ''); // Remove non-numeric characters
+        let priceInt = parseInt(priceString, 10); // Parse the string as an integer
+        let subItemTotalInt = priceInt * parseInt(products[x].quantity)
+        let subItemTotalString = `Rp ${subItemTotalInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+        // Assert data product
+        console.log(product_name+' '+price_qty+' '+subItemTotalString)
+        await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
+        subtotal = subtotal + subItemTotalInt
+    }
+    let adminFeeInt = 0
+    if (shipment === 'No Shipment'){
+        await expect(this.page.getByText('Ongkos KirimDiterima Di Tempat')).toBeVisible();
+        await expect(this.page.getByText('Pastikan barang segera diberikan kepada Pembeli')).toBeVisible();
+    } else if (shipment === 'Manual Shipment'){
+        await expect(this.page.getByText('Ongkos Kirim')).toBeVisible();
+        await expect(this.page.locator('span.body-b3.text-he').nth(1)).toBeVisible();
+    }else {
+        await expect(this.page.getByText('Ongkos KirimDihitung di tahap selanjutnya')).toBeVisible()
+        adminFeeInt = Math.round(subtotal * 0.0299)
+    }
+
+    let discountString = discount.replace(/[^\d]/g, ''); // Remove non-numeric characters
+    let discountInt = parseInt(discountString, 10); // Parse the string as an integer
+    let shippingFeeString = shipping_fee.replace(/[^\d]/g, ''); // Remove non-numeric characters
+    let shippingFeeInt = parseInt(shippingFeeString, 10); // Parse the string as an integer
+    let adminFeeString = `Rp ${adminFeeInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    let totalPayment = subtotal - discountInt + adminFeeInt + shippingFeeInt
+    let subtotalString = `Rp ${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    // Assert details order
+    await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
     await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
     await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
     await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
@@ -271,13 +338,20 @@ async inputSalesperson(salesperson) {
 }
 
 async validateSalespersonList(){
-    // input salesperson
-    await this.page.locator(this.catalog_buyer_salesperson_dropdown).click();
-    await this.page.waitForSelector(this.catalog_buyer_salesperson_list);
-    // validate no list text
-    await expect(this.page.locator(this.catalog_buyer_salesperson_list)).toBeVisible();
+    // salesperson
+    await this.page.getByLabel('Nama Sales (Opsional)', { exact: true }).click();
+    await expect(this.page.getByTestId('undefined__search__field')).toBeVisible();
+    await this.page.waitForTimeout(1000);
 }
 
+async validateSalespersonNameList(options){
+    // salesperson name list
+    await this.page.waitForTimeout(1000);
+    await this.validateSalespersonList()
+    for (const option of options) {
+        await expect(this.page.getByRole('option', { name: option }).locator('span').nth(1)).toBeVisible();
+    }
+}
 async validateNoSalespersonList(){
     // input salesperson
     await this.page.locator(this.catalog_buyer_salesperson_dropdown).click();

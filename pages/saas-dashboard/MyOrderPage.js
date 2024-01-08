@@ -370,6 +370,7 @@ constructor(page) {
     this.my_order_detail_page_total_paid_price = '[data-testid="my-order-detail-popup__text__price-paid__value"]';
     this.my_order_detail_page_back_button = '[data-testid="my-order-detail-page__button__back"]:visible';
     this.my_order_detail_page_close_button = '[data-testid="my-order-detail-popup__close-button"]:visible'
+    this.my_order_detail_page_notes= '[data-testid="my-ordermyorder-detail-popup__text__buyer-notes__value"]'
     this.order_list_recipient_order = '[data-testid="my-order__text__order-list-time"]';
     this.my_order_detail_page_edit_shipping_fee_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__toggle-edit"]:visible';
     this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__send-whatsapp"]:visible';
@@ -2471,6 +2472,40 @@ async validateOrderDetailMelakacatalog(channel, shipping_data, status_order, cat
     await this.validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, ...products);
 }
 
+async validateOrderDetailMelakaCatalogManual(shipping_method, status_order, catalog_data, recepient_data, shipping_fee, ...products) {
+    // Validate channel
+    await this.page.waitForSelector(this.my_order_detail_popup_marketplace_name,{timeout:10000});
+    await expect(this.page.locator(this.my_order_detail_popup_marketplace_name)).toHaveText('Katalog Melaka');
+    // Validate no order
+    await expect(this.page.locator(this.my_order_detail_page_order_number)).toHaveText(await catalog_data.order_id);
+    // Validate delivery courier
+    if (shipping_method === 'No Shipment') {
+        await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name).nth(1)).toHaveText('Tanpa Pengiriman');
+    } else if (shipping_method === 'Manual Shipment') {
+        await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name).nth(1)).toHaveText('Pengiriman Manual');
+    } else {
+        await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name).nth(1)).toHaveText(shipping_method);
+    }
+    // Validate status
+    await expect(this.page.locator(this.my_order_detail_page_order_status)).toHaveText(status_order);
+    // Validate recipient name
+    await expect(this.page.locator(this.my_order_detail_page_recipient_name)).toHaveText(await recepient_data.name);
+    // Validate recipient phone number
+    await expect(this.page.locator(this.my_order_detail_page_recipient_phone_number)).toHaveText('+62'+ await recepient_data.phone);
+    // Validate recipient address
+    await expect(this.page.locator(this.my_order_detail_page_recipient_address)).toHaveText(await recepient_data.address.address);
+    // Validate recipient city
+    await expect(this.page.locator(this.my_order_detail_page_recipient_city)).toHaveText(await recepient_data.address.city.toUpperCase());
+    // Validate recipient zip code
+    await expect(this.page.locator(this.my_order_detail_page_recipient_zip_code)).toHaveText(await recepient_data.address.zipcode);
+    // Validate notes
+    await expect(this.page.locator(this.my_order_detail_page_notes)).toHaveText(await catalog_data.name);
+    // Assert product variant on order detail
+    await this.validateProductVariantOnOrderDetail(...products)
+    // Validate paid price on order detail
+    await this.validatePaidPriceAndTotalIncomeOnOrderDetail(shipping_fee, catalog_data, ...products);
+}
+
 async validateProductVariantOnOrderDetail(...products) {
     // Assert product variant on order detail
     let product_variants = await this.getCatalogsProductVariantNameInOrderDetail();
@@ -3058,7 +3093,6 @@ async validateSpecificOrderStatusAndDescriptionHistory(order_history){
         case 'Menunggu Pembayaran':
             await expect(this.page.locator(this.my_order_detail_history_waiting_payment)).toBeVisible();
             await expect(this.page.locator(this.my_order_detail_history_waiting_payment_note)).toBeVisible();
-
             break;
         case 'Sudah Dibayar':
             await expect(this.page.locator(this.my_order_detail_history_paid)).toBeVisible();

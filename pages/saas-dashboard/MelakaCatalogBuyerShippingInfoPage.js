@@ -9,6 +9,7 @@ constructor(page) {
     this.catalog_buyer_delivery_info_header = '[data-testid="catalog-melaka-promotion_buyer_checkout__text__header"]';
     this.catalog_buyer_step_delivery_info = '[data-testid="__confirmation-stepper__step-1"]'
     this.catalog_buyer_step_shipping = '[data-testid="__confirmation-stepper__step-2"]'
+    this.catalog_buyer_step_payment = '[data-testid="__confirmation-stepper__step-3"]'
     this.catalog_buyer_delivery_info_active_step = '[data-testid="catalog-buyer-delivery-info__active-step__text"]';
     // delivery info
     this.catalog_buyer_shipping_info_contact_email_label = '[data-testid="catalog-buyer-shipping-info__recipient-email__label"]';
@@ -49,7 +50,7 @@ constructor(page) {
     this.catalog_buyer_shipping_info_shipping_fee = '[data-testid="catalog-buyer-shipping-info__fee"]';
     this.catalog_buyer_shipping_info_shipping_notes = '[data-testid="catalog-buyer-shipping-info__notes"]';
     // button continue
-    this.catalog_buyer_shipping_info_continue_button = '[data-testid="catalog-buyer-shipping-info__continue__button"]';
+    this.catalog_buyer_shipping_info_continue_button = '[data-testid="__button__checkout"]';
 }
 
 async validateDefaultShippingPageHeader(){
@@ -64,9 +65,36 @@ async validateDefaultShippingPageHeader(){
     //await expect(this.page.locator(this.catalog_buyer_shipping_info_pay_now_button)).toBeDisabled();
 }
 
+async validateDefaultNoShippingPageHeader(){
+    await this.page.waitForSelector(this.catalog_buyer_delivery_info_header)
+    await expect(this.page.locator(this.catalog_buyer_delivery_info_header)).toHaveText('Konfirmasi Pesanan');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(2)).toHaveText('Informasi Pesanan');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(1)).toHaveText('1');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(0)).toHaveAttribute('class', /bg-neutral-N700/);
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(2)).toHaveText('Pembayaran');
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(1)).toHaveText('2');
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(0)).toHaveAttribute('class', /bg-neutral-N700/);
+}
+
+async validateDefaultManualShippingPageHeader(){
+    await expect(this.page.locator(this.catalog_buyer_delivery_info_header)).toHaveText('Konfirmasi Pesanan');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(1)).toHaveText('Informasi Pesanan');
+    await expect(this.page.locator(this.catalog_buyer_step_delivery_info + ' span').nth(0)).toHaveAttribute('class', /bg-green-700/);
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(2)).toHaveText('Pengiriman');
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(1)).toHaveText('2');
+    await expect(this.page.locator(this.catalog_buyer_step_shipping + ' span').nth(0)).toHaveAttribute('class', /bg-blue-B700/);
+    await expect(this.page.locator(this.catalog_buyer_step_payment + ' span').nth(2)).toHaveText('Pembayaran');
+    await expect(this.page.locator(this.catalog_buyer_step_payment + ' span').nth(1)).toHaveText('3');
+    await expect(this.page.locator(this.catalog_buyer_step_payment + ' span').nth(0)).toHaveAttribute('class', /bg-neutral-N700/);
+}
+
 async validateDeliveyInfoSection(){
     // await expect(this.page.getByRole('heading', { name: 'Informasi' })).toHaveText('Informasi')
     await expect(this.page.getByText('Detail Penerima')).toBeVisible();
+}
+
+async validateManualDeliveyInfoSection(){
+    await expect(this.page.getByRole('heading', { name: 'Informasi' })).toHaveText('Informasi')
 }
 
 async validateShippingMethodSection(){
@@ -74,13 +102,17 @@ async validateShippingMethodSection(){
     //await expect(this.page.getByText('Detail Pengiriman')).toBeVisible();
 }
 
-async validateDeliveryInfoValue(email, address){
+async validateDeliveryInfoValue(email, address=''){
     await expect(this.page.getByText('Hubungi')).toBeVisible();
     await expect(this.page.getByText(email)).toBeVisible()
     await expect(this.page.locator(this.catalog_buyer_shipping_info_edit_delivery_info_button).nth(0)).toBeVisible();
-    await expect(this.page.getByText('Dikirim ke')).toBeVisible();
-    await expect(this.page.getByText(address)).toBeVisible();
-    await expect(this.page.locator(this.catalog_buyer_shipping_info_edit_delivery_info_button).nth(1)).toBeVisible()
+    if (address===''){
+        console.log('No Shipping')
+    } else{
+        await expect(this.page.getByText('Dikirim ke')).toBeVisible();
+        await expect(this.page.getByText(address)).toBeVisible();
+        await expect(this.page.locator(this.catalog_buyer_shipping_info_edit_delivery_info_button).nth(1)).toBeVisible()
+    }
 }
 
 async selectShippingMethod(option){
@@ -117,9 +149,9 @@ async clickPayNowButton(){
 async validateShippingMethod(shipping_method){
     let method = '';
     if (shipping_method == 'Manual Shipment') {
-        method = 'Perlu Pengiriman'
+        method = 'Dengan Pengiriman'
     } else if (shipping_method == 'No Shipment') {
-        method = 'Perlu Pengiriman'
+        method = 'Diterima Di Tempat'
     } else {
         console.error ('invalid shipping method')
     }
@@ -141,6 +173,7 @@ async validateShippingNotes(shipping_notes){
 }
 
 async clickContinueButton(){
+    await this.page.waitForSelector(this.catalog_buyer_shipping_info_continue_button)
     await this.page.locator(this.catalog_buyer_shipping_info_continue_button).click();
 }
 

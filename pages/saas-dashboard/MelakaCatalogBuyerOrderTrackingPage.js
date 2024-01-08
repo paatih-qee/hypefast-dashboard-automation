@@ -8,8 +8,8 @@ constructor(page) {
     // Locators
     this.catalog_buyer_order_tracking_header = '[data-testid="catalog-buyer-order-tracking__header__text"]';
     // status headers
-    this.catalog_buyer_order_tracking_order_status = '[data-testid="catalog-buyer-order-tracking__status__text"]';
-    this.catalog_buyer_order_tracking_order_status_description = '[data-testid="catalog-buyer-order-tracking__status-description__text"]';
+    this.catalog_buyer_order_tracking_order_status = '[data-testid="__status__text"]';
+    this.catalog_buyer_order_tracking_order_status_description = '[data-testid="__status-description__text"]';
     // -- order ID
     this.catalog_buyer_order_tracking_order_id_title = '[data-testid="catalog-buyer-order-tracking__order-id__title__text"]';
     this.catalog_buyer_order_tracking_order_id_value = '[data-testid="catalog-buyer-order-tracking__order-id__value__text"]';
@@ -94,6 +94,140 @@ constructor(page) {
     this.catalog_buyer_accept_order_popup_description = '[data-testid="catalog-buyer-accept-order-popup__order-id-info__text"]';
     this.catalog_buyer_accept_order_popup_back_button = '[data-testid="catalog-buyer-accept-order-popup__back__button"]';
     this.catalog_buyer_accept_order_popup_accept_order_button = '[data-testid="catalog-buyer-accept-order-popup__accept-order__button"]';
+    // payment instruction
+    this.cash_instructions_label = '[data-testid="catalog-buyer-order-tracking__payment-method__cash__label"]';
+    this.cash_instructions_list = '[data-testid="catalog-buyer-order-tracking__payment-method__cash__list"] li span';
+    this.bank_transfer_instructions_label = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__label"]'
+    this.bank_transfer_instructions_list = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__list"] li span'
+    this.bank_transfer_info_seller_phone = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__seller-phone"]'
+    this.bank_transfer_info_bank_name = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__bank-name"]'
+    this.bank_transfer_info_account_number = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__bank-account-no"]'
+    this.bank_transfer_info_copy_button = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__button__copy"]'
+    this.bank_transfer_info_bank_holder_name = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__bank-owner-name"]'
+    this.pembayaran_tempo_instructions_label = '[data-testid="catalog-buyer-order-tracking__payment-method__term_of_payment__label"]'
+    this.pembayaran_tempo_instructions_list = '[data-testid="catalog-buyer-order-tracking__payment-method__term_of_payment__list"] li span'
+}
+
+async validateOrderTrackingPageDisplayed(){
+    await Promise.all([
+        this.page.waitForNavigation({timeout:60000}),
+        this.page.waitForLoadState('domcontentloaded',{timeout:60000})
+    ]);
+    // Check if the new URL starts with xendit url
+    if (this.page.url().startsWith('https://c.market.staging.melaka.io/order')) {
+        console.log(`Navigated to: ${this.page.url()}`);
+    } else {
+        console.error(`Unexpected URL: ${this.page.url()}`);
+    }
+}
+
+async validateCashInstruction(){
+    const instructions1 = 'Dalam metode pembayaran tunai, uang pembayaran harus segera diserahkan oleh pembeli kepada penjual.'
+    const instructions2 = 'Pastikan bahwa penjual menerima uang pembayaran dari pembeli segera setelah transaksi selesai.'
+    const instructions3 = 'Pemesanan akan segera diproses begitu transaksi dibuat'
+    await expect(this.page.locator(this.cash_instructions_label)).toHaveText('Instruksi Pembayaran Tunai');
+    await expect(this.page.locator(this.cash_instructions_list).nth(0)).toHaveText(instructions1);
+    await expect(this.page.locator(this.cash_instructions_list).nth(1)).toHaveText(instructions2);
+    await expect(this.page.locator(this.cash_instructions_list).nth(2)).toHaveText(instructions3);
+
+}
+async validateBankTransferInstruction(phone, bank_account){
+    const instructions1 = 'Untuk pembelian dengan pembayaran bank transfer, pembeli perlu menyelesaikan pembayaran dengan cara mengirim uang ke akun bank penjual:'
+    const instructions2 = 'Pembeli perlu memberitahu penjual ketika pembayaran sudah dilakukan. Hubungi Penjual via Nomor:'
+
+    await expect(this.page.locator(this.bank_transfer_instructions_label)).toHaveText('Instruksi Pembayaran Bank Transfer');
+    await expect(this.page.locator(this.bank_transfer_instructions_list).nth(0)).toHaveText(instructions1);
+    await expect(this.page.locator(this.bank_transfer_instructions_list).nth(1)).toContainText(instructions2);
+    await expect(this.page.locator(this.bank_transfer_info_seller_phone)).toHaveText(await phone)
+    await expect(this.page.locator(this.bank_transfer_info_bank_name)).toHaveText(await bank_account.bank)
+    await expect(this.page.locator(this.bank_transfer_info_account_number)).toHaveText(await bank_account.account_number)
+    await expect(this.page.locator(this.bank_transfer_info_copy_button)).toBeVisible();
+    await expect(this.page.locator(this.bank_transfer_info_bank_holder_name)).toHaveText(await bank_account.holder_name)
+}
+async validatePembayaranTempoInstruction(){
+    // validate bank transfer instructions
+    const instructions1 = 'Untuk pembelian dengan pembayaran tempo, pembeli bisa menyelesaikan pembayaran dalam tempo yang disepakati dengan penjual'
+    const instructions2 = 'Pastikan penjual membuat kesepakatan pembayaran tempo dengan pembeli'
+    const instructions3 = 'Pemesanan akan segera diproses begitu transaksi dibuat'
+
+    await expect(this.page.locator(this.pembayaran_tempo_instructions_label)).toHaveText('Instruksi Pembayaran Tempo');
+    await expect(this.page.locator(this.pembayaran_tempo_instructions_list).nth(0)).toHaveText(instructions1);
+    await expect(this.page.locator(this.pembayaran_tempo_instructions_list).nth(1)).toContainText(instructions2);
+    await expect(this.page.locator(this.pembayaran_tempo_instructions_list).nth(2)).toContainText(instructions3);
+}
+
+async validatePaymentInstruction(payment_method,phone ='',bank_account=''){
+    switch (payment_method) {
+        case 'Tunai':
+            await this.validateCashInstruction();
+            break;
+        case 'Bank Transfer':
+            await this.validateBankTransferInstruction(phone, bank_account);
+            break;
+        case 'Pembayaran Tempo':
+            await this.validatePembayaranTempoInstruction();
+            break;
+        default:
+            break;
+    }
+}
+
+async validateProductList(products){
+    await this.page.locator(this.catalog_buyer_order_tracking_order_total_product_text).click();
+    // get product name in list
+    let total_product = products.length
+    // verify products
+    for (let x = 0; x < total_product; x++)  {
+        let product_name = await products[x].product_name+' - '+products[x].product_variant
+        let price = await products[x].product_price+ ' x'+products[x].quantity
+        await expect(this.page.locator(this.catalog_buyer_order_tracking_order_list_product_name_text).nth(x)).toHaveText(product_name)
+        await expect(this.page.locator(this.catalog_buyer_order_tracking_order_list_product_price_text).nth(x)).toHaveText(price)
+    }
+}
+
+async validateOrderSummaryPage(order_data,phone ='',bank_account=''){
+    await expect(this.page.locator('p').filter({ hasText: /^Detail Pesanan$/ })).toBeVisible();
+    // status
+    let order_status = await order_data.status.value
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_status)).toHaveText(order_status);
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_status_description)).toContainText(await order_data.status.desc);
+    if (order_status=== 'Menunggu pembayaran dari pembeli'){
+        await expect(this.page.locator(this.catalog_buyer_order_tracking_order_status_description)).toContainText('agar pesanan dapat diproses dan tidak dibatalkan secara otomatis.');
+    } else {
+        // see details shipment link
+        await expect(this.page.locator(this.catalog_buyer_order_tracking_see_shipping_details_button)).toHaveText('Lihat Detail Pengiriman');
+    }
+    // order id
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_id_title)).toHaveText('Order ID');
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_id_value)).toBeVisible();
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_id_copy_button)).toBeVisible();
+    // total payment
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_total_payment_title)).toHaveText('Total Pembayaran');
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_total_payment_value)).toHaveText(await order_data.total_payment);
+    // status payment
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_payment_status_title)).toHaveText('Status Pembayaran');
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_payment_status_label)).toHaveText(await order_data.status_payment);
+    // sent to WA button
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_sent_to_whatsapp_button)).toBeVisible();
+    // payment instruction
+    await this.validatePaymentInstruction(await order_data.payment_method,phone,bank_account);
+    // status shipment
+    // total product
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_total_product_text)).toHaveText(await order_data.total_product + ' produk');
+    // list product
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_order_details_section_title)).toHaveText('Detail Pesanan');
+    await this.validateProductList(order_data.products);
+    // footer
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_contact_seller_text)).toContainText('Ada pertanyaan mengenai produk dan pesananmu?');
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_contact_seller_link)).toHaveText('Hubungi Penjual');
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_contact_cs_text)).toContainText('Perlu bantuan lainnya?');
+    await expect(this.page.locator(this.catalog_buyer_order_tracking_contact_cs_link)).toHaveText('Hubungi CS');
+}
+
+async copyOrderId(){
+    await this.page.waitForSelector(this.catalog_buyer_order_tracking_order_id_value);
+    const orderId = await this.page.locator(this.catalog_buyer_order_tracking_order_id_value).textContent();
+    return orderId
 }
 }
 

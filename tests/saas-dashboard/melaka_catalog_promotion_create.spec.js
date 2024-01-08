@@ -380,7 +380,7 @@ test('Create catalog product with manual shipment and bayar tempo payment ( tags
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with manual shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
+test('Create catalog product with manual shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -422,7 +422,7 @@ test('Create catalog product with manual shipment and cash & bank transfer payme
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with manual shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
+test('Create catalog product with manual shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -464,7 +464,7 @@ test('Create catalog product with manual shipment and cash & bayar tempo payment
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with manual shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-2-smoke-test )', async ({page})=>
+test('Create catalog product with manual shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -764,7 +764,7 @@ test('Create catalog product with no shipment and bayar tempo payment ( tags: @m
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with no shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
+test('Create catalog product with no shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -806,7 +806,7 @@ test('Create catalog product with no shipment and cash & bank transfer payment (
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with no shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
+test('Create catalog product with no shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
@@ -848,7 +848,7 @@ test('Create catalog product with no shipment and cash & bayar tempo payment ( t
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with no shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
+test('Create catalog product with no shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
