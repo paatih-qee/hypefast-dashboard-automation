@@ -27,7 +27,7 @@ test('(X - Tooltip) Access marketplace connection from campaign when user unveri
     await mpConnectionPage.validateWhenHaveNoConnectionPage();
 });
 
-test('[other - waiting new main dashboard release] Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('[Deprecated] Access marketplace connection from campaign when user have no marketplace connection ( tags: @melaka-mp-connection)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
