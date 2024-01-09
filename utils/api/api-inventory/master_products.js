@@ -58,22 +58,19 @@ class MasterProductsAPI {
 
     async getMasterVariantIdFromProductName(cookies, search_product) {
         map = await this.searchProductValues(cookies, search_product);
-        console.log(map.get('master_variant_id'));
+        //console.log(map.get('master_variant_id'));
         return map.get('master_variant_id');
     }
 
     async getStockAndPriceBeforeStockIn(map) {
         map = new Map([
-            ['min_last_purchase_price', map.get('min_last_purchase_price')],
-            ['max_last_purchase_price', map.get('max_last_purchase_price')],
-            ['total_variant_stock', map.get('total_variant_stock')],
-            ['total_stock', map.get('total_stock')],
+            ['last_purchase_price', map.get('last_purchase_price')]
         ]);
-        console.log(map);
+        //console.log(map);
         return map;
     }
 
-    async validateQuantityAndPriceAfterStockIn(cookies, search_product, map, quantity, price) {
+    async validateQuantityAndPriceAfterStockIn(cookies, search_product, quantity, price) {
         const response = await this.apiContext.get(process.env.MARKETING_API_BASE_URL + endpoint1 + search_product, {
             headers: {
                 'Content-type': 'application/json',
@@ -82,12 +79,11 @@ class MasterProductsAPI {
             }
         });
         const apiResponse = await response.json();
-        console.log(apiResponse);
+        //console.log(apiResponse);
+        const jsonData = JSON.stringify(apiResponse);
+        console.log(jsonData)
 
-        expect(apiResponse.data[0].min_last_purchase_price).toEqual(price);
-        expect(apiResponse.data[0].max_last_purchase_price).toEqual(price);
-        expect(apiResponse.data[0].total_variant_stock).toEqual(map.get('total_variant_stock') + quantity);
-        expect(apiResponse.data[0].variant[0].total_stock).toEqual(map.get('total_stock') + quantity);
+        expect(apiResponse.data[0].variant[0].last_purchase_price).toEqual(price);
     }
 
     async getMasterProductSpecificSKUOfAllChannels(cookies, search_product) {
@@ -152,25 +148,25 @@ class MasterProductsAPI {
             expect(typeof response.data[a].product_name).toEqual(typeof String());
             expect(typeof response.data[a].product_sku).toEqual(typeof String());
             expect(typeof response.data[a].product_img).toEqual(typeof String());
-            expect(typeof response.data[a].last_stock_in_at).toEqual(typeof String());
-            expect(typeof response.data[a].last_stock_out_at).toEqual(typeof String());
-            expect(typeof response.data[a].min_last_purchase_price).toEqual(typeof Number());
-            expect(typeof response.data[a].max_last_purchase_price).toEqual(typeof Number());
             expect(typeof response.data[a].is_single_item).toEqual(typeof Boolean());
-            expect(typeof response.data[a].total_variant_stock).toEqual(typeof Number());
+            expect(typeof response.data[a].has_problematic_variant).toEqual(typeof Boolean());
+
+            const total_channel = response.data[a].channel_list.length
+            for (let c = 0; c < total_channel; c++) {
+                expect(typeof response.data[a].channel_list[c].channel).toEqual(typeof String());
+                expect(typeof response.data[a].channel_list[c].product_count).toEqual(typeof Number());
+            }
 
             const total_variant = response.data[a].variant.length
             for (let b = 0; b < total_variant; b++) {
                 expect(typeof response.data[a].variant[b].master_variant_id).toEqual(typeof Number());
                 expect(typeof response.data[a].variant[b].variant_name).toEqual(typeof String());
-                expect(typeof response.data[a].variant[b].variant_img).toContain(typeof String());
                 expect(typeof response.data[a].variant[b].variant_sku).toContain(typeof String());
                 expect(typeof response.data[a].variant[b].is_problematic_stock).toContain(typeof Boolean());
-                expect(typeof response.data[a].variant[b].total_stock).toContain(typeof Number());
-                expect(typeof response.data[a].variant[b].last_stock_in_at).toContain(typeof String());
-                expect(typeof response.data[a].variant[b].last_stock_out_at).toContain(typeof String());
                 expect(typeof response.data[a].variant[b].created_at).toContain(typeof String());
                 expect(typeof response.data[a].variant[b].last_purchase_price).toContain(typeof Number());
+                expect(typeof response.data[a].variant[b].last_transaction_at).toContain(typeof String());
+                expect(typeof response.data[a].variant[b].sell_price).toContain(typeof Number());
             }
         }
     }

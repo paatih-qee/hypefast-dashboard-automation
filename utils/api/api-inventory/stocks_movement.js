@@ -55,8 +55,8 @@ class StocksMovementAPI {
         const apiResponse = await response.json();
         const jsonData = JSON.stringify(apiResponse);
 
-        console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
-        console.log('response: '+ JSON.stringify(apiResponse));
+        //console.log('URL: '+ process.env.MARKETING_API_BASE_URL + endpoint);
+        //console.log('response: '+ JSON.stringify(apiResponse));
 
         return quantity;
     }
