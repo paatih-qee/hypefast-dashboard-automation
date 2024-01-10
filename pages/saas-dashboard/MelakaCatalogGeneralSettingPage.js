@@ -192,7 +192,6 @@ async inputGeneralSetting(data){
     await this.inputProvince(data.province.query, data.province.value);
     await this.inputCity(data.city.query, data.city.value);
     await this.inputZipcodeField(data.zipcode);
-    await this.inputShippingMethod(data.shipping_method);
     await this.page.click(this.catalog_general_setting_submit_button);
 }
 
@@ -244,7 +243,6 @@ async validateExistingGeneralSetting(data){
     await expect(this.page.locator( this.catalog_general_setting_province_input_value)).toHaveAttribute('value',data.province.value);
     await expect(this.page.locator( this.catalog_general_setting_city_input_value)).toHaveAttribute('value',data.city.value);
     await expect(this.page.locator(this.catalog_general_setting_zipcode_field)).toHaveAttribute('value',data.zipcode);
-    await this.validateExistingShipping(data.shipping_method);
 }
 
 async validateSnackbarFailedtoSubmit(){

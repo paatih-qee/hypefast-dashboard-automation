@@ -484,7 +484,7 @@ async checkShippingProvider(shipping_provider){
     for (const option of shipping_provider) {
         await this.page.getByRole('option', { name: option }).getByRole('checkbox').check();
     }
-    await expect(this.page.locator(shipping_provider_dropdown)).toHaveAttribute('value',`${total} jasa pengiriman terpilih`)
+    await expect(this.page.locator(this.shipping_provider_dropdown)).toHaveAttribute('value',`${total} jasa pengiriman terpilih`)
 }
 
 async selectShippingProviderOption(shipping_provider){

@@ -7,7 +7,7 @@ const randomizer = require('../../helper/randomizer_user_saas')
 let apiContext1, login1, apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
-melakaCatalogBuyerShippingInfoPage, xenditPage
+melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -25,6 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerPaymentPage = saaSDashboard.getMelakaCatalogPromotionBuyerPaymentPage();
     melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
     melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage();
+    melakaCatalogBuyerOrderTrackingPage = saaSDashboard.getMelakaCatalogBuyerOrderTrackingPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
     xenditPage = saaSDashboard.getXenditPage();
     env = process.env.ENV;
@@ -1018,7 +1019,7 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     await xenditPage.validateXenditPageLoaded();
 });
 
-test('Validate buyer online shipment catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
@@ -1064,7 +1065,7 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     await xenditPage.waitForNavigationToOrderSummary();
 });
 
-test('Validate buyer online shipment catalog checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
@@ -1108,6 +1109,125 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     await xenditPage.validateXenditPageLoaded();
     await xenditPage.payWithEWallet('DANA');
     await xenditPage.waitForNavigationToOrderSummary();
+});
+
+test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+{
+    test.slow();
+    const catalog_url = 'https://c.market.staging.melaka.io/5277-pickup-catalog'
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Pickup Catalog', total_sku:'4'}
+    const product_1 = {product_name:'Sticker Warna', product_variant:'Merah', product_sku:'STI-M-31480', product_price:'Rp 1.000', quantity:'1'};
+    const product_2 = {product_name:'Sticker Warna', product_variant:'Kuning', product_sku:'STI-K-00507', product_price:'Rp 1.000', quantity:'1'};
+    const product_3 = {product_name:'Sticker Warna', product_variant:'Hijau', product_sku:'STI-H-01275', product_price:'Rp 1.000', quantity:'1'};
+    const product_4 = {product_name:'Sticker Warna', product_variant:'Putih', product_sku:'STI-P-99996', product_price:'Rp 1.000', quantity:'1'};
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
+    const shipping_option = 'Anteraja REG';
+    const discount = 'Rp 0'
+    let total_payment = 'Rp 0'
+    const shipping_fee = 9999
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+    let order_id_mcp_unpaid = ''
+    const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
+    const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'4',payment_method:'Transfer Bank CIMB',products:[product_1,product_2,product_3,product_4]}
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4);
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
+    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('Online Shipment',total_payment,discount,product_1, product_2, product_3, product_4)
+    await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3, product_4);
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.validateDefaultShippingPageHeader();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingMethodSection();
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod(shipping_option);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_option)
+    await melakaCatalogBuyerShippingInfoPage.clickDisclaimerChecbox();
+    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
+    await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
+    // xendit pages
+    await xenditPage.validateXenditPageLoaded();
+    await xenditPage.payWithBankTransfer('CIMB');
+    await xenditPage.waitForNavigationToOrderSummary();
+    let total_paymentString = total_payment.replace(/[^\d]/g, '');
+    let total_paymentInt = parseInt(total_paymentString, 10);
+    let totalPayment = total_paymentInt + shipping_fee
+    let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    total_payment = totalPaymentString
+    order_data.total_payment = total_payment
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
+});
+
+test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+{
+    test.slow();
+    const catalog_url = 'https://c.market.staging.melaka.io/5277-pickup-catalog'
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Pickup Catalog', total_sku:'4'}
+    const product_1 = {product_name:'Sticker Warna', product_variant:'Merah', product_sku:'STI-M-31480', product_price:'Rp 1.000', quantity:'1'};
+    const product_2 = {product_name:'Sticker Warna', product_variant:'Kuning', product_sku:'STI-K-00507', product_price:'Rp 1.000', quantity:'1'};
+    const product_3 = {product_name:'Sticker Warna', product_variant:'Hijau', product_sku:'STI-H-01275', product_price:'Rp 1.000', quantity:'1'};
+    const product_4 = {product_name:'Sticker Warna', product_variant:'Putih', product_sku:'STI-P-99996', product_price:'Rp 1.000', quantity:'1'};
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
+    const shipping_option = 'Anteraja REG';
+    const discount = 'Rp 0'
+    let total_payment = 'Rp 0'
+    const shipping_fee = 9999
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+    let order_id_mcp_unpaid = ''
+    const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
+    const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'4',payment_method:'E-Wallet DANA',products:[product_1,product_2,product_3,product_4]}
+
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
+    // Choose quantity product on buyer catalog
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4);
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
+    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('Online Shipment',total_payment,discount,product_1, product_2, product_3, product_4);
+    await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3, product_4);
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.validateDefaultShippingPageHeader();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveyInfoSection();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingMethodSection();
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod(shipping_option);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_option)
+    await melakaCatalogBuyerShippingInfoPage.clickDisclaimerChecbox();
+    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
+    await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
+    // xendit pages
+    await xenditPage.validateXenditPageLoaded();
+    await xenditPage.payWithEWallet('DANA');
+    await xenditPage.waitForNavigationToOrderSummary();
+    let total_paymentString = total_payment.replace(/[^\d]/g, '');
+    let total_paymentInt = parseInt(total_paymentString, 10);
+    let totalPayment = total_paymentInt + shipping_fee
+    let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    total_payment = totalPaymentString
+    order_data.total_payment = total_payment
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
 });
 
 test('Validate filter online catalog promotion when user open oms from see order button ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>

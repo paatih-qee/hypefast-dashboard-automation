@@ -278,10 +278,8 @@ test('Validate user submit edit general settings with valid format ( tags: @non-
     const account = {email:process.env[env+'_CATALOG_5_USERNAME'], password:process.env[env+'_CATALOG_5_PASSWORD']}
     const address = 'Jalan Prof. Dr. Ir. Soemantri Brojonegoro';
     const address_edited = 'Jalan Juanda 44, Karang Getas';
-    const shipping_method = ['Sicepat Express','J&T Express','Anteraja','JNE Express'];
-    const shipping_method_edited = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
-    const data = {shop_name: 'Toko Katalog 5', phone_number:'898499445', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'DEPOK',value:'KOTA DEPOK'}, zipcode:'16425',shipping_method:shipping_method}
-    const data_edited = {shop_name: 'Toko Katalog X', phone_number:'86789987788', address: address_edited, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'17111',shipping_method:shipping_method_edited}
+    const data = {shop_name: 'Toko Katalog 5', phone_number:'898499445', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'DEPOK',value:'KOTA DEPOK'}, zipcode:'16425'}
+    const data_edited = {shop_name: 'Toko Katalog X', phone_number:'86789987788', address: address_edited, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'17111'}
     const phone_info = '+628****9445';
     const phone_info_edited = '+628******7788';
     // Go to login page
@@ -294,14 +292,12 @@ test('Validate user submit edit general settings with valid format ( tags: @non-
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
     await melakaCatalogGeneralSettingPage.validateExistingGeneralSetting(data);
-    await melakaCatalogGeneralSettingPage.unchekShippingMethod(shipping_method)
     await melakaCatalogGeneralSettingPage.inputGeneralSetting(data_edited);
     await melakaCatalogGeneralSettingPage.validateSnackbarSuccesstoSubmit();
     await melakaCatalogPromotionPage.validateDefaultCatalogPage('', '', '', phone_info_edited, 'Rp -', 'Rp -', address_edited);
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();
     await melakaCatalogGeneralSettingPage.validateGeneralSettingPageTitle();
     await melakaCatalogGeneralSettingPage.validateExistingGeneralSetting(data_edited);
-    await melakaCatalogGeneralSettingPage.unchekShippingMethod(shipping_method_edited);
     await melakaCatalogGeneralSettingPage.inputGeneralSetting(data);
     await melakaCatalogGeneralSettingPage.validateSnackbarSuccesstoSubmit();
     await melakaCatalogPromotionPage.validateDefaultCatalogPage('', '', '', phone_info, 'Rp -', 'Rp -', address);
@@ -311,8 +307,7 @@ test('Validate user submit general settings with invalid zipcode ( tags: @non-e2
 {
     const account = {email:process.env[env+'_CATALOG_4_USERNAME'], password:process.env[env+'_CATALOG_4_PASSWORD']}
     const address = 'Jalan Juanda 44, Karang Getas';
-    const shipping_method = ['Sicepat Express','J&T Express','Anteraja','JNE Express'];
-    const data = {shop_name: 'Toko Katalog 4', phone_number:'86789987788', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'99999',shipping_method:shipping_method}
+    const data = {shop_name: 'Toko Katalog 4', phone_number:'86789987788', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'99999'}
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email

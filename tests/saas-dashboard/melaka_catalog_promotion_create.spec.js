@@ -174,13 +174,14 @@ test('Validate open catalog link using invalid url ( tags: @melaka-regression-mc
     await melakaCatalogPromotionBuyerPage.validatePageNotFound()
 });
 
-test('Create catalog product no variant with online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Create catalog product no variant with pickup online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
     const store_name = 'Catalog DS Satu'
     const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = 'Pilih Semua'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -194,7 +195,9 @@ test('Create catalog product no variant with online shipment ( tags: @melaka-cat
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment and payment
     // Select shipment method
-    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product
@@ -213,7 +216,7 @@ test('Create catalog product no variant with online shipment ( tags: @melaka-cat
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with variant with online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Create catalog product with variant with pickup online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)' }
@@ -222,6 +225,7 @@ test('Create catalog product with variant with online shipment ( tags: @melaka-c
     const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const shipping_provider = ['Sicepat Express','J&T Express','Anteraja','JNE Express'];
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -234,7 +238,94 @@ test('Create catalog product with variant with online shipment ( tags: @melaka-c
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product no variant with drop-off online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Catalog DS Satu'
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment and payment
+    // Select shipment method
     await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // Click see catalog detail button
+    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    // Validate catalog detail
+    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Create catalog product with variant with drop-off online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)' }
+    const store_name = 'Catalog DS Satu'
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const shipping_provider = 'Pilih Semua'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product
