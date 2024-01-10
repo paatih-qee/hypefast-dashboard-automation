@@ -39,7 +39,7 @@ test('Parent Account - Validate Ubah Akun Tambahan form page ( tags: @multiple-u
     await editAkunTambahan.validateUbahAkunTambahanForm(subaccount.name, subaccount.email);
 });
 
-test('[Defect SPAT-157] Parent Account - Validate edit access akun tambahan ( tags: @multiple-users-edit-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
+test('Parent Account - Validate edit access akun tambahan ( tags: @multiple-users-edit-account @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account, when user change 1 access, validate Simpan button is enabled.txt
         - testcase/melaka/multiple-accounts/SAAS-11320/Parent account edit sub account with 2 access, when parent disabled 1 access and enabled again the same access, validate Simpan button is disabled.txt
