@@ -23,13 +23,12 @@ test.beforeEach(async ({ page }, testInfo) => {
 
 // Goto Shop Monitoring Detail from Shop Monitoring List
 test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/kozeofficial';
-  const nameShop = 'Koze Official Shop';
+  const url = 'https://shopee.co.id/gramediayogyasudirman';
+  const nameShop = 'Gramedia Authorized Yogyakarta';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
+  await loginPage.loginWithShopMonitoring1Account();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifyBreadcrumb();
@@ -41,10 +40,10 @@ test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-sh
 
 // Goto Shop Monitoring Detail directly from valid URL
 test('User will see shop monitoring detail When open valid URL of shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const endpointURL = '27-koze-official-shop';
+  const endpointURL = '65-gramedia-authorized-yogyakarta';
   test.slow();
   await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
+  await loginPage.loginWithShopMonitoring1Account();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorDetailPage.goToURL(endpointURL); //link url toko yang valid
@@ -79,13 +78,12 @@ test('User will see name and url of the tokopedia shop in shop monitoring detail
 
 // User will see Name and URL of the shop (shopee)
 test('User will see name and url of the shopee shop in shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/kozeofficial';
-  const nameShop = 'Koze Official Shop';
+  const url = 'https://shopee.co.id/gramediayogyasudirman';
+  const nameShop = 'Gramedia Authorized Yogyakarta';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
+  await loginPage.loginWithShopMonitoring1Account();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySelectedShopCard(nameShop, url);
@@ -93,13 +91,12 @@ test('User will see name and url of the shopee shop in shop monitoring detail ( 
 
 // User will direct to shopee shop page and verify url shop is same - (shopee)
 test('User will direct to the shopee shop from shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/kozeofficial';
-  const text = 'kozeofficial';
+  const url = 'https://shopee.co.id/gramediayogyasudirman';
+  const text = 'gramediayogyasudirman';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
+  await loginPage.loginWithShopMonitoring1Account();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.clickUrlShopDetails();
@@ -123,12 +120,11 @@ test('User will direct to the tokopedia shop from shop monitoring detail ( tags:
 
 // User will view details shop data when fully available
 test('User will view all of details shop data when fully available ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/kozeofficial';
+  const url = 'https://shopee.co.id/gramediayogyasudirman';
   await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard('akunb@mail.com', 'Testingdev123!');
+  await loginPage.loginWithShopMonitoring1Account();
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.clickDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorListPage.goToDetailsByRow(url);
   await shopMonitorDetailPage.verifySelectedShopOverview('Berhasil');

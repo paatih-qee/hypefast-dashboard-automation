@@ -51,6 +51,11 @@ class ShopMonitoringListPage {
     this.shop_insight_empty_description = '[data-testid="shop-insight-empty__text__description"]';
     this.shop_insight_empty_add_entry = '[data-testid="shop-insight-empty__button__add-entry"]';
 
+    //No connetion into shop
+    this.shop_insight_noConnection_title = '[data-testid="no-connection-popup__text__title"]';
+    this.shop_insight_noConnection_description = '[data-testid="no-connection-popup__text__content"]';
+    this.shop_insight_noConnection_add_entry = '[data-testid="no-connection-popup__button__goto-mp-connection"]';
+
     // Page of Shop Insight / Monitoring
     // Shop Insight List Page (Screen All Component)
     const shopList_testId = 'shop-insight-list';
@@ -68,16 +73,30 @@ class ShopMonitoringListPage {
 
   // <------------------------------------ Verify Section Start ---------------------------------------->
   async verifyDisclaimerPopup() {
-    await this.page.waitForSelector(this.shop_disclaimer_title);
-    await expect(this.page.locator(this.shop_disclaimer_title)).toBeVisible();
-    await expect(this.page.locator(this.shop_disclaimer_desc)).toBeVisible();
-    await expect(this.page.locator(this.shop_disclaimer_button)).toBeEnabled();
-    await expect(this.page.locator(this.shop_disclaimer_title)).toHaveText('Disclaimer');
-    await expect(this.page.locator(this.shop_disclaimer_desc)).toHaveText(
-      'Fitur ini kami kembangkan dan sediakan hanya sebagai referensi, dan tidak diperuntukkan sebagai sumber utama informasi dan/atau untuk dijadikan dasar pengambilan keputusan sehubungan dengan usaha anda. Anda secara tegas menyatakan bahwa dengan menggunakan fitur ini untuk kepentingan Anda, maka Anda bertanggung jawab atas resiko yang mungkin terjadi, termasuk resiko terkait penggunaan dan pengolahan data dari platform-platform yang anda pilih, termasuk data pribadi dan data sensitif lainnya. Dalam hal penggunaan fitur ini menjadi melawan hukum, kami berhak untuk membatasi atau menghentikan layanan pada fitur ini, tanpa suatu pemberitahuan terlebih dahulu kepada Anda.*Disclaimer hanya muncul sekali'
-    );
-    console.log('already verify disclaimer pop-up');
+    await this.page.waitForTimeout(5000);
+    try {
+      const isDisclaimer = await this.page.locator(this.shop_disclaimer_title).isVisible();
+  
+      if (isDisclaimer) {
+        await expect(this.page.locator(this.shop_disclaimer_title)).toBeVisible();
+        await expect(this.page.locator(this.shop_disclaimer_desc)).toBeVisible();
+        await expect(this.page.locator(this.shop_disclaimer_button)).toBeEnabled();
+        await expect(this.page.locator(this.shop_disclaimer_title)).toHaveText('Disclaimer');
+        await expect(this.page.locator(this.shop_disclaimer_desc)).toHaveText(
+          'Fitur ini kami kembangkan dan sediakan hanya sebagai referensi, dan tidak diperuntukkan sebagai sumber utama informasi dan/atau untuk dijadikan dasar pengambilan keputusan sehubungan dengan usaha anda. Anda secara tegas menyatakan bahwa dengan menggunakan fitur ini untuk kepentingan Anda, maka Anda bertanggung jawab atas resiko yang mungkin terjadi, termasuk resiko terkait penggunaan dan pengolahan data dari platform-platform yang anda pilih, termasuk data pribadi dan data sensitif lainnya. Dalam hal penggunaan fitur ini menjadi melawan hukum, kami berhak untuk membatasi atau menghentikan layanan pada fitur ini, tanpa suatu pemberitahuan terlebih dahulu kepada Anda.*Disclaimer hanya muncul sekali'
+        );
+        console.log('already verify disclaimer pop-up');
+        await this.clickDisclaimerPopup()
+      } else {
+        await expect(this.page.locator(this.shop_insight_list_title)).toHaveText('Pantau Toko');
+      }
+    } catch (error) {
+      console.error(`Error during validation: ${error.message}`);
+      throw error; // Re-throw the error to propagate it further if needed
+    }
   }
+  
+
 
   async verifyShopMonitoringPageList() {
     await this.page.waitForSelector(this.shop_insight_list_title);
@@ -217,8 +236,8 @@ class ShopMonitoringListPage {
       if (index !== -1) {
         const statusSelector = `${this.shop_insight_entry_last_updated} >> nth=${index}`;
         await expect(this.page.locator(statusSelector)).toHaveText('Update berlangsung');
-        console.log('wait for timeout 3m');
-        await this.page.waitForTimeout(180000);
+        console.log('wait for timeout 5m');
+        await this.page.waitForTimeout(300000);
         console.log('finish timeout');
         expect(this.page.locator(statusSelector)).not.toHaveText('Update berlangsung');
         return true;
@@ -414,6 +433,26 @@ class ShopMonitoringListPage {
     }
   }
 
+  async verifyErrorUrl(){
+    await expect(this.page.locator(this.shop_insight_new_modal_error)).toBeVisible();
+    await expect(this.page.locator(this.shop_insight_new_modal_error)).toHaveText("Koneksi ke-marketplace toko ini diperlukan, harap periksa koneksi marketplace-mu.");
+    
+  }
+
+  async verifyCanUpdated(url_link_text){
+    let index = await this.validateLinkAndLastUpdate(url_link_text);
+    if (index !== -1) {
+      await this.page.waitForSelector(`${this.shop_insight_entry_button_pilih} >> nth=${index}`);
+      await expect(this.page.locator(`${this.shop_insight_entry_last_updated} >> nth=${index}`)).toBeVisible();
+      await expect(this.page.locator(`${this.shop_insight_entry_last_updated} >> nth=${index}`)).not.toHaveText('Update berlangsung');
+      await this.page.click(`${this.shop_insight_entry_button_pilih} >> nth=${index}`);
+      await expect(this.page.locator(`${this.shop_insight_entry_button_update} >> nth=${index}`)).toBeEnabled();
+      console.log('successfuly validate can updated');
+    } else {
+      console.log('Index not found');
+    }
+
+  }
   // <------------------------------------ Validate Section End ---------------------------------------->
 
   // <------------------------------------ CRUD Section Start ---------------------------------------->
@@ -436,9 +475,11 @@ class ShopMonitoringListPage {
 
     if (isEmpty) {
       await this.page.click(this.shop_insight_empty_add_entry);
+      console.log('is empty shop');
     } else {
       await expect(this.page.locator(this.shop_insight_list_add_entry)).toBeVisible();
       await this.page.click(this.shop_insight_list_add_entry);
+      console.log('is not empty shop');
     }
 
     await this.page.waitForSelector(this.shop_insight_new_modal_title);
@@ -621,6 +662,10 @@ class ShopMonitoringListPage {
       console.error(`Error during validation: ${error.message}`);
       throw error; // Re-throw the error to propagate it further if needed
     }
+  }
+
+  async cancelToAddShop(){
+    await this.page.click(this.shop_insight_new_modal_button_cancel);
   }
 
   // <------------------------------------ CRUD Section End ---------------------------------------->
