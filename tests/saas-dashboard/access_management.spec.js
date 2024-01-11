@@ -250,6 +250,9 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     const subAccountAPI = new SubAccountAPI(apiContext);
     const cookies = await login.loginViaAPI(parent_account.email, parent_account.password);
 
+    // Hit API to make sure access data
+    const response1 = await subAccountAPI.editSubAccountAccessToAllAccess(cookies, sub_account.user_id);
+
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(parent_account.email, parent_account.password);
     // Click akun tambahan tab
@@ -268,8 +271,7 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     await editAkunTambahan.validateModalConfirmationEditAccount(sub_account.name, sub_account.email);
     await editAkunTambahan.clickModalSimpanButton();
     // Logout and login to sub account
-    await homePage.clickEditProfileMenu();
-    await editProfilePage.clickLogoutButton();
+    await homePage.clickKeluarMenu();
     await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
     // Validate access
     await homePage.goToOrderURL();
@@ -282,7 +284,7 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     await noAccessInfoPage.validateNoAccessInfoPage();
 
     // Hit API to change access data
-    const response = await subAccountAPI.editSubAccountAccessToAllAccess(cookies, sub_account.user_id);
+    const response2 = await subAccountAPI.editSubAccountAccessToAllAccess(cookies, sub_account.user_id);
 
 });
 
