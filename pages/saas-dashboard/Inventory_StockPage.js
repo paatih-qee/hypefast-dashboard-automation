@@ -468,7 +468,7 @@ async selectLastPage() {
 }
 
 async selectFilterShop(...shop) {
-    await this.page.click(this.stock_filter_button, {timeout:5000});
+    await this.page.click(this.stock_filter_button, {timeout:10000});
     await this.page.click(this.stock_filter_popup_dropdown, {timeout:5000});
     for (let a = 0; a < shop.length; a++) {
         await this.page.click(this.stock_filter_shop + '[text()="'+shop[a]+'"]', {timeout:5000});

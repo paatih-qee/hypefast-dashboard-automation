@@ -431,7 +431,7 @@ test.skip('Verified user attach product tiktok - product variant with product no
     await inventoryProductPage.validateProductShopChannel('tiktok'); 
 });
 
-test('[Defect - submenu] Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
+test('[Defect - SAAS-12212] Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();

@@ -177,7 +177,7 @@ constructor(page) {
     this.connection_list_tiktok_url = '[data-testid="marketplace-connection-list__text__tiktok_shop-url-slug"]';
     this.connection_list_tiktok_copy_url = '[data-testid="marketplace-connection-list__button__tiktok_copy-url"]';
     this.connection_list_tiktok_delete = '[data-testid="marketplace-connection-list__button__tiktok_delete-connection"]:visible';
-    this.connection_list_tiktok_reconnect_mp = '[data-testid="marketplace-connection-list__button__[object Object]_reconnect-marketplace"]:visible';
+    this.connection_list_tiktok_reconnect_mp = '[data-testid="marketplace-connection-list__button__tiktok_reconnect-marketplace"]:visible';
     // add connection
     this.select_shopee_quota = '[data-testid="marketplace-connection-popuptext__shopee_and_quota-number"]';
     this.select_tokopedia_quota = '[data-testid="marketplace-connection-popuptext__tokopedia_and_quota-number"]';
