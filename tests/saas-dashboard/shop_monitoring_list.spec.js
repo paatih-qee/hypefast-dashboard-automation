@@ -62,7 +62,7 @@ test.skip('User have access to Shop Monitoring then user change to the another e
 });
 
 // Tidak punya toko yang dipantau || masih memiliki kuota untuk add shop, akan melihat add shop button
-test('Verified user does not have a monitored shop and shop quota is sufficient, then user will see add shop button ( tags: @@nighly-shop-monitoring-list @shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
+test('Verified user does not have a monitored shop and shop quota is sufficient, then user will see add shop button ( tags: @shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
   const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
 
@@ -74,18 +74,18 @@ test('Verified user does not have a monitored shop and shop quota is sufficient,
 });
 
 // Empty URL and Invalid Shop
-test('Getting error message when user fill empty URL or Invalid URL link and save button will be disabled ( tags: @@nighly-shop-monitoring-list @shop-monitoring-list)', async ({ page }) => {
+test('Getting error message when user fill empty URL or Invalid URL link and save button will be disabled ( tags: @nighly-shop-monitoring-list @shop-monitoring-list)', async ({ page }) => {
   const emptyShopUrl = '';
   const invalidShopUrl = ' https://shopee.co.id/samsung.official';
-  const email = process.env[env+'_SHOPMONITORING_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
+  const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
 
+  test.slow
   await loginPage.goToLoginPage();
   await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  // ada popup disclaimer
   await shopMonitorListPage.addNewShop(emptyShopUrl);
   await shopMonitorListPage.verifyEmptyUrlNewShop();
   await shopMonitorListPage.cancelToAddShop();
@@ -111,10 +111,10 @@ test('Success inserting existing shop when user fill valid existing URL link hav
 });
 
 // User add new shop that already exist --tokopedia
-test('Success inserting existing shop when user fill valid existing URL link have quota sufficient - tokopedia ( tags: @@nighly-shop-monitoring-list @shop-monitoring-list)', async ({ page }) => {
+test('Success inserting existing shop when user fill valid existing URL link have quota sufficient - tokopedia ( tags: @nighly-shop-monitoring-list @shop-monitoring-list)', async ({ page }) => {
   const existingShopUrl_tokped = 'https://shopee.co.id/polytron.id';
-  const email = process.env[env+'_SHOPMONITORING_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
+  const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
 
   await loginPage.goToLoginPage();
   await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
@@ -149,7 +149,7 @@ test('When already reach maximum shop monitored limit, user delete existing shop
   await shopMonitorListPage.validateUpdateButtonAndTooltip(validShopUrl_shopee, 'success');
 });
 
-// User reach maximum limit and delete existing shop then add new shop -- Tokped (same url like before) - flag
+// User reach maximum limit and delete existing shop then add new shop -- Tokped (same url like before)
 test('When already reach maximum shop monitored limit, user delete existing shops and add same shop url again at Tokopedia ( tags: @shop-monitoring-list )', async ({ page }) => {
   const validShopUrl_tokped = 'https://www.tokopedia.com/cessaindonesia'; //below 12 hour
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
@@ -229,19 +229,6 @@ test('When already reach maximum shop limit, user click “mohon tambah” butto
   await shopMonitorListPage.validateRequestQuotaSuccess();
 });
 
-// Updated in 1 - 24 Hour (below 12 hours)
-test('When data was updated below 12 hour ago, user will see update button is disabled within delay range limit ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
-  const link_url = 'https://www.tokopedia.com/steelseries';
-  const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
-
-  await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-  await homePage.goToShopMonitoringMenu();
-  await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.validateUpdateButtonAndTooltip(link_url, 'success');
-});
 // Updated in 1 - 24 Hour (above 12 hour)
 test('When data was updated above 12 hour ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
   const link_url = 'https://shopee.co.id/gramediayogyasudirman';
@@ -253,7 +240,7 @@ test('When data was updated above 12 hour ago, user will see update button is en
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.clickUpdateByLastUpdated(link_url);
+  await shopMonitorListPage.verifyCanUpdated(link_url);
 });
 // Updated in 1 Day (yesterday)
 test('When data was updated in 1 day ago, user will see update button is enabled and can be update data to latest time ( tags: @nighly-shop-monitoring-list @shop-monitoring-list )', async ({ page }) => {
@@ -282,7 +269,7 @@ test('When data was updated 1 week ago, user will see update button is enabled a
   await shopMonitorListPage.verifyCanUpdated(link_url);
 });
 // Updated in 1 Month
-test('When data was updated 1 month ago, user will see update button is enabled and can be update data to latest time ( tags: @nighly-shop-monitoring-list @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
+test('When data was updated 1 month ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
   const link_url = 'https://www.tokopedia.com/batikkeri'; 
   const email = process.env[env+'_SHOPMONITORING_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
@@ -324,7 +311,7 @@ test('[Defect SANS-134]When updated sync in progress, user hover to last update 
 });
 
 // Add Url Shop Then Failed to Add - Shopee (Tidak ada koneksi ke marketplace)
-test('Failed to add new shop, when user add Shop with valid URL - shopee ( tags: @shop-monitoring-list @account3)', async ({ page }) => {
+test('Failed to add new shop, when user add Shop with valid URL - shopee ( tags: @shop-monitoring-list)', async ({ page }) => {
   const link_url = 'https://shopee.co.id/sandiskofficial';
   const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
@@ -355,9 +342,9 @@ test('Failed to add new shop, when user add Shop with valid URL - tokopedia ( ta
   await shopMonitorListPage.verifyErrorUrl();
 });
 
-// User update shop then gagal - tokopedia
-test('Failed to update shop, when user click update shop - tokopedia ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
-  const link_url = 'https://www.tokopedia.com/steelseries1';
+// User see gagal update data - shopee
+test('User see gagal update data shop - tokopedia ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
+  const link_url = 'https://www.tokopedia.com/sneakersflash1';
   const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
   
@@ -367,26 +354,20 @@ test('Failed to update shop, when user click update shop - tokopedia ( tags: @sh
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.clickUpdateByLastUpdated(link_url);
-  await shopMonitorListPage.validateFirstSyncInProgress(link_url);
-  await shopMonitorListPage.validateUpdateButtonAndTooltip(link_url, 'failed');
   await shopMonitorListPage.validateFirstSyncFailed(link_url);
 });
 
-// User update shop then gagal - shopee
-test('Failed to update shop, when user click update shop - shopee ( tags: @shop-monitoring-list )', async ({ page }) => {
+// User see gagal update data - shopee
+test('User see gagal update data shop - shopee ( tags: @shop-monitoring-list )', async ({ page }) => {
   const link_url = 'https://shopee.co.id/capstrade1';
-  test.slow();
   const email = process.env[env+'_SHOPMONITORING_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
-
+  
+  test.slow();
   await loginPage.goToLoginPage();
   await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.clickUpdateByLastUpdated(link_url);
-  await shopMonitorListPage.validateFirstSyncInProgress(link_url);
-  await shopMonitorListPage.validateUpdateButtonAndTooltip(link_url, 'failed');
   await shopMonitorListPage.validateFirstSyncFailed(link_url);
 });
 

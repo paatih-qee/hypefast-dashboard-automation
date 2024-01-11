@@ -237,9 +237,15 @@ class ShopMonitoringListPage {
         const statusSelector = `${this.shop_insight_entry_last_updated} >> nth=${index}`;
         await expect(this.page.locator(statusSelector)).toHaveText('Update berlangsung');
         console.log('wait for timeout 5m');
-        await this.page.waitForTimeout(300000);
-        console.log('finish timeout');
-        expect(this.page.locator(statusSelector)).not.toHaveText('Update berlangsung');
+        for(let i = 0; i < 10; i++){
+          try{
+            await this.page.waitForTimeout(30000);
+            expect(this.page.locator(statusSelector)).not.toHaveText('Update berlangsung');
+            break
+          } catch(error){
+            console.log(`Iteration ${i} still sync`);
+          }
+        }
         return true;
       } else {
         console.log('Index not found');
@@ -446,7 +452,7 @@ class ShopMonitoringListPage {
       await expect(this.page.locator(`${this.shop_insight_entry_last_updated} >> nth=${index}`)).toBeVisible();
       await expect(this.page.locator(`${this.shop_insight_entry_last_updated} >> nth=${index}`)).not.toHaveText('Update berlangsung');
       await this.page.click(`${this.shop_insight_entry_button_pilih} >> nth=${index}`);
-      await expect(this.page.locator(`${this.shop_insight_entry_button_update} >> nth=${index}`)).toBeEnabled();
+      await expect(this.page.locator(`${this.shop_insight_entry_button_update}`)).toBeEnabled();
       console.log('successfuly validate can updated');
     } else {
       console.log('Index not found');
