@@ -33,7 +33,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Checkout online catalog product with no variant without discount ( tags:@old-catalog )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',total_payment:'', order_id: ''};
     const store_name = 'Account B'
     const product_1 = {product_name:'new bola 2503', product_variant:'new bola 2503', product_sku:'', product_price:'', quantity:'1'};
@@ -100,7 +100,7 @@ test('Checkout online catalog product with no variant without discount ( tags:@o
 
 test('Checkout online catalog product with variant without discount ( tags:@old-catalog )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -921,7 +921,7 @@ test('Validate buyer online shipment catalog order details on delivery info ( ta
     const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
     const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
     const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const discount = 'Rp 1.000'
+    const discount = 'Rp 0'
     let total_payment = 'Rp 0'
 
     // Open catalog buyer page
@@ -986,7 +986,7 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 1.000'
+    const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
@@ -1030,7 +1030,7 @@ test('Validate buyer online shipment dropoff catalog checkout new catalog with v
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 1.000'
+    const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
@@ -1076,7 +1076,7 @@ test('Validate buyer online shipment dropoff catalog checkout new catalog with v
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 1.000'
+    const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
@@ -1235,7 +1235,7 @@ test('Validate filter online catalog promotion when user open oms from see order
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
     const product = {product_name:'Testing Product for Stock less than 5', product_variant:'Testing Product for Stock less than 5', product_sku:'TES-Z-73653', quantity:'4'}
-
+    const shipping_provider = 'Pilih Semua'
     test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1248,7 +1248,9 @@ test('Validate filter online catalog promotion when user open oms from see order
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment method
-    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product

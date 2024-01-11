@@ -61,7 +61,7 @@ test('Validate empty stock label on master sku popup ( tags: @melaka-regression-
 
 test('Validate user redirect to melaka promotion catalog list after click back button from create page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -100,7 +100,7 @@ test('Validate user not found state when search product ( tags: @melaka-regressi
 
 test('Validate user can search by product name ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
     const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
@@ -121,7 +121,7 @@ test('Validate user can search by product name ( tags: @melaka-regression-mcp-pa
 
 test('Validate user can delete product or variant selected from Daftar SKU Produk section ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
     const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
@@ -683,7 +683,7 @@ test('Create catalog product with variant with manual shipment and cash, bank tr
 
 test('Create catalog product with manual shipment with shipping fee and shipping notes ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -731,7 +731,7 @@ test('Create catalog product with manual shipment with shipping fee and shipping
 
 test('Create catalog product with no shipment and cash payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -773,7 +773,7 @@ test('Create catalog product with no shipment and cash payment ( tags: @melaka-c
 
 test('Create catalog product with no shipment and bank transfer payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -815,7 +815,7 @@ test('Create catalog product with no shipment and bank transfer payment ( tags: 
 
 test('Create catalog product with no shipment and bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -857,7 +857,7 @@ test('Create catalog product with no shipment and bayar tempo payment ( tags: @m
 
 test('Create catalog product with no shipment and cash & bank transfer payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -899,7 +899,7 @@ test('Create catalog product with no shipment and cash & bank transfer payment (
 
 test('Create catalog product with no shipment and cash & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -941,7 +941,7 @@ test('Create catalog product with no shipment and cash & bayar tempo payment ( t
 
 test('Create catalog product with no shipment and bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -983,7 +983,7 @@ test('Create catalog product with no shipment and bank transfer & bayar tempo pa
 
 test('Create catalog product no variant with no shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -1025,7 +1025,7 @@ test('Create catalog product no variant with no shipment and cash, bank transfer
 
 test('Create catalog product with variant with no shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-3-smoke-test )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
     const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
@@ -1456,7 +1456,7 @@ test('Create catalog when seller has unverified bank account ( tags: @melaka-cat
 
 test('Validate user can choose and create product that have 0 stock ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const store_name = 'Account B'
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' ,url:''}
     const product = {product_name:'Kupon Timezone', product_sku:'KUP-Z-15488'}
@@ -1561,10 +1561,11 @@ test('Validate user can choose and create product that have less than 5 stock ( 
 
 test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
     const store_name = 'Toko Account B'
     const product = {product_name:'new bola 2503',product_variant:'new bola 2503', product_sku:'', product_price:'', quantity:'1'};
+    const shipping_provider = 'Pilih Semua'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1578,6 +1579,8 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-paralle
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment method
     await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product
@@ -1610,11 +1613,12 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-paralle
 
 test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
     const store_name = 'Account B'
     const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = 'Pilih Semua'
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1627,7 +1631,9 @@ test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-parallel @
     // Create catalog without discount
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment method
-    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product
@@ -1644,7 +1650,7 @@ test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-parallel @
 
 test('Validate user can not open catalog buyer when catalog is inactive and deleted ( tags: @melaka-regression-mcp-serial @melaka-smoke-test-parallel-mcp-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' ,url:''}
     const store_name = 'Account B'
     const product = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};

@@ -39,7 +39,7 @@ test('Validate online catalog buyer order tracking when waiting for payment ( ta
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Ninja STANDARD';
-    const discount = 'Rp 1.000'
+    const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
@@ -90,7 +90,7 @@ test('Validate online catalog buyer order tracking when waiting for shipment ( t
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Ninja STANDARD';
-    const discount = 'Rp 1.000'
+    const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)

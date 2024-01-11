@@ -30,10 +30,11 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Validate salin link will be disable after user turn off toggle catalog ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const product_1 = {product_name:'Auto voucher baju kemeja',product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -46,6 +47,8 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment method
     await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product
@@ -71,11 +74,12 @@ test('Validate salin link will be disable after user turn off toggle catalog ( t
 
 test('Create online catalog product no variant without discount ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const store_name = 'Account B'
     const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -89,6 +93,8 @@ test('Create online catalog product no variant without discount ( tags: @non-e2e
     await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
     // Select shipment method
     await melakaCatalogPromotionCreatePage.selectShipmentOption('Online')
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Drop-off');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectOnlinePayment();
     // Select product
@@ -178,7 +184,7 @@ test('Validate default create melaka catalog promotion page ( tags: @non-e2e-mel
 
 test('Validate melaka catalog promotion page shop information and sales revenue is not empty ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const account = {email:'akunb@mail.com', password:'Testingdev123!'};
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const bank_account = {bank_name:'Bank BRI', name:'Ad* ****wo',number:'******4455'};
     const phone_number = '+628*****6789';
     const gross_income = 'Rp 6.553.000';
