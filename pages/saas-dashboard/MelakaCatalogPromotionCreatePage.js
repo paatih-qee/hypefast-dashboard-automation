@@ -89,6 +89,16 @@ constructor(page) {
     this.dropoff_label = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__drop-off"] + label'
     this.shipping_provider_dropdown = '[data-testid="create-catalog-melaka-promotion__shipping__dropdown"] input'
     this.shipping_provider_dropdown_label = '[data-testid="create-catalog-melaka-promotion__shipping__dropdown"] input + label'
+
+    //Show or Hidden Stock, SKU, Exclusive Catalog - new
+    const testId = ""
+    this.exclusive_label = `[data-testid="${testId}__settings__label__required-access-code"]`
+    this.exclusive_toggle = `[data-testid="${testId}__settings__toggle__required-access-code"]`
+    this.exclusive_input_password = `[data-testid="${testId}__settings__input__access-code"]`
+    this.stock_label = `[data-testid="${testId}__settings__label__show-stock"]`
+    this.stock_toggle = `[data-testid="${testId}__settings__toggle__show-stock"]`
+    this.sku_label = `[data-testid="${testId}__settings__label__show-sku"]`
+    this.sku_toggle = `[data-testid="${testId}__settings__toggle__show-sku"]`
 }
 
 async validateDefaultCatalogCreatePage() {
@@ -112,6 +122,7 @@ async validateMinAndMaxCatalogNameChar(catalog_name, expected_catalog_name) {
 
 async clickChooseProductSkuButton() {
     // click choose product sku button
+    await this.page.waitForSelector(this.promotion_melaka_catalog_choose_product_sku_button,{timeout:10000});
     await this.page.click(this.promotion_melaka_catalog_choose_product_sku_button);
 }
 
@@ -497,6 +508,49 @@ async selectShippingProviderOption(shipping_provider){
     } else {
         await this.checkShippingProvider(shipping_provider);
     }
+}
+
+async validateTogglePresent(){
+    await this.page.waitForSelector(this.exclusive_label,{timeout:10000});
+    await expect(this.page.locator(this.exclusive_label)).toHaveText("Katalog Ekslusif")
+    await expect(this.page.locator(this.stock_label)).toHaveText("Stok")
+    await expect(this.page.locator(this.sku_label)).toHaveText("Kode SKU")
+}
+
+async clickExclusiveToggle(){
+    await this.page.waitForSelector(this.exclusive_toggle,{timeout:10000});
+    await this.page.click(this.exclusive_toggle)
+}
+
+async clickSkuToggle(){
+    await this.page.waitForSelector(this.sku_toggle,{timeout:10000});
+    await this.page.click(this.sku_toggle)
+}
+
+async clickStockToggle(){
+    await this.page.waitForSelector(this.stock_toggle,{timeout:10000});
+    await this.page.click(this.stock_toggle)
+}
+
+async fillAccessCode(input){
+    await this.page.waitForSelector(this.exclusive_input_password,{timeout:10000});
+    await expect(this.page.locator(this.exclusive_input_password)).isVisible();
+    await this.page.fill(this.exclusive_input_password, input)
+}
+
+async validateEnabledExclusiveToggle(){
+    await this.page.waitForSelector(this.exclusive_toggle,{timeout:10000});
+    await expect(this.page.locator(this.exclusive_toggle)).toBeEnabled();
+}
+
+async validateEnabledStockToggle(){
+    await this.page.waitForSelector(this.stock_toggle,{timeout:10000});
+    await expect(this.page.locator(this.stock_toggle)).toBeEnabled();
+}
+
+async validateEnabledSkuToggle(){
+    await this.page.waitForSelector(this.sku_toggle,{timeout:10000});
+    await expect(this.page.locator(this.sku_toggle)).toBeEnabled();
 }
 
 }
