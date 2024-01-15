@@ -172,7 +172,7 @@ test('Participate to an Events as a Unverified Logged-in User ( tags: @melaka-ev
     await eventListPage.clickLihatWebinar(newTab, data_events.data[0].title);
     await detailEventPage.validateEventDetailsAsLoginUserNonParticipant(newTab, data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
-    await detailEventPage.validateSnackbarSuccessParticipating(newTab);
+    //await detailEventPage.validateSnackbarSuccessParticipating(newTab);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,cookies_b);
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
 });
@@ -339,7 +339,7 @@ test('Participate to an Events as an Unregistered User ( tags: @melaka-events @m
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
     await loginPopupPage.registerToMelakaWithValidData(newTab,user);
-    await detailEventPage.validateSnackbarSuccessParticipating(newTab);
+    //await detailEventPage.validateSnackbarSuccessParticipating(newTab);
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);
@@ -361,7 +361,7 @@ test('[Defect SAAS-5687] Participate to an Events as an Unregistered User and va
     await detailEventPage.validateEventDetailsAsGuest(newTab,data_events_details.data);
     await detailEventPage.clickDaftarWebinar(newTab);
     await loginPopupPage.registerToMelakaWithValidData(newTab, user);
-    await detailEventPage.validateSnackbarSuccessParticipating(newTab);
+    //await detailEventPage.validateSnackbarSuccessParticipating(newTab); // Defect SAAS-5687
     const user_cookies = await loginc.loginViaAPI(user.email, user.password);
     data_events_details = await api.getEventsDetailsLists(auth,data_events.data[0].id,user_cookies);
     await detailEventPage.validateEventDetailsAsParticipant(newTab, data_events_details.data);

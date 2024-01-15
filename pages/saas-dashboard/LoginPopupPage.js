@@ -101,6 +101,7 @@ async registerToMelakaWithValidData(newPage = 'No New Tab',user) {
     await this.page.click(this.register_tnc_checkbox);
     await expect(this.page.locator(this.popup_register_daftar_sekarang_button)).toBeEnabled();
     await this.page.click(this.popup_register_daftar_sekarang_button);
+    await this.page.waitForTimeout(5000)
 }
 
 async failedregisterToParticipatingEvents(newPage = 'No New Tab',user) {

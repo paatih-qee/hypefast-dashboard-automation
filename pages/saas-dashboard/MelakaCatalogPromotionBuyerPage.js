@@ -25,22 +25,35 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_add_remove_qty = 'div.flex.items-center.gap-1 button.text-disabled';
     this.promotion_melaka_catalog_buyer_search_bar = '[data-testid="catalog-melaka-promotion_buyer__searchbar"]';
     this.promotion_melaka_catalog_buyer_search_no_result = '[data-testid="catalog-melaka-promotion_buyer__search__noresult"]';
+    this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="__text__list_product-name"]';
+    this.promotion_melaka_catalog_buyer_list_product_sku_text= '[data-testid="__text__list_product-sku"]';
+    this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="__text__list_product-price"]';
+    this.promotion_melaka_catalog_buyer_list_empty_stock_label_text= '[data-testid="__text__list_empty-stock-label"]';
+    this.promotion_melaka_catalog_buyer_list_almost_out_of_stock_label_text= '[data-testid="__text__list_almost-out-of-stock-label"]';
+    this.promotion_melaka_catalog_buyer_list_plus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_plus"]:visible';
+    this.promotion_melaka_catalog_buyer_list_minus_button= '[data-testid="buyer-catalog-melaka-promotion__button__list_minus"]:visible';
+    this.promotion_melaka_catalog_buyer_list_total_quantity_text= '[data-testid="__text__total-quantity"]';
+    this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text= '[data-testid="__text__list-counter-total-product-selected"]';
+    this.promotion_melaka_catalog_buyer_total_price_text= '[data-testid="__text__total-price"]';
+    this.promotion_melaka_catalog_buyer_checkout_button= '[data-testid="__button__checkout"]';
+    this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="__text__strike-price"]';
+    this.promotion_melaka_catalog_buyer_image= '[data-testid="__image__image-product"]';
     // Catalog Detail Product
-    this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="catalog-detail__text__product-name"]'; //existing
-    this.promotion_melaka_catalog_buyer_list_product_sku_text= '[data-testid="catalog-detail__text__product-sku"]'; //existing
+    // this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="catalog-detail__text__product-name"]'; //existing
+    // this.promotion_melaka_catalog_buyer_list_product_sku_text= '[data-testid="catalog-detail__text__product-sku"]'; //existing
     this.promotion_melaka_catalog_buyer_list_product_stock_text= '[data-testid="catalog-detail__text__product-stock"]'; //existing
-    this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="catalog-detail__text__product-price"]'; //existing
+    // this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="catalog-detail__text__product-price"]'; //existing
     this.promotion_melaka_catalog_buyer_list_product_price_input= '[data-testid="catalog-detail__input__product-stock"]'; //new
     this.promotion_melaka_catalog_buyer_list_product_save_button= '[data-testid="catalog-detail__button__save-price"]'; //new
     this.promotion_melaka_catalog_buyer_list_product_update_price_text= '[data-testid="catalog-detail__text__product-updated-price"]'; //new
     this.promotion_melaka_catalog_buyer_list_detail_button= '[data-testid="catalog-detail__button__product-detail"]'; //new
     this.promotion_melaka_catalog_buyer_list_edit_price_button= '[data-testid="catalog-detail__button__product-change-price"]'; //new
     this.promotion_melaka_catalog_buyer_list_variant_button= '[data-testid="catalog-detail__button__product-see-variants"]'; //new
-    this.promotion_melaka_catalog_buyer_list_empty_stock_label_text= '[data-testid="__text__list_empty-stock-label"]';
-    this.promotion_melaka_catalog_buyer_list_almost_out_of_stock_label_text= '[data-testid="__text__list_almost-out-of-stock-label"]';
-    this.promotion_melaka_catalog_buyer_list_plus_button= '[data-testid="catalog-detail__button__product-plus-quantity"]:visible'; //existing
-    this.promotion_melaka_catalog_buyer_list_minus_button= '[data-testid="catalog-detail__button__product-minus-quantity"]:visible'; //existing
-    this.promotion_melaka_catalog_buyer_list_total_quantity_text= '[data-testid="catalog-detail__input__product-total-quantity"]'; //existing
+    //this.promotion_melaka_catalog_buyer_list_empty_stock_label_text= '[data-testid="__text__list_empty-stock-label"]';
+    //this.promotion_melaka_catalog_buyer_list_almost_out_of_stock_label_text= '[data-testid="__text__list_almost-out-of-stock-label"]';
+    // this.promotion_melaka_catalog_buyer_list_plus_button= '[data-testid="catalog-detail__button__product-plus-quantity"]:visible'; //existing
+    // this.promotion_melaka_catalog_buyer_list_minus_button= '[data-testid="catalog-detail__button__product-minus-quantity"]:visible'; //existing
+    // this.promotion_melaka_catalog_buyer_list_total_quantity_text= '[data-testid="catalog-detail__input__product-total-quantity"]'; //existing
     // Catalog Detail Product with Variant
     this.promotion_melaka_catalog_buyer_list_variant_modal_product= '[data-testid="catalog-detail-variant-modal__title__product-name"]'; //new
     this.promotion_melaka_catalog_buyer_list_variant_product_name_text= '[data-testid="catalog-detail-variant-modal__text__variant-name"]'; //new
@@ -57,12 +70,12 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_list_variant_minus_button= '[data-testid="catalog-detail-variant-modal__button__variant-minus-quantity"]:visible'; //new
     this.promotion_melaka_catalog_buyer_list_variant_konfirmasi_button= '[data-testid="catalog-detail-variant-modal__button__confirm"]'; //new
     this.promotion_melaka_catalog_buyer_list_variant_kembali_button= '[data-testid="catalog-detail-variant-modal__button__cancel"]'; //new
-    this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text= '[data-testid="__text__list-counter-total-product-selected"]';
-    this.promotion_melaka_catalog_buyer_total_price_text= '[data-testid="__text__total-price"]';
-    this.promotion_melaka_catalog_buyer_checkout_button= '[data-testid="__button__checkout"]';
-    this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="__text__strike-price"]';
+    //this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text= '[data-testid="__text__list-counter-total-product-selected"]';
+    //this.promotion_melaka_catalog_buyer_total_price_text= '[data-testid="__text__total-price"]';
+    //this.promotion_melaka_catalog_buyer_checkout_button= '[data-testid="__button__checkout"]';
+    //this.promotion_melaka_catalog_buyer_strike_price_text= '[data-testid="__text__strike-price"]';
     // Image Popup
-    this.promotion_melaka_catalog_buyer_image= '[data-testid="__image__"]'; //existing
+    //this.promotion_melaka_catalog_buyer_image= '[data-testid="__image__"]'; //existing
     this.promotion_melaka_catalog_buyer_image_close_button= '[data-testid="__button__close"]'; //new
     this.promotion_melaka_catalog_buyer_image_product_text= '[data-testid="__text__product-name"]'; //new
     this.promotion_melaka_catalog_buyer_image_count_text= '[data-testid="__text__image-count"]'; //new
@@ -583,7 +596,7 @@ async validateSkuDescription(toggle){
 async fillDiscountPriceProduct(nameSKU, update_price){
     // search
     await this.searchProduct(nameSKU)
-    // wait element 
+    // wait element
     await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_list_edit_price_button,{timeout:10000});
     // click edit
     await this.page.click(this.promotion_melaka_catalog_buyer_list_edit_price_button);

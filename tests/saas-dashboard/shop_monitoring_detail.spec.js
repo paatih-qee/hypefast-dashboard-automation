@@ -25,8 +25,11 @@ test.beforeEach(async ({ page }, testInfo) => {
 test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
   const url = 'https://shopee.co.id/gramediayogyasudirman';
   const nameShop = 'Gramedia Authorized Yogyakarta';
+  const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
+
   await loginPage.goToLoginPage();
-  await loginPage.loginWithShopMonitoring1Account();
+  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
@@ -42,8 +45,11 @@ test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-sh
 test('User will see shop monitoring detail When open valid URL of shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
   const endpointURL = '65-gramedia-authorized-yogyakarta';
   test.slow();
+  const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
+
   await loginPage.goToLoginPage();
-  await loginPage.loginWithShopMonitoring1Account();
+  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyShopMonitoringPageList();
   await shopMonitorDetailPage.goToURL(endpointURL); //link url toko yang valid
@@ -80,8 +86,11 @@ test('User will see name and url of the tokopedia shop in shop monitoring detail
 test('User will see name and url of the shopee shop in shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
   const url = 'https://shopee.co.id/gramediayogyasudirman';
   const nameShop = 'Gramedia Authorized Yogyakarta';
+  const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
+
   await loginPage.goToLoginPage();
-  await loginPage.loginWithShopMonitoring1Account();
+  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
@@ -93,8 +102,11 @@ test('User will see name and url of the shopee shop in shop monitoring detail ( 
 test('User will direct to the shopee shop from shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
   const url = 'https://shopee.co.id/gramediayogyasudirman';
   const text = 'gramediayogyasudirman';
+  const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
+
   await loginPage.goToLoginPage();
-  await loginPage.loginWithShopMonitoring1Account();
+  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();
@@ -121,8 +133,11 @@ test('User will direct to the tokopedia shop from shop monitoring detail ( tags:
 // User will view details shop data when fully available
 test('User will view all of details shop data when fully available ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
   const url = 'https://shopee.co.id/gramediayogyasudirman';
+  const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
+
   await loginPage.goToLoginPage();
-  await loginPage.loginWithShopMonitoring1Account();
+  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
   await homePage.goToShopMonitoringMenu();
   await shopMonitorListPage.verifyDisclaimerPopup();
   await shopMonitorListPage.verifyShopMonitoringPageList();

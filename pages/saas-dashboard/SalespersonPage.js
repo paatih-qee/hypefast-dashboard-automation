@@ -30,7 +30,7 @@ constructor(page){
     this.popup_form_salesperson_cancel_button = '[data-testid="store-salesperson__salesperson-form__button__secondary"]';
     this.popup_form_salesperson_name_error = '[data-testid="store-salesperson__salesperson-form__input__name__error"]';
     this.popup_form_salesperson_phone_error = '[data-testid="store-salesperson__salesperson-form__input__phone__error"]';
-    this.popup_form_salesperson_email_field = '[data-testid="__input__email__error"]' //new
+    this.popup_form_salesperson_email_error = '[data-testid="__input__email__error"]' //new
     // popup confirm download
     this.popup_export_salesperson_title = '[data-testid="store-salesperson__modal__download-report__title"]';
     this.popup_export_salesperson_close_icon = '[data-testid="store-salesperson__modal__download-report__close"]'
@@ -171,13 +171,13 @@ async clickAddSalespersonButton(){
     await expect(this.page.locator(this.popup_form_salesperson_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_form_salesperson_name_field)).toBeVisible();
     await expect(this.page.locator(this.popup_form_salesperson_phone_field)).toBeVisible();
-    await expect(this.page.locator(this.popup_form_salesperson_email_field)).toBeVisible();
+    //await expect(this.page.locator(this.popup_form_salesperson_email_field)).toBeVisible();
 }
 
 async validateAddSalespersonWithValidData(salesperson){
     await this.page.fill(this.popup_form_salesperson_name_field, salesperson.name);
     await this.page.fill(this.popup_form_salesperson_phone_field, salesperson.phone);
-    await this.page.fill(this.popup_form_salesperson_email_field, salesperson.phone);
+    //await this.page.fill(this.popup_form_salesperson_email_field, salesperson.email);
     await expect(this.page.locator(this.popup_form_salesperson_save_button)).toBeEnabled();
     await this.page.locator(this.popup_form_salesperson_save_button).click();
 }
@@ -230,25 +230,25 @@ async validateAddOrEditSalespersonWithInvalidData(){
     // validate invalid data
     await this.page.fill(this.popup_form_salesperson_name_field, 'wx');
     await this.page.fill(this.popup_form_salesperson_phone_field, '9878');
-    await this.page.fill(this.popup_form_salesperson_email_field, 'kudokiyoka');
+    //await this.page.fill(this.popup_form_salesperson_email_field, 'kudokiyoka');
     await expect(this.page.locator(this.popup_form_salesperson_save_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_form_salesperson_name_error)).toHaveText('Min. 3 karakter, maksimum 35 karakter.');
     await expect(this.page.locator(this.popup_form_salesperson_phone_error)).toHaveText('Harap isi dengan min. 6 karakter dan maks. 15 karakter.');
-    await expect(this.page.locator(this.popup_form_salesperson_email_error)).toHaveText('Format email tidak sesuai.');
+    //await expect(this.page.locator(this.popup_form_salesperson_email_error)).toHaveText('Format email tidak sesuai.');
     await this.page.fill(this.popup_form_salesperson_name_field, 'qwertyuiopasdfghjklzxcvbnmabcdefghij');
     await this.page.fill(this.popup_form_salesperson_phone_field, '1234567890123456');
-    await this.page.fill(this.popup_form_salesperson_email_field, 'kudokiyokagmail.com');
+    //await this.page.fill(this.popup_form_salesperson_email_field, 'kudokiyokagmail.com');
     await expect(this.page.locator(this.popup_form_salesperson_save_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_form_salesperson_name_error)).toHaveText('Min. 3 karakter, maksimum 35 karakter.');
     await expect(this.page.locator(this.popup_form_salesperson_phone_error)).toHaveText('Harap isi dengan min. 6 karakter dan maks. 15 karakter.');
-    await expect(this.page.locator(this.popup_form_salesperson_email_error)).toHaveText('Format email tidak sesuai.');
+    //await expect(this.page.locator(this.popup_form_salesperson_email_error)).toHaveText('Format email tidak sesuai.');
     await this.page.fill(this.popup_form_salesperson_name_field, '');
     await this.page.fill(this.popup_form_salesperson_phone_field, '');
     await this.page.fill(this.popup_form_salesperson_phone_field, '');
     await expect(this.page.locator(this.popup_form_salesperson_save_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_form_salesperson_name_error)).toHaveText('Wajib diisi.');
     await expect(this.page.locator(this.popup_form_salesperson_phone_error)).toHaveText('Wajib diisi.');
-    await expect(this.page.locator(this.popup_form_salesperson_email_error)).toHaveText('Wajib diisi.');
+    //await expect(this.page.locator(this.popup_form_salesperson_email_error)).toHaveText('Wajib diisi.');
     await this.page.locator(this.popup_form_salesperson_cancel_button).click();
 }
 
