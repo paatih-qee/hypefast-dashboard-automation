@@ -1,5 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
+const randomizer = require('../../helper/randomizer_user_saas');
 
 let saasDashboard, editProfilePage, loginPage, homePage, buatAkunTambahanPage, env, mailTrap, setupPassword
 
@@ -304,8 +305,8 @@ test('Sub Account - User add sub account until setup password page validate sub 
     */
     test.slow();
     const parentAccount = {name: 'Parent Account 2', email: 'parent.account2@sdet.com', password: 'Testingdev123!'};
-    const sub_account = {name: 'tes submit', email: 'tes.submit@sdet.com', index: 3};
-    const account = {email_title: parentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: 'tes.submit@sdet.com', name: 'tes submit'};
+    const sub_account = {name: randomizer.RandomName(), email: randomizer.RandomEmail(), index: 3};
+    const account = {email_title: parentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: await sub_account.email, name: await sub_account.name};
     // // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(parentAccount.email, parentAccount.password);
@@ -320,18 +321,17 @@ test('Sub Account - User add sub account until setup password page validate sub 
     await buatAkunTambahanPage.validateBuatAkunTambahanForm();
     await buatAkunTambahanPage.validateHakAksesCheckboxes();
     // Fill name and email fields
-    await buatAkunTambahanPage.fillNameAndEmail(sub_account.name, sub_account.email);
+    await buatAkunTambahanPage.fillNameAndEmail(await sub_account.name, await sub_account.email);
     // Select warehouse template role
     await buatAkunTambahanPage.selectWarehouseRolesTemplate();
     // Click simpan button
     await buatAkunTambahanPage.clickSimpanButton();
     // Validate information in modal confirmation
-    await buatAkunTambahanPage.validateModalConfirmation(sub_account.name, sub_account.email);
+    await buatAkunTambahanPage.validateModalConfirmation(await sub_account.name, await sub_account.email);
     await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
     await buatAkunTambahanPage.clickModalConfirmSimpanButton();
     // this step to handle Defect SAAS-13217
-    await homePage.clickEditProfileMenu();
-    await editProfilePage.clickLogoutButton();
+    await homePage.clickKeluarMenu();
     // go to setup password page by mailtrap
     const newTab = await mailTrap.subAccountSetupPassword(parentAccount.name, account);
     // validate setup password
@@ -354,8 +354,7 @@ test('Sub Account - User add sub account until setup password page validate sub 
     await setupPassword.closePage(newTab);
     // login as parent
     await loginPage.goToLoginPage();
-    await homePage.clickEditProfileMenu();
-    await editProfilePage.clickLogoutButton();
+    await homePage.clickKeluarMenu();
     await loginPage.loginWithCertainAccountToSaaSDashboard(parentAccount.email, parentAccount.password);
     await homePage.clickEditProfileMenu();
     // Click akun tambahan tab
@@ -365,6 +364,6 @@ test('Sub Account - User add sub account until setup password page validate sub 
     // Delete account
     await editProfilePage.clickPilihAkun(sub_account.index);
     await editProfilePage.selectDeleteAkun();
-    await editProfilePage.validateDeleteAccPopUpModal(sub_account.name, sub_account.email);
+    await editProfilePage.validateDeleteAccPopUpModal(await sub_account.name, await sub_account.email);
     await editProfilePage.clickHapusAkun();
 });
