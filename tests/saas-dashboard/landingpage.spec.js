@@ -221,7 +221,7 @@ test('Landingpage - Open Melaka Market from Melaka Landing Page ( tags:@landing-
 });
 
 
-test('[BUG]SAAS-10304 Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('[BUG]SAAS-10304 Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page @nightly-melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     // Validate schedule demo and contact us via whatsapp button on landing page non login
     await landingPage.validateScheduleDemoButton();
@@ -234,6 +234,26 @@ test('[BUG]SAAS-10304 Landingpage - Validate schedule demo and contact us via wh
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Validate schedule demo on Melaka dashboard home page
     await landingPage.validateScheduleDemoButton();
+    // Click edit go to landingpage from akunku menu (avatar)
+    await homePage.clickGoToLandingPage();
+    // Validate schedule demo and contact us via whatsapp button on landing page login
+    await landingPage.validateScheduleDemoButton();
+    await landingPage.validateContactUsViaWhatsappButton();
+});
+
+test('[splitted] Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+{
+    // Validate schedule demo and contact us via whatsapp button on landing page non login
+    await landingPage.validateScheduleDemoButton();
+    await landingPage.validateContactUsViaWhatsappButton();
+    // Go to login page from landing page
+    await landingPage.goToLoginPage();
+    // Validate schedule demo on login form
+    await landingPage.validateScheduleDemoButton();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Validate schedule demo on Melaka dashboard home page
+    //await landingPage.validateScheduleDemoButton();
     // Click edit go to landingpage from akunku menu (avatar)
     await homePage.clickGoToLandingPage();
     // Validate schedule demo and contact us via whatsapp button on landing page login

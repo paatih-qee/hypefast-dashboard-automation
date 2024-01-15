@@ -574,7 +574,7 @@ test('Verified user validate edit product shop - validate edit tokopedia form (t
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('[BUG - SAAS-13646] Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('[BUG - SAAS-13646] Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto shopee ended 02' , description:'', price:'', stock:'', weight:'', product_sku:'ASE02', min_purchase:''}
     const shopee = 'Adii Shop';
@@ -586,6 +586,44 @@ test('[BUG - SAAS-13646] Verified user validate edit product shop - validate edi
     await loginPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // search for selected product by name / sku
+    await inventoryProductPage.searchProductByName(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('shopee', shopee);
+    // validate initial value edit shop tab
+    await inventoryProductAddProductPage.validateEditShopTabForm(add_product);
+    // validate it redirect to product list page
+    await inventoryProductPage.validateProductListInitialState();
+    await inventoryProductPage.searchProductBySku(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // access to shop channel tab
+    await inventoryProductAddProductPage.accessShopChannelTab('shopee', shopee);
+    await inventoryProductAddProductPage.validateReEditShopTabForm(add_product);
+    // validate it redirect to product list page
+    await inventoryProductPage.validateProductListInitialState();
+    await inventoryProductPage.searchProductBySku(add_product);
+    await inventoryProductPage.accessEditProduct(add_product);
+    // validate after re-edit
+    await inventoryProductAddProductPage.accessShopChannelTab('shopee', shopee);
+    await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
+});
+
+test('[Splitted] Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+{
+    const add_product = {name: 'Auto shopee 221002' , description:'', price:'', stock:'', weight:'', product_sku:'SP221002', min_purchase:''}
+    const shopee = 'Hype 13';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionVoucherAccount();
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();

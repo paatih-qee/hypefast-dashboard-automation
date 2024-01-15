@@ -902,6 +902,40 @@ async connectionDeletion(marketplace, action) {
     }
 }
 
+async connectionSplitDeletion(marketplace, action) {
+    // Verify marketplace connection list title
+    await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
+
+    // Click button of Aksi then Hapus
+    // await this.page.click(`//*[text()='${marketplace.name}']` + this.marketplace_connection_list_action);
+    // await this.page.click(this.marketplace_connection_list_delete);
+    switch (marketplace.toLowerCase()) {
+        case 'tokopedia':
+            await this.page.click(this.connection_list_tokopedia_delete);
+            break
+        case 'shopee':
+            await this.page.click(this.connection_list_shopee_delete);
+            break
+        case 'tiktok shop':
+            await this.page.click(this.connection_list_tiktok_delete);
+            break
+        default:
+            throw('Error, use only : tokopedia, shopee or tiktok shop');
+    }
+    await this.validateSplitPopUpDelete();
+    // Tiktok show same pop up deletion with Tokopedia and Shopee, if Tiktok account is expired
+    if (action.toLowerCase() === 'batalkan') {
+        // Validate Batalkan button is work then should validate Daftar Toko Online Page is visible
+        await this.page.click(this.popup_delete_connection_cancel_button);
+        await expect(this.page.locator(this.marketplace_connection_list_title)).toHaveText('Daftar Marketplace');
+    } else if (action.toLowerCase() === 'hapus') {
+        await this.page.click(this.popup_delete_connection_hapus_button);
+    } else {
+        throw('Error, please only use : batalkan or hapus');
+    }
+}
+
+
 async connectionDeletionTiktokConnected(marketplace, action) {
     //let marketplace_list = await this.getMarketplaceList();
     //let index = marketplace_list.indexOf(await marketplace.name);
@@ -938,6 +972,12 @@ async validatePopUpDelete() {
     await expect(this.page.locator(this.popup_delete_connection_title)).toHaveText('Hapus toko online?',{timeout:5000});
     await expect(this.page.locator(this.popup_delete_connection_confirmation_message)).toHaveText('Pastikan produk toko online terpilih tidak termasuk dalam promosi apapun. Harap diingat juga bahwa seluruh data produk dan stok akan terhapus juga dan tidak dapat dikembalikan lagi ke pengaturan awal, tetap lanjut hapus?');
     await expect(this.page.locator(this.popup_delete_connection_hapus_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
+    await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
+}
+
+async validateSplitPopUpDelete() {
+    await expect(this.page.locator(this.popup_delete_connection_hapus_button)).not.toBeEnabled();
     await expect(this.page.locator(this.popup_delete_connection_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_delete_connection_close_icon)).toBeEnabled();
 }

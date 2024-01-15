@@ -431,7 +431,7 @@ test.skip('Verified user attach product tiktok - product variant with product no
     await inventoryProductPage.validateProductShopChannel('tiktok'); 
 });
 
-test('[Defect - SAAS-12212] Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
+test('[Defect - SAAS-12212] Go to product list page with unverified user ( tags: @nightly-product-paralel)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
@@ -440,6 +440,20 @@ test('[Defect - SAAS-12212] Go to product list page with unverified user ( tags:
     await homePage.seeUnverifiedPopupNotification();
     await homePage.backToBerandaFromUnverifiedPopupNotification();
     await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
+});
+
+test('[Splitted] Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel)', async ({page})=>
+{
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    await homePage.seeUnverifiedPopupNotification();
+    await homePage.backToBerandaFromUnverifiedPopupNotification();
     await homePage.goToProductListSubmenu();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.seeUnverifiedPopupNotification();

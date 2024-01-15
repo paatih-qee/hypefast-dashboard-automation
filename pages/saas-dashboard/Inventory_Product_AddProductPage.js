@@ -708,6 +708,7 @@ async revalidateShopSelection(marketplace, shop){
 }
 
 async accessShopChannelTab(tabs, shop){
+    await this.page.waitForTimeout(2000);
     switch (tabs){
         case ('shopee'):
             await this.page.click(this.shopee_shop_channel_tab+shop+'-name"]');

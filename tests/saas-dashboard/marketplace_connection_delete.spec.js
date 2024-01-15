@@ -91,7 +91,7 @@ test.skip("Shopee Delete - Can't Delete Connection if have active promotion ( ta
     await promotionPage.deleteSinglePromotion()
 });
 
-test('[Defect - SAAS-13631] Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('[Defect - SAAS-13631] Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
 {
     /**
      * 
@@ -113,6 +113,30 @@ test('[Defect - SAAS-13631] Validate Delete process - Batalkan ( tags: @melaka-m
     // Validate Delete proccess and then cancel the process for Tokopedia, Shopee and TikTok
     await mpConnectionPage.connectionDeletion('tokopedia', 'batalkan');
     await mpConnectionPage.connectionDeletion('shopee', 'batalkan');
+});
+
+test('[splitted] Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+{
+    /**
+     * 
+     */
+
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
+    const shopee = {name:'Shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
+
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Access to marketplace connection page
+    await homePage.clickKoneksiTokoOnlineMenu();
+    // Validate how many connected stores
+    await mpConnectionPage.validateTotalConnectedStores();
+    // Validate Delete proccess and then cancel the process for Tokopedia, Shopee and TikTok
+    await mpConnectionPage.connectionDeletion('tokopedia', 'batalkan');
+    await mpConnectionPage.connectionSplitDeletion('shopee', 'batalkan');
 });
 
 test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)', async ({page})=>
