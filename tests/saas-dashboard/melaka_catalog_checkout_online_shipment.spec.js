@@ -352,7 +352,7 @@ test('Validate order status will change from unpaid to cancelled ( tags:@old-cat
     await myOrderPage.validateCancelButtonNotShowingOnTheOrderCardWhenTheStatusIsCancelled();
 });
 
-test('Validate user can input and edit shipping feee and validate on order detail ( tags:@old-catalog )', async ({page})=>
+test('Validate user can input and edit shipping fee and validate on order detail ( tags:@old-catalog )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};

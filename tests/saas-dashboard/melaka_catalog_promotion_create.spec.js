@@ -1723,3 +1723,224 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     // Assert catalog page is 404 when the catalog status is inactive
     await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
 });
+
+test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @catalog-support-r1 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Catalog DS Satu'
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = 'Pilih Semua'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment and payment
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Setting SKU and Stock
+    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
+    await melakaCatalogPromotionCreatePage.setSKUIdToggle('active');
+    await melakaCatalogPromotionCreatePage.setStockToggle('active');
+    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle('inactive');
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // filter catalog by API
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Assert SKU ID is displayed catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayed();
+    // Assert stock is displayed catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayed();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( tags: @catalog-support-r1 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Catalog DS Satu'
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = 'Pilih Semua'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment and payment
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Setting SKU and Stock
+    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
+    await melakaCatalogPromotionCreatePage.setSKUIdToggle('inactive');
+    await melakaCatalogPromotionCreatePage.setStockToggle('inactive');
+    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle('inactive');
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // filter catalog by API
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Assert SKU ID is displayed catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayed();
+    // Assert stock is displayed catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayed();
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Validate seller create protected catalog ( tags: @catalog-support-r1 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Catalog DS Satu'
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = 'Pilih Semua'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment and payment
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Setting SKU and Stock
+    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
+    await melakaCatalogPromotionCreatePage.setSKUIdToggle('active');
+    await melakaCatalogPromotionCreatePage.setStockToggle('active');
+    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle(access_code,'active');
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // filter catalog by API
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
+    // Validate protected catalog
+    await melakaCatalogPromotionBuyerPage.validateCatalogAccessCode();
+    await melakaCatalogPromotionBuyerPage.inputValidAccessCode(access_code)
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Validate default create catalog settings ( tags: @catalog-support-r1 )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Catalog DS Satu'
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const shipping_provider = 'Pilih Semua'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment and payment
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    // Setting SKU and Stock
+    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
+    await melakaCatalogPromotionCreatePage.validateChangeAndReloadCreateCatalog();
+    // Setting Toggle
+    await melakaCatalogPromotionCreatePage.setSKUIdToggle('active');
+    await melakaCatalogPromotionCreatePage.setStockToggle('active');
+    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle(access_code,'active');
+    await melakaCatalogPromotionCreatePage.clickBackButtonFromCreateCatalogPage();
+});
