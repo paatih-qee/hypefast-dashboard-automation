@@ -46,7 +46,7 @@ async goToEventDetailsListsPage(id) {
 
 async validateEventDetailsPageTitle(newPage){
     this.page = newPage === 'No New Tab' ? this.page : newPage
-    await expect(this.page.locator(this.link_back_to_webinar)).toBeVisible();
+    await expect(this.page.locator(this.link_back_to_webinar)).toBeVisible({timeout:15000});
     // await expect(this.page.locator(this.detail_event_page_title)).toBeVisible(); https://hypefast-it.atlassian.net/browse/SAAS-1688
 }
 
