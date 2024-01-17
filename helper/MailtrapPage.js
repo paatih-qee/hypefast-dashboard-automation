@@ -388,6 +388,7 @@ async verifyBankAccount(bank_account, account) {
 }
 
 async subAccountSetupPassword(parentAccountName, account){
+    await this.page.waitForTimeout(2000);
     let page = this.page
     try {
         await this.loginToMailtrap('dev env');

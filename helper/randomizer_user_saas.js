@@ -133,4 +133,20 @@ const RandomChat = async ()  => {
     return product_name;
 }
 
-module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat};
+const RandomBusinessName = async ()  => {
+    var randomBusinessName = '';
+    var characters       = 'abcdefghijklmnopqrstuvwxyz';
+    var charactersLength = characters.length;
+    for ( var i = 0; i < 5; i++ ) {
+      randomBusinessName += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    randomBusinessName = 'Bisnis ' + randomBusinessName;
+   return randomBusinessName;
+}
+
+const RandomNewPhoneNumber = async ()  => {
+    const phone_number = "821"+Math.floor(100000 + Math.random() * 900000)+""
+    return phone_number;
+}
+
+module.exports = {RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat, RandomBusinessName, RandomNewPhoneNumber};

@@ -81,6 +81,8 @@ const { NoAccessInfoPage } = require('./NoAccessInfoPage');
 const { MailtrapPage } = require('../../helper/MailtrapPage');
 const { XenditPage } = require('../../helper/XenditPage');
 const { MelakaCrmPage } = require('./Melaka_CrmPage');
+const { AccountActivationPage } = require('./AccountActivationPage');
+const { BusinessInformationPage } = require('./BusinessInformationPage');
 
 class SaaSDashboard {
   constructor(page) {
@@ -169,6 +171,8 @@ class SaaSDashboard {
     this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
     this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
     this.melakaCrmPage = new MelakaCrmPage(this.page);
+    this.accountActivationPage = new AccountActivationPage(this.page);
+    this.businessInformationPage = new BusinessInformationPage(this.page);
   }
 
   getLandingPage() {
@@ -493,6 +497,14 @@ class SaaSDashboard {
 
   getMelakaCrmPage() {
     return this.melakaCrmPage;
+  }
+
+  getAccountActivationPage() {
+    return this.accountActivationPage;
+  }
+
+  getBusinessInformationPage() {
+    return this.businessInformationPage;
   }
 }
 module.exports = { SaaSDashboard };

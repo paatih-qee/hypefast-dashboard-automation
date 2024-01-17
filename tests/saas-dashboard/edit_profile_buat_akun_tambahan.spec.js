@@ -323,7 +323,7 @@ test('Sub Account - User add sub account until setup password page validate sub 
     // Fill name and email fields
     await buatAkunTambahanPage.fillNameAndEmail(await sub_account.name, await sub_account.email);
     // Select warehouse template role
-    await buatAkunTambahanPage.selectWarehouseRolesTemplate();
+    await buatAkunTambahanPage.selectManagerRolesTemplate();
     // Click simpan button
     await buatAkunTambahanPage.clickSimpanButton();
     // Validate information in modal confirmation
@@ -354,6 +354,9 @@ test('Sub Account - User add sub account until setup password page validate sub 
     await setupPassword.closePage(newTab);
     // login as parent
     await loginPage.goToLoginPage();
+    await homePage.clickKeluarMenu();
+    // validate can login as sub account
+    await loginPage.loginWithCertainAccountToSaaSDashboard(await sub_account.email, 'Testingdev123!');
     await homePage.clickKeluarMenu();
     await loginPage.loginWithCertainAccountToSaaSDashboard(parentAccount.email, parentAccount.password);
     await homePage.clickEditProfileMenu();
