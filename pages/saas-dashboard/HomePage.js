@@ -1595,7 +1595,7 @@ class HomePage {
 
   async checkNotificationReminder() {
     try {
-      await this.page.waitForSelector(this.akunku_menu, { timeout: 12000 });
+      await this.page.waitForSelector(this.akunku_menu, { timeout: 15000 });
     } catch (error) {
       await this.page.waitForTimeout(3000);
       console.log('home page not loaded more than 15000ms');

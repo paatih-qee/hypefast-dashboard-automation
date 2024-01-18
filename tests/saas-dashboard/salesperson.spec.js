@@ -83,25 +83,6 @@ test('Validate salesperson list with empty performance data ( tags: @melaka-sale
     await salespersonPage.validateListSalespersonPerformanceData(salesperson);
 });
 
-test('Validate add salesperson with valid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
-{
-    /* Test Cases Link :
-        - melaka/salesperson/add-salesperson/validate add a new salesperson data with valid data.txt
-    */
-
-    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
-    let phoneNumber = await randomizer.RandomPhoneNumber()
-    phoneNumber= phoneNumber.toString().substring(3);
-    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber}
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToSalespersonMenu();
-    await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
-    await salespersonPage.validateAddSalespersonSuccess(salesperson);
-});
-
 test('Validate add salesperson with invalid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
 {
     /* Test Cases Link :
@@ -120,7 +101,7 @@ test('Validate add salesperson with invalid data ( tags: @melaka-salesperson @ni
     await salespersonPage.validateAddOrEditSalespersonWithInvalidData();
 });
 
-test('Validate add salesperson with existing data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+test('[DEFECT] Validate add salesperson with existing data ( tags: @melaka-salesperson @nightly-melaka-salesperson )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing name and phone number.txt
@@ -130,6 +111,25 @@ test('Validate add salesperson with existing data ( tags: @melaka-salesperson @n
 
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     const salesperson = {name: 'Maman Resing', phone:'088899998888'}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.validateInputSalespersonDataIsExist();
+});
+
+test('[ADJUSCTED FROM DEFECT] Validate add salesperson with existing data ( tags: @melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+{
+    /* Test Cases Link :
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing name and phone number.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing name.txt
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with existing phone number.txt
+    */
+
+    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
+    const salesperson = {name: 'Maman Resing', phone:'88899998888'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -257,6 +257,29 @@ test('Validate cancel export salesperson performace report ( tags: @melaka-sales
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.cancelToExportSalespersonPerformanceReport();
+});
+
+test('Validate add salesperson with valid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+{
+    /* Test Cases Link :
+        - melaka/salesperson/add-salesperson/validate add a new salesperson data with valid data.txt
+    */
+
+    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(3);
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.validateAddSalespersonSuccess(salesperson);
+    // affected changes
+    await salespersonPage.activateSalesperson();
+    salesperson.phone = '0'+ salesperson.phone
+    await salespersonPage.validateActivationSuccess(salesperson);
 });
 
 test('[DEFECT SAAS-13008] Validate export salesperson performance report (tags: @melaka-salesperson )', async ({page})=>

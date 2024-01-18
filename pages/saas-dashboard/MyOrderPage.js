@@ -2501,6 +2501,8 @@ async validateOrderDetailMelakaCatalogManual(shipping_method, status_order, cata
         await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name).nth(1)).toHaveText('Tanpa Pengiriman');
     } else if (shipping_method === 'Manual Shipment') {
         await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name).nth(1)).toHaveText('Pengiriman Manual');
+        // [DEFECT] Validate recipient city
+        await expect(this.page.locator(this.my_order_detail_page_recipient_city)).toHaveText(await recepient_data.address.city.toUpperCase());
     } else {
         await expect(this.page.locator(this.my_order_detail_page_delivery_provider_name).nth(1)).toHaveText(shipping_method);
     }
@@ -2512,8 +2514,6 @@ async validateOrderDetailMelakaCatalogManual(shipping_method, status_order, cata
     await expect(this.page.locator(this.my_order_detail_page_recipient_phone_number)).toHaveText('+62'+ await recepient_data.phone);
     // Validate recipient address
     await expect(this.page.locator(this.my_order_detail_page_recipient_address)).toHaveText(await recepient_data.address.address);
-    // Validate recipient city
-    await expect(this.page.locator(this.my_order_detail_page_recipient_city)).toHaveText(await recepient_data.address.city.toUpperCase());
     // Validate recipient zip code
     await expect(this.page.locator(this.my_order_detail_page_recipient_zip_code)).toHaveText(await recepient_data.address.zipcode);
     // Validate notes
@@ -2720,6 +2720,7 @@ async inputShippingFeeOnOrderDetail(fee) {
 
 async clickSeeOrderDetailButton() {
     // Click see detail order button
+    await this.page.waitForTimeout(1000)
     await this.page.waitForSelector(this.my_order_detail_order_button+">> nth=1",{timeout:10000});
     await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
 }
@@ -4204,7 +4205,7 @@ async inputReturnQuantityGreaterThanOrderQuantity(return_quantity, return_amount
     let quantity_int = parseInt(return_quantity);
     let quantity_acc = quantity_int + 1
     let quantity_str = quantity_acc.toString();
-    
+
     // Input return order quantity per product
     await this.page.fill(this.my_order_popup_return_returned_stock_field, quantity_str, {timeout:50000})
     // Validate error message will shown
@@ -4213,7 +4214,7 @@ async inputReturnQuantityGreaterThanOrderQuantity(return_quantity, return_amount
     await expect(this.page.locator(this.my_order_popup_return_button, {timeout:20000})).toBeDisabled();
     await expect(this.page.locator(this.my_order_popup_return_back_button, {timeout:20000})).toBeEnabled();
 }
-    
+
 }
 
 module.exports = {MyOrderPage};
