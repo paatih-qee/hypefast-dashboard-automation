@@ -22,6 +22,23 @@ class AccountActivationPage {
         await expect(this.page.locator(this.aktivasi_akun_counter)).toBeVisible();
         await expect(this.page.locator(this.aktivasi_akun_button_resend)).toBeDisabled();
     }
+
+    async hitURLFromAccountActivation(){
+        await this.page.goto(this.url);
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+        await this.page.goto(this.url + '/payment');
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+        await this.page.goto(this.url + '/catalog');
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+        await this.page.goto(this.url + '/order');
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+        await this.page.goto(this.url + '/inventory/products');
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+        await this.page.goto(this.url + '/inventory/stocks');
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+        await this.page.goto(this.url + '/marketplace-connections');
+        await expect(this.page).toHaveURL(/.\/account-activation/);
+    }
 }
 
 module.exports = {AccountActivationPage};

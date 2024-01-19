@@ -22,7 +22,8 @@ class BusinessInformationPage {
         this.skip_text = '[data-testid="business-information__text__skip"]';
     }
 
-    async validateBusinessInfoPage(businessType){
+    async validateBusinessInfoPage(newTab = 'No New Tab', businessType){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
         await expect(this.page.locator(this.business_info_title)).toHaveText("Informasi Bisnis");
         await expect(this.page.locator(this.business_info_description)).toHaveText("Bantu kami mengenali bisnis kamu lebih jauh, agar kami dapat meningkatkan pengalaman penggunaan fitur di Melaka!");
         switch(businessType) {
@@ -62,6 +63,62 @@ class BusinessInformationPage {
         }
         await expect(this.page.locator(this.save_button)).toBeDisabled();
         await expect(this.page.locator(this.skip_text)).toBeVisible();
+    }
+
+    async fillBusinessInfoForOnlineSeller(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.locator(this.product_type_dropdown).select_option('Peralatan Dapur');
+        await this.page.locator(this.selling_channels_dropdown).select_option('Tokopedia');
+        await this.page.locator(this.order_per_month_dropdown).select_option('101 - 500 Order/bulan');
+        await this.page.click(this.save_button, {timeout: 10000});
+    }
+
+    async fillBusinessInfoForTokoRetail(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.fill(this.address_field, 'Jalan ABC No 123 Toko Retail');
+        await this.page.locator(this.province_dropdown).select_option('DKI JAKARTA');
+        await this.page.locator(this.city_dropdown).select_option('KOTA JAKARTA TIMUR');
+        await this.page.fill(this.kode_pos_field, '13890');
+        await this.page.locator(this.product_type_dropdown).select_option('Peralatan Dapur');
+        await this.page.locator(this.order_per_month_dropdown).select_option('101 - 500 Order/bulan');
+        await this.page.click(this.save_button, {timeout: 10000});
+    }
+
+    async fillBusinessInfoForDistributor(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.fill(this.address_field, 'Jalan ABC No 123 Distributor');
+        await this.page.locator(this.province_dropdown).select_option('DKI JAKARTA');
+        await this.page.locator(this.city_dropdown).select_option('KOTA JAKARTA TIMUR');
+        await this.page.fill(this.kode_pos_field, '13890');
+        await this.page.locator(this.product_type_dropdown).select_option('Peralatan Dapur');
+        await this.page.locator(this.order_per_month_dropdown).select_option('501 - 2500 Order/bulan');
+        await this.page.click(this.save_button, {timeout: 10000});
+    }
+
+    async fillBusinessInfoForBrand(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.fill(this.address_field, 'Jalan ABC No 123 Brand');
+        await this.page.locator(this.province_dropdown).select_option('DKI JAKARTA');
+        await this.page.locator(this.city_dropdown).select_option('KOTA JAKARTA TIMUR');
+        await this.page.fill(this.kode_pos_field, '13890');
+        await this.page.locator(this.product_type_dropdown).select_option('Pakaian Pria');
+        await this.page.locator(this.order_per_month_dropdown).select_option('501 - 2500 Order/bulan');
+        await this.page.click(this.save_button, {timeout: 10000});
+    }
+
+    async validateRedirectToMarketplaceConnectionFromBizInfo(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await expect(this.page).toHaveURL(/.\/marketplace-connections/);
+    }
+
+    async validateRedirectToMainDashboardFromBizInfo(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await expect(this.page).toHaveURL(/.\//);
+    }
+
+    async skipBusinessInfo(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.click(this.skip_text, {timeout: 10000});
     }
 }
 

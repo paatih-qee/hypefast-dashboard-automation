@@ -41,7 +41,7 @@ constructor(page) {
     // melaka logo
     this.melaka_logo = '[data-testid="landing__logo__melaka"]';
     // New Register Form
-    this.new_register_image = '[data-testid=register__image__image-register]';
+    this.new_register_image = '[data-testid=register__image__activity]';
     this.nama_bisnis_field = '[data-testid=register__text-field__business-name]';
     this.nama_bisnis_error_message = '[data-testid="register__text-field__business-name__error"]';
     this.tipe_bisnis_text = '[data-testid="register__text-field__business-type"]';
@@ -269,7 +269,7 @@ async registerSaasDashboardUsingNewEmail(update_email_data) {
 async validateNewRegisterEmptyState(){
     await expect(this.page.locator(this.new_register_image)).toBeVisible();
     await expect(this.page.locator(this.register_title_text)).toHaveText("Selamat Datang di Melaka");
-    await expect(this.page.locator(this.register_subtitle_text)).toHaveText("Daftarkan dirimu dan nikmati fitur-fitur terbaik dari Melaka untuk bisnis online-mu.");
+    await expect(this.page.locator(this.register_subtitle_text)).toHaveText("Daftarkan dirimu dan nikmati fitur-fitur terbaik dari Melaka untuk operasional bisnismu.");
     await expect(this.page.locator(this.nama_text_field)).toBeVisible();
     await expect(this.page.locator(this.nama_error_message)).toHaveText("Wajib diisi, min. 5 karakter.");
     await expect(this.page.locator(this.nomor_telepon_text_field)).toBeVisible();
@@ -280,9 +280,9 @@ async validateNewRegisterEmptyState(){
     await expect(this.page.locator(this.tipe_bisnis_tooltip)).toBeVisible();
     expect(await this.page.locator(this.distributor_radio_button).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang.");
-    await expect(this.page.locator(this.toko_retail_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.brand_radio_button)).toBeVisible();
-    await expect(this.page.locator(this.penjual_online_radio_button)).toBeVisible();
+    await this.checkTokoRetail();
+    await this.checkBrand();
+    await this.checkPenjualOnline();
     await expect(this.page.locator(this.email_text_field)).toBeVisible();
     await expect(this.page.locator(this.kata_sandi_text_field)).toBeVisible();
     await expect(this.page.locator(this.konfirmasi_kata_sandi_text_field)).toBeVisible();
@@ -449,6 +449,13 @@ async inputNameWithInvalidFormat(){
 
 async inputPhoneNumberWithInvalidFormat(){
     await this.page.click(this.nomor_telepon_text_field);
+    await this.page.fill(this.nomor_telepon_text_field,"123%%hhbs456^&@yh");
+    await expect(this.page.locator(this.nomor_telepon_text_field)).toHaveText("123456");
+    await this.page.click(this.nomor_telepon_text_field);
+    await this.page.fill(this.nomor_telepon_text_field, "");
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field,"123123");
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
@@ -459,6 +466,10 @@ async inputPhoneNumberWithInvalidFormat(){
 }
 
 async inputBusinessNameWithInvalidFormat(){
+    await this.page.click(this.nama_bisnis_field);
+    await this.page.fill(this.nama_bisnis_field,"");
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi, nama bisnis tidak boleh kurang dari 5 karakter.");
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('class', /text-red-R700/);
     await this.page.click(this.nama_bisnis_field);
     await this.page.fill(this.nama_bisnis_field,"Tes");
     await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi, nama bisnis tidak boleh kurang dari 5 karakter.");

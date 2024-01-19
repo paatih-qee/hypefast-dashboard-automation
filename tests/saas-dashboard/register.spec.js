@@ -1,12 +1,14 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
-let saaSDashboard, homePage, loginPage, registerPage
+let saaSDashboard, homePage, loginPage, registerPage, accountActivationPage, mailTrapPage, businessInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 // test data
 const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 const new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
+const registered_user = {name:randomizer.RandomName(), email: '', phone: '', password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -16,6 +18,9 @@ test.beforeEach(async({page}, testInfo)=>
     registerPage = saaSDashboard.getRegisterPage();
     homePage = saaSDashboard.getHomePage();
     loginPage = saaSDashboard.getLoginPage();
+    accountActivationPage = saaSDashboard.getAccountActivationPage();
+    mailTrapPage = saaSDashboard.getMailtrapPage();
+    businessInfoPage = saaSDashboard.getBusinessInformationPage();
     registerPage.goToRegisterPage();
 });
 
@@ -58,6 +63,102 @@ test('Go to Landing page from Register page ( tags: @melaka-register @melaka-par
 {
     await registerPage.goToHomeFromRegisterPage();
 });
+
+test('Validate new register form empty state ( tags: )', async({page}) => {
+    await registerPage.validateNewRegisterEmptyState();
+});
+
+test('Validate new register form fields with invalid format ( tags: )', async({page}) =>{
+    await registerPage.inputNameWithInvalidFormat();
+    await registerPage.inputPhoneNumberWithInvalidFormat();
+    await registerPage.inputBusinessNameWithInvalidFormat();
+    await registerPage.inputEmailWithInvalidFormat();
+    await registerPage.inputPasswordWithInvalidFormat();
+});
+
+test('Validate register with registered email and phone number ( tags: )', async({page}) => {
+    await registerPage.validateNewRegisterEmptyState();
+    await registerPage.validateEmailAndPhoneNumberAlreadyRegistered(registered_user);
+});
+
+test('New user register as Distributor until verified ( tags: )', async({page}) => {
+    await registerPage.registerAsDistributor(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'distributor');
+    await businessInfoPage.fillBusinessInfoForDistributor(newTab);
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+});
+
+test('New user register as Toko Retail until verified ( tags: )', async({page}) => {
+    await registerPage.registerAsTokoRetail(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'toko retail');
+    await businessInfoPage.fillBusinessInfoForTokoRetail(newTab);
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+});
+
+test('New user register as Brand until verified ( tags: )', async({page}) => {
+    await registerPage.registerAsBrand(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'brand');
+    await businessInfoPage.fillBusinessInfoForBrand(newTab);
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+});
+
+test('New user register as Penjual Online until verified ( tags: )', async({page}) => {
+    await registerPage.registerAsOnlineSeller(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'online seller');
+    await businessInfoPage.fillBusinessInfoForOnlineSeller(newTab);
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+});
+
+test('Unverified new user cannot redirect through Melaka using URL ( tags: )', async({page}) => {
+    await registerPage.registerAsOnlineSeller(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    await accountActivationPage.hitURLFromAccountActivation();
+});
+
+test('New user register as Distributor and skipped business info ( tags: )', async({page}) => {
+    await registerPage.registerAsDistributor(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'distributor');
+    await businessInfoPage.skipBusinessInfo(newTab);
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+});
+
+test('New user register as Toko Retail and skipped business info ( tags: )', async({page}) => {
+    await registerPage.registerAsTokoRetail(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'toko retail');
+    await businessInfoPage.skipBusinessInfo(newTab);
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+});
+
+test('New user register as Brand and skipped business info ( tags: )', async({page}) => {
+    await registerPage.registerAsBrand(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'brand');
+    await businessInfoPage.skipBusinessInfo(newTab);
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+});
+
+test('New user register as Penjual Online and skipped business info ( tags: )', async({page}) => {
+    await registerPage.registerAsOnlineSeller(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'online seller');
+    await businessInfoPage.skipBusinessInfo(newTab);
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+});
+
 
 // not handle the notion link
 
