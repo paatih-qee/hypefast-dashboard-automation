@@ -333,15 +333,15 @@ test('Verified user attach product tokopedia - product variant with product non 
 
 test('Verified user attach product shopee - product non variant with product variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
-    const product_non = {name:'auto kapal air mainan 270923004 attach', product_sku:'AUT-Z-99376'}
-    const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-14636'}
-    const shop = 'Adii Shop';
+    const product_non = {name:'auto kapal air mainan 270923004 attach', product_sku:'AUT-Z-88221'}
+    const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-82100'}
+    const shop = 'Hype 13';
 
     // saas-224
     // Go to login page from landing page
     await loginPage.goToLoginPage();
     // login using verified user 
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
@@ -358,15 +358,15 @@ test('Verified user attach product shopee - product non variant with product var
 
 test('Verified user attach product shopee - product variant with product non variant (tags: @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
 {
-    const product_non = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-99376'}
-    const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-14636'}
-    const shop = 'Adii Shop';
+    const product_non = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-88221'}
+    const product_var = {name:'auto truk mainan 270923003 attach', product_sku:'AUT-Z-82100'}
+    const shop = 'Hype 13';
 
     // saas-224
     // Go to login page from landing page
     await loginPage.goToLoginPage();
     // login using verified user 
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithPromotionVoucherAccount();
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();
