@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
-let saasDashboard, landingPage,registerPage, editProfilePage,loginPage, editProfileChangeEmailPage,editProfileChangePasswordPage, homePage, mailtrapPage, buatAkunTambahanPage, activityLogPage
+let saasDashboard, landingPage,registerPage, editProfilePage,loginPage, editProfileChangeEmailPage,editProfileChangePasswordPage, homePage, mailtrapPage, buatAkunTambahanPage, activityLogPage, accountActivationPage, businessInfoPage
 var env = process.env.ENV;
 
 // test data
@@ -25,6 +25,8 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saasDashboard.getMailtrapPage();
     buatAkunTambahanPage = saasDashboard.getBuatAkunTambahanPage();
     activityLogPage = saasDashboard.getActivityLogPage();
+    accountActivationPage = saasDashboard.getAccountActivationPage();
+    businessInfoPage = saasDashboard.getBusinessInformationPage();
 });
 
 test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
@@ -742,4 +744,30 @@ test('Parent Account - User resend email for sub account with status Undangan Ke
     await editProfilePage.clickKirimUlangUndangan(subaccount.index);
     // Validate status account is changed to Menunggu Konfirmasi
     await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(subaccount.index);
+});
+
+test('Edit Profile - User edit email until verified ( tags: )', async({page}) => {
+
+    var new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+    var update_email_data = {email:randomizer.RandomEmail()}
+    // Register until verified
+    await registerPage.registerAsDistributor(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailtrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'distributor');
+    await businessInfoPage.fillBusinessInfoForDistributor(newTab);
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+    await businessInfoPage.closePage(newTab);
+    // Back to 1st tab
+    await loginPage.goToLoginPage();
+    // Change email
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using random email and verify email success updated
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email_data);
+    // Redirect to Account Activation Page
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    // Verify email
+    await mailtrapPage.verifyEmail(await new_user3.email);
+    // Verify redirect to Main Dashboard
+    await homePage.verifySuccessLogin();
 });

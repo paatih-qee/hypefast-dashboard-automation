@@ -1,6 +1,6 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
-let env,saaSDashboard,loginPage,homePage
+let env,saaSDashboard,loginPage,homePage, accountActivationPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -12,6 +12,7 @@ test.beforeEach(async({page}, testInfo)=>
     saaSDashboard = new SaaSDashboard(page);
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
+    accountActivationPage = saaSDashboard.getAccountActivationPage();
     await loginPage.goToLoginPage();
 });
 
@@ -57,6 +58,18 @@ test('Go to Landing page from Login page ( tags: @melaka-login @melaka-parallel 
 {
     await loginPage.goToHomeFromLoginPage();
 });
+
+test('Unverified user login and redirect to Account Activation Page ( tags: )', async({page}) => {
+    const user = {email: "unverified@mail.com", password: "Testingdev123!"};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(user.email, user.password);
+    await accountActivationPage.validateAccountActivationPage(user.email);
+});
+
+test('Verified sub account login and redirect to Main Dashboard ( tags: )', async({page}) => {
+    const user = {email: "unverified@mail.com", password: "Testingdev123!"};
+    await loginPage.loginWithCertainAccountToSaaSDashboard(user.email, user.password);
+    await homePage.verifySuccessLogin();
+})
 
 // not handle notion link
 

@@ -529,5 +529,51 @@ async validateEmailAndPhoneNumberAlreadyRegistered(user){
     await expect(this.nomor_telepon_error_message).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
 }
+
+async registerNewUser(user){
+    await this.page.click(this.nama_text_field);
+    await this.page.fill(this.nama_text_field, await user.name);
+    await this.page.click(this.nomor_telepon_text_field);
+    await this.page.fill(this.nomor_telepon_text_field, user.phone);
+    await this.page.click(this.nama_bisnis_field);
+    await this.page.fill(this.nama_bisnis_field, user.businessName);
+    await this.checkDistributor();
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, await user.email);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await user.password);
+    await this.page.click(this.konfirmasi_kata_sandi_text_field);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
+
+    let isSelected = await this.page.locator(this.register_tnc_checkbox).isChecked();
+    if (isSelected) {
+        await this.page.locator(this.register_tnc_checkbox).uncheck();
+    }
+
+    await this.page.click(this.register_tnc_checkbox);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.daftar_sekarang_button);
+}
+
+async registerUsingOnlyNameAndEmail(user){
+    await this.page.click(this.nama_text_field);
+    await this.page.fill(this.nama_text_field, await user.name);
+    await this.checkDistributor();
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, await user.email);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await user.password);
+    await this.page.click(this.konfirmasi_kata_sandi_text_field);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
+
+    let isSelected = await this.page.locator(this.register_tnc_checkbox).isChecked();
+    if (isSelected) {
+        await this.page.locator(this.register_tnc_checkbox).uncheck();
+    }
+
+    await this.page.click(this.register_tnc_checkbox);
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.daftar_sekarang_button)).toBeDisabled();
+}
 }
 module.exports = {RegisterPage};

@@ -120,6 +120,57 @@ class BusinessInformationPage {
         this.page = newTab !== 'No New Tab' ? newTab : this.page;
         await this.page.click(this.skip_text, {timeout: 10000});
     }
+
+    async closePage(newTab = 'No New Tab'){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page
+        await this.page.close();
+    }
+
+    async fillProductType(newTab = 'No New Tab', productType){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.product_type_dropdown);
+        for(let i = 0; i<productType.length; i++){
+            await this.page.locator(this.product_type_dropdown).select_option(productType[i]);
+        }
+    }
+
+    async fillSellingChannels(newTab = 'No New Tab', sellingChannels){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.selling_channels_dropdown);
+        for(let i = 0; i<sellingChannels.length; i++){
+            await this.page.locator(this.selling_channels_dropdown).select_option(sellingChannels[i]);
+        }
+    }
+
+    async fillOrderPerMonth(newTab = 'No New Tab', orderPerMonth){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.order_per_month_dropdown);
+        await this.page.locator(this.order_per_month_dropdown).select_option(orderPerMonth);
+    }
+
+    async fillAddressField(newTab = 'No New Tab', address){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.address_field);
+        await this.page.fill(this.address_field, address);
+    }
+
+    async fillProvince(newTab = 'No New Tab', province){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.province_dropdown);
+        await this.page.locator(this.province_dropdown).select_option(province);
+    }
+
+    async fillCity(newTab = 'No New Tab', city){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.city_dropdown);
+        await this.page.locator(this.city_dropdown).select_option(city);
+    }
+
+    async fillPostalCode(newTab = 'No New Tab', postalCode){
+        this.page = newTab !== 'No New Tab' ? newTab : this.page;
+        await this.page.waitForSelector(this.kode_pos_field);
+        await this.page.fill(this.kode_pos_field, postalCode);
+    }
 }
 
 module.exports = {BusinessInformationPage};

@@ -82,38 +82,66 @@ test('Validate register with registered email and phone number ( tags: )', async
 });
 
 test('New user register as Distributor until verified ( tags: )', async({page}) => {
+    const productType = ["Pakaian Pria", "Peralatan Rumah Tangga"];
+
     await registerPage.registerAsDistributor(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
     const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
     await businessInfoPage.validateBusinessInfoPage(newTab, 'distributor');
-    await businessInfoPage.fillBusinessInfoForDistributor(newTab);
+    await businessInfoPage.fillAddressField(newTab, "Jalan Distributor 1");
+    await businessInfoPage.fillProvince(newTab, "DKI JAKARTA");
+    await businessInfoPage.fillCity(newTab, "KOTA JAKARTA TIMUR");
+    await businessInfoPage.fillPostalCode(newTab, "13890");
+    await businessInfoPage.fillProductType(newTab, productType);
+    await businessInfoPage.fillOrderPerMonth(newTab, "501 - 2500 Order/bulan");
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
 });
 
 test('New user register as Toko Retail until verified ( tags: )', async({page}) => {
+    const productType = ["Pakaian Wanita", "Pakaian Anak-anak", "Sepatu & Sandal", "Pakaian Muslim"];
+
     await registerPage.registerAsTokoRetail(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
     const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
     await businessInfoPage.validateBusinessInfoPage(newTab, 'toko retail');
-    await businessInfoPage.fillBusinessInfoForTokoRetail(newTab);
+    await businessInfoPage.fillAddressField(newTab, "Jalan Retail 1");
+    await businessInfoPage.fillProvince(newTab, "DKI JAKARTA");
+    await businessInfoPage.fillCity(newTab, "KOTA JAKARTA TIMUR");
+    await businessInfoPage.fillPostalCode(newTab, "13890");
+    await businessInfoPage.fillProductType(newTab, productType);
+    await businessInfoPage.fillOrderPerMonth(newTab, "> 5.000 Order/bulan");
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
 });
 
 test('New user register as Brand until verified ( tags: )', async({page}) => {
+    const productType = ["Perawatan & Kecantikan", "Bayi & Persalinan", "Kesehatan", "Koper & Tas"];
+    const sellingChannels = ["Tokopedia", "Tiktok", "Shopee"];
+
     await registerPage.registerAsBrand(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
     const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
     await businessInfoPage.validateBusinessInfoPage(newTab, 'brand');
-    await businessInfoPage.fillBusinessInfoForBrand(newTab);
+    await businessInfoPage.fillAddressField(newTab, "Jalan Distributor 1");
+    await businessInfoPage.fillProvince(newTab, "DKI JAKARTA");
+    await businessInfoPage.fillCity(newTab, "KOTA JAKARTA TIMUR");
+    await businessInfoPage.fillPostalCode(newTab, "13890");
+    await businessInfoPage.fillProductType(newTab, productType);
+    await businessInfoPage.fillOrderPerMonth(newTab, "2.501 - 5.000 Order/bulan");
+    await businessInfoPage.fillSellingChannels(newTab, sellingChannels);
     await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
 });
 
 test('New user register as Penjual Online until verified ( tags: )', async({page}) => {
+    const productType = ["Aksesoris Perhiasan", "Aksesoris Pakaian", "Bayi & Persalinan"];
+    const sellingChannels = ["Blibli"];
+    
     await registerPage.registerAsOnlineSeller(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
     const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
     await businessInfoPage.validateBusinessInfoPage(newTab, 'online seller');
-    await businessInfoPage.fillBusinessInfoForOnlineSeller(newTab);
+    await businessInfoPage.fillProductType(newTab, productType);
+    await businessInfoPage.fillOrderPerMonth(newTab, "101 - 500 Order/bulan");
+    await businessInfoPage.fillSellingChannels(newTab, sellingChannels);
     await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
 });
 
@@ -159,6 +187,68 @@ test('New user register as Penjual Online and skipped business info ( tags: )', 
     await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
 });
 
+test('New user register using phone number start with 0 and business name using allowed special characters ( tags: )', async({page}) => {
+    const user = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: "00834573212", password:randomizer.RandomPassword(), businessName: "Toko Bagus .,-"}
+    await registerPage.registerUsingAllowedSpecialChars(user);
+});
+
+test('New user register using only name & email ( tags: )', async({page}) => {
+    const user = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: "00834573212", password:randomizer.RandomPassword(), businessName: "Toko Bagus .,-"}
+    await registerPage.registerUsingOnlyNameAndEmail(user);
+});
+
+test('New user register as Distributor and fill only some business info ( tags: )', async({page}) => {
+    const productType = ["Peralatan Kantor", "Furnitur", "Buku, Majalah & Audio"];
+
+    await registerPage.registerAsDistributor(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'distributor');
+    await businessInfoPage.fillAddressField(newTab, "Jalan Distributor 1");
+    await businessInfoPage.fillProductType(newTab, productType);
+    await businessInfoPage.fillOrderPerMonth(newTab, "< 100 Order/bulan");
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+});
+
+test('New user register as Toko Retail and fill only some business info ( tags: )', async({page}) => {
+    const productType = ["Pakaian Pria"];
+
+    await registerPage.registerAsTokoRetail(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'toko retail');
+    await businessInfoPage.fillProvince(newTab, "DKI JAKARTA");
+    await businessInfoPage.fillCity(newTab, "KOTA JAKARTA TIMUR");
+    await businessInfoPage.fillPostalCode(newTab, "13890");
+    await businessInfoPage.fillOrderPerMonth(newTab, "501 - 2500 Order/bulan");
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
+});
+
+test('New user register as Brand and fill only some business info ( tags: )', async({page}) => {
+    const productType = ["Pakaian Pria"];
+    const sellingChannels = ["Tokopedia", "Tiktok", "Shopee", "Lazada", "Blibli", "Lainnya (Instagram, Facebook, dll)", "Offline Store/Toko Fisik"];
+
+    await registerPage.registerAsBrand(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'brand');
+    await businessInfoPage.fillAddressField(newTab, "Jalan Distributor 1");
+    await businessInfoPage.fillProvince(newTab, "DKI JAKARTA");
+    await businessInfoPage.fillSellingChannels(newTab, sellingChannels);
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+});
+
+test('New user register as Penjual Online and fill only some business info ( tags: )', async({page}) => {
+    const productType = ["Pakaian Pria"];
+    const sellingChannels = ["Lainnya (Instagram, Facebook, dll)"];
+    
+    await registerPage.registerAsOnlineSeller(new_user3);
+    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    const newTab = await mailTrapPage.verifyEmail(await new_user3.email);
+    await businessInfoPage.validateBusinessInfoPage(newTab, 'online seller');
+    await businessInfoPage.fillSellingChannels(newTab, sellingChannels);
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+});
 
 // not handle the notion link
 
