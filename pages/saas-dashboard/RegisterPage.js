@@ -58,7 +58,10 @@ constructor(page) {
 }
 
 async goToRegisterPage() {
-
+    // log browser version
+    const browserVersion = this.page.context().browser().version();
+    console.log(`Browser Version: ${browserVersion}`);
+    // goto register
     const pageUrl = this.url + '/register';
     await this.page.goto(pageUrl,{waitUntil:"domcontentloaded", timeout:15000});
 }

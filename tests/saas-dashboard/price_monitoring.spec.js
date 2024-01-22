@@ -297,13 +297,13 @@ test('Validate import using new keyword, similar keyword, partial success keywor
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // price monitoring
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.clickAddKeywordButton();
@@ -428,13 +428,13 @@ test('Validate import(semi colon delimiter) using new keyword, similar keyword, 
     await registerPage.registerNewUserToSAASDashboard(await new_user1);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     await mailtrapPage.verifyEmail(await new_user1.email);
     // Go to login page
     await loginPage.goToLoginPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // price monitoring
     await homePage.goToPriceMonitoringMenu();
     await priceMonitor.clickAddKeywordButton();

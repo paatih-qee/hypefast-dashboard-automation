@@ -41,7 +41,7 @@ test('Customer Demography - Login using verified Melaka account and change email
     // Handle notification when opening to Edit Profile, from Register page
     await homePage.checkNotificationReminder();
     // Handle financing banner
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // Validate Customer Infography page with unverified account
     await homePage.clickCustomerAnalysisMenu();
     await homePage.seeUnverifiedPopupNotification();

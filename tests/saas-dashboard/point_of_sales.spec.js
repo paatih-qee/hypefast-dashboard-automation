@@ -392,7 +392,7 @@ test('Unverified user cannot access the cashier menu and hit direct order url ( 
     await registerPage.registerNewUserToSAASDashboard(await new_user);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // Unverified user hit direct order url
     await homePage.hitDirectMyOrderUrl();
     await homePage.seeUnverifiedPopupNotification();

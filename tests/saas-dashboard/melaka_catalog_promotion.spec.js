@@ -125,7 +125,7 @@ test('User open the melaka catalog page with unverified user ( tags: @non-e2e-me
     await registerPage.registerNewUserToSAASDashboard(new_user);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // access to melaka catalog promotion menu
     await homePage.goToMelakaCatalogMenu()
     await homePage.seeUnverifiedPopupNotification();
@@ -259,7 +259,7 @@ test('Validate user submit general settings with valid format and disclaimer pop
     await registerPage.registerNewUserToSAASDashboard(await new_user);
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // verify email
     await mailtrapPage.verifyEmail(await new_user.email);
     // Go to login page

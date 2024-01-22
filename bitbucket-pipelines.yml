@@ -1,4 +1,4 @@
-image: mcr.microsoft.com/playwright:v1.37.0-jammy
+image: mcr.microsoft.com/playwright:v1.40.0-jammy
 # default
 steps:
   - step: &delete-cache
@@ -91,7 +91,7 @@ steps:
 # Sales Ops Dashboard
   - step: &e2e-test-so-dashboard
       name: 'E2E Test Sales Ops Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -103,7 +103,7 @@ steps:
 # SAAS / Melaka Dashboard Landing Page
   - step: &e2e-test-saas-landing-page-desktop-smoke
       name: 'Melaka Landing Page E2E Test - Desktop'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -114,7 +114,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-landing-page-desktop-nightly
       name: 'Melaka Landing Page E2E Test - Desktop'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -125,7 +125,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-landing-page-mobile-phone
       name: 'E2E Test Melaka Landing Page - Mobile Phone'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -136,7 +136,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-landing-page-mobile-tablet
       name: 'E2E Test Melaka Landing Page - Mobile Tablet'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -148,7 +148,7 @@ steps:
 # SAAS / Melaka Dashboard
   - step: &e2e-test-saas-dashboard-desktop-parallel
       name: 'E2E Test Melaka Dashboard - Desktop Parallel'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -159,7 +159,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-mobile-phone-parallel
       name: 'E2E Test Melaka Dashboard - Mobile Phone Parallel'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -170,7 +170,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-mobile-tablet-parallel
       name: 'E2E Test Melaka Dashboard - Mobile Tablet Parallel'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -181,7 +181,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-desktop
       name: 'E2E Test Melaka Dashboard - Desktop Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -192,7 +192,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-mobile-phone
       name: 'E2E Test Melaka Dashboard - Mobile Phone Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -203,7 +203,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-mobile-tablet
       name: 'E2E Test Melaka Dashboard - Mobile Tablet Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -215,7 +215,7 @@ steps:
   # SAAS / Melaka Production
   - step: &e2e-production-dashboard-user-onb
       name: 'Production E2E Test Melaka Dashboard - User Onboarding'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -227,7 +227,7 @@ steps:
         - test-results/**
   # - step: &e2e-production-dashboard-promotion
   #     name: 'Production E2E Test Melaka Dashboard - Promotion'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -239,7 +239,7 @@ steps:
   #       - test-results/**
   - step: &e2e-production-dashboard-others-parallel
       name: 'Production E2E Test Melaka Dashboard - Others - Paralel'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -251,7 +251,7 @@ steps:
         - test-results/**
   - step: &e2e-production-landing
       name: 'Production E2E Test Melaka Dashboard - Landing Page'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -263,7 +263,7 @@ steps:
         - test-results/**
   - step: &e2e-production-pos-mobile-mobile-phone
       name: 'Mobile Phone Production E2E Test Point Of Sales'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -276,7 +276,7 @@ steps:
   # SAAS / Melaka Dashboard - Nightly - Desktop
   - step: &saas-nightly-api-inventory-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -287,7 +287,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-api-inventory-single-worker-1
       name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -298,7 +298,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -309,7 +309,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-multiconnection-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Multi Connection Multi Workers'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -320,7 +320,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-crm-shopee-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly CRM shopee Multi Workers'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -331,7 +331,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-crm-tokopedia-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly CRM Tokopedia Multi Workers'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -342,7 +342,7 @@ steps:
         - test-results/**
   # - step: &saas-nightly-desktop-voucher-single-worker
   #     name: 'E2E Test Melaka Dashboard - Nightly Voucher Single Worker'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -353,7 +353,7 @@ steps:
   #       - test-results/**
   # - step: &saas-nightly-desktop-discount-single-worker
   #     name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -364,7 +364,7 @@ steps:
   #       - test-results/**
   # - step: &saas-nightly-desktop-discount-shopee-single-worker
   #     name: 'E2E Test Melaka Dashboard - Nightly Discount Single Worker'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -375,7 +375,7 @@ steps:
   #       - test-results/**
   - step: &saas-nightly-desktop-register-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Register Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -386,7 +386,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-login-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Login Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -397,7 +397,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-resetpassword-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Reset Password Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -408,7 +408,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-edit-profile-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Edit Profile Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -419,7 +419,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-main-dashboard-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Main Dashboard Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -430,7 +430,7 @@ steps:
         - test-results/**
   ##- step: &saas-nightly-desktop-inventory-multi-worker
   ##    name: 'E2E Test Melaka Dashboard - Nightly Master Product Inventroy Multi Worker'
-  ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  ##    image: mcr.microsoft.com/playwright:v1.40.0-jammy
   ##    caches:
   ##      - playwright
   ##      - node
@@ -441,7 +441,7 @@ steps:
   ##      - test-results/**
   - step: &saas-nightly-desktop-customer-analysis-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Customer Analysis Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -452,7 +452,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-events-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Events Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -463,7 +463,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-selling-ideas-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Selling Ideas Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -474,7 +474,7 @@ steps:
         - test-results/**
   ##- step: &saas-nightly-desktop-basic-stock-multi-worker
   ##    name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Multi Worker'
-  ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  ##    image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #    caches:
   #      - playwright
   #      - node
@@ -485,7 +485,7 @@ steps:
   #      - test-results/**
   ##- step: &saas-nightly-desktop-basic-stock-single-worker
   ##    name: 'E2E Test Melaka Dashboard - Nightly Basic Stock Single Worker'
-  ##    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  ##    image: mcr.microsoft.com/playwright:v1.40.0-jammy
   ##    caches:
   ##      - playwright
   ##      - node
@@ -496,7 +496,7 @@ steps:
   ##      - test-results/**
   - step: &saas-nightly-desktop-product-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Product Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -507,7 +507,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-product-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Product Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -518,7 +518,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-accounting-journal-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Accounting Journal Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -529,7 +529,7 @@ steps:
         - test-results/**
   # - step: &saas-nightly-desktop-promotion-whatsapp-single-worker
   #     name: 'E2E Test Melaka Dashboard - Nightly Promotion Whatsapp Single Worker'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -540,7 +540,7 @@ steps:
   #       - test-results/**
   - step: &saas-nightly-desktop-melaka-market-register-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Melaka Market Register Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -551,7 +551,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-catalog-promotion-single-worker-e2e
       name: 'Nightly - Melaka Catalog E2E'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -562,7 +562,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-catalog-promotion-multi-worker-non-e2e
       name: 'Nightly - Melaka Catalog Non E2E'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -573,7 +573,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-catalog-ds-single-worker
       name: 'Nightly - Melaka Catalog DS Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -584,7 +584,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-catalog-ds-multi-worker
       name: 'Nightly - Melaka Catalog DS Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -595,7 +595,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-reporting-tool-multi-worker
       name: 'Reporting Tools Nightly - Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -606,7 +606,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-reporting-tool-single-worker
       name: 'Reporting Tools Nightly - Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -617,7 +617,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-my-balance-multi-worker
       name: 'My Balance (Payment) - Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -628,7 +628,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-phone-melaka-point-of-sales-1-multi-worker
       name: 'Point Of Sales 1 - Mobile Phone Platform'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -639,7 +639,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-phone-melaka-point-of-sales-2-multi-worker
       name: 'Point Of Sales 2 - Mobile Phone Platform'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -650,7 +650,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-point-of-sales-multi-worker
       name: 'Point Of Sales - Desktop Platform'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -661,7 +661,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-salesperson-multi-worker
       name: 'Salesperson - Desktop Platform'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -672,7 +672,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-multi-worker
       name: 'Predefined Promotion - Desktop - Create Discount Form Validation'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -683,7 +683,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-mov-single-worker
       name: 'Predefined Promotion - Desktop - Create Discount Minimum Order Value'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -694,7 +694,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-moq-single-worker
       name: 'Predefined Promotion - Desktop - Create Discount Minimum Order Quantity'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -705,7 +705,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-ppp-single-worker
       name: 'Predefined Promotion - Desktop - Create Discount Product Percentage'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -716,7 +716,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-pfb-single-worker
       name: 'Predefined Promotion - Desktop - Create Discount Product Free Bonus'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -727,7 +727,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-ppb-single-worker
       name: 'Predefined Promotion - Desktop - Create Discount Product Free Product Bundling'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -738,7 +738,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-melaka-predefined-promotion-ppay-single-worker
      name: 'Predefined Promotion - Desktop - Create Discount Selected Payment'
-     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     image: mcr.microsoft.com/playwright:v1.40.0-jammy
      caches:
        - playwright
        - node
@@ -749,7 +749,7 @@ steps:
        - test-results/**
   - step: &saas-nightly-desktop-shop-monitoring-list-multi-worker
      name: 'E2E Test - Nightly Shop Monitoring List  Multi Workers'
-     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     image: mcr.microsoft.com/playwright:v1.40.0-jammy
      caches:
        - playwright
        - node
@@ -760,7 +760,7 @@ steps:
        - test-results/**
   - step: &saas-nightly-desktop-shop-monitoring-detail-multi-worker
      name: 'E2E Test - Nightly Shop Monitoring Detail  Multi Workers'
-     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     image: mcr.microsoft.com/playwright:v1.40.0-jammy
      caches:
        - playwright
        - node
@@ -772,7 +772,7 @@ steps:
   # SAAS / Melaka Dashboard - Nightly - Mobile Phone
   - step: &saas-nightly-mobile-phone-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -783,7 +783,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-voucher-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Voucher Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -794,7 +794,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-discount-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Discount Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -805,7 +805,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-register-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Register Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -816,7 +816,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-login-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Login Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -827,7 +827,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-resetpassword-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Reset Password Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -838,7 +838,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-edit-profile-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Edit Profile Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -849,7 +849,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-main-dashboard-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Main Dashboard Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -860,7 +860,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-inventory-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Master Product Inventroy Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -871,7 +871,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-customer-analysis-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Customer Analysis Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -882,7 +882,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-phone-events-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Events Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -893,7 +893,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-mobile-price-monitoring-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Mobile Price Monitoring Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -904,7 +904,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-usability-stock
       name: 'E2E Test Melaka Dashboard - Nightly Usability Stock'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -916,7 +916,7 @@ steps:
   # SAAS / Melaka Dashboard - Smoke Test
   - step: &e2e-test-saas-dashboard-smoke-test-api-inventory
       name: 'Melaka Inventory - Smoke Test - E2E Test API Melaka Inventory'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -927,7 +927,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-api-inventory-1
       name: 'Melaka Inventory - Smoke Test 1 - E2E Test API Melaka Inventory'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -938,7 +938,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker
       name: 'Single Worker Mix Feature - Smoke Test - E2E Test Melaka Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -949,7 +949,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-connection-smoke-test-multi-worker
       name: 'connection multi - Smoke Test - E2E multi connection'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -960,7 +960,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-crm-shopee-smoke-test-multi-worker
       name: 'connection multi - Smoke Test - E2E CRM Shopee'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -971,7 +971,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-crm-tokopedia-smoke-test-multi-worker
       name: 'connection multi - Smoke Test - E2E CRM Tokopedia'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -982,7 +982,7 @@ steps:
         - test-results/**
   - step: &non-e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       name: 'Melaka Catalog Promotion - Smoke Test - Non E2E Test Melaka Catalog Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -993,7 +993,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-promotion-parallel
       name: 'Melaka Catalog Promotion - Smoke Test - E2E Test Melaka Catalog Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1004,7 +1004,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-1-parallel
       name: 'Melaka Catalog DS Online and All - Smoke Test - E2E Test Melaka Catalog Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1015,7 +1015,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-2-parallel
       name: 'Melaka Catalog DS Manual Shipment - Smoke Test - E2E Test Melaka Catalog Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1026,7 +1026,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-3-parallel
       name: 'Melaka Catalog DS No Shipment - Smoke Test - E2E Test Melaka Catalog Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1037,7 +1037,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-customer-analysis-parallel
       name: 'Customer Analysis - Smoke Test - E2E Test Melaka Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1048,7 +1048,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-main-dashboard-parallel
       name: 'Main Dashboard - Smoke Test - E2E Test Melaka Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1059,7 +1059,7 @@ steps:
         - test-results/**
   #- step: &e2e-test-saas-dashboard-smoke-test-melaka-inventory-parallel
   #    name: 'Melaka Inventory - Smoke Test - E2E Test Melaka Inventory'
-  #    image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #    image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #    caches:
   #      - playwright
   #      - node
@@ -1070,7 +1070,7 @@ steps:
   #      - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-product-parallel
       name: 'Melaka Inventory - Smoke Test - Melaka product paralel'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1081,7 +1081,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-product-serial
       name: 'Melaka Inventory - Smoke Test - Melaka product serial'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1092,7 +1092,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-1
       name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order 1'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1103,7 +1103,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-my-order-parallel-2
       name: 'Melaka My Order - Smoke Test - E2E Test Melaka My Order 2'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1114,7 +1114,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-accounts-parallel
       name: 'Melaka Accounts - Smoke Test - E2E Test Melaka Accounts'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1125,7 +1125,7 @@ steps:
         - test-results/**
   # - step: &e2e-test-saas-dashboard-smoke-test-voucher-multi-worker
   #     name: 'Voucher Multi Worker - Smoke Test - E2E Test Melaka Voucher'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -1136,7 +1136,7 @@ steps:
   #       - test-results/**
   # - step: &e2e-test-saas-dashboard-smoke-test-discount-multi-worker
   #     name: 'Discount Tokopedia & Multi Channel - Smoke Test - E2E Test Melaka Discount'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -1147,7 +1147,7 @@ steps:
   #       - test-results/**
   # - step: &e2e-test-saas-dashboard-smoke-test-shopee-discount-single-worker
   #     name: 'Discount Shopee - Smoke Test - E2E Test Melaka Discount'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -1158,7 +1158,7 @@ steps:
   #       - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker
       name: 'Events Management - Smoke Test - E2E Test Melaka Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1169,7 +1169,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-basic-stock-multi-worker
       name: 'Basic Stock Multi Worker - Smoke Test - E2E Test Melaka Basic Stock Inventory'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1180,7 +1180,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-basic-stock-single-worker
       name: 'Basic Stock Single Worker - Smoke Test - E2E Test Melaka Basic Stock Inventory'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1191,7 +1191,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-management-inventory-sku-single-worker
       name: 'Management Inventory SKU Single Worker - Smoke Test - E2E Test Melaka Management Inventory SKU'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1202,7 +1202,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-selling-ideas-multi-worker
       name: 'Selling Ideas Mobile - Smoke Test -  E2E Test Melaka Seling Idea Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1213,7 +1213,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-mobile-single-worker
       name: 'Mobile Platform Single Worker - Smoke Test - Mobile E2E Test Melaka Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1224,7 +1224,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-mobile-multi-worker
       name: 'Mobile Platform Multi Worker - Smoke Test - Mobile E2E Test Melaka Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1235,7 +1235,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-accounting-journal-multi-worker
       name: 'Accounting Journal Mobile - Smoke Test - E2E Test Melaka Accounting Journal Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1246,7 +1246,7 @@ steps:
         - test-results/**
   # - step: &e2e-test-saas-dashboard-smoke-test-promotion-whatsapp-single-worker
   #     name: 'Promotion Whatsapp Mobile - Smoke Test - E2E Test Melaka Promotion Whatsapp Single Worker'
-  #     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+  #     image: mcr.microsoft.com/playwright:v1.40.0-jammy
   #     caches:
   #       - playwright
   #       - node
@@ -1257,7 +1257,7 @@ steps:
   #       - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-melaka-market-register-multi-worker
       name: 'Register Melaka Market - Smoke Test - E2E Register Melaka Market Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1268,7 +1268,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-price-monitoring-multi-worker
       name: 'Price Monitoring - Smoke Test - E2E Price Monitoring Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1279,7 +1279,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
       name: 'Reporting Tools - Smoke Test - E2E Reporting Tools Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1290,7 +1290,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
       name: 'My Balance (Payment) - Smoke Test - My Balance (Payment) Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1301,7 +1301,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-point-of-sales-1-multi-worker
       name: 'Point Of Sales Mobile 1 - Smoke Test - E2E Test Melaka Point Of Sales Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1312,7 +1312,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-point-of-sales-2-multi-worker
       name: 'Point Of Sales Mobile 2 - Smoke Test - E2E Test Melaka Point Of Sales Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1323,7 +1323,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-point-of-sales-desktop-multi-worker
       name: 'Point Of Sales Desktop - Smoke Test - E2E Test Melaka Point Of Sales Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1334,7 +1334,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-usability-stock
       name: 'Inventory - Smoke Test - E2E Test Melaka Usability Stock'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1345,7 +1345,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-serial-usability-stock
       name: 'Inventory - Smoke Test - E2E Test Melaka Usability Stock'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1356,7 +1356,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-serial-tiktok-usability-stock
       name: 'Inventory - Smoke Test - E2E Test Melaka Tiktok Usability Stock'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1367,7 +1367,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-salesperson
       name: 'Salesperson - Smoke Test - E2E Test Melaka Salesperson'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1378,7 +1378,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-multi-worker
       name: 'Predefined Promotion - Smoke Test - Create Discount Form Validation'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1389,7 +1389,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-mov-single-worker
       name: 'Predefined Promotion - Smoke Test - Create Discount Minimum Order Value'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1400,7 +1400,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-moq-single-worker
       name: 'Predefined Promotion - Smoke Test - Create Discount Minimum Order Quantity'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1411,7 +1411,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppp-single-worker
       name: 'Predefined Promotion - Smoke Test - Create Discount Product Percentage'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1422,7 +1422,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-pfb-single-worker
       name: 'Predefined Promotion - Smoke Test - Create Discount Product Free Bonus'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1433,7 +1433,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppb-single-worker
       name: 'Predefined Promotion - Smoke Test - Create Discount Product Free Product Bundling'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1444,7 +1444,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-predefined-promotion-ppay-single-worker
      name: 'Predefined Promotion - Smoke Test - Create Discount Selected Payment'
-     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     image: mcr.microsoft.com/playwright:v1.40.0-jammy
      caches:
        - playwright
        - node
@@ -1455,7 +1455,7 @@ steps:
        - test-results/**
   - step: &e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
      name: 'Shop Monitoring List - Smoke Test'
-     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     image: mcr.microsoft.com/playwright:v1.40.0-jammy
      caches:
        - playwright
        - node
@@ -1466,7 +1466,7 @@ steps:
        - test-results/**
   - step: &e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
      name: 'Shop Monitoring Detail - Smoke Test'
-     image: mcr.microsoft.com/playwright:v1.37.0-jammy
+     image: mcr.microsoft.com/playwright:v1.40.0-jammy
      caches:
        - playwright
        - node
@@ -1478,7 +1478,7 @@ steps:
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1489,7 +1489,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-multi-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Multi Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1500,7 +1500,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-voucher-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Voucher Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1511,7 +1511,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-discount-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Discount Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1522,7 +1522,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-events-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Events Single Worker'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1534,7 +1534,7 @@ steps:
 # SAAS / Melaka Dashboard - Features
   - step: &e2e-test-saas-api-inventory
       name: 'E2E Test API Inventory'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1545,7 +1545,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-api-inventory-1
       name: 'E2E Test API Inventory 1'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1556,7 +1556,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-register
       name: 'E2E Test Melaka Dashboard - Register'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1567,7 +1567,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-login
       name: 'E2E Test Melaka Dashboard - Login'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1578,7 +1578,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-reset-password
       name: 'E2E Test Melaka Dashboard - Reset Password'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1589,7 +1589,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-edit-profile
       name: 'E2E Test Melaka Dashboard - Edit Profile'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1600,7 +1600,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-customer-analysis
       name: 'E2E Test Melaka Dashboard - Customer Analysis'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1611,7 +1611,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-main-dashboard
       name: 'E2E Test Melaka Dashboard - Main Dashboard'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1622,7 +1622,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-marketplace-connection
       name: 'E2E Test Melaka Dashboard - Marketplace Connection'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1633,7 +1633,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-master-data-inventory
       name: 'E2E Test Melaka Dashboard - Master Data Inventory'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1644,7 +1644,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-promotion-discount
       name: 'E2E Test Melaka Dashboard - Discount Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1655,7 +1655,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-promotion-voucher
       name: 'E2E Test Melaka Dashboard - Voucher Promotion'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1666,7 +1666,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-events-management
       name: 'E2E Test Melaka Dashboard - Events Managements'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1677,7 +1677,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-smoke-test-inapp-single-worker
       name: 'InApp Notif Multi Worker - Smoke Test - E2E Test Melaka InApp Notif'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1688,7 +1688,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-promotion-whatsapp
       name: 'E2E Test Melaka Dashboard - Promotion Whatsapp'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1699,7 +1699,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-register-melaka-market
       name: 'E2E Test Melaka Dashboard - Register Melaka Market'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1710,7 +1710,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-check-flaky
       name: 'E2E Test Melaka Dashboard - Flaky'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1721,7 +1721,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-sub-account-management-multi-worker
       name: 'Nightly Sub Account Management'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1732,7 +1732,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-sub-account-management-multi-worker
       name: 'Sub Account Management - Smoke Test'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1743,7 +1743,7 @@ steps:
         - test-results/**
   - step: &saas-nightly-desktop-sub-account-flow-and-access-management-multi-worker
       name: 'Nightly Sub Account Flow and Access Management'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1754,7 +1754,7 @@ steps:
         - test-results/**
   - step: &e2e-test-saas-dashboard-smoke-test-sub-account-flow-and-access-management-multi-worker
       name: 'Sub Account Flow and Access Management - Smoke Test'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
@@ -1766,7 +1766,7 @@ steps:
 # Cleanup Discount Job
   - step: &cleanup-promotion
       name: 'Cleanup Promotions'
-      image: mcr.microsoft.com/playwright:v1.37.0-jammy
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node

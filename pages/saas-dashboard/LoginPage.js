@@ -31,6 +31,10 @@ constructor(page) {
 }
 
 async goToLoginPage() {
+    // log browser version
+    const browserVersion = this.page.context().browser().version();
+    console.log(`Browser Version: ${browserVersion}`);
+    // login
     const pageUrl = this.url + '/login';
     await this.page.goto(pageUrl, {waitUntil:"domcontentloaded", timeout:15000});
 }

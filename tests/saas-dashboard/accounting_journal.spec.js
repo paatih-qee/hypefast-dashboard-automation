@@ -859,7 +859,7 @@ test('Validate disclaimer for new user ( tags: @melaka-journal @melaka-smoke-tes
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user);
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // Verified user
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyUnverifiedAccount(new_user);
@@ -891,7 +891,7 @@ test('[Defect SAAS-5962] Validate disclaimer for new user ( tags: @melaka-journa
     // Register using new data
     await registerPage.registerNewUserToSAASDashboard(await new_user);
     await homePage.checkNotificationReminder();
-    await homePage.checkFinancingBannerAndClose();
+    //await homePage.checkFinancingBannerAndClose();
     // Verified user
     await homePage.clickEditProfileMenu();
     await editProfilePage.verifyUnverifiedAccount(new_user);

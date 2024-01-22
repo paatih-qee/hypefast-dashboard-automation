@@ -28,9 +28,7 @@ const config = {
      * Maximum time action should wait for the condition to be met.
      * For example in `await this.page.click();`
      */
-    actionTimeout: 5000
-  },
-  use: {
+    actionTimeout: 5000,
     /**
      * Maximum time navigate should wait for the certain url to be opened.
      * For example in `await this.page.goto();`
@@ -46,7 +44,7 @@ const config = {
   /* Opt out of parallel tests on CI. */
     //workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+    reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   /* Configure projects for major browsers */
   projects: [
