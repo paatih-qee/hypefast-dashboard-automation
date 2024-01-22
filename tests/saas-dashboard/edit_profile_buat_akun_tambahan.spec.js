@@ -51,7 +51,7 @@ test('Parent account - Validate user fill name and email fields for Buat Akun Ta
         - testcase/melaka/multiple-accounts/User fill name with more than 50 chars, validate error message.txt
         - testcase/melaka/multiple-accounts/User fill email with wrong email format, validate error message.txt
     */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const account = {email:'parent.account4@sdet.com', password:'Testingdev123!'};
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -90,7 +90,7 @@ test('Parent account - Validate data reset when click Kembali button in Buat Aku
         - testcase/melaka/multiple-accounts/SAAS-11316/User fill all required information in the form, when user click Kembali button, validate sub account is not saved.txt
         - testcase/melaka/multiple-accounts/SAAS-11316/User fill all required information in the form, when user click Kembali button and user click Buat Akun Tambahan button, validate all fields will be reset.txt
     */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const account = {email:'parent.account4@sdet.com', password:'Testingdev123!'};
     const sub_account = {name:'test123', email:'test123@gmail.com'};
     // Go to login page
     await loginPage.goToLoginPage();
@@ -167,7 +167,7 @@ test('Parent account - Edit roles template, validate roles template become Tidak
         - testcase/melaka/multiple-accounts/SAAS-11315/User can choose access using manual check.txt
     */
     
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const account = {email:'parent.account4@sdet.com', password:'Testingdev123!'};
     const sub_account = {name:'test321', email:'test321@gmail.com'};
     // Go to login page
     await loginPage.goToLoginPage();
@@ -196,7 +196,7 @@ test('Parent account - Validate information in Modal Confirmation is correct ( t
         - testcase/melaka/multiple-accounts/SAAS-11315/User fills name, email (not yet registered), and choose 1 access, validate the information in confirmation pop up.txt
         - testcase/melaka/multiple-accounts/SAAS-11315/User choose roles template, validate roles selection in pop up confirmation.txt
     */
-        const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+        const account = {email:'parent.account4@sdet.com', password:'Testingdev123!'};
         const sub_account = {name:'test', email:'test@gmail.com'};
         // Go to login page
         await loginPage.goToLoginPage();
@@ -227,7 +227,7 @@ test('Parent account - Validate user fill registered email fields for Buat Akun 
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt
         - testcase/melaka/multiple-accounts/SAAS-11316/Parent account input same sub account that they already added, validate account cannot be submitted.txt
     */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const account = {email:'parent.account4@sdet.com', password:'Testingdev123!'};
     const registered_sub_account = {name:'test', email:'sub.account1a@sdet.com'};
     // Go to login page
     await loginPage.goToLoginPage();
