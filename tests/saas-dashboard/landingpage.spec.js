@@ -241,7 +241,8 @@ test('[BUG]SAAS-10304 Landingpage - Validate schedule demo and contact us via wh
     await landingPage.validateContactUsViaWhatsappButton();
 });
 
-test('[splitted] Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+// test is removed from production because no longer have whatsapp floating button
+test('[splitted] Landingpage - Validate schedule demo and contact us via whatsapp button ( tags: @new-landing @melaka-landing-page )', async ({page})=>
 {
     // Validate schedule demo and contact us via whatsapp button on landing page non login
     await landingPage.validateScheduleDemoButton();
