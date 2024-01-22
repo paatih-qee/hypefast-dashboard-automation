@@ -3298,3 +3298,60 @@ test('Validate snackbar will shown when user click manual sync from order page (
     // Validate notif message and finish time sync will shown on melaka notification inbox when sync process is finished
     await myOrderPage.validateNotifFinishSyncOnInbox();
 });
+
+test('Validate export order gudang io ( tags: @gudang-io-integration )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const template = 'gudangio';
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    // Select Sent tab
+    await myOrderPage.validateExportDataOrderGudang(template);
+});
+
+test('Validate export order with current filter ( tags: @gudang-io-integration )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const template = 'gudangio';
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    await myOrderPage.selectSpesificTab('Dikirim');
+    await myOrderPage.validateTotalOrderInSentTab();
+});
+
+test('Validate export order with current search not found ( tags: @gudang-io-integration )', async ({page})=>
+{
+    const account = {email:'akuna@mail.com', password:'Testingdev123!'};
+    const template = 'gudangio';
+    const order_not_found = '12332'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    await myOrderPage.searchbyOrderId(order_not_found);
+    await myOrderPage.validateNoSearchResultFound();
+    await myOrderPage.selectSpesificTab('Dikirim');
+    await myOrderPage.validateTotalOrderInSentTab();
+});
+
+test('Validate export order gudang io and search no order( tags: @gudang-io-integration )', async ({page})=>
+{
+    const account = {email:'ordergudang01@sdet.com', password:'Testingdev123!'};
+    const template = 'gudangio';
+    const order_gudang = 'SHPDMY202401222'
+
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.goToMyOrderMenu();
+    await myOrderPage.searchbyOrderId(order_gudang);
+    // validate search order 
+    await myOrderPage.validateSearchOrderGudang();
+});

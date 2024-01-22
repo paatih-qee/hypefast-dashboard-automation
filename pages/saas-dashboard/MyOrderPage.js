@@ -494,6 +494,11 @@ constructor(page) {
     this.my_order_popup_return_total_income_hint = '[data-testid="my-order-popup-returnfield__total-value-hint"]';
     this.my_order_popup_return_button= '[data-testid="my-order-popup-return__button__return"]';
     this.my_order_popup_return_back_button= '[data-testid="my-order-popup-return__button__back"]';
+    // gudang io integration
+    this.my_order_export_template_selection = '[data-testid="my-order__dropdown_format"]';
+    this.my_order_export_template_gudang = '[data-testid="format__dropdown-option_gudang-io"]';
+    this.my_order_export_template_melaka = '[data-testid="format__dropdown-option_melaka"]';
+    this.my_order_export_alert_gudang = '[data-testid="my-order__alert__content"]';
 }
 
 async directlyGoToMyOrderPage() {
@@ -775,6 +780,7 @@ async getTotalOrderInTheParticularTab() {
     const get_total_order_in_tab = await this.page.locator(this.all_tab).textContent();
     await this.selectSpesificTab('Selesai');
     await expect(this.page.locator(this.all_tab)).toHaveText(get_total_order_in_tab);
+    console.log(get_total_order_in_tab);
 }
 
 async verifyProductName(marketplace_data, ...product) {
@@ -2068,9 +2074,16 @@ async resetSortOrderToDefault() {
 }
 
 async validateExporDataPopupHeader() {
-    // Validate header export popup
-    await expect(this.page.locator(this.my_order_export_popup_title)).toHaveText('Export Data');
-    await expect(this.page.locator(this.my_order_export_popup_description)).toHaveText('Kamu akan mengekspor data dengan rincian sebagai berikut:');
+    var flag = process.env[this.env+'_GUDANG_INTEGRATION_FLAG'];
+    if (flag === 'TRUE'){
+        // Validate header export popup
+        await expect(this.page.locator(this.my_order_export_popup_title)).toHaveText('Ekspor Data Order');
+        await expect(this.page.locator(this.my_order_export_popup_description)).toHaveText('Kamu akan mengekspor data dengan rincian sebagai berikut:');
+    } else {
+        // Validate header export popup
+        await expect(this.page.locator(this.my_order_export_popup_title)).toHaveText('Export Data');
+        await expect(this.page.locator(this.my_order_export_popup_description)).toHaveText('Kamu akan mengekspor data dengan rincian sebagai berikut:');
+    }
 }
 
 async validateExportDataWithDataMoreThanlimit() {
@@ -4213,6 +4226,55 @@ async inputReturnQuantityGreaterThanOrderQuantity(return_quantity, return_amount
     // Validate return and back button
     await expect(this.page.locator(this.my_order_popup_return_button, {timeout:20000})).toBeDisabled();
     await expect(this.page.locator(this.my_order_popup_return_back_button, {timeout:20000})).toBeEnabled();
+}
+
+async validateExportDataOrderGudang(template) {
+    // Click export data button
+    await this.page.click(this.my_order_export_data_button);
+    // Validate header export popup
+    await this.validateExporDataPopupHeader();
+    // Validate status in the order list
+    await this.selectTemplateEkspor(template);
+    await expect(this.page.locator(this.my_order_export_alert_gudang)).toBeVisible();
+    await expect(this.page.locator(this.my_order_export_alert_gudang)).toHaveText('Data yang di-export menyesuaikan dengan pembuatan order di Gudang.io.');
+}
+
+async selectTemplateEkspor(template){
+    switch (template){
+        case 'melaka':
+            await this.page.click(this.my_order_export_template_selection);
+            await this.page.click(this.my_order_export_template_melaka);
+            await this.page.click(this.my_order_export_template_selection);
+            break;
+        case 'gudangio':
+            await this.page.click(this.my_order_export_template_selection);
+            await this.page.click(this.my_order_export_template_gudang);
+            await this.page.click(this.my_order_export_template_selection);
+            break;
+        default:
+            throw Error('insert export template type');
+    }
+}
+
+async validateTotalOrderInSentTab() {
+    await this.page.waitForTimeout(3000);
+    const get_total_order = await this.page.locator(this.sent_tab).textContent();
+    const total_sent = get_total_order.replace('Dikirim (', '').replace(')', '');
+    await expect(this.page.locator(this.sent_tab)).toHaveText(get_total_order);
+    console.log(get_total_order);
+    console.log(total_sent);
+    await this.page.click(this.my_order_export_data_button);
+    // Validate header export popup
+    await this.validateExporDataPopupHeader();
+    await expect(this.page.locator(this.my_order_export_popup_total_order_value)).toContainText(total_sent);
+}
+
+async validateSearchOrderGudang() {
+    await this.page.waitForTimeout(3000);
+    await this.page.click(this.my_order_export_data_button);
+    // Validate header export popup
+    await this.validateExporDataPopupHeader();
+    await expect(this.page.locator(this.my_order_export_popup_total_order_value)).toContainText('1');
 }
 
 }
