@@ -323,9 +323,9 @@ async validateValidInputBankAccount(query, bank_account){
     await this.page.waitForSelector(this.add_account_popup_bank_dropdown_label);
     await expect(this.page.getByTestId(this.add_account_popup_title)).toHaveText('Tambah Akun Bank Tujuan Penarikan');
     await expect(this.page.locator(this.add_account_popup_bank_dropdown_label)).toHaveText('Bank');
-    await this.selectBank(query, bank_account.bank);
     await this.inputAccountBankNumber(bank_account.number);
     await this.inputAccountBankName(bank_account.name);
+    await this.selectBank(query, bank_account.bank);
     await expect(this.page.getByTestId(this.add_account_popup_save_button)).toBeVisible();
 }
 
