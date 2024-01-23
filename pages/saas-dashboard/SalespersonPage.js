@@ -133,7 +133,7 @@ async validateActivationSuccess(salesperson){
         await expect(this.page.locator(this.salesperson_list_total_sales).nth(0)).toHaveText('Rp0');
         await expect(this.page.locator(this.salesperson_list_status).nth(0)).toHaveText('Aktif');
         await expect(this.page.locator(this.salesperson_list_toggle_button).nth(0)).toHaveAttribute('aria-checked','true');
-        await this.page.waitForSelector(this.success_edit_snackbar, { state: 'hidden' });
+        await this.page.waitForTimeout(5000);
 }
 
 async validateDeactivationSuccess(salesperson){
@@ -146,7 +146,7 @@ async validateDeactivationSuccess(salesperson){
     await expect(this.page.locator(this.salesperson_list_total_sales).nth(0)).toHaveText('Rp0');
     await expect(this.page.locator(this.salesperson_list_status).nth(0)).toHaveText('Non Aktif');
     await expect(this.page.locator(this.salesperson_list_toggle_button).nth(0)).toHaveAttribute('aria-checked','false');
-    await this.page.waitForSelector(this.success_edit_snackbar, { state: 'hidden' });
+    await this.page.waitForTimeout(5000);
 }
 
 async exportSalespersonPerformanceReport(){
