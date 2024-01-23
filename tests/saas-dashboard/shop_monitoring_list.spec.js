@@ -40,27 +40,6 @@ test('No access to Shop Monitoring when user unverified ( tags: @shop-monitoring
   await homePage.backToBerandaFromUnverifiedPopupNotification();
 });
 
-// Already Have Access but Changing Email - recheck
-test.skip('User have access to Shop Monitoring then user change to the another email and verify again ( tags: @shop-monitoring-list)', async ({ page }) => {
-  let default_email_data  = { email: 'test_shop_monitoring_list@sdet.id' };
-  let update_email_data = { email: 'test_shop1@sdet.id' };
-  test.slow();
-  // >> Initial Login with Right Access
-  await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard(default_email_data.email, 'Testingdev123!');
-  await homePage.goToShopMonitoringMenu();
-  await shopMonitorListPage.verifyURLShopMonitoringPageList();
-  // >> Change to Another Email
-  await homePage.clickEditProfileMenu();
-  await editProfilPage.clickUbahEmailButton();
-  await editProfilChangeEmail.successUpdateEmail(update_email_data);
-  await editProfilPage.verifyEmailSuccesUpdated(update_email_data);
-  // >> Will See Unverified Popup
-  await homePage.goToShopMonitoringMenu();
-  await homePage.seeUnverifiedPopupNotification();
-  await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
-});
-
 // Tidak punya toko yang dipantau || masih memiliki kuota untuk add shop, akan melihat add shop button
 test('Verified user does not have a monitored shop and shop quota is sufficient, then user will see add shop button ( tags: @shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
   const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
@@ -229,61 +208,9 @@ test('When already reach maximum shop limit, user click “mohon tambah” butto
   await shopMonitorListPage.validateRequestQuotaSuccess();
 });
 
-// Updated in 1 - 24 Hour (above 12 hour)
-test('When data was updated above 12 hour ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
-  const link_url = 'https://shopee.co.id/gramediayogyasudirman';
-  const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
-
-  await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-  await homePage.goToShopMonitoringMenu();
-  await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.verifyCanUpdated(link_url);
-});
-// Updated in 1 Day (yesterday)
-test('When data was updated in 1 day ago, user will see update button is enabled and can be update data to latest time ( tags: @nighly-shop-monitoring-list @shop-monitoring-list )', async ({ page }) => {
-  const link_url = 'https://www.tokopedia.com/sneakersflash'; 
-  const email = process.env[env+'_SHOPMONITORING_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
-
-  await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-  await homePage.goToShopMonitoringMenu();
-  await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.verifyShopMonitoringPageList();
-  await shopMonitorListPage.verifyCanUpdated(link_url);
-});
-// Updated in 1 Week
-test('When data was updated 1 week ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
+// Updated in above 2 Week
+test('When data was updated above 2 week ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
   const link_url = 'https://www.tokopedia.com/mauryhijab'; 
-  const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
-
-  await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-  await homePage.goToShopMonitoringMenu();
-  await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.verifyURLShopMonitoringPageList();
-  await shopMonitorListPage.verifyCanUpdated(link_url);
-});
-// Updated in 1 Month
-test('When data was updated 1 month ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
-  const link_url = 'https://www.tokopedia.com/batikkeri'; 
-  const email = process.env[env+'_SHOPMONITORING_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
-
-  await loginPage.goToLoginPage();
-  await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
-  await homePage.goToShopMonitoringMenu();
-  await shopMonitorListPage.verifyDisclaimerPopup();
-  await shopMonitorListPage.verifyURLShopMonitoringPageList();
-  await shopMonitorListPage.verifyCanUpdated(link_url);
-});
-// Updated in 1 Year
-test('When data was updated 1 year ago, user will see update button is enabled and can be update data to latest time ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
-  const link_url = 'https://www.tokopedia.com/cessaindonesia';
   const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
 
