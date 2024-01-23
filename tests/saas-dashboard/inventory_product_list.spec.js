@@ -588,3 +588,149 @@ test('Verified user attach product tokopedia with problematic variant - validate
     
 });
 
+test('Verified user validate export product on product page (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to export page
+    await inventoryProductPage.accessExport();
+    await inventoryProductPage.validateExportSelection();
+});
+
+test('Verified user validate export using filter tokopedia (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // filter
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('tokopedia', tokopedia);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('tokopedia');
+    await inventoryProductPage.validateTotalProductListExport();
+});
+
+test('Verified user validate export using filter shopee (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // filter
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('shopee', shopee);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('shopee');
+    await inventoryProductPage.validateTotalProductListExport();
+    
+});
+
+test('Verified user validate export using filter tiktok (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // filter
+    await inventoryProductPage.accessFilter();
+    // validate add melaka product form
+    await inventoryProductPage.selectChannelFilter('tiktok', tiktok);
+    await inventoryProductPage.submitFilter();
+    // validate filter result
+    await inventoryProductPage.validateFilterChannel('tiktok');
+    await inventoryProductPage.validateTotalProductListExport();
+    
+});
+
+test('Verified user validate export using search not found (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'xxxx', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    await inventoryProductPage.searchProductNotFound(product);
+    await inventoryProductPage.validateSearchNotFound(product)
+    // validate export with no product
+    await inventoryProductPage.validateTotalProductListExport();
+    await inventoryProductPage.validateExportNoProduct();
+});
+
+test('Verified user validate export using search selected product (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    await inventoryProductPage.searchProductByName(product);
+    // validate add melaka product form
+    await inventoryProductPage.validateProductWithoutVariant(product);
+    await inventoryProductPage.validateTotalProductListExport();
+});
+

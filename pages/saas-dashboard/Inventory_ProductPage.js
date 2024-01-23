@@ -87,7 +87,23 @@ constructor(page) {
     // not found
     this.search_not_found = '[data-testid="product-list__title__empty-state"]';
     this.sync_empty_state_button = '[data-testid="product-list__button__sync-product"]';
-
+    // gudangio integration
+    this.add_product_popup_title = '[data-testid="__title"]';
+    this.add_product_popup_tambah_manual = '[data-testid="add-product-modal__radio-button__tambah-manual"]';
+    this.add_product_popup_upload_file = '[data-testid="add-product-modal__radio-button__upload-file"]';
+    this.add_product_popup_lanjutkan_button = '[data-testid="add-product-modal__button__submit"]';
+    // ekspor produk
+    this.export_product_button = '[data-testid="product-list__button__export"]';
+    this.export_product_popup_title = '[data-testid="product-list__export-modal__title"]';
+    this.export_product_popup_mp = '[data-testid="product-list__export-modal__text__selected-shop"]';
+    this.export_product_popup_total_product = '[data-testid="product-list__export-modal__total-product"]';
+    this.export_product_popup_dropdown = '[data-testid="product-list__export-modal__dropdown_format"]';
+    this.export_product_popup_select_gudang = '[data-testid="format__dropdown-option_gudang-io"]';
+    this.export_product_popup_select_melaka = '[data-testid="format__dropdown-option_melaka"]';
+    this.export_product_popup_cancel = '[data-testid="product-list__export-modal__button-cancel"]';
+    this.export_product_popup_export_now = '[data-testid="product-list__export-modal__button-export"]';
+    this.export_product_popup_alert_title = '[data-testid="product-list__export-modal__alert__title"]';
+    this.export_product_popup_alert_content = '[data-testid="product-list__export-modal__alert__content"]';
 }
     
 async validateProductListInitialState(){
@@ -96,8 +112,19 @@ async validateProductListInitialState(){
 }
 
 async accessAddNewProduct(){
-    await this.page.click(this.product_list_add_new_button);
-    await expect(this.page).toHaveURL(/.*\/new-product/);
+    var flag = process.env[this.env+'_GUDANG_INTEGRATION_FLAG'];
+    if (flag === 'TRUE'){
+        // Validate access add new product
+        await this.page.click(this.product_list_add_new_button);
+        await expect(this.page.locator(this.add_product_popup_title)).toBeVisible();
+        await expect(this.page.locator(this.add_product_popup_title)).toHaveText('Tambah Produk');
+        await this.page.click(this.add_product_popup_tambah_manual);
+        await this.page.click(this.add_product_popup_lanjutkan_button);
+        await expect(this.page).toHaveURL(/.*\/new-product/);
+    } else {
+        await this.page.click(this.product_list_add_new_button);
+        await expect(this.page).toHaveURL(/.*\/new-product/);
+    }
 }
 
 async searchProductByName(product){
@@ -299,6 +326,45 @@ async validateEmptyStateAllButtonsAreDisabled(){
     // Error
     // await this.page.waitForSelector(this.sync_empty_state_button);
     // await expect(this.page.locator(this.sync_empty_state_button)).toBeDisabled();
+}
+
+async accessExport(){
+    await expect(this.page.locator(this.export_product_button)).toBeVisible({timeout:10000});
+    await this.page.click(this.export_product_button);
+    await expect(this.page.locator(this.export_product_popup_title)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.export_product_popup_title)).toHaveText("Ekspor Data Produk");
+}
+
+async validateTotalProductListExport(){
+    await expect(this.page.locator(this.product_list_total_product_found)).toBeVisible({timeout:10000});
+    const get_total_product = await this.page.locator(this.product_list_total_product_found).textContent();
+    const total_product = get_total_product.replace('Produk yang ditemukan:', '').replace(' ', '');
+    // access export
+    await this.accessExport();
+    await expect(this.page.locator(this.export_product_popup_total_product)).toContainText(total_product);
+}
+
+async validateExportSelection(){
+    await this.page.click(this.export_product_popup_dropdown);
+    await expect(this.page.locator(this.export_product_popup_select_gudang)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.export_product_popup_select_melaka)).toBeDisabled({timeout:10000});
+    await this.page.click(this.export_product_popup_select_gudang);
+    await expect(this.page.locator(this.export_product_popup_alert_title)).toHaveText("Info Penting!");
+    // await expect(this.page.locator(this.export_product_popup_alert_content)).toHaveText("Data yang di-ekspor menyesuaikan dengan format .xlsx di Gudang.io.");
+    await expect(this.page.locator(this.export_product_popup_alert_content)).toHaveText("Data yang di-export menyesuaikan dengan format .csv di Gudang.io.");
+}
+
+async searchProductNotFound(product){
+    await this.page.fill(this.product_list_keyword_search, product.name || product, {timeout:5000})
+    await this.page.waitForTimeout(2000);
+}
+
+async validateExportNoProduct(){
+    await expect(this.page.locator(this.export_product_popup_total_product)).toHaveText('0 data');
+    await expect(this.page.locator(this.export_product_popup_export_now)).toBeDisabled({timeout:10000});
+    await expect(this.page.locator(this.export_product_popup_cancel)).toBeEnabled();
+    await this.page.click(this.export_product_popup_cancel);
+    await expect(this.page.locator(this.export_product_popup_alert_title)).not.toBeVisible({timeout:10000});
 }
 
 }
