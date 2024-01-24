@@ -23,8 +23,8 @@ test.beforeEach(async ({ page }, testInfo) => {
 
 // Goto Shop Monitoring Detail from Shop Monitoring List
 test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/gramediayogyasudirman';
-  const nameShop = 'Gramedia Authorized Yogyakarta';
+  const url = 'https://shopee.co.id/adipratama1707';
+  const nameShop = '@Adi_Shop';
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
 
@@ -43,7 +43,7 @@ test('validate shop monitoring details ( tags: @shop-monitoring-detail @smoke-sh
 
 // Goto Shop Monitoring Detail directly from valid URL
 test('User will see shop monitoring detail When open valid URL of shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const endpointURL = '65-gramedia-authorized-yogyakarta';
+  const endpointURL = '72-adi-shop';
   test.slow();
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
@@ -84,8 +84,8 @@ test('User will see name and url of the tokopedia shop in shop monitoring detail
 
 // User will see Name and URL of the shop (shopee)
 test('User will see name and url of the shopee shop in shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/gramediayogyasudirman';
-  const nameShop = 'Gramedia Authorized Yogyakarta';
+  const url = 'https://shopee.co.id/adipratama1707';
+  const nameShop = '@Adi_Shop';
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
 
@@ -100,8 +100,8 @@ test('User will see name and url of the shopee shop in shop monitoring detail ( 
 
 // User will direct to shopee shop page and verify url shop is same - (shopee)
 test('User will direct to the shopee shop from shop monitoring detail ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/gramediayogyasudirman';
-  const text = 'gramediayogyasudirman';
+  const url = 'https://shopee.co.id/adipratama1707';
+  const text = 'adipratama1707';
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
 
@@ -132,7 +132,7 @@ test('User will direct to the tokopedia shop from shop monitoring detail ( tags:
 
 // User will view details shop data when fully available
 test('User will view all of details shop data when fully available ( tags: @shop-monitoring-detail @smoke-shop-monitoring-detail @nighly-shop-monitoring-detail )', async ({ page }) => {
-  const url = 'https://shopee.co.id/gramediayogyasudirman';
+  const url = 'https://shopee.co.id/adipratama1707';
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
 

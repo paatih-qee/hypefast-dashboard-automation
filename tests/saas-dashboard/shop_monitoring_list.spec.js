@@ -223,8 +223,8 @@ test('When data was updated above 2 week ago, user will see update button is ena
 });
 
 // See Tooltip Last Update in Progress when Update -- (Masih defect belum bisa dijalankan)
-test('[Defect SANS-134]When updated sync in progress, user hover to last update and will show tooltip last update message text ( tags: @akun1 @shop-monitoring-list)', async ({ page }) => {
-  const link_url = 'https://shopee.co.id/eiger_adventure'; //isi link url-nya
+test('[Defect SANS-134]When updated sync in progress, user hover to last update and will show tooltip last update message text ( tags: @shop-monitoring-list)', async ({ page }) => {
+  const link_url = 'https://shopee.co.id/corona_lights'; //isi link url-nya
   const email = process.env[env+'_SHOPMONITORING_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
 
@@ -300,7 +300,7 @@ test('User see gagal update data shop - shopee ( tags: @shop-monitoring-list )',
 
 // User click cancel on remove shop modal
 test('User click cancel on remove shop modal ( tags: @shop-monitoring-list )', async ({ page }) => {
-  const validShopUrl_tokped = 'https://shopee.co.id/gramediayogyasudirman';
+  const validShopUrl_tokped = 'https://shopee.co.id/adipratama1707';
   const email = process.env[env+'_SHOPMONITORING_1_EMAIL'];
   const password = process.env[env+'_SHOPMONITORING_1_PASSWORD'];
 

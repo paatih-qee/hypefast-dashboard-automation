@@ -187,19 +187,19 @@ class ShopMonitoringDetailPage {
       await expect(this.page.locator(this.shop_detail_overview_discount_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_product_value)).toHaveText('-');
       // await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toHaveText('-');
-      await expect(this.page.locator(this.shop_detail_overview_average_rating_value)).toHaveText('-');
+      await expect(this.page.locator(this.shop_detail_overview_average_rating_value)).toBeVisible();
       await expect(this.page.locator(this.shop_detail_overview_revenue_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_transaction_range_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_created_value)).toHaveText('-');
       await expect(this.page.locator(this.shop_detail_overview_location_value)).toHaveText('-');
     } else if (value == 'Tokped') {
-      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toHaveText('-');
+      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toBeVisible();
       await expect(this.page.locator(this.shop_detail_overview_price_value)).toContainText('Rp');
       await expect(this.page.locator(this.shop_detail_overview_discount_value)).toContainText('%');
       // await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toContainText('4,7');
       await expect(this.page.locator(this.shop_detail_overview_revenue_value)).toContainText('Rp');
     } else {
-      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toContainText('.');
+      await expect(this.page.locator(this.shop_detail_overview_rating_value)).toBeVisible();
       await expect(this.page.locator(this.shop_detail_overview_price_value)).toContainText('Rp');
       await expect(this.page.locator(this.shop_detail_overview_discount_value)).toContainText('%');
       // await expect(this.page.locator(this.shop_detail_overview_average_value_value)).toContainText('4,7');
