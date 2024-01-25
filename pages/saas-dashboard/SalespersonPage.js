@@ -208,8 +208,8 @@ async validateAddSalespersonSuccess(salesperson){
     await expect(this.page.locator(this.salesperson_list_phone).nth(0)).toHaveText('0'+await salesperson.phone);
     await expect(this.page.locator(this.salesperson_list_total_order).nth(0)).toHaveText('0');
     await expect(this.page.locator(this.salesperson_list_total_sales).nth(0)).toHaveText('Rp0');
-    //await expect(this.page.locator(this.salesperson_list_status).nth(0)).toHaveText('Aktif');
-    //await expect(this.page.locator(this.salesperson_list_toggle_button).nth(0)).toHaveAttribute('aria-checked','true');
+    await expect(this.page.locator(this.salesperson_list_status).nth(0)).toHaveText('Aktif');
+    await expect(this.page.locator(this.salesperson_list_toggle_button).nth(0)).toHaveAttribute('aria-checked','true');
     await expect(this.page.locator(this.salesperson_list_edit_button).nth(0)).toBeVisible();
 }
 
