@@ -5,7 +5,7 @@ const { InventoryProductPage } = require('../../pages/saas-dashboard/Inventory_P
 let env = process.env.ENV;
 let saaSDashboard, landingPage, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, editProfileChangePasswordPage,
 productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockOutPage, managementInventoryStockMovementPage,
-detailEventPage, inventoryProductPage, inventoryProductAddProductPage
+detailEventPage, inventoryProductPage, inventoryProductAddProductPage, mailtrapPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -28,6 +28,7 @@ test.beforeEach(async({page}, testInfo)=>
     inventoryProductPage = saaSDashboard.getInventoryProductPage();
     inventoryProductAddProductPage = saaSDashboard.getInventoryProductAddProductPage();
     detailEventPage = saaSDashboard.getDetailEventPage();
+    mailtrapPage = saaSDashboard.getMailtrapPage();
 });
 
 test('Verified user validate product list page - validate product not have any marketplace channel (tags:@test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-list)', async ({page})=>
@@ -773,14 +774,14 @@ test('Verified user success edit stock product using import product (tags:@night
     await inventoryProductPage.validateUploadProduct(path, filename);
     await inventoryProductPage.validateImportOnProgress();
     // [WIP] - missing test-id
-    // await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
+    await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
 });
 
 test('Verified user partial success add product using import product (tags:@nightly-integration-gudang-serial @smoke-integration-gudang-serial @gudang-io-integration)', async ({page})=>
 {
     const path = './utils/source-files/product_partial_failed.xlsx';
     const filename = 'product_partial_failed.xlsx';
-    const status = 'Gagal';
+    const status = 'Berhasil Sebagian';
     const subject_email = 'akuna@mail.com';
     const acc_name = 'Akun A';
 
@@ -796,10 +797,10 @@ test('Verified user partial success add product using import product (tags:@nigh
     await inventoryProductPage.validateUploadProduct(path, filename);
     await inventoryProductPage.validateImportOnProgress();
     // [WIP] - missing test-id
-    // await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
+    await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
 });
 
-test('Verified user success failed add product using import product (tags:@nightly-integration-gudang-serial @smoke-integration-gudang-serial @gudang-io-integration)', async ({page})=>
+test('Verified user success failed add product using import product (tags: @nightly-integration-gudang-serial @smoke-integration-gudang-serial @gudang-io-integration)', async ({page})=>
 {
     const path = './utils/source-files/product_failed_same_sku.xlsx';
     const filename = 'product_failed_same_sku.xlsx';
@@ -819,5 +820,5 @@ test('Verified user success failed add product using import product (tags:@night
     await inventoryProductPage.validateUploadProduct(path, filename);
     await inventoryProductPage.validateImportOnProgress();
     // [WIP] - missing test-id
-    // await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
+    await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
 });

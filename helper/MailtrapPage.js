@@ -427,19 +427,19 @@ async verifyImportProduct(status,subject_email,acc_name,filename) {
     //verify isi email
     switch (status.toLowerCase()) {
         case "gagal":
-            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText('Halo ' +acc_name);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText(' Halo ' +acc_name+', ');
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_file_name)).toHaveText(filename);
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_total_sku_added)).toHaveText('0 produk');
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_status)).toHaveText(status);
             break;
         case "berhasil sebagian":
-            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText('Halo ' +acc_name);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText(' Halo ' +acc_name+', ');
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_file_name)).toHaveText(filename);
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_total_sku_added)).toHaveText('1 dari 4 produk');
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_status)).toHaveText(status);
             break;
         case "berhasil":
-            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText('Halo ' +acc_name);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText(' Halo ' +acc_name+', ');
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_file_name)).toHaveText(filename);
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_total_sku_added)).toHaveText('1 produk');
             await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_status)).toHaveText(status);

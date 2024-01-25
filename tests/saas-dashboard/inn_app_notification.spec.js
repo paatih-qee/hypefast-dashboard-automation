@@ -50,7 +50,7 @@ test('Verified User validate counter unread notification is increased when there
     const unread = {initial:'', curr_unread:''}
     const product = {product_name:'Auto Rantang 0507002', product_sku:'AUT-Z-42546', initial_stock:'', using_stock:''}
     // low stock notif
-    const notification = {title:'Stok Menipis', body:'Segera tambahkan Stok Masuk untuk menghindari stok habis!'}
+    const notification = {title:'Stok Menipis', body:'Segera tambahkan stok untuk produk auto rantang 0507002 untuk menghindari stok habis!'}
 
     // Go to login page from landing page
     await loginPage.goToLoginPage();
@@ -123,7 +123,7 @@ test('Verified User validate max notification counter on bell is 99 ( tags: @ina
     const unread = {initial:'', curr_unread:''}
     const product = {product_name:'Auto Produk Notif 001', product_sku:'AUT-Z-61849', initial_stock:'', using_stock:''}
     // low stock notif
-    const notification = {title:'Stok Menipis', body:'Segera tambahkan Stok Masuk untuk menghindari stok habis!'}
+    const notification = {title:'Stok Menipis', body:'Segera tambahkan stok untuk produk auto produk notif 001 untuk menghindari stok habis!'}
 
     // Go to login page from landing page
     await loginPage.goToLoginPage();
