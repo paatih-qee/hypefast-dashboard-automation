@@ -3299,7 +3299,7 @@ test('Validate snackbar will shown when user click manual sync from order page (
     await myOrderPage.validateNotifFinishSyncOnInbox();
 });
 
-test('Validate export order gudang io ( tags: @gudang-io-integration @test-integration-done )', async ({page})=>
+test('Validate export order gudang io ( tags: @gudang-io-integration @nightly-integration-gudang-paralel @smoke-integration-gudang-paralel )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const template = 'gudangio';
@@ -3312,7 +3312,7 @@ test('Validate export order gudang io ( tags: @gudang-io-integration @test-integ
     await myOrderPage.validateExportDataOrderGudang(template);
 });
 
-test('Validate export order with current filter ( tags: @gudang-io-integration @test-integration-done)', async ({page})=>
+test('Validate export order with current filter ( tags: @gudang-io-integration @nightly-integration-gudang-paralel @smoke-integration-gudang-paralel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const template = 'gudangio';
@@ -3325,7 +3325,7 @@ test('Validate export order with current filter ( tags: @gudang-io-integration @
     await myOrderPage.validateTotalOrderInSentTab();
 });
 
-test('Validate export order with current search not found ( tags: @gudang-io-integration @test-integration-done)', async ({page})=>
+test('Validate export order with current search not found ( tags: @gudang-io-integration @nightly-integration-gudang-paralel @smoke-integration-gudang-paralel)', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const template = 'gudangio';
@@ -3341,7 +3341,7 @@ test('Validate export order with current search not found ( tags: @gudang-io-int
     await myOrderPage.validateTotalOrderInSentTab();
 });
 
-test('Validate export order gudang io and search no order( tags: @gudang-io-integration @test-integration-done)', async ({page})=>
+test('Validate export order gudang io and search no order( tags: @gudang-io-integration @nightly-integration-gudang-paralel @smoke-integration-gudang-paralel)', async ({page})=>
 {
     const account = {email:'ordergudang01@sdet.com', password:'Testingdev123!'};
     const template = 'gudangio';

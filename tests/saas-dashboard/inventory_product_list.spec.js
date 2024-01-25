@@ -588,7 +588,7 @@ test('Verified user attach product tokopedia with problematic variant - validate
     
 });
 
-test('Verified user validate export product on product page (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+test('Verified user validate export product on product page (tags:@nightly-integration-gudang-paralel @smoke-integration-gudang-paralel @gudang-io-integration)', async ({page})=>
 {
     const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
     const shopee = 'Adii Shop';
@@ -609,7 +609,7 @@ test('Verified user validate export product on product page (tags:@test-integrat
     await inventoryProductPage.validateExportSelection();
 });
 
-test('Verified user validate export using filter tokopedia (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+test('Verified user validate export using filter tokopedia (tags:@nightly-integration-gudang-paralel @smoke-integration-gudang-paralel @gudang-io-integration)', async ({page})=>
 {
     const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
     const shopee = 'Adii Shop';
@@ -635,7 +635,7 @@ test('Verified user validate export using filter tokopedia (tags:@test-integrati
     await inventoryProductPage.validateTotalProductListExport();
 });
 
-test('Verified user validate export using filter shopee (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+test('Verified user validate export using filter shopee (tags:@nightly-integration-gudang-paralel @smoke-integration-gudang-paralel @gudang-io-integration)', async ({page})=>
 {
     const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
     const shopee = 'Adii Shop';
@@ -662,7 +662,7 @@ test('Verified user validate export using filter shopee (tags:@test-integration-
     
 });
 
-test('Verified user validate export using filter tiktok (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+test('Verified user validate export using filter tiktok (tags:@nightly-integration-gudang-paralel @smoke-integration-gudang-paralel @gudang-io-integration)', async ({page})=>
 {
     const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
     const shopee = 'Adii Shop';
@@ -689,7 +689,7 @@ test('Verified user validate export using filter tiktok (tags:@test-integration-
     
 });
 
-test('Verified user validate export using search not found (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+test('Verified user validate export using search not found (tags:@nightly-integration-gudang-paralel @smoke-integration-gudang-paralel @gudang-io-integration)', async ({page})=>
 {
     const product = {name:'xxxx', description:'valid description for product', product_sku:'AUT-Z-93080'}
     const shopee = 'Adii Shop';
@@ -712,7 +712,7 @@ test('Verified user validate export using search not found (tags:@test-integrati
     await inventoryProductPage.validateExportNoProduct();
 });
 
-test('Verified user validate export using search selected product (tags:@test-integration-done @gudang-io-integration)', async ({page})=>
+test('Verified user validate export using search selected product (tags:@nightly-integration-gudang-paralel @smoke-integration-gudang-paralel @gudang-io-integration)', async ({page})=>
 {
     const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
     const shopee = 'Adii Shop';
@@ -734,3 +734,90 @@ test('Verified user validate export using search selected product (tags:@test-in
     await inventoryProductPage.validateTotalProductListExport();
 });
 
+test('Verified user success add new product using import product (tags: @gudang-io-integration)', async ({page})=>
+{
+    const product = {name:'auto product without variant 250923001', description:'valid description for product', product_sku:'AUT-Z-93080'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const melakamarket = 'Roughneck';
+
+    // saas-224
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    
+});
+
+test('Verified user success edit stock product using import product (tags:@nightly-integration-gudang-serial @smoke-integration-gudang-serial @gudang-io-integration)', async ({page})=>
+{
+    const path = './utils/source-files/product_success_update.xlsx';
+    const filename = 'product_success_update.xlsx';
+    const status = 'Berhasil';
+    const subject_email = 'akuna@mail.com';
+    const acc_name = 'Akun A';
+
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access upload product
+    await inventoryProductPage.accessImportProduct();
+    await inventoryProductPage.validateUploadProduct(path, filename);
+    await inventoryProductPage.validateImportOnProgress();
+    // [WIP] - missing test-id
+    // await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
+});
+
+test('Verified user partial success add product using import product (tags:@nightly-integration-gudang-serial @smoke-integration-gudang-serial @gudang-io-integration)', async ({page})=>
+{
+    const path = './utils/source-files/product_partial_failed.xlsx';
+    const filename = 'product_partial_failed.xlsx';
+    const status = 'Gagal';
+    const subject_email = 'akuna@mail.com';
+    const acc_name = 'Akun A';
+
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access upload product
+    await inventoryProductPage.accessImportProduct();
+    await inventoryProductPage.validateUploadProduct(path, filename);
+    await inventoryProductPage.validateImportOnProgress();
+    // [WIP] - missing test-id
+    // await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
+});
+
+test('Verified user success failed add product using import product (tags:@nightly-integration-gudang-serial @smoke-integration-gudang-serial @gudang-io-integration)', async ({page})=>
+{
+    const path = './utils/source-files/product_failed_same_sku.xlsx';
+    const filename = 'product_failed_same_sku.xlsx';
+    const status = 'Gagal';
+    const subject_email = 'akuna@mail.com';
+    const acc_name = 'Akun A';
+
+    // Go to login page from landing page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access upload product
+    await inventoryProductPage.accessImportProduct();
+    await inventoryProductPage.validateUploadProduct(path, filename);
+    await inventoryProductPage.validateImportOnProgress();
+    // [WIP] - missing test-id
+    // await mailtrapPage.verifyImportProduct(status,subject_email,acc_name,filename);
+});

@@ -505,6 +505,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-integration-gudang-multi-worker
+      name: 'E2E Test Integration Gudang Io - Nightly Integration Gudang Io Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-integration-gudang-paralel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-integration-gudang-single-worker
+      name: 'E2E Test Integration Gudang Io serial - Nightly Integration Gudang Io Single Worker'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @nightly-integration-gudang-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-product-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly Product Single Worker'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -1076,6 +1098,28 @@ steps:
         - node
       script:
         - npx playwright test --grep @smoke-test-product-paralel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-smoke-test-integration-gudang-io-paralel
+      name: 'Integration Gudang Io - Smoke Test - Gudang Io paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-integration-gudang-paralel --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-smoke-test-integration-gudang-io-serial
+      name: 'Integration Gudang Io - Smoke Test - Gudang Io serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @smoke-integration-gudang-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -1990,6 +2034,8 @@ pipelines:
         - step: *saas-nightly-desktop-crm-tokopedia-multi-worker
         - step: *saas-nightly-desktop-shop-monitoring-list-multi-worker
         - step: *saas-nightly-desktop-shop-monitoring-detail-multi-worker
+        - step: *saas-nightly-desktop-integration-gudang-multi-worker
+        - step: *saas-nightly-desktop-integration-gudang-single-worker
     melaka-nightly-test-automation-test-voucher:
       - step: *install-dependencies
       - parallel:
@@ -2078,6 +2124,8 @@ pipelines:
         - step: *e2e-test-saas-crm-tokopedia-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
+        - step: *e2e-test-smoke-test-integration-gudang-io-paralel
+        - step: *e2e-test-smoke-test-integration-gudang-io-serial
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -2216,6 +2264,8 @@ pipelines:
         - step: *e2e-test-saas-crm-tokopedia-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-list-smoke-test-multi-worker
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
+        - step: *e2e-test-smoke-test-integration-gudang-io-paralel
+        - step: *e2e-test-smoke-test-integration-gudang-io-serial
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

@@ -62,6 +62,12 @@ constructor(page) {
     // Sub Account Setup Password
     this.subject_sub_account_setup_password = '//h1[contains(text(), "Telah Mengundangmu Untuk Bergabung di Melaka!")]';
     this.confirmation_button_setup_password = '[data-testid="email__button__subaccount-setup-password"]';
+    
+    //import product
+    this.import_email_greeting = '[data-testid="email__text__import-email-greeting"]';
+    this.import_file_name = '[data-testid="email__text__import-file-name"]';
+    this.import_total_sku_added = '[data-testid="email__text__import-total-sku-added"]';
+    this.import_status = '[data-testid="email__text__import-status"]';
 }
 
 async loginToMailtrap(inbox) {
@@ -411,6 +417,36 @@ async subAccountSetupPassword(parentAccountName, account){
     await expect(newPage).toHaveURL(/.*\/setup-password*/);
     page = newPage
     return page;
+}
+
+async verifyImportProduct(status,subject_email,acc_name,filename) {
+    await this.loginToMailtrap('dev env');
+    await this.searchEmailonInbox(subject_email);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    //verify isi email
+    switch (status.toLowerCase()) {
+        case "gagal":
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText('Halo ' +acc_name);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_file_name)).toHaveText(filename);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_total_sku_added)).toHaveText('0 produk');
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_status)).toHaveText(status);
+            break;
+        case "berhasil sebagian":
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText('Halo ' +acc_name);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_file_name)).toHaveText(filename);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_total_sku_added)).toHaveText('1 dari 4 produk');
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_status)).toHaveText(status);
+            break;
+        case "berhasil":
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_email_greeting)).toHaveText('Halo ' +acc_name);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_file_name)).toHaveText(filename);
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_total_sku_added)).toHaveText('1 produk');
+            await expect(this.page.frameLocator(this.body_email_iframe).locator(this.import_status)).toHaveText(status);
+            break;
+        default:
+            console.error('input status import');
+    }    
 }
 
 }

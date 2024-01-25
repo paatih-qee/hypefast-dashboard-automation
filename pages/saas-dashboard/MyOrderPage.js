@@ -2074,16 +2074,9 @@ async resetSortOrderToDefault() {
 }
 
 async validateExporDataPopupHeader() {
-    var flag = process.env[this.env+'_GUDANG_INTEGRATION_FLAG'];
-    if (flag === 'TRUE'){
-        // Validate header export popup
-        await expect(this.page.locator(this.my_order_export_popup_title)).toHaveText('Ekspor Data Order');
-        await expect(this.page.locator(this.my_order_export_popup_description)).toHaveText('Kamu akan mengekspor data dengan rincian sebagai berikut:');
-    } else {
-        // Validate header export popup
-        await expect(this.page.locator(this.my_order_export_popup_title)).toHaveText('Export Data');
-        await expect(this.page.locator(this.my_order_export_popup_description)).toHaveText('Kamu akan mengekspor data dengan rincian sebagai berikut:');
-    }
+    // Validate header export popup
+    await expect(this.page.locator(this.my_order_export_popup_title)).toHaveText('Ekspor Data Order');
+    await expect(this.page.locator(this.my_order_export_popup_description)).toHaveText('Kamu akan mengekspor data dengan rincian sebagai berikut:');
 }
 
 async validateExportDataWithDataMoreThanlimit() {

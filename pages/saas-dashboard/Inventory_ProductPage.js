@@ -89,9 +89,12 @@ constructor(page) {
     this.sync_empty_state_button = '[data-testid="product-list__button__sync-product"]';
     // gudangio integration
     this.add_product_popup_title = '[data-testid="__title"]';
-    this.add_product_popup_tambah_manual = '[data-testid="add-product-modal__radio-button__tambah-manual"]';
+    this.add_product_popup_tambah_manual = '[data-testid="add-product-modal__radio-button-tambah-manual"]';
     this.add_product_popup_upload_file = '[data-testid="add-product-modal__radio-button__upload-file"]';
     this.add_product_popup_lanjutkan_button = '[data-testid="add-product-modal__button__submit"]';
+    this.add_product_popup_file = '[id="productData"]';
+    this.add_product_popup_file_name = '[data-testid="add-product-modal__text__file-name"]';
+    this.add_product_popup_content = '[data-testid="add-product-modal__text__upload-file"]';
     // ekspor produk
     this.export_product_button = '[data-testid="product-list__button__export"]';
     this.export_product_popup_title = '[data-testid="product-list__export-modal__title"]';
@@ -104,6 +107,8 @@ constructor(page) {
     this.export_product_popup_export_now = '[data-testid="product-list__export-modal__button-export"]';
     this.export_product_popup_alert_title = '[data-testid="product-list__export-modal__alert__title"]';
     this.export_product_popup_alert_content = '[data-testid="product-list__export-modal__alert__content"]';
+    this.import_snackbar_onprogress = '[data-testid="upload-on-progress__snackbar__success__message"]';
+
 }
     
 async validateProductListInitialState(){
@@ -112,19 +117,12 @@ async validateProductListInitialState(){
 }
 
 async accessAddNewProduct(){
-    var flag = process.env[this.env+'_GUDANG_INTEGRATION_FLAG'];
-    if (flag === 'TRUE'){
-        // Validate access add new product
-        await this.page.click(this.product_list_add_new_button);
-        await expect(this.page.locator(this.add_product_popup_title)).toBeVisible();
-        await expect(this.page.locator(this.add_product_popup_title)).toHaveText('Tambah Produk');
-        await this.page.click(this.add_product_popup_tambah_manual);
-        await this.page.click(this.add_product_popup_lanjutkan_button);
-        await expect(this.page).toHaveURL(/.*\/new-product/);
-    } else {
-        await this.page.click(this.product_list_add_new_button);
-        await expect(this.page).toHaveURL(/.*\/new-product/);
-    }
+    await this.page.click(this.product_list_add_new_button);
+    await expect(this.page.locator(this.add_product_popup_title)).toBeVisible();
+    await expect(this.page.locator(this.add_product_popup_title)).toHaveText('Tambah Produk');
+    await this.page.click(this.add_product_popup_tambah_manual);
+    await this.page.click(this.add_product_popup_lanjutkan_button);
+    await expect(this.page).toHaveURL(/.*\/new-product/);
 }
 
 async searchProductByName(product){
@@ -365,6 +363,32 @@ async validateExportNoProduct(){
     await expect(this.page.locator(this.export_product_popup_cancel)).toBeEnabled();
     await this.page.click(this.export_product_popup_cancel);
     await expect(this.page.locator(this.export_product_popup_alert_title)).not.toBeVisible({timeout:10000});
+}
+
+async uploadFile(path){
+    // upload file
+    await this.page.locator(this.add_product_popup_file).setInputFiles(path);
+}
+
+async validateUploadProduct(path,filename){
+    await this.uploadFile(path);
+    await expect(this.page.locator(this.add_product_popup_file_name)).toHaveText(filename);
+    await this.page.click(this.add_product_popup_lanjutkan_button);
+}
+
+async accessImportProduct(){
+    await this.page.click(this.product_list_add_new_button);
+    await expect(this.page.locator(this.add_product_popup_title)).toBeVisible();
+    await expect(this.page.locator(this.add_product_popup_title)).toHaveText('Tambah Produk');
+    await this.page.click(this.add_product_popup_upload_file);
+    await expect(this.page.locator(this.add_product_popup_content)).toBeVisible();
+}
+
+async validateImportOnProgress(){
+    await expect(this.page.locator(this.import_snackbar_onprogress)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.import_snackbar_onprogress)).toHaveText('File sedang di-upload, harap cek email secara berkala untuk melihat hasil.');
+    await expect(this.page.locator(this.product_list_add_new_button)).toBeDisabled();
+    await expect(this.page.locator(this.add_product_popup_title)).not.toBeVisible();
 }
 
 }
