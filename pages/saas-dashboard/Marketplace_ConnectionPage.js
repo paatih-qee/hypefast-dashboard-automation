@@ -573,7 +573,7 @@ async verifyAddTiktokInstruction(){
 }
 
 async verifyAddTokopediaWarningNotificationBar(){
-    const warning_content = `Pastikan toko Tokopedia yang kamu pilih adalah Power Merchant  atau Official Store, serta tidak terkoneksi dengan omnichannel lain.Proses sinkronisasi akan mengambil data pesanan dan inventaris, dan tidak memasukkan data promosi seperti diskon dan voucher dari marketplace.`
+    const warning_content = `Pastikan toko Tokopedia yang kamu pilih adalah Power Merchant  atau Official Store, serta tidak terkoneksi dengan omnichannel lain.Proses sinkronisasi akan mengambil data pesanan, chat dan inventaris, dan tidak memasukkan data promosi seperti diskon dan voucher dari marketplace.`
     // verify warning
     await expect(this.page.locator(this.popup_marketplace_connection_warning_notification_bar)).toBeVisible();
     await expect(this.page.locator(this.popup_marketplace_connection_warning_notification_bar_title)).toHaveText('Catatan penting!');
@@ -950,7 +950,7 @@ async connectionDeletionTiktokConnected(marketplace, action) {
     if (action.toLowerCase() === 'arahkan ke tiktok shop seller center') {
         await this.page.click(this.popup_delete_connection_hapus_button);
         await this.page.click(this.popup_delete_connection_arahkan_button_tiktok_connected);
-        await expect(this.page).toHaveURL(/.*seller-id.tiktok.com\/services*/, {timeout:10000});
+        await expect(this.page).toHaveURL(/.*seller-id.tokopedia.com\/account*/, {timeout:10000});
     } else if (action.toLowerCase() === 'batalkan') {
         await this.page.click(this.popup_delete_connection_cancel_button);
         await expect(this.page.locator(this.connection_list_tiktok_shop_name)).toBeVisible();

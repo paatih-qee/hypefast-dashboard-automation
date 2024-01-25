@@ -470,7 +470,8 @@ test('Validate last sync notification on Promotion List less than 1 hour ago ( t
     await promotionPage.validateLastSyncLessThanOneHourAgo();
 });
 
-test('Sync product data when already connected to shopee ( tags: @melaka-inventory @melaka-parallel @melaka-regression-serial)', async ({page})=>
+// remove from nightly , no longer have page product live
+test('Sync product data when already connected to shopee ( tags: )', async ({page})=>
 {
     test.slow();
     const account = {email:'akunb@mail.com', password:'Testingdev123!'};
