@@ -32,21 +32,22 @@ test.beforeEach(async({page}, testInfo)=>
 test('Validate available salesperson list when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const salesperson = ['Abu Ubaidillah','Heidi Chambers','Asnawi','Egy','Sudirman','Mandra','Azis']
 
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);
     // click checkout button
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
     // Input recipient data on checkout catalog buyer page
@@ -104,12 +105,13 @@ test('Validate salesperson selections ( tags: )', async ({page})=>
 test('Validate buyer select no shipment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -118,10 +120,10 @@ test('Validate buyer select no shipment when checkout catalog ( tags: @melaka-ca
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -143,12 +145,13 @@ test('Validate buyer select no shipment when checkout catalog ( tags: @melaka-ca
 test('Validate buyer select manual shipment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -157,10 +160,10 @@ test('Validate buyer select manual shipment when checkout catalog ( tags: @melak
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -177,12 +180,13 @@ test('Validate buyer select manual shipment when checkout catalog ( tags: @melak
 test('Validate buyer select manual shipment with no shipping fee and no shipping notes ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5202-only-bank-transfer-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Bank Transfer Catalog', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Bank Transfer Catalog', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -192,10 +196,10 @@ test('Validate buyer select manual shipment with no shipping fee and no shipping
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -218,12 +222,13 @@ test('Validate buyer select manual shipment with no shipping fee and no shipping
 test('Validate buyer select manual shipment with has shipping fee and no shipping notes ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5200-only-cash-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash Catalog', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash Catalog', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -233,10 +238,10 @@ test('Validate buyer select manual shipment with has shipping fee and no shippin
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -259,12 +264,13 @@ test('Validate buyer select manual shipment with has shipping fee and no shippin
 test('Validate buyer select manual shipment with no shipping fee and has shipping notes ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -275,10 +281,10 @@ test('Validate buyer select manual shipment with no shipping fee and has shippin
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -302,12 +308,13 @@ test('Validate buyer select manual shipment with no shipping fee and has shippin
 test('Validate buyer select manual shipment with has shipping fee and has shipping notes ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5200-only-cash-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash Catalog', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash Catalog', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -318,10 +325,10 @@ test('Validate buyer select manual shipment with has shipping fee and has shippi
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -345,12 +352,13 @@ test('Validate buyer select manual shipment with has shipping fee and has shippi
 test('Validate cash payment instruction ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -361,10 +369,10 @@ test('Validate cash payment instruction ( tags: @melaka-catalog-ds-multi-nigtly)
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -393,12 +401,13 @@ test('Validate cash payment instruction ( tags: @melaka-catalog-ds-multi-nigtly)
 test('Validate bank transfer payment instruction ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -409,10 +418,10 @@ test('Validate bank transfer payment instruction ( tags: @melaka-catalog-ds-mult
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -439,12 +448,13 @@ test('Validate bank transfer payment instruction ( tags: @melaka-catalog-ds-mult
 test('Validate pembayaran tempo payment instruction ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -453,10 +463,10 @@ test('Validate pembayaran tempo payment instruction ( tags: @melaka-catalog-ds-m
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -483,12 +493,13 @@ test('Validate pembayaran tempo payment instruction ( tags: @melaka-catalog-ds-m
 test('Validate only cash payment available ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5200-only-cash-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash Catalog', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash Catalog', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -497,10 +508,10 @@ test('Validate only cash payment available ( tags: @melaka-catalog-ds-multi-nigt
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -528,12 +539,13 @@ test('Validate only cash payment available ( tags: @melaka-catalog-ds-multi-nigt
 test('Validate only bank transfer payment available ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5202-only-bank-transfer-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Bank Transfer Catalog', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Bank Transfer Catalog', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -542,10 +554,10 @@ test('Validate only bank transfer payment available ( tags: @melaka-catalog-ds-m
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -573,12 +585,13 @@ test('Validate only bank transfer payment available ( tags: @melaka-catalog-ds-m
 test('Validate only pembayaran tempo payment available ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5203-only-tempo-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Tempo Catalog', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Tempo Catalog', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -587,10 +600,10 @@ test('Validate only pembayaran tempo payment available ( tags: @melaka-catalog-d
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -618,12 +631,13 @@ test('Validate only pembayaran tempo payment available ( tags: @melaka-catalog-d
 test('Validate only cash payment and bank transfer payment available ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5209-only-cash-bank-transfer'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash & Bank Transfer', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash & Bank Transfer', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -632,10 +646,10 @@ test('Validate only cash payment and bank transfer payment available ( tags: @me
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -664,12 +678,13 @@ test('Validate only cash payment and bank transfer payment available ( tags: @me
 test('Validate only cash payment and pembayaran tempo payment available ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5210-only-cash-tempo'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash & Tempo', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Cash & Tempo', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -678,10 +693,10 @@ test('Validate only cash payment and pembayaran tempo payment available ( tags: 
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -709,12 +724,13 @@ test('Validate only cash payment and pembayaran tempo payment available ( tags: 
 test('Validate only bank transfer payment and pembayaran tempo payment available ( tags: @melaka-catalog-ds-multi-nigtly)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5212-only-bank-transfer-tempo'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Bank Transfer & Tempo', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Only Bank Transfer & Tempo', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -723,10 +739,10 @@ test('Validate only bank transfer payment and pembayaran tempo payment available
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -754,12 +770,13 @@ test('Validate only bank transfer payment and pembayaran tempo payment available
 test('Validate all manual payment available ( tags: @melaka-catalog-ds-multi-nigtly )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -768,10 +785,10 @@ test('Validate all manual payment available ( tags: @melaka-catalog-ds-multi-nig
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -798,12 +815,13 @@ test('Validate all manual payment available ( tags: @melaka-catalog-ds-multi-nig
 test('[E2E] Validate buyer select no shipment and cash payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -819,10 +837,10 @@ test('[E2E] Validate buyer select no shipment and cash payment when checkout cat
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -868,12 +886,13 @@ test('[E2E] Validate buyer select no shipment and cash payment when checkout cat
 test('[E2E] Validate buyer select no shipment and bank transfer payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -891,10 +910,10 @@ test('[E2E] Validate buyer select no shipment and bank transfer payment when che
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -940,12 +959,13 @@ test('[E2E] Validate buyer select no shipment and bank transfer payment when che
 test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -961,10 +981,10 @@ test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when 
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -1010,12 +1030,13 @@ test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when 
 test('[E2E] Validate buyer select manual shipment and cash payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -1032,10 +1053,10 @@ test('[E2E] Validate buyer select manual shipment and cash payment when checkout
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -1083,12 +1104,13 @@ test('[E2E] Validate buyer select manual shipment and cash payment when checkout
 test('[E2E] Validate buyer select manual shipment and bank transfer payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -1107,10 +1129,10 @@ test('[E2E] Validate buyer select manual shipment and bank transfer payment when
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);;
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button
@@ -1158,12 +1180,13 @@ test('[E2E] Validate buyer select manual shipment and bank transfer payment when
 test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
     const product_4 = {product_name:'Automation Product', product_variant:'biru', product_sku:'AUT-B-02185', product_price:'Rp 1.000', quantity:'1'};
     const product_5 = {product_name:'Automation Product', product_variant:'orange', product_sku:'AUT-O-29368', product_price:'Rp 1.000', quantity:'1'};
+    const parent_product = {product_name:'Automation Product', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'1', variants:[product_1, product_2, product_3, product_4, product_5]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
@@ -1172,7 +1195,7 @@ test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment w
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     let order_id_mcp_unpaid = ''
     const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
-    const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'5',payment_method:'Pembayaran Tempo',products:[product_1,product_2,product_3,product_4,product_5]}
+    const order_data = {status:order_status, total_payment:total_payment, status_payment:'Sudah Dibayar',total_product:'5',payment_method:'Pembayaran Tempo',products:[product_1,product_2,product_3,product_4,product_5]}
     const shipping_fee = '0'
     const shipping_notes = 'Gratis'
 
@@ -1180,10 +1203,10 @@ test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment w
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3, product_4, product_5);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3, product_4, product_5);
     // click checkout button

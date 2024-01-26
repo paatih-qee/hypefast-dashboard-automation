@@ -102,8 +102,8 @@ test('Validate user can search by product name ( tags: @melaka-regression-mcp-pa
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'Rp 100.000', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'Rp 9.000', quantity:'2'};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -123,8 +123,8 @@ test('Validate user can delete product or variant selected from Daftar SKU Produ
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'Rp 100.000', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'Rp 9.000', quantity:'2'};
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -179,8 +179,8 @@ test('Create catalog product no variant with pickup online shipment ( tags: @mel
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
     const store_name = 'Catalog DS Satu'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'Rp 100.000', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'Rp 9.000', quantity:'2'};
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -221,10 +221,10 @@ test('Create catalog product with variant with pickup online shipment ( tags: @m
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
     const shipping_provider = ['Sicepat Express','J&T Express','Anteraja','JNE Express'];
 
     // Go to login page
@@ -264,8 +264,8 @@ test('Create catalog product no variant with drop-off online shipment ( tags: @m
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
     const store_name = 'Catalog DS Satu'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'Rp 100.000', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'Rp 9.000', quantity:'2'};
     const shipping_provider = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
 
     // Go to login page
@@ -306,10 +306,10 @@ test('Create catalog product with variant with drop-off online shipment ( tags: 
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -349,10 +349,10 @@ test('Create catalog product with manual shipment and cash payment ( tags: @mela
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4',shipping:'Dengan Pengiriman', payment:'Pembayaran Manual (Tunai)'}
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -392,10 +392,10 @@ test('Create catalog product with manual shipment and bank transfer payment ( ta
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -434,10 +434,10 @@ test('Create catalog product with manual shipment and bayar tempo payment ( tags
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -476,10 +476,10 @@ test('Create catalog product with manual shipment and cash & bank transfer payme
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -518,10 +518,10 @@ test('Create catalog product with manual shipment and cash & bayar tempo payment
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -560,10 +560,10 @@ test('Create catalog product with manual shipment and bank transfer & bayar temp
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -601,11 +601,10 @@ test('Create catalog product no variant with manual shipment and cash, bank tran
 {
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -644,10 +643,10 @@ test('Create catalog product with variant with manual shipment and cash, bank tr
     const account = {email:process.env[env+'_CATALOG_DS2_USERNAME'], password:process.env[env+'_CATALOG_DS2_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Dua'
-    const product_variant_1 = {product_name:'Tas Pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas Pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-47384', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-71698', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -686,10 +685,10 @@ test('Create catalog product with manual shipment with shipping fee and shipping
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
     const fee = '10000'
     const notes = 'Pengiriman menggunakan JNE'
 
@@ -734,10 +733,10 @@ test('Create catalog product with no shipment and cash payment ( tags: @melaka-c
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -776,10 +775,10 @@ test('Create catalog product with no shipment and bank transfer payment ( tags: 
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -818,10 +817,10 @@ test('Create catalog product with no shipment and bayar tempo payment ( tags: @m
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -860,10 +859,10 @@ test('Create catalog product with no shipment and cash & bank transfer payment (
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -902,10 +901,10 @@ test('Create catalog product with no shipment and cash & bayar tempo payment ( t
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -944,10 +943,10 @@ test('Create catalog product with no shipment and bank transfer & bayar tempo pa
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -986,10 +985,10 @@ test('Create catalog product no variant with no shipment and cash, bank transfer
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1028,10 +1027,10 @@ test('Create catalog product with variant with no shipment and cash, bank transf
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-43994', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-86587', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1070,10 +1069,10 @@ test('Create catalog product with all custom shipment and cash payment ( tags: @
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1112,10 +1111,10 @@ test('Create catalog product with all custom shipment and bank transfer payment 
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1154,10 +1153,10 @@ test('Create catalog product with all custom shipment and bayar tempo payment ( 
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1196,10 +1195,10 @@ test('Create catalog product with all custom shipment and cash & bank transfer p
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1238,10 +1237,10 @@ test('Create catalog product with all custom shipment and cash & bayar tempo pay
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1280,10 +1279,10 @@ test('Create catalog product with all custom shipment and bank transfer & bayar 
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1322,10 +1321,10 @@ test('Create catalog product no variant with all custom shipment and cash, bank 
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1364,10 +1363,10 @@ test('Create catalog product with variant with all custom shipment and cash, ban
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'', quantity:'1'}
+    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
+    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
+    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
+    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -1564,7 +1563,7 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-paralle
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
     const store_name = 'Toko Account B'
-    const product = {product_name:'new bola 2503',product_variant:'new bola 2503', product_sku:'', product_price:'', quantity:'1'};
+    const product = {product_name:'new bola 2503',product_variant:'new bola 2503', product_sku:'', product_price:'60.000', quantity:'1'};
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -1601,8 +1600,11 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-paralle
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
     // Validate default catalog buyer page
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Validate default product variant list
-    await melakaCatalogPromotionBuyerPage.verifyProductNameWithVariantInProductListCatalogBuyerPage(product);
+    // Validate product with SKU ID and Stock Displayed
+    product.product_name = product.product_name + ' - ' + product.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product.product_sku, product.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product.stock);
     // Go to login page
     await loginPage.goToLoginPage();
     // access to melaka catalog promotion menu
@@ -1616,8 +1618,8 @@ test('Delete catalog from catalog list ( tags: @melaka-regression-mcp-parallel @
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
     const store_name = 'Account B'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'Rp 100.000', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'Rp 9.000', quantity:'2'};
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -1724,13 +1726,16 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
 });
 
-test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
-    const store_name = 'Catalog DS Satu'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', total_product:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Duckbill Fashion Store'
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_parent_1 = {product_name:'Duckbill Hat', product_variant:'Duckbill Hat', product_sku:'DUC-Z-04257', product_price:'100000', quantity:'2', stock:'1000'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -1757,9 +1762,9 @@ test('Validate seller create catalog with activate Kode SKU and Stock toggle ( t
     await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle('inactive');
     // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.addProductFromChooseMasterSKUPopup(product_parent_1, product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
-    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_parent_1, product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
@@ -1772,11 +1777,14 @@ test('Validate seller create catalog with activate Kode SKU and Stock toggle ( t
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Assert SKU ID is displayed catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayed();
-    // Assert stock is displayed catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayed();
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_product);
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
+    // Validate product variant with SKU ID and Stock Displayed
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductVariantList(product_parent_2)
     // Go to login page
     await loginPage.goToLoginPage();
     // access to melaka catalog promotion menu
@@ -1785,13 +1793,16 @@ test('Validate seller create catalog with activate Kode SKU and Stock toggle ( t
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
-    const store_name = 'Catalog DS Satu'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', total_product:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Duckbill Fashion Store'
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_parent_1 = {product_name:'Duckbill Hat', product_variant:'Duckbill Hat', product_sku:'DUC-Z-04257', product_price:'100000', quantity:'2', stock:'1000'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -1818,9 +1829,9 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle('inactive');
     // Select product
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.addProductFromChooseMasterSKUPopup(product_parent_1, product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
-    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_parent_1, product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
     await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
@@ -1833,11 +1844,14 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Assert SKU ID is displayed catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayed();
-    // Assert stock is displayed catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayed();
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_product);
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product_parent_1.stock);
+    // Validate product variant with SKU ID and Stock Displayed
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductVariantList('Invisible', product_parent_2)
     // Go to login page
     await loginPage.goToLoginPage();
     // access to melaka catalog promotion menu
@@ -1846,13 +1860,88 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate seller create protected catalog ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate seller create protected catalog ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
-    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
-    const store_name = 'Catalog DS Satu'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', total_product:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Duckbill Fashion Store'
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_parent_1 = {product_name:'Duckbill Hat', product_variant:'Duckbill Hat', product_sku:'DUC-Z-04257', product_price:'100000', quantity:'2', stock:'1000'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
+    const shipping_provider = 'Pilih Semua'
+    const access_code = 'CatalogTest123!'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment and payment
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
+    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
+    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
+    // Setting SKU and Stock
+    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
+    await melakaCatalogPromotionCreatePage.setSKUIdToggle('active');
+    await melakaCatalogPromotionCreatePage.setStockToggle('active');
+    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle('active');
+    await melakaCatalogPromotionCreatePage.inputAccessCode(access_code);
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.addProductFromChooseMasterSKUPopup(product_parent_1, product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_parent_1, product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+    // filter catalog by API
+    var apiContext1 = await request.newContext();
+    var login1 = new SaasAPIBase(apiContext1);
+    var catalog = new CatalogAPI(apiContext1);
+    const cookies = await login1.loginViaAPI(await account.email,await account.password);
+    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url);
+    // Validate access code
+    await melakaCatalogPromotionBuyerPage.validateExclusiveCatalog();
+    await melakaCatalogPromotionBuyerPage.openExclusiveCatalogWithAccessCode(access_code);
+    // Validate header catalog buyer page
+    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_product);
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
+    // Validate product variant with SKU ID and Stock Displayed
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductVariantList(product_parent_2)
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Delete catalog
+    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
+});
+
+test('Validate default create catalog settings ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+{
+    const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', total_product:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
+    const store_name = 'Duckbill Fashion Store'
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000'};
+    const product_parent_1 = {product_name:'Duckbill Hat', product_variant:'Duckbill Hat', product_sku:'DUC-Z-04257', product_price:'100000', quantity:'2', stock:'1000'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
     const shipping_provider = 'Pilih Semua'
 
     // Go to login page
@@ -1876,71 +1965,11 @@ test('Validate seller create protected catalog ( tags: @catalog-support-r1 )', a
     await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
     await melakaCatalogPromotionCreatePage.setSKUIdToggle('active');
     await melakaCatalogPromotionCreatePage.setStockToggle('active');
-    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle(access_code,'active');
-    // Select product
-    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
-    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
-    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_1, product_2);
-    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
-    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
-    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
-    // filter catalog by API
-    var apiContext1 = await request.newContext();
-    var login1 = new SaasAPIBase(apiContext1);
-    var catalog = new CatalogAPI(apiContext1);
-    const cookies = await login1.loginViaAPI(await account.email,await account.password);
-    await catalog.filterCatalogByCatalogName(cookies, await catalog_data.catalog_name, catalog_data);
-    // Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
-    // Validate protected catalog
-    await melakaCatalogPromotionBuyerPage.validateCatalogAccessCode();
-    await melakaCatalogPromotionBuyerPage.inputValidAccessCode(access_code)
-    // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogMenu()
-    // Delete catalog
-    await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
-});
-
-test('Validate default create catalog settings ( tags: @catalog-support-r1 )', async ({page})=>
-{
-    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
-    const store_name = 'Catalog DS Satu'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
-    const shipping_provider = 'Pilih Semua'
-
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // access to melaka catalog promotion menu
-    await homePage.goToMelakaCatalogMenu()
-    // Click add catalog button from melaka catalog promotion page
-    await melakaCatalogPromotionPage.clickAddCatalogButton();
-    // Create catalog without discount
-    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
-    // Select shipment and payment
-    // Select shipment method
-    await melakaCatalogPromotionCreatePage.selectShipmentOption('Online');
-    await melakaCatalogPromotionCreatePage.selectPackageHandoverOption('Pickup');
-    await melakaCatalogPromotionCreatePage.selectShippingProviderOption(shipping_provider);
-    // Select payment method
-    await melakaCatalogPromotionCreatePage.selectOnlinePayment();
-    // Select product
-    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
-    // Setting SKU and Stock
-    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
     await melakaCatalogPromotionCreatePage.validateChangeAndReloadCreateCatalog();
     // Setting Toggle
+    await melakaCatalogPromotionCreatePage.validateDefaultToggleSetting();
     await melakaCatalogPromotionCreatePage.setSKUIdToggle('active');
     await melakaCatalogPromotionCreatePage.setStockToggle('active');
-    await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle(access_code,'active');
+    // await melakaCatalogPromotionCreatePage.setProtectedCatalogToggle(access_code,'active');
     await melakaCatalogPromotionCreatePage.clickBackButtonFromCreateCatalogPage();
 });

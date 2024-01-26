@@ -228,15 +228,16 @@ async validateProductListOrderDetails(shipment,total_payment,discount,...product
     // verify products
     for (let x = 0; x < total_product; x++)  {
         let product_name = await products[x].product_name+' - '+products[x].product_variant
-        let price_qty = await products[x].product_price+' x'+products[x].quantity
+        //let product_name = products[x].product_variant
         let price = await products[x].product_price
+        let price_qty = price.replace(/\s/g, '')+' x'+products[x].quantity
         let priceString = price.replace(/[^\d]/g, ''); // Remove non-numeric characters
         let priceInt = parseInt(priceString, 10); // Parse the string as an integer
         let subItemTotalInt = priceInt * parseInt(products[x].quantity)
         let subItemTotalString = `Rp ${subItemTotalInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
         // Assert data product
         console.log(product_name+' '+price_qty+' '+subItemTotalString)
-        //await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
+        await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
         subtotal = subtotal + subItemTotalInt
     }
     let adminFeeInt = 0
@@ -255,13 +256,18 @@ async validateProductListOrderDetails(shipment,total_payment,discount,...product
     let discountInt = parseInt(discountString, 10); // Parse the string as an integer
     let adminFeeString = `Rp ${adminFeeInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     let totalPayment = subtotal - discountInt + adminFeeInt
-    let subtotalString = `Rp ${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    let subtotalString = `Rp${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     // Assert details order
-    //await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
-    //await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
-    //await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
-    await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
+    await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
+    await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
+    await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
+    try {
+        await expect(this.page.getByText('Total Pembayaran'+(totalPaymentString.replace(/\s/g, ''))).first()).toBeVisible()
+    } catch (error) {
+        await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
+    }
+
     return total_payment = totalPaymentString
 }
 
@@ -277,15 +283,15 @@ async validateProductListOrderDetailsManualWithShippingFee(shipment,total_paymen
     // verify products
     for (let x = 0; x < total_product; x++)  {
         let product_name = await products[x].product_name+' - '+products[x].product_variant
-        let price_qty = await products[x].product_price+' x'+products[x].quantity
         let price = await products[x].product_price
+        let price_qty = price.replace(/\s/g, '')+' x'+products[x].quantity
         let priceString = price.replace(/[^\d]/g, ''); // Remove non-numeric characters
         let priceInt = parseInt(priceString, 10); // Parse the string as an integer
         let subItemTotalInt = priceInt * parseInt(products[x].quantity)
         let subItemTotalString = `Rp ${subItemTotalInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
         // Assert data product
-        console.log(product_name+' '+price_qty+' '+subItemTotalString)
-        //await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
+        console.log(product_name+price_qty+subItemTotalString)
+        await expect(this.page.getByText(product_name+price_qty+subItemTotalString)).toBeVisible();
         subtotal = subtotal + subItemTotalInt
     }
     let adminFeeInt = 0
@@ -306,12 +312,12 @@ async validateProductListOrderDetailsManualWithShippingFee(shipment,total_paymen
     let shippingFeeInt = parseInt(shippingFeeString, 10); // Parse the string as an integer
     let adminFeeString = `Rp ${adminFeeInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     let totalPayment = subtotal - discountInt + adminFeeInt + shippingFeeInt
-    let subtotalString = `Rp ${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    let subtotalString = `Rp${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     // Assert details order
-    //await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
-    //await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
-    //await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
+    await expect(this.page.getByText('Subtotal Harga Produk'+subtotalString)).toBeVisible()
+    await expect(this.page.getByText('Biaya Admin'+adminFeeString)).toBeVisible()
+    await expect(this.page.getByText('Biaya LayananGratis!')).toBeVisible()
     await expect(this.page.getByText('Total Pembayaran'+totalPaymentString).first()).toBeVisible()
     return total_payment = totalPaymentString
 }

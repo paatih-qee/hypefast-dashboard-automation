@@ -370,7 +370,7 @@ constructor(page) {
     this.my_order_detail_page_total_paid_price = '[data-testid="my-order-detail-popup__text__price-paid__value"]';
     this.my_order_detail_page_back_button = '[data-testid="my-order-detail-page__button__back"]:visible';
     this.my_order_detail_page_close_button = '[data-testid="my-order-detail-popup__close-button"]:visible'
-    this.my_order_detail_page_notes= '[data-testid="my-ordermyorder-detail-popup__text__buyer-notes__value"]'
+    this.my_order_detail_page_notes= '[data-testid="my-order-detail-popup__text__buyer-notes__value"]'
     this.order_list_recipient_order = '[data-testid="my-order__text__order-list-time"]';
     this.my_order_detail_page_edit_shipping_fee_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__toggle-edit"]:visible';
     this.my_order_detail_page_edit_shipping_fee_send_whatsapp_button = '[data-testid="my-order-detail-page__shipping-fee-form__button__send-whatsapp"]:visible';

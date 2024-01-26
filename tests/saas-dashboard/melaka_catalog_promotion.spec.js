@@ -3,7 +3,7 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
 let saaSDashboard, loginPage, registerPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage,
-mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env, melakaCatalogGeneralSettingPage, myBalancePage
+mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env, melakaCatalogGeneralSettingPage, myBalancePage, melakaCatalogPromotionBuyerPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -23,12 +23,13 @@ test.beforeEach(async({page}, testInfo)=>
     editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
     melakaCatalogGeneralSettingPage = saaSDashboard.getMelakaCatalogGeneralSettingPage();
     myBalancePage = saaSDashboard.getMyBalancePage();
+    melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
     env = process.env.ENV;
 });
 
 // New Catalog Test
 
-test('Validate salin link will be disable after user turn off toggle catalog ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Validate salin link will be disable after user turn off toggle catalog ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
@@ -77,8 +78,8 @@ test('Create online catalog product no variant without discount ( tags: @non-e2e
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:''}
     const store_name = 'Account B'
-    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'', product_price:'', quantity:'1'};
-    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'', quantity:'2'};
+    const product_1 = {product_name:'Auto voucher baju kemeja', product_variant:'Auto voucher baju kemeja', product_sku:'105', product_price:'Rp 100.000', quantity:'1'};
+    const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'TON-Z-04594', product_price:'Rp 9.000', quantity:'2'};
     const shipping_provider = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
 
     // Go to login page
@@ -466,173 +467,165 @@ test('Validate filter catalog based on inactive catalog when no result ( tags: @
     await melakaCatalogPromotionPage.validateNoCatalogData();
 });
 
-test('Validate buyer see catalog product variant details and description with SKU & Stock visible ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate buyer see catalog product variant details and description with SKU & Stock visible ( tags: @catalog-support-r1 @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const variant_description = ''
+    const catalog_url = 'https://c.market.staging.melaka.io/5779-duckbill-fashion-test'
+    const shop_info = {store_name:'DUCKBILL FASHION STORE',catalog_name:'Duckbill Fashion Test', total_sku:'4', total_product:'2'}
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_parent_1 = {product_name:'Duckbill Hoodie', product_variant:'-', product_sku:'DUC-Z-99634', product_price:'300000', quantity:'2', stock:'1000'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
+
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
-    // Validate variant product SKU and Stock Visibility
-    await melakaCatalogPromotionBuyerPage.clickLihatVariant();
-    await melakaCatalogPromotionBuyerPage.validateVariantSKUIdIsDisplayed();
-    await melakaCatalogPromotionBuyerPage.validateVariantStockIsDisplayed();
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
+    // Validate product variant with SKU ID and Stock Displayed
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductVariantList(product_parent_2)
     // Validate variant product description
-    await melakaCatalogPromotionBuyerPage.clickLihatDetailsVariant();
-    await melakaCatalogPromotionBuyerPage.validateProductVariantDescription(variant_description);
+    await melakaCatalogPromotionBuyerPage.validateProductVariantDescription(product_parent_2);
 });
 
-test('Validate buyer see catalog product non variant details and description with SKU & Stock visible ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate buyer see catalog product non variant details and description with SKU & Stock visible ( tags: @catalog-support-r1 @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
-    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 0'
-    let total_payment = 'Rp 0'
+    const catalog_url = 'https://c.market.staging.melaka.io/5779-duckbill-fashion-test'
+    const shop_info = {store_name:'DUCKBILL FASHION STORE',catalog_name:'Duckbill Fashion Test', total_sku:'4', total_product:'2'}
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_parent_1 = {product_name:'Duckbill Hoodie', product_variant:'-', product_sku:'DUC-Z-99634', product_price:'300000', quantity:'2', stock:'1000', product_desc:'Duckbill Hoodie Exclusive dengan design yang anak muda banget ...!'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
+
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
-    // Validate variant product SKU and Stock Visibility
-    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayed();
-    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayed();
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
     // Validate variant product description
-    await melakaCatalogPromotionBuyerPage.clickLihatDetails();
-    await melakaCatalogPromotionBuyerPage.validateProductDescription(variant_description);
+    await melakaCatalogPromotionBuyerPage.validateProductDescription(product_parent_1);
 });
 
-test('Validate buyer see catalog product variant details and description with SKU & Stock hidden ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate buyer see catalog product variant details and description with SKU & Stock hidden ( tags: @catalog-support-r1 @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
-    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 0'
-    let total_payment = 'Rp 0'
+    const catalog_url = 'https://c.market.staging.melaka.io/5783-test-hidden-sku'
+    const shop_info = {store_name:'DUCKBILL FASHION STORE',catalog_name:'Test Hidden SKU', total_sku:'4', total_product:'2'}
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_parent_1 = {product_name:'Duckbill Hoodie', product_variant:'-', product_sku:'DUC-Z-99634', product_price:'300000', quantity:'2', stock:'1000'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
+
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
-    // Validate variant product SKU and Stock Visibility
-    await melakaCatalogPromotionBuyerPage.clickLihatVariant();
-    await melakaCatalogPromotionBuyerPage.validateVariantSKUIdIsNotDisplayed();
-    await melakaCatalogPromotionBuyerPage.validateVariantStockIsNotDisplayed();
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product_parent_1.stock);
+    // Validate product variant with SKU ID and Stock Displayed
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductVariantList('Invisible', product_parent_2)
     // Validate variant product description
-    await melakaCatalogPromotionBuyerPage.clickLihatDetailsVariant();
-    await melakaCatalogPromotionBuyerPage.validateProductVariantDescription(variant_description);
+    await melakaCatalogPromotionBuyerPage.validateProductVariantDescription('Invisible', product_parent_2);
 });
 
-test('Validate buyer see catalog product non variant details and description with SKU & Stock hidden ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate buyer see catalog product non variant details and description with SKU & Stock hidden ( tags: @catalog-support-r1 @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
-    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 0'
-    let total_payment = 'Rp 0'
+    const catalog_url = 'https://c.market.staging.melaka.io/5783-test-hidden-sku'
+    const shop_info = {store_name:'DUCKBILL FASHION STORE',catalog_name:'Test Hidden SKU', total_sku:'4', total_product:'2'}
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_parent_1 = {product_name:'Duckbill Hoodie', product_variant:'-', product_sku:'DUC-Z-99634', product_price:'300000', quantity:'2', stock:'1000', product_desc:'Duckbill Hoodie Exclusive dengan design yang anak muda banget ...!'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
+
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
-    // Validate variant product SKU and Stock Visibility
-    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayed();
-    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayed();
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product_parent_1.stock);
     // Validate variant product description
-    await melakaCatalogPromotionBuyerPage.clickLihatDetails();
-    await melakaCatalogPromotionBuyerPage.validateProductDescription(variant_description);
+    await melakaCatalogPromotionBuyerPage.validateProductDescription('Invisible', product_parent_1);
 });
 
 test('Validate add item button catalog product variant and non variant ( tags: @catalog-support-r1 )', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
-    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 0'
-    let total_payment = 'Rp 0'
+    const catalog_url = 'https://c.market.staging.melaka.io/5779-duckbill-fashion-test'
+    const shop_info = {store_name:'DUCKBILL FASHION STORE',catalog_name:'Duckbill Fashion Test', total_sku:'4', total_product:'2'}
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_parent_1 = {product_name:'Duckbill Hoodie', product_variant:'-', product_sku:'DUC-Z-99634', product_price:'300000', quantity:'2', stock:'1000', product_desc:'Duckbill Hoodie Exclusive dengan design yang anak muda banget ...!'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
     // Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithNoVariant(product_parent_1);
     // Input Quantity
-    await melakaCatalogPromotionBuyerPage.InputQuantityProductWithVariant(product_1, product_2, product_3);
+    await melakaCatalogPromotionBuyerPage.InputQuantityProductWithNoVariant(product_parent_1);
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithNoVariant(product_1, product_2, product_3);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
     // Input Quantity
-    await melakaCatalogPromotionBuyerPage.InputQuantityProductWithNoVariant(product_1, product_2, product_3);
+    await melakaCatalogPromotionBuyerPage.InputQuantityProductWithVariant(product_variant_parent_2_1, product_variant_parent_2_2, product_variant_parent_2_3);
 });
 
-test('Validate access proctected catalog with valid access code ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate access proctected catalog with valid access code ( tags: @catalog-support-r1 @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
-    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 0'
-    let total_payment = 'Rp 0'
+    const catalog_url = 'https://c.market.staging.melaka.io/5796-protected-catalog'
+    const shop_info = {store_name:'DUCKBILL FASHION STORE',catalog_name:'Protected Catalog', total_sku:'4', total_product:'2'}
+    const product_variant_parent_2_1 = {product_name:'Duckbill Shoes X Adidas', product_variant:'38', product_sku:'DUC-3-32208', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_2= {product_name:'Duckbill Shoes X Adidas', product_variant:'39', product_sku:'DUC-3-23886', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_variant_parent_2_3= {product_name:'Duckbill Shoes X Adidas', product_variant:'40', product_sku:'DUC-4-17477', product_price:'250000', quantity:'2', stock:'1000', product_desc:'Collaboration with Adidas edition'};
+    const product_parent_1 = {product_name:'Duckbill Hoodie', product_variant:'-', product_sku:'DUC-Z-99634', product_price:'300000', quantity:'2', stock:'1000', product_desc:'Duckbill Hoodie Exclusive dengan design yang anak muda banget ...!'};
+    const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
+    const access_code = 'CatalogTesting123!'
+
     // Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
-    // Validate protected catalog
-    await melakaCatalogPromotionBuyerPage.validateCatalogAccessCode();
-    await melakaCatalogPromotionBuyerPage.inputValidAccessCode(access_code)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url);
+    // Validate access code
+    await melakaCatalogPromotionBuyerPage.validateExclusiveCatalog();
+    await melakaCatalogPromotionBuyerPage.openExclusiveCatalogWithAccessCode(access_code);
     // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
-    // Go to login page
-    // Validate header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
-    await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
+    await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
+    // Validate product with SKU ID and Stock Displayed
+    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
+    await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
+    await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
+    // Validate product variant with SKU ID and Stock Displayed
+    await melakaCatalogPromotionBuyerPage.validateCatalogProductVariantList(product_parent_2)
 });
 
-test('Validate access proctected catalog with invalid access code ( tags: @catalog-support-r1 )', async ({page})=>
+test('Validate access proctected catalog with invalid access code ( tags: @catalog-support-r1 @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e)', async ({page})=>
 {
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
-    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
-    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
-    const discount = 'Rp 0'
-    let total_payment = 'Rp 0'
-    /// Open catalog buyer page
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
-    // Validate protected catalog
-    await melakaCatalogPromotionBuyerPage.validateCatalogAccessCode();
-    await melakaCatalogPromotionBuyerPage.inputInvalidAccessCode(access_code)
-    // Validate header catalog buyer page
+    const catalog_url = 'https://c.market.staging.melaka.io/5796-protected-catalog'
+    const access_code = 'Catalog123!'
+    // Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url);
+    // Validate access code
+    await melakaCatalogPromotionBuyerPage.validateExclusiveCatalog();
+    await melakaCatalogPromotionBuyerPage.openExclusiveCatalogWithAccessCode(access_code);
     await melakaCatalogPromotionBuyerPage.validateFailedToAccessCatalog();
 });

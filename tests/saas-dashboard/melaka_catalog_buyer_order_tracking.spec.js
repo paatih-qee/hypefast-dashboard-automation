@@ -32,10 +32,11 @@ test.beforeEach(async({page}, testInfo)=>
 test('Validate online catalog buyer order tracking when waiting for payment ( tags: @catalog-ds )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
+    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
+    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
+    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
+    const parent_product = {product_name:'Produk Catalog X', product_variant:'-', product_sku:'-', product_price:'range-price',min_product_price:'5000', max_product_price:'5000', quantity:'5', variants:[product_1, product_2, product_3]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Ninja STANDARD';
@@ -47,7 +48,7 @@ test('Validate online catalog buyer order tracking when waiting for payment ( ta
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3);
     // click checkout button
@@ -83,10 +84,11 @@ test('Validate buyer order tracking when expired ( tags: )', async ({page})=>
 test('Validate online catalog buyer order tracking when waiting for shipment ( tags: @catalog-ds )', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3'}
-    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'', product_price:'Rp 5.000', quantity:'1'};
-    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
-    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'', product_price:'Rp 5.000', quantity:'2'};
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
+    const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
+    const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
+    const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
+    const parent_product = {product_name:'Produk Catalog X', product_variant:'-', product_sku:'-', product_price:'range-price',min_product_price:'5000', max_product_price:'5000', quantity:'5', variants:[product_1, product_2, product_3]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const shipping_option = 'Ninja STANDARD';
@@ -98,7 +100,7 @@ test('Validate online catalog buyer order tracking when waiting for shipment ( t
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_sku);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Choose quantity product on buyer catalog
-    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(product_1, product_2, product_3);
+    await melakaCatalogPromotionBuyerPage.chooseQuantityProductWithVariant(parent_product);
     // Validate total payment
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(product_1, product_2, product_3);
     // click checkout button

@@ -91,14 +91,16 @@ constructor(page) {
     this.shipping_provider_dropdown_label = '[data-testid="create-catalog-melaka-promotion__shipping__dropdown"] input + label'
 
     //Show or Hidden Stock, SKU, Exclusive Catalog - new
-    const testId = ""
-    this.exclusive_label = `[data-testid="${testId}__settings__label__required-access-code"]`
-    this.exclusive_toggle = `[data-testid="${testId}__settings__toggle__required-access-code"]`
-    this.exclusive_input_password = `[data-testid="${testId}__settings__input__access-code"]`
-    this.stock_label = `[data-testid="${testId}__settings__label__show-stock"]`
-    this.stock_toggle = `[data-testid="${testId}__settings__toggle__show-stock"]`
-    this.sku_label = `[data-testid="${testId}__settings__label__show-sku"]`
-    this.sku_toggle = `[data-testid="${testId}__settings__toggle__show-sku"]`
+    this.exclusive_label = '[data-testid="create-catalog-melaka-promotion__settings__label__required-access-code"]'
+    this.exclusive_toggle = '[data-testid="create-catalog-melaka-promotion__settings__toggle__required-access-code"]'
+    this.exclusive_toggle_desc = '[data-testid="create-catalog-melaka-promotion__settings__toggle__required-access-code__label"]'
+    this.exclusive_input_access_code = '[data-testid="create-catalog-melaka-promotion__settings__input__access-code"]'
+    this.stock_label = '[data-testid="create-catalog-melaka-promotion__settings__label__show-stock"]'
+    this.stock_toggle = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-stock"]'
+    this.stock_toggle_desc = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-stock__label"]'
+    this.sku_label = '[data-testid="create-catalog-melaka-promotion__settings__label__show-sku"]'
+    this.sku_toggle = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku"]'
+    this.sku_toggle_desc = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
 }
 
 async validateDefaultCatalogCreatePage() {
@@ -177,6 +179,27 @@ async inputCatalogName(catalog_name) {
     await this.page.fill(this.promotion_melaka_catalog_name_field, catalog_name)
 }
 
+async addProductFromChooseMasterSKUPopup(...products) {
+    // Assert title popup
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    // verify products
+    for (let x = 0; x < products.length; x++)  {
+        // search spesific product
+        try {
+            await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, products[x].product_name)
+            await this.page.waitForSelector(`//*[contains(text(),"${products[x].product_name}")]`, {timeout:20000});
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        } catch (error) {
+            console.log('Need to wait until spesific search result is showing')
+            await this.page.waitForTimeout(4000);
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        }
+        await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_all_checkbox);
+    }
+}
+
+
 async searchProductFromChooseMasterSKUPopup(...products) {
     // Assert title popup
     await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
@@ -247,20 +270,6 @@ async expandProductVariantList() {
     }
 }
 
-async expandProductVariantList() {
-    for (let x = 0; x < 10 ; x++)  {
-        try {
-            const visible_variant_product = await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_variant_name_text).isVisible();
-            if (visible_variant_product === false){
-                await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_expand_variant_arrow);
-            }
-          } catch (error) {
-            console.log("Already expand");
-            break;
-          }
-    }
-}
-
 async verifyProductNameWithVariantInCatalogProductList(...products) {
     // get product name in list
     let product_names_list = await this.getProductNameInList();
@@ -273,7 +282,7 @@ async verifyProductNameWithVariantInCatalogProductList(...products) {
         await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).nth(index_product)).toHaveText(await products[x].product_name+' - '+products[x].product_variant);
         await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(index_sku)).toHaveText(await products[x].product_sku);
         // Get product price
-        products[x].product_price = await this.page.textContent(this.promotion_melaka_catalog_sku_product_list_variant_price_text+">> nth="+x);
+        // products[x].product_price = await this.page.textContent(this.promotion_melaka_catalog_sku_product_list_variant_price_text+">> nth="+x);
     }
 }
 
@@ -510,11 +519,51 @@ async selectShippingProviderOption(shipping_provider){
     }
 }
 
-async validateTogglePresent(){
+async validateDefaultToggleSetting(){
     await this.page.waitForSelector(this.exclusive_label,{timeout:10000});
     await expect(this.page.locator(this.exclusive_label)).toHaveText("Katalog Ekslusif")
     await expect(this.page.locator(this.stock_label)).toHaveText("Stok")
     await expect(this.page.locator(this.sku_label)).toHaveText("Kode SKU")
+    await expect(this.page.locator(this.exclusive_toggle_desc)).toHaveText("Batasi katalog dengan kode akses")
+    await expect(this.page.locator(this.stock_toggle_desc)).toHaveText("Tampilkan stok tersedia untuk tiap produk dikatalog")
+    await expect(this.page.locator(this.sku_toggle_desc)).toHaveText("Tampilkan kode SKU untuk tiap produk dikatalog")
+    // Defect https://hypefast-it.atlassian.net/browse/SANS-335
+    await expect(this.page.locator(this.exclusive_toggle)).toHaveAttribute('aria-checked','false')
+    await expect(this.page.locator(this.stock_toggle)).toHaveAttribute('aria-checked','false')
+    await expect(this.page.locator(this.sku_toggle)).toHaveAttribute('aria-checked','false')
+}
+
+async validateChangeAndReloadCreateCatalog(){
+    await this.page.reload();
+}
+
+async setSKUIdToggle(status){
+    let toggle = await this.page.locator(this.sku_toggle).getAttribute('aria-checked', {timeout:10000});
+    let click = (status === 'active' && toggle === 'false') ? true : false;
+    if (click) {
+        await this.clickSkuToggle();
+    }
+}
+
+async setStockToggle(status){
+    let toggle = await this.page.locator(this.stock_toggle).getAttribute('aria-checked', {timeout:10000});
+    let click = (status === 'active' && toggle === 'false') ? true : false;
+    if (click) {
+        await this.clickStockToggle();
+    }
+}
+
+async setProtectedCatalogToggle(status){
+    let toggle = await this.page.locator(this.exclusive_toggle).getAttribute('aria-checked', {timeout:10000});
+    let click = (status === 'active' && toggle === 'false') ? true : false;
+    if (click) {
+        await this.clickExclusiveToggle();
+    }
+}
+
+async inputAccessCode(access_code){
+    await this.page.waitForSelector(this.exclusive_input_access_code,{timeout:10000});
+    await this.page.fill(this.exclusive_input_access_code, access_code);
 }
 
 async clickExclusiveToggle(){
