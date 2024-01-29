@@ -382,7 +382,7 @@ test('Verified user attach product shopee - product variant with product non var
     await inventoryProductPage.validateProductShopChannel('shopee'); 
 });
 
-test.skip('Verified user attach product tiktok - product non variant with product variant (tags:@tiktok-test-done @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test.skip('Verified user attach product tiktok - product non variant with product variant (tags:@tiktok-test-done @serial-test-done @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'', product_sku:''}
     const product_var = {name:'', product_sku:''}
@@ -407,7 +407,7 @@ test.skip('Verified user attach product tiktok - product non variant with produc
     await inventoryProductPage.validateProductShopChannel('tiktok'); 
 });
 
-test.skip('Verified user attach product tiktok - product variant with product non variant (tags:@tiktok-test-done @serial-test-done @smoke-test-product-serial @nightly-product-serial @serial @inventory-product @product-list)', async ({page})=>
+test.skip('Verified user attach product tiktok - product variant with product non variant (tags:@tiktok-test-done @serial-test-done @serial @inventory-product @product-list)', async ({page})=>
 {
     const product_non = {name:'', product_sku:''}
     const product_var = {name:'', product_sku:''}

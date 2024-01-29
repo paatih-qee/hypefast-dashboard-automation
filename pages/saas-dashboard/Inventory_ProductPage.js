@@ -60,7 +60,7 @@ constructor(page) {
     // problematic variant tag
     this.product_list_problematic_variant = '[data-testid="product-list__label__problematic-variant"]';
     // pop up attach
-    this.popup_attach_title = '[data-testid="attach-product-modal__text__title"]';
+    this.popup_attach_title = '[data-testid="attach-product-modal__title"]';
     this.popup_attach_description = '[data-testid="attach-product-modal__text__description"]';
     this.popup_attach_master_product_name = '[data-testid="attach-product-modal__text__product-name"]';
     this.popup_attach_master_product_sku = '[data-testid="attach-product-modal__text__product-sku"]';
@@ -73,7 +73,7 @@ constructor(page) {
     this.snackbar_success_attach = '[data-testid="attach-product-modal__snackbar__success-attach"]';
     // filter and popup
     this.filter_button = '[data-testid="product-list__button__filter-button"]';
-    this.popup_filter_title = '[data-testid="product-list__text__popup-filter-title"]';
+    this.popup_filter_title = '[data-testid="product-list__title"]';
     this.popup_filter_channel_dropdown = '[data-testid="product-list__field__popup-filter-online-shop"]';
     this.popup_filter_reset = '[data-testid="product-list__button__popup-filter-reset"]';
     this.popup_filter_cancel = '[data-testid="product-list__button__popup-filter-cancel"]';
