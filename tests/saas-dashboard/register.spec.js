@@ -7,7 +7,7 @@ test.describe.configure({ mode: 'parallel' });
 // test data
 const new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 const new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
-const registered_user = {name:randomizer.RandomName(), email: '', phone: '', password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+const registered_user = {name:randomizer.RandomName(), email: 'akuna@mail.com', phone: '87887563344', password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
 test.beforeEach(async({page}, testInfo)=>
@@ -64,11 +64,12 @@ test('Go to Landing page from Register page ( tags: @melaka-register @melaka-par
     await registerPage.goToHomeFromRegisterPage();
 });
 
-test('Validate new register form empty state ( tags: )', async({page}) => {
+test('Validate new register form empty state ( tags: @melaka-new-register )', async({page}) => {
     await registerPage.validateNewRegisterEmptyState();
 });
 
-test('Validate new register form fields with invalid format ( tags: )', async({page}) =>{
+test('Validate new register form fields with invalid format ( tags: @melaka-new-register )', async({page}) =>{
+    await registerPage.validateNewRegisterEmptyState();
     await registerPage.inputNameWithInvalidFormat();
     await registerPage.inputPhoneNumberWithInvalidFormat();
     await registerPage.inputBusinessNameWithInvalidFormat();
@@ -76,9 +77,10 @@ test('Validate new register form fields with invalid format ( tags: )', async({p
     await registerPage.inputPasswordWithInvalidFormat();
 });
 
-test('Validate register with registered email and phone number ( tags: )', async({page}) => {
+test('Validate register with registered email and phone number ( tags: @melaka-new-register )', async({page}) => {
     await registerPage.validateNewRegisterEmptyState();
-    await registerPage.validateEmailAndPhoneNumberAlreadyRegistered(registered_user);
+    await registerPage.registerUsingRegisteredEmailAndPhoneNumber(registered_user);
+    await registerPage.validateEmailAndPhoneNumberAlreadyRegistered();
 });
 
 test('New user register as Distributor until verified ( tags: )', async({page}) => {
@@ -145,12 +147,14 @@ test('New user register as Penjual Online until verified ( tags: )', async({page
     await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
 });
 
-test('Unverified new user cannot redirect through Melaka using URL ( tags: )', async({page}) => {
-    await registerPage.registerAsOnlineSeller(new_user3);
-    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+test('Unverified user cannot redirect through Melaka using URL ( tags: )', async({page}) => {
+    await registerPage.goToLoginPageFromRegisterPage();
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await accountActivationPage.validateAccountActivationPage('unverified@mail.com');
     await accountActivationPage.hitURLFromAccountActivation();
 });
 
+//differ
 test('New user register as Distributor and skipped business info ( tags: )', async({page}) => {
     await registerPage.registerAsDistributor(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
@@ -160,6 +164,7 @@ test('New user register as Distributor and skipped business info ( tags: )', asy
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
 });
 
+//differ
 test('New user register as Toko Retail and skipped business info ( tags: )', async({page}) => {
     await registerPage.registerAsTokoRetail(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
@@ -169,6 +174,7 @@ test('New user register as Toko Retail and skipped business info ( tags: )', asy
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
 });
 
+//differ
 test('New user register as Brand and skipped business info ( tags: )', async({page}) => {
     await registerPage.registerAsBrand(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
@@ -178,6 +184,7 @@ test('New user register as Brand and skipped business info ( tags: )', async({pa
     await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
 });
 
+//differ
 test('New user register as Penjual Online and skipped business info ( tags: )', async({page}) => {
     await registerPage.registerAsOnlineSeller(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
@@ -187,13 +194,15 @@ test('New user register as Penjual Online and skipped business info ( tags: )', 
     await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
 });
 
-test('New user register using phone number start with 0 and business name using allowed special characters ( tags: )', async({page}) => {
+test('New user register using phone number start with 0 and business name using allowed special characters ( tags: @melaka-new-register )', async({page}) => {
     const user = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: "00834573212", password:randomizer.RandomPassword(), businessName: "Toko Bagus .,-"}
-    await registerPage.registerUsingAllowedSpecialChars(user);
+    await registerPage.validateNewRegisterEmptyState();
+    await registerPage.registerAsBrand(user);
 });
 
-test('New user register using only name & email ( tags: )', async({page}) => {
+test('New user register using only name & email ( tags: @melaka-new-register )', async({page}) => {
     const user = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: "00834573212", password:randomizer.RandomPassword(), businessName: "Toko Bagus .,-"}
+    await registerPage.validateNewRegisterEmptyState();
     await registerPage.registerUsingOnlyNameAndEmail(user);
 });
 

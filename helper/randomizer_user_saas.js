@@ -145,7 +145,7 @@ const RandomBusinessName = async ()  => {
 }
 
 const RandomNewPhoneNumber = async ()  => {
-    const phone_number = "821"+Math.floor(100000 + Math.random() * 900000)+""
+    const phone_number = "8342"+Math.floor(100000 + Math.random() * 900000)+""
     return phone_number;
 }
 

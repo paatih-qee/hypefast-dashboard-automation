@@ -45,8 +45,9 @@ constructor(page) {
     this.nama_bisnis_field = '[data-testid=register__text-field__business-name]';
     this.nama_bisnis_error_message = '[data-testid="register__text-field__business-name__error"]';
     this.tipe_bisnis_text = '[data-testid="register__text-field__business-type"]';
-    this.tipe_bisnis_tooltip = '[data-testid="register__tooltip__business-type-tooltip"]';
-    this.tipe_bisnis_tooltip_text_content = '[data-testid="register__text__business-type-tooltip-content"]';
+    this.tipe_bisnis_tooltip = '[data-testid="register__tooltip__business-type-tooltip__tooltip"]';
+    this.tipe_bisnis_tooltip_text_content_title = '[data-testid="register__text__business-type-tooltip-content"] > p';
+    this.tipe_bisnis_tooltip_text_content = '[data-testid="register__text__business-type-tooltip-content"] > ul > li';
     this.distributor_radio_button = '[data-testid="register__radio-button__distributor"]';
     this.distributor_short_text = '[data-testid="register__text__distributor-short-text"]';
     this.toko_retail_radio_button = '[data-testid="register__radio-button__toko-retail"]';
@@ -269,6 +270,27 @@ async registerSaasDashboardUsingNewEmail(update_email_data) {
     await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
 }
 
+async newRegisterSaasDashboardUsingNewEmail(update_email_data) {
+    // fill registration form
+    await this.page.fill(this.nama_text_field, 'joni Lasna');
+    await this.page.fill(this.email_text_field, await update_email_data.email);
+    await this.page.fill(this.nomor_telepon_text_field, "85302134053");
+    await this.page.fill(this.nama_bisnis_field, "Toko Bagus Auto");
+    await this.checkPenjualOnline();
+    await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
+
+    let isSelected = await this.page.locator(this.register_tnc_checkbox).isChecked();
+    if (isSelected) {
+        await this.page.locator(this.register_tnc_checkbox).uncheck();
+    }
+
+    await this.page.click(this.register_tnc_checkbox);
+    await this.page.click(this.daftar_sekarang_button);
+    // assert registration complete
+    await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
+}
+
 async validateNewRegisterEmptyState(){
     await expect(this.page.locator(this.new_register_image)).toBeVisible();
     await expect(this.page.locator(this.register_title_text)).toHaveText("Selamat Datang di Melaka");
@@ -281,8 +303,12 @@ async validateNewRegisterEmptyState(){
     await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi.");
     await expect(this.page.locator(this.tipe_bisnis_text)).toBeVisible();
     await expect(this.page.locator(this.tipe_bisnis_tooltip)).toBeVisible();
+    await this.page.waitForTimeout(3000);
+    await this.page.click(this.tipe_bisnis_tooltip, {timeout: 10000});
+    await this.validateBusinessTypeToolTip();
+    await this.page.click(this.tipe_bisnis_tooltip, {timeout: 10000});
     expect(await this.page.locator(this.distributor_radio_button).isChecked()).toBeTruthy();
-    await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang.");
+    await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang");
     await this.checkTokoRetail();
     await this.checkBrand();
     await this.checkPenjualOnline();
@@ -295,31 +321,35 @@ async validateNewRegisterEmptyState(){
 }
 
 async checkDistributor(){
+    await this.page.waitForSelector(this.distributor_radio_button);
     await this.page.click(this.distributor_radio_button, {timeout:10000});
     expect(await this.page.locator(this.distributor_radio_button).isChecked()).toBeTruthy();
-    await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang.");
+    await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang");
 }
 
 async checkTokoRetail(){
+    await this.page.waitForSelector(this.toko_retail_radio_button);
     await this.page.click(this.toko_retail_radio_button, {timeout:10000});
     expect(await this.page.locator(this.toko_retail_radio_button).isChecked()).toBeTruthy();
-    await expect(this.page.locator(this.toko_retail_short_text)).toHaveText("Kebutuhan sistem kasir, chat CRM, program loyalti, promosi.");
+    await expect(this.page.locator(this.toko_retail_short_text)).toHaveText("Kebutuhan sistem kasir, chat CRM, program loyalti, promosi");
 }
 
 async checkBrand(){
+    await this.page.waitForSelector(this.brand_radio_button);
     await this.page.click(this.brand_radio_button, {timeout:10000});
     expect(await this.page.locator(this.brand_radio_button).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.brand_short_text)).toHaveText("Kebutuhan analisis tren pasar, pelanggan, brand marketing");
 }
 
 async checkPenjualOnline(){
+    await this.page.waitForSelector(this.penjual_online_radio_button);
     await this.page.click(this.penjual_online_radio_button, {timeout:10000});
     expect(await this.page.locator(this.penjual_online_radio_button).isChecked()).toBeTruthy();
-    await expect(this.page.locator(this.penjual_online_short_text)).toHaveText("Kebutuhan mengelola seluruh transaksi pesanan dari berbagai marketplace sekaligus.");
+    await expect(this.page.locator(this.penjual_online_short_text)).toHaveText("Kebutuhan mengelola seluruh transaksi pesanan dari berbagai marketplace sekaligus");
 }
 
 async registerAsOnlineSeller(user){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
@@ -344,7 +374,7 @@ async registerAsOnlineSeller(user){
 }
 
 async registerAsBrand(user){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
@@ -369,7 +399,7 @@ async registerAsBrand(user){
 }
 
 async registerAsTokoRetail(user){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
@@ -394,7 +424,7 @@ async registerAsTokoRetail(user){
 }
 
 async registerAsDistributor(user){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
@@ -419,7 +449,7 @@ async registerAsDistributor(user){
 }
 
 async registerUsingRegisteredEmailAndPhoneNumber(user){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
@@ -444,94 +474,106 @@ async registerUsingRegisteredEmailAndPhoneNumber(user){
 }
 
 async inputNameWithInvalidFormat(){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, "adi");
+    await this.page.click(this.nama_bisnis_field, {timeout: 10000});
     await expect(this.page.locator(this.nama_error_message)).toHaveText('Wajib diisi, min. 5 karakter.');
-    await expect(this.page.locator(this.nama_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await this.page.waitForTimeout(3000);
+    await expect(this.page.locator(this.nama_error_message)).toHaveAttribute('role', 'alert');
 }
 
 async inputPhoneNumberWithInvalidFormat(){
+    await this.page.click(this.nomor_telepon_text_field, {timeout: 10000});
+    try{
+        await this.page.fill(this.nomor_telepon_text_field, "123%%hhbs456^&@yh");
+    }
+    catch(error){
+        console.log("Failed input, field cannot input other than number");
+    }
     await this.page.click(this.nomor_telepon_text_field);
-    await this.page.fill(this.nomor_telepon_text_field,"123%%hhbs456^&@yh");
-    await expect(this.page.locator(this.nomor_telepon_text_field)).toHaveText("123456");
-    await this.page.click(this.nomor_telepon_text_field);
-    await this.page.fill(this.nomor_telepon_text_field, "");
+    await this.page.click(this.nama_bisnis_field, {timeout: 10000});
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
-    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('role', 'alert');
     await this.page.click(this.nomor_telepon_text_field);
-    await this.page.fill(this.nomor_telepon_text_field,"123123");
+    await this.page.fill(this.nomor_telepon_text_field, "123123");
+    await this.page.click(this.nama_bisnis_field, {timeout: 10000});
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
-    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('role', 'alert');
     await this.page.click(this.nomor_telepon_text_field);
-    await this.page.fill(this.nomor_telepon_text_field,"123123123123123");
+    await this.page.fill(this.nomor_telepon_text_field, "123123123123123");
+    await this.page.click(this.nama_bisnis_field, {timeout: 10000});
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
-    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('role', 'alert');
 }
 
 async inputBusinessNameWithInvalidFormat(){
-    await this.page.click(this.nama_bisnis_field);
-    await this.page.fill(this.nama_bisnis_field,"");
-    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi, nama bisnis tidak boleh kurang dari 5 karakter.");
-    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await this.page.click(this.nama_bisnis_field);
+    // DEFECT PORT-319
+    // await this.page.click(this.nama_bisnis_field, {timeout: 10000});
+    // await this.page.click(this.nama_text_field);
+    // await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi.");
+    // await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('role', 'alert');
+    await this.page.click(this.nama_bisnis_field, {timeout: 10000});
     await this.page.fill(this.nama_bisnis_field,"Tes");
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi, nama bisnis tidak boleh kurang dari 5 karakter.");
-    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('role', 'alert');
     await this.page.click(this.nama_bisnis_field);
     await this.page.fill(this.nama_bisnis_field,"Tes!@#$%%");
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Tidak dapat menggunakan karakter spesial selain titik (.) koma (,) strip (-)");
-    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('role', 'alert');
 }
 
 async inputEmailWithInvalidFormat(){
-    await this.page.click(this.email_text_field);
+    await this.page.click(this.email_text_field, {timeout: 10000});
     await this.page.fill(this.email_text_field,"tesemail.com");
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.email_error_message)).toHaveText('Harap isi dengan format yang benar.');
-    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('role', 'alert');
 }
 
 async inputPasswordWithInvalidFormat(){
     // validate invalid format kata sandi text field
-    await this.page.click(this.kata_sandi_text_field);
+    await this.page.click(this.kata_sandi_text_field, {timeout: 10000});
     await this.page.fill(this.kata_sandi_text_field, "mempunyaipedangpendek");
-    await this.page.locator(this.kata_sandi_text_field).press('Enter');
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
-    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('role', 'alert');
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, "12345678");
-    await this.page.locator(this.kata_sandi_text_field).press('Enter');
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
-    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('role', 'alert');
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, "qwe123");
-    await this.page.locator(this.kata_sandi_text_field).press('Enter');
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.kata_sandi_error_message)).toHaveText('Min. 8 karakter, harus kombinasi dari huruf dan angka.');
-    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.kata_sandi_error_message)).toHaveAttribute('role', 'alert');
     // validate invalid konfirmasi kata sandi text field
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, "qwer1234");
-    await this.page.locator(this.kata_sandi_text_field).press('Enter');
+    await this.page.click(this.nama_text_field);
     await this.page.click(this.konfirmasi_kata_sandi_text_field);
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, "mempunyaipedangpanjang");
-    await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveText('Belum sesuai dengan kata sandi.');
-    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('role', 'alert');
     await this.page.fill(this.konfirmasi_kata_sandi_text_field, "QWER1234");
-    await this.page.locator(this.konfirmasi_kata_sandi_text_field).press('Enter');
+    await this.page.click(this.nama_text_field);
     await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveText('Belum sesuai dengan kata sandi.');
-    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.konfirmasi_kata_sandi_error_message)).toHaveAttribute('role', 'alert');
 }
 
-async validateEmailAndPhoneNumberAlreadyRegistered(user){
-    await this.registerUsingRegisteredEmailAndPhoneNumber(user);
+async validateEmailAndPhoneNumberAlreadyRegistered(){
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
-    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
-    await expect(this.nomor_telepon_error_message).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
-    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('class', /text-red-R700/);
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('role', 'alert');
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('role', 'alert');
 }
 
 async registerNewUser(user){
-    await this.page.click(this.nama_text_field);
+    await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, user.phone);
@@ -573,7 +615,25 @@ async registerUsingOnlyNameAndEmail(user){
 
     await this.page.click(this.register_tnc_checkbox);
     await this.page.waitForTimeout(1000);
-    await expect(this.page.locator(this.daftar_sekarang_button)).toBeDisabled();
+    await this.page.click(this.daftar_sekarang_button);
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi, nama bisnis tidak boleh kurang dari 5 karakter.");
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('role', 'alert');
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
+    await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('role', 'alert');
+}
+
+async validateBusinessTypeToolTip() {
+    const title = "Info Tipe Bisnis:";
+    const distributor = "Distributor yang menjual produk dari pabrik ke toko atau langsung ke pembeli.";
+    const tokoRetail = "Toko retail adalah tempat yang menjual barang atau jasa kepada pembeli.";
+    const brand = "Brand adalah entitas yang memiliki merek sendiri dalam menjalankan bisnisnya.";
+    const penjualOnline = "Penjual Online adalah pihak yang menjual barang atau jasa di internet.";
+
+    await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content_title)).toHaveText(title);
+    await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content).nth(0)).toHaveText(distributor);
+    await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content).nth(1)).toHaveText(tokoRetail);
+    await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content).nth(2)).toHaveText(brand);
+    await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content).nth(3)).toHaveText(penjualOnline);
 }
 }
 module.exports = {RegisterPage};

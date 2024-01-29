@@ -65,8 +65,8 @@ test('Verified user validate operation metrics with null value ( tags: @melaka-r
     await mainDashboardRevampPage.validateOperationMetricsNullValue();
 });
 
-
-test('Verified user validate operation metrics value (order) is correct ( tags: )', async ({page}) => 
+//Remove from smoke test because defect PORT-371
+test('[Defect PORT-371] Verified user validate operation metrics value (order) is correct ( tags: @melaka-regression-md-parallel )', async ({page}) => 
 {
     /* Test Cases Link :
         - testcase/melaka/user-activation-revamp/[SAAS-10014] User see Operation Metrics on Dashboard Beranda Page/Validate Number of Orders need to be Processed is correct.txt
