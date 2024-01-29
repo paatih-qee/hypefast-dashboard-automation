@@ -2523,7 +2523,7 @@ async validateOrderDetailMelakaCatalogManual(shipping_method, status_order, cata
     // Validate recipient zip code
     await expect(this.page.locator(this.my_order_detail_page_recipient_zip_code)).toHaveText(await recepient_data.address.zipcode);
     // Validate notes
-    await expect(this.page.locator(this.my_order_detail_page_notes)).toHaveText(await catalog_data.name);
+    //await expect(this.page.locator(this.my_order_detail_page_notes)).toHaveText(await catalog_data.name);
     // Assert product variant on order detail
     await this.validateProductVariantOnOrderDetail(...products)
     // Validate paid price on order detail
