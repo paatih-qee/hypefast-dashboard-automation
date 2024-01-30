@@ -27,6 +27,10 @@ constructor(page) {
     this.cashier_product_list_scan_button = '[data-testid="order-cashier__button__scan-button-entry-point"]';
     this.cashier_product_list_video_scan_camera = '[data-testid="order-cashier__video__scan-camera"]';
     this.cashier_product_list_video_scan_close_button = '[data-testid="order-cashier__button__scan-button-close-button"]:visible';
+    // product list with set product discount
+    this.cashier_product_list_set_discount = '[data-testid="order-cashier__button__add-discount"]';
+    this.cashier_product_list_save_button = '[data-testid="order-cashier__button__save-draft"]';
+    this.cashier_product_list_pay_now_button = '[data-testid="order-cashier__button__preview-continue"]';
     // Preview popup
     this.cashier_preview_title = '[data-testid="order-cashier__text__preview-title"]';
     this.cashier_preview_bulk_delete_button = '[data-testid="order-cashier__button__preview-delete-all-cart"]';
@@ -211,6 +215,30 @@ constructor(page) {
     this.cashier_product_list_open_cashier_popup_balance_input_field = '[data-testid="order-cashier__field__opening-session-balance-input"]';
     this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button = '[data-testid="order-cashier__button__opening-session-submit"]';
     this.cashier_product_list_open_cashier_popup_success_open_cashier_snackbar = '[data-testid="cashier-order__notification__create-session-success__message"]';
+    // Save draft popup
+    this.cashier_draft_popup_title = '[data-testid="cashier__modal__draft-order__title"]';
+    this.cashier_draft_popup_desc = '[data-testid="cashier__modal__draft-order__text__description"]';
+    this.cashier_draft_popup_total_order_label = '[data-testid="cashier__modal__draft-order__order-total__label"]';
+    this.cashier_draft_popup_total_product = '[data-testid="cashier__modal__draft-order__order-product__value"]';
+    this.cashier_draft_popup_total_qty = '[data-testid="cashier__modal__draft-order__order-quantity__value"]';
+    this.cashier_draft_popup_total_price = '[data-testid="cashier__modal__draft-order__order-price__value"]';
+    this.cashier_draft_popup_draft_name = '[data-testid="cashier__modal__draft-order__input__order-name"]';
+    this.cashier_draft_popup_draft_notes = '[data-testid="cashier__modal__draft-order__input__order-notes"]';
+    this.cashier_draft_popup_save_button = '[data-testid="cashier__modal__draft-order__button__save"]';
+    this.cashier_draft_popup_back_button = '[data-testid="cashier__modal__draft-order__button__back"]';
+    // Set product discount popup
+    this.cashier_discount_product_popup_title = '[data-testid="order-cashier__set-discount-modal__title"]';
+    this.cashier_discount_product_popup_desc = '[data-testid="order-cashier__set-discount-modal__text__description"]';
+    this.cashier_discount_product_popup_img = '[data-testid="order-cashier__set-discount-modal__image__product-variant"]';
+    this.cashier_discount_product_popup_product_name = '[data-testid="order-cashier__set-discount-modal__text__product-variant"]';
+    this.cashier_discount_product_popup_discount_label = '[data-testid="order-cashier__set-discount-modal__label__discount-type"]';
+    this.cashier_discount_product_popup_nominal_radio = '[data-testid="order-cashier__set-discount-modal__radio__discount-price"]';
+    this.cashier_discount_product_popup_percentage_radio = '[data-testid="order-cashier__set-discount-modal__radio__discount-percentage"]';
+    this.cashier_discount_product_popup_discount_value = '[data-testid="order-cashier__set-discount-modal__input__discount-value"]';
+    this.cashier_discount_product_popup_discount_notes = '[data-testid="order-cashier__set-discount-modal__input__notes"]';
+    this.cashier_discount_product_popup_save = '[data-testid="order-cashier__set-discount-modal__button__save"]';
+    this.cashier_discount_product_popup_back = '[data-testid="order-cashier__set-discount-modal__button__cancel"]';
+
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -227,7 +255,7 @@ async validateOpenCashierDefaultPopup() {
 }
 
 async openCashier(open_cashier_balance) {
-    // Input open cashier balance 
+    // Input open cashier balance
     await this.page.fill(this.cashier_product_list_open_cashier_popup_balance_input_field, open_cashier_balance, {timeout:50000});
     // Click save and open cashier button
     await this.page.click(this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button, {timeout:20000});
@@ -378,12 +406,12 @@ async validateTotalNumberOfProductAndQuantityOnProductList(...products) {
     var get_total_product = products.length
     var qty = 0
     var total_quantity = [];
-    
+
     // Get total quantity selected
     for (let i = 0; i < products.length; i++)  {
         total_quantity.push(parseInt(products[i].quantity));
     }
-    
+
     // Calculate total quantity
     for(var z = 0; z < total_quantity.length; z++){
         qty += parseInt(total_quantity[z]);
@@ -532,7 +560,7 @@ async validateFooterPreviewPopup() {
 
 async validateUserRemoveAllCartUsingSingleDelete() {
     let deleteIconNumbers = await this.page.locator(this.cashier_preview_single_delete_icon).count();
-    // Get all single delete icon on preview list 
+    // Get all single delete icon on preview list
     for (let i = 0; i < deleteIconNumbers; i++)  {
         await this.page.click(this.cashier_preview_single_delete_icon);
     }
@@ -689,7 +717,7 @@ async validateSearchResultSuggesstionWhenUserInputThreeCharOnReceiptOrderInfo() 
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     // Search recipient using two and three character
     await this.validateSearchResultSuggesstionWhenUserInputThreeChar();
-    
+
 }
 
 async validateSearchResultSuggesstionWhenUserInputThreeChar() {
@@ -1406,7 +1434,7 @@ async validateDefaultPaymentStillSelectedWhenUserCancelChangePayment(payment_met
     await expect(this.page.locator(this.cashier_choose_payment_popup_payment_method_selected, {timeout:20000})).toHaveText(payment_method.method);
     // Click back button from choose payment page
     await this.page.click(this.cashier_choose_payment_close_button, {timeout:20000});
-    // Validate selected payment 
+    // Validate selected payment
     await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('Tunai');
 }
 
@@ -1447,7 +1475,7 @@ async validateDefaultReceiptOrderForm(recipient_data, payment_data) {
     await this.page.goto(receipt_url, {timeout:60000});
     // Validate pos logo is visible on receipt order page
     await expect(this.page.locator(this.cashier_transaction_order_receipt_pos_logo)).toBeVisible();
-    // Validate receipt onboarding 
+    // Validate receipt onboarding
     await expect(this.page.locator(this.cashier_transaction_order_receipt_onboarding)).toHaveText('Selamat datang di layanan Melaka POS! Masukkan no handphone untuk melihat struk order Kamu.');
     // Validate no order
     await expect(this.page.locator(this.cashier_transaction_order_receipt_order_no_label)).toHaveText('No. Order');
@@ -1689,7 +1717,7 @@ async validateMaxDiscount(discount_type) {
             var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_order_amount_value);
             var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
             var get_fixed_amaount_value_greater_than_total_discount = get_total_payment_before_discount_int + 100
-            
+
             // Validate user can not input discount fixed amount more than total payment
             await this.page.fill(this.cashier_preview_fixed_amount_discount_field, get_fixed_amaount_value_greater_than_total_discount);
             const get_greater_than_max_fixed_amount_value = await this.page.inputValue(this.cashier_preview_fixed_amount_discount_field);
@@ -1875,7 +1903,7 @@ async addNewRegularCustomerFromThankYouPageAndUseForOrder(recipient_data) {
     // Validate recipent name on thank you page
     await this.validateLabelRecipientOnThankYouPage(recipient_data);
     // Validate change customer button will be hidden after user create and choose new regular customer
-    await this.validateChangeCustomerButtonNotVisible();   
+    await this.validateChangeCustomerButtonNotVisible();
 }
 
 async chooseExistingRegularCustomerFromThankYouPageAndUseForOrder(recipient_data) {
@@ -1989,7 +2017,7 @@ async validateCustomerPhoneNumberAlreadyExist(recipient_data, phone_number_1, ph
     // Validate customer phone number already exist using format +62xx
     await this.page.fill(this.cashier_add_recipient_phone_number_field, phone_number_3);
     await this.page.click(this.cashier_add_recipient_email_field, {timeout:20000});
-}   
+}
 
 }
 

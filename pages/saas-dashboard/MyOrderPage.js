@@ -499,6 +499,11 @@ constructor(page) {
     this.my_order_export_template_gudang = '[data-testid="format__dropdown-option_gudang-io"]';
     this.my_order_export_template_melaka = '[data-testid="format__dropdown-option_melaka"]';
     this.my_order_export_alert_gudang = '[data-testid="my-order__alert__content"]';
+    // edit reference number
+    this.my_order_detail_page_edit_reference_number = '[data-testid="my-order-detail-popup__button__edit-payment-reference-number"]';
+    this.my_order_detail_page_input_reference_number = '[data-testid="my-order-detail-popup__input__payment-reference-number"]';
+    this.my_order_detail_page_save_reference_number = '[data-testid="my-order-detail-popup__button__save-payment-reference-number"]';
+    this.my_order_detail_page_cancel_reference_number = '[data-testid="my-order-detail-popup__button__cancel-edit-payment-reference-number"]';
 }
 
 async directlyGoToMyOrderPage() {
