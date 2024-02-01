@@ -1131,7 +1131,7 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     const shipping_option = 'Anteraja REG';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
-    const shipping_fee = 9999
+    const shipping_fee = 10000
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     let order_id_mcp_unpaid = ''
     const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
@@ -1191,7 +1191,7 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     const shipping_option = 'Anteraja REG';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
-    const shipping_fee = 9999
+    const shipping_fee = 10000
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     let order_id_mcp_unpaid = ''
     const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
