@@ -83,7 +83,7 @@ class EditProfilePage {
     await expect(this.page.locator(this.email_dan_kata_sandi_txt)).toHaveText('Email dan Kata Sandi');
     await expect(this.page.locator(this.email_user_text)).toContainText(await verified_account_data.email);
     await expect(this.page.locator(this.password_user_text)).toBeVisible();
-    await this.page.reload();
+    //await this.page.reload();
     await this.page.waitForTimeout(1000);
     // Assert notification bar and icon beside email name when login using verified email
     await expect(this.page.locator(this.kirim_link_verifikasi_email_notification_bar, { timeout: 20000 })).not.toBeVisible();

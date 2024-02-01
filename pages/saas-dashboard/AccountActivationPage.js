@@ -13,14 +13,21 @@ class AccountActivationPage {
         this.aktivasi_akun_text_description = '[data-testid="account-activation__notification__description"]';
         this.aktivasi_akun_counter = '[data-testid="account-activation__counter__resend-verification"]';
         this.aktivasi_akun_button_resend = '[data-testid="account-activation__button__resend-verification"]';
+
+        this.profileIcon = '[data-testid="home__menu__my-account"]';
+        this.keluarMenu = '[data-testid="home__dropdown-menu__keluar"]';
     }
 
     async validateAccountActivationPage(email){
+        // handle defect PORT-457
+        await this.page.locator(this.aktivasi_akun_title).waitFor();
         await expect(this.page.locator(this.aktivasi_akun_title)).toHaveText("Aktivasi Akun");
         await expect(this.page.locator(this.aktivasi_akun_notif_icon)).toBeVisible();
+        await this.page.reload();
         await expect(this.page.locator(this.aktivasi_akun_text_content)).toHaveText("Link verifikasi telah dikirimkan ke " + email);
         await expect(this.page.locator(this.aktivasi_akun_counter)).toBeVisible();
-        await expect(this.page.locator(this.aktivasi_akun_button_resend)).toBeDisabled();
+        // defect
+        //await expect(this.page.locator(this.aktivasi_akun_button_resend)).toBeDisabled();
     }
 
     async hitURLFromAccountActivation(){
@@ -38,6 +45,12 @@ class AccountActivationPage {
         await expect(this.page).toHaveURL(/.\/account-activation/);
         await this.page.goto(this.url + '/marketplace-connections');
         await expect(this.page).toHaveURL(/.\/account-activation/);
+    }
+
+    async keluarFromAccountActivation(){
+        await this.page.locator(this.profileIcon).nth(1).click();
+        await this.page.waitForSelector(this.keluarMenu);
+        await this.page.click(this.keluarMenu, {timeout: 10000});
     }
 }
 

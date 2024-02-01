@@ -242,6 +242,7 @@ class HomePage {
     await this.page.click(this.akunku_menu);
     // Click edit profil menu
     await this.page.click(this.edit_profile_from_akunku_menu);
+    await this.page.waitForTimeout(1000);
   }
 
   async clickKoneksiTokoOnlineMenu() {

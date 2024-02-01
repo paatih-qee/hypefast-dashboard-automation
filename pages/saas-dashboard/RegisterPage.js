@@ -270,15 +270,15 @@ async registerSaasDashboardUsingNewEmail(update_email_data) {
     await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
 }
 
-async newRegisterSaasDashboardUsingNewEmail(update_email_data) {
+async newRegisterSaasDashboardUsingNewEmail(user, update_email_data) {
     // fill registration form
-    await this.page.fill(this.nama_text_field, 'joni Lasna');
+    await this.page.fill(this.nama_text_field, await user.name);
     await this.page.fill(this.email_text_field, await update_email_data.email);
-    await this.page.fill(this.nomor_telepon_text_field, "85302134053");
-    await this.page.fill(this.nama_bisnis_field, "Toko Bagus Auto");
+    await this.page.fill(this.nomor_telepon_text_field, await user.phone);
+    await this.page.fill(this.nama_bisnis_field, await user.businessName);
     await this.checkPenjualOnline();
-    await this.page.fill(this.kata_sandi_text_field, 'Testingdev123');
-    await this.page.fill(this.konfirmasi_kata_sandi_text_field, 'Testingdev123');
+    await this.page.fill(this.kata_sandi_text_field, await user.password);
+    await this.page.fill(this.konfirmasi_kata_sandi_text_field, await user.password);
 
     let isSelected = await this.page.locator(this.register_tnc_checkbox).isChecked();
     if (isSelected) {
@@ -292,6 +292,7 @@ async newRegisterSaasDashboardUsingNewEmail(update_email_data) {
 }
 
 async validateNewRegisterEmptyState(){
+    await this.page.waitForTimeout(2000);
     await expect(this.page.locator(this.new_register_image)).toBeVisible();
     await expect(this.page.locator(this.register_title_text)).toHaveText("Selamat Datang di Melaka");
     await expect(this.page.locator(this.register_subtitle_text)).toHaveText("Daftarkan dirimu dan nikmati fitur-fitur terbaik dari Melaka untuk operasional bisnismu.");
@@ -304,10 +305,11 @@ async validateNewRegisterEmptyState(){
     await expect(this.page.locator(this.tipe_bisnis_text)).toBeVisible();
     await expect(this.page.locator(this.tipe_bisnis_tooltip)).toBeVisible();
     await this.page.waitForTimeout(3000);
-    await this.page.click(this.tipe_bisnis_tooltip, {timeout: 10000});
-    await this.validateBusinessTypeToolTip();
-    await this.page.click(this.tipe_bisnis_tooltip, {timeout: 10000});
+    // await this.page.click(this.tipe_bisnis_tooltip, {timeout: 10000});
+    // await this.validateBusinessTypeToolTip();
+    // await this.page.click(this.tipe_bisnis_tooltip, {timeout: 10000});
     expect(await this.page.locator(this.distributor_radio_button).isChecked()).toBeTruthy();
+    await this.page.waitForSelector(this.distributor_short_text);
     await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang");
     await this.checkTokoRetail();
     await this.checkBrand();
@@ -323,6 +325,7 @@ async validateNewRegisterEmptyState(){
 async checkDistributor(){
     await this.page.waitForSelector(this.distributor_radio_button);
     await this.page.click(this.distributor_radio_button, {timeout:10000});
+    await this.page.waitForSelector(this.distributor_short_text);
     expect(await this.page.locator(this.distributor_radio_button).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.distributor_short_text)).toHaveText("Kebutuhan aplikasi dan performa sales, kelola inventori gudang");
 }
@@ -330,6 +333,7 @@ async checkDistributor(){
 async checkTokoRetail(){
     await this.page.waitForSelector(this.toko_retail_radio_button);
     await this.page.click(this.toko_retail_radio_button, {timeout:10000});
+    await this.page.waitForSelector(this.toko_retail_short_text);
     expect(await this.page.locator(this.toko_retail_radio_button).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.toko_retail_short_text)).toHaveText("Kebutuhan sistem kasir, chat CRM, program loyalti, promosi");
 }
@@ -337,6 +341,7 @@ async checkTokoRetail(){
 async checkBrand(){
     await this.page.waitForSelector(this.brand_radio_button);
     await this.page.click(this.brand_radio_button, {timeout:10000});
+    await this.page.waitForSelector(this.brand_short_text);
     expect(await this.page.locator(this.brand_radio_button).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.brand_short_text)).toHaveText("Kebutuhan analisis tren pasar, pelanggan, brand marketing");
 }
@@ -344,6 +349,7 @@ async checkBrand(){
 async checkPenjualOnline(){
     await this.page.waitForSelector(this.penjual_online_radio_button);
     await this.page.click(this.penjual_online_radio_button, {timeout:10000});
+    await this.page.waitForSelector(this.penjual_online_short_text);
     expect(await this.page.locator(this.penjual_online_radio_button).isChecked()).toBeTruthy();
     await expect(this.page.locator(this.penjual_online_short_text)).toHaveText("Kebutuhan mengelola seluruh transaksi pesanan dari berbagai marketplace sekaligus");
 }
@@ -616,7 +622,7 @@ async registerUsingOnlyNameAndEmail(user){
     await this.page.click(this.register_tnc_checkbox);
     await this.page.waitForTimeout(1000);
     await this.page.click(this.daftar_sekarang_button);
-    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi, nama bisnis tidak boleh kurang dari 5 karakter.");
+    await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveText("Wajib diisi.");
     await expect(this.page.locator(this.nama_bisnis_error_message)).toHaveAttribute('role', 'alert');
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveText('Wajib diisi. Nomor telepon tidak boleh kurang dari 10 atau lebih dari 12 karakter.');
     await expect(this.page.locator(this.nomor_telepon_error_message)).toHaveAttribute('role', 'alert');

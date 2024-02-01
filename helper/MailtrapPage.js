@@ -123,6 +123,22 @@ async verifyEmail(email) {
     await newPage.close();
 }
 
+async newVerifyEmail(email) {
+    await this.loginToMailtrap('my inbox');
+    await this.searchEmailonInbox(email);
+    await this.page.waitForSelector(this.message_list);
+    await this.page.click(this.message_list);
+    await this.page.waitForSelector(this.body_email_html);
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.frameLocator(this.body_email_iframe).locator(this.verifiy_email_button).click()
+    ]);
+    await newPage.waitForLoadState();
+    await expect(newPage).toHaveURL(/.*\/business-information*/);
+    await newPage.waitForTimeout(5000);
+    await newPage.close();
+}
+
 async verifyEmailWithoutLogin(email) {
     try {
         await this.page.goto(this.url, {timeout:30000});

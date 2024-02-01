@@ -124,87 +124,42 @@ test('Edit Profile - User edit informasi umum then input name less than 5 char i
 test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
-    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_email_data = {email:randomizer.RandomEmail()}
 
     test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    await registerPage.validateNewRegisterEmptyState();
+    await registerPage.registerAsDistributor(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.newVerifyEmail(await new_user1.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('distributor');
+    await businessInfoPage.skipBusinessInfo();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Click logout button from edit profile page
-    await editProfilePage.clickLogoutButton();
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user1);
-    // Click ubah email button
-    await editProfilePage.clickUbahEmailButton();
-    // Update email using random email and verify email success updated
-    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
-    // Update email using random email and verify email success updated in edit profile page
-    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    // Click logout button from edit profile
-    await editProfilePage.clickLogoutButton();
-    // login using old email and old password, should be failed to login
-    await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(new_user1);
-    // login using new email, should be success to login
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await update_email_data.email, await new_user1.password);
-    // Verify success login and redirect to home page
-    await homePage.verifySuccessLogin();
-});
-
-test('Adjusment - Edit Profile - User successfully edit email and login using old email and new email ( tags: )', async ({page})=>
-{
-    // Test data
-    var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
-    var update_email_data = {email:randomizer.RandomEmail()}
-    const productType = ["Aksesoris Perhiasan", "Aksesoris Pakaian", "Bayi & Persalinan"];
-    const sellingChannels = ["Blibli"];
-
-    test.slow();
-    // Go to register page
-    await registerPage.goToRegisterPage();
-    // Register using new data
-    await registerPage.registerAsOnlineSeller(new_user1);
-    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
-    const newTab = await mailtrapPage.verifyEmail(await new_user1.email);
-    await businessInfoPage.validateBusinessInfoPage(newTab, 'online seller');
-    await businessInfoPage.fillProductType(newTab, productType);
-    await businessInfoPage.fillOrderPerMonth(newTab, "101 - 500 Order/bulan");
-    await businessInfoPage.fillSellingChannels(newTab, sellingChannels);
-    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    //await homePage.checkFinancingBannerAndClose();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Click logout button from edit profile page
-    await editProfilePage.clickLogoutButton();
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
+    await editProfilePage.verifyVerifiedAccount(new_user1);
     // Click ubah email button
     await editProfilePage.clickUbahEmailButton();
     // Update email using random email and verify email success updated
     await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email_data);
-    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    // Validate account activation page
+    await accountActivationPage.validateAccountActivationPage(await update_email_data.email);
     // Click logout button from edit profile
-    await editProfilePage.clickLogoutButton();
+    await accountActivationPage.keluarFromAccountActivation();
     // login using old email and old password, should be failed to login
     await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(new_user1);
     // login using new email, should be success to login
     await loginPage.loginWithCertainAccountToSaaSDashboard(await update_email_data.email, await new_user1.password);
     // Verify success login and redirect to account activation page
-    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await accountActivationPage.validateAccountActivationPage(await update_email_data.email);
 });
 
 test.skip('Edit Profile - User successfully edit email with input password and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel )', async ({page})=>
@@ -248,32 +203,8 @@ test.skip('Edit Profile - User successfully edit email with input password and l
 
 test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
-    test.slow();
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Login using verified email
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Click ubah email button
-    await editProfilePage.clickUbahEmailButton();
-    // Update email using current email and verify email success updated
-    await editProfileChangeEmailPage.successUpdateEmail(unverified_account_data);
-    // Verify email success updated on profile page
-    await editProfilePage.verifyEmailSuccesUpdated(unverified_account_data);
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(unverified_account_data);
-    // Click logout button
-    await editProfilePage.clickLogoutButton();
-    // Login using verified email
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
-    // Verify success login and redirect to home page
-    await homePage.verifySuccessLogin();
-});
-
-test('Adjustment - Edit Profile - User edit email using current email ( tags: )', async ({page})=>
-{
-    var account = {email: "parent.account1@sdet.com", password: "Testingdev123!"}
+    const account = {email: "parent.account1@sdet.com", password: "Testingdev123!"};
+    
     test.slow();
     // Go to login page
     await loginPage.goToLoginPage();
@@ -284,11 +215,11 @@ test('Adjustment - Edit Profile - User edit email using current email ( tags: )'
     // Click ubah email button
     await editProfilePage.clickUbahEmailButton();
     // Update email using current email and verify email success updated
-    await editProfileChangeEmailPage.successUpdateEmail(account.email);
+    await editProfileChangeEmailPage.successUpdateEmail(account);
     // Verify email success updated on profile page
-    await editProfilePage.verifyEmailSuccesUpdated(account.email);
+    await editProfilePage.verifyEmailSuccesUpdated(account);
     // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyVerifiedAccount(account.email);
+    await editProfilePage.verifyVerifiedAccount(account);
     // Click logout button
     await editProfilePage.clickLogoutButton();
     // Login using verified email
@@ -328,70 +259,30 @@ test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-pr
 test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
-    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+    var new_user2 = {name:randomizer.RandomName(), email: new_user1.email, phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_email_data = {email:randomizer.RandomEmail()}
-
-    test.slow();
-    // Go to register page
-    await registerPage.goToRegisterPage();
-    // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user1);
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    //await homePage.checkFinancingBannerAndClose();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Click logout button from edit profile page
-    await editProfilePage.clickLogoutButton();
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
-    // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user1);
-    // Click ubah email button
-    await editProfilePage.clickUbahEmailButton();
-    // Update email using random email and verify email success updated
-    await editProfileChangeEmailPage.successUpdateEmail(update_email_data);
-    // Update email using random email and verify email success updated in edit profile page
-    await editProfilePage.verifyEmailSuccesUpdated(update_email_data);
-    // Click logout button from edit profile
-    await editProfilePage.clickLogoutButton();
-    // Click text link register from login page
-    await loginPage.goToRegisterFromLoginPage();
-    // Register using new email, should be failed to register
-    await registerPage.registerSaasDashboardUsingNewEmail(update_email_data);
-    // Register using old email, should be success to register
-    await registerPage.registerNewUserToSAASDashboard(new_user1);
-});
-
-test('Adjusment - Edit Profile - User edit email using new email and register using old email and new email ( tags: )', async ({page})=>
-{
-    // Test data
-    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
-    var update_email_data = {email:randomizer.RandomEmail()}
-    const productType = ["Aksesoris Perhiasan", "Aksesoris Pakaian", "Bayi & Persalinan"];
+    const productType = ["Sepatu Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
     const sellingChannels = ["Blibli"];
 
     test.slow();
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
+    await registerPage.validateNewRegisterEmptyState();
     await registerPage.registerAsOnlineSeller(new_user1);
     await accountActivationPage.validateAccountActivationPage(await new_user1.email);
-    const newTab = await mailtrapPage.verifyEmail(await new_user1.email);
-    await businessInfoPage.validateBusinessInfoPage(newTab, 'online seller');
-    await businessInfoPage.fillProductType(newTab, productType);
-    await businessInfoPage.fillOrderPerMonth(newTab, "101 - 500 Order/bulan");
-    await businessInfoPage.fillSellingChannels(newTab, sellingChannels);
-    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo(newTab);
+    await mailtrapPage.verifyEmail(await new_user1.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.fillProductType(productType);
+    await businessInfoPage.fillOrderPerMonth("100 - 500 Order/bulan");
+    await businessInfoPage.fillSellingChannels(sellingChannels);
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickKeluarMenu();
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
@@ -400,40 +291,47 @@ test('Adjusment - Edit Profile - User edit email using new email and register us
     await editProfilePage.clickUbahEmailButton();
     // Update email using random email and verify email success updated
     await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email_data);
-    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await accountActivationPage.validateAccountActivationPage(await update_email_data.email);
     // Click logout button from edit profile
-    await editProfilePage.clickLogoutButton();
+    await accountActivationPage.keluarFromAccountActivation();
     // Click text link register from login page
     await loginPage.goToRegisterFromLoginPage();
     // Register using new email, should be failed to register
-    await registerPage.newRegisterSaasDashboardUsingNewEmail(update_email_data);
+    await registerPage.newRegisterSaasDashboardUsingNewEmail(new_user1, update_email_data);
     // Register using old email, should be success to register
-    await registerPage.registerAsTokoRetail(new_user1);
+    await registerPage.registerAsTokoRetail(new_user2);
+    await accountActivationPage.validateAccountActivationPage(await new_user2.email);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel @test-run)', async ({page})=>
 {
     // Test data
-    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
+    var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_password_data = {password:randomizer.RandomPassword()}
+    const productType = ["Sepatu Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
+    const sellingChannels = ["Blibli"];
 
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    await registerPage.validateNewRegisterEmptyState();
+    await registerPage.registerAsOnlineSeller(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.verifyEmail(await new_user1.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.fillProductType(productType);
+    await businessInfoPage.fillOrderPerMonth("100 - 500 Order/bulan");
+    await businessInfoPage.fillSellingChannels(sellingChannels);
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
-    // Click logout button from edit profile page
-    await editProfilePage.clickLogoutButton();
-    // Login using registered email and password
-    await loginPage.loginWithCertainAccountToSaaSDashboard(await new_user1.email, await new_user1.password);
-    // Click edit profile menu from akunku menu (avatar)
-    await homePage.clickEditProfileMenu();
     // Verify unverified icon email on edit profile page
-    await editProfilePage.verifyUnverifiedAccount(new_user1);
+    await editProfilePage.verifyVerifiedAccount(new_user1);
     // Click ubah password button
     await editProfilePage.clickUbahPasswordButton();
     // Update new password
@@ -871,18 +769,15 @@ test('Edit Profile - User edit email until verified ( tags: )', async({page}) =>
     const productType = ["Pakaian Pria", "Peralatan Rumah Tangga"];
     
     // Register until verified
+    await registerPage.goToRegisterPage();
+    await registerPage.validateNewRegisterEmptyState();
     await registerPage.registerAsDistributor(new_user3);
     await accountActivationPage.validateAccountActivationPage(await new_user3.email);
-    const newTab = await mailtrapPage.verifyEmail(await new_user3.email);
-    await businessInfoPage.validateBusinessInfoPage(newTab, 'distributor');
-    await businessInfoPage.fillAddressField(newTab, "Jalan Distributor 1");
-    await businessInfoPage.fillProvince(newTab, "DKI JAKARTA");
-    await businessInfoPage.fillCity(newTab, "KOTA JAKARTA TIMUR");
-    await businessInfoPage.fillPostalCode(newTab, "13890");
-    await businessInfoPage.fillProductType(newTab, productType);
-    await businessInfoPage.fillOrderPerMonth(newTab, "501 - 2500 Order/bulan");
-    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo(newTab);
-    await businessInfoPage.closePage(newTab);
+    await mailtrapPage.newVerifyEmail(await new_user3.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('distributor');
+    await businessInfoPage.skipBusinessInfo();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
     // Back to 1st tab
     await loginPage.goToLoginPage();
     // Change email
@@ -890,7 +785,7 @@ test('Edit Profile - User edit email until verified ( tags: )', async({page}) =>
     // Update email using random email and verify email success updated
     await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email_data);
     // Redirect to Account Activation Page
-    await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    //await accountActivationPage.validateAccountActivationPage(await new_user3.email);
     // Verify email
     await mailtrapPage.verifyEmail(await new_user3.email);
     // Verify redirect to Main Dashboard

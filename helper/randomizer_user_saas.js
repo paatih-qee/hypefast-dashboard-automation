@@ -59,7 +59,7 @@ const RandomEmail = async ()  => {
     var randomEmail = '';
     var characters       = 'abcdefghijklmnopqrstuvwxyz';
     var charactersLength = characters.length;
-    for ( var i = 0; i < 5; i++ ) {
+    for ( var i = 0; i < 6; i++ ) {
       randomEmail += characters.charAt(Math.floor(Math.random() * charactersLength));
     }
     randomEmail = 'test_' + randomEmail + '@sdet.com';
@@ -145,7 +145,7 @@ const RandomBusinessName = async ()  => {
 }
 
 const RandomNewPhoneNumber = async ()  => {
-    const phone_number = "8342"+Math.floor(100000 + Math.random() * 900000)+""
+    const phone_number = "835"+Math.floor(Math.random() * 1000000000).toString().substr(0, 9)
     return phone_number;
 }
 
