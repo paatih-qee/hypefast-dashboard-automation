@@ -1,6 +1,6 @@
 const { expect } = require("@playwright/test");
 
-class BiayaLayananPage {
+class ServiceFeePage {
 
     constructor(page) {
         this.page = page;
@@ -46,4 +46,4 @@ class BiayaLayananPage {
         await expect(this.page.locator(this.success_snackbar)).toHaveText("Beban biaya layanan berhasil diubah!");
     }
 }
-module.exports = {BiayaLayananPage};
+module.exports = {ServiceFeePage};

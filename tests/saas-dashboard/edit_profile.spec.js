@@ -41,7 +41,7 @@ test('Edit Profile - User verify verified account on profile page ( tags: @melak
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('Edit Profile - User verify unverified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User verify unverified account on profile page ( tags: @melaka-edit-profile @melaka-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -233,7 +233,7 @@ test('Edit Profile - User edit email using registered email ( tags: @melaka-edit
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -303,7 +303,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     await accountActivationPage.validateAccountActivationPage(await new_user2.email);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel @test-run)', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
@@ -382,7 +382,7 @@ test('Edit Profile - User edit password using invalid password ( tags: @melaka-e
     await editProfileChangePasswordPage.inputInvalidPassword();
 });
 
-test('Edit Profile - Change status account from unverified to verified after register account ( tags: @melaka-edit-profile @melaka-parallel @smoke-test-melaka-accounts-parallel)', async ({page})=>
+test('Edit Profile - Change status account from unverified to verified after register account ( tags: )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
@@ -443,7 +443,7 @@ test('Edit Profile - Change status account from unverified to verified from edit
     await mailtrapPage.verifyGetTwoInbox(await new_user1.email);
 });
 
-test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-parallel )', async ({page})=>
+test('Edit Profile - Verify register with empty phone number ( tags: @melaka-edit-profile )', async ({page})=>
 {
     // Test data
     var new_user2 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
@@ -591,7 +591,7 @@ test('Parent Account - Validate Pengaturan Akun Tambahan empty state page ( tags
     await editProfilePage.validateAkunTambahanTabEmptyState();
 });
 
-test('Parent Account - Validate unverified account go to sub account management empty state page ( tags: @multiple-users-list @sub-account-management @nightly-sub-account-management-parallel @smoke-test-sub-account-management-parallel )', async({page}) =>{
+test('Parent Account - Validate unverified account go to sub account management empty state page ( tags: @multiple-users-list @sub-account-management )', async({page}) =>{
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/SAAS-11309/When user login with unverified account, validate user will see empty state and button to add sub account is disabled.txt
     */
@@ -762,12 +762,12 @@ test('Parent Account - User resend email for sub account with status Undangan Ke
     await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(subaccount.index);
 });
 
-test('Edit Profile - User edit email until verified ( tags: )', async({page}) => {
+test('Edit Profile - User edit email until verified ( tags: @melaka-edit-profile @melaka-parallel @smoke-test-melaka-accounts-parallel )', async({page}) => {
 
     var new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_email_data = {email:randomizer.RandomEmail()}
-    const productType = ["Pakaian Pria", "Peralatan Rumah Tangga"];
     
+    test.slow();
     // Register until verified
     await registerPage.goToRegisterPage();
     await registerPage.validateNewRegisterEmptyState();
@@ -778,16 +778,19 @@ test('Edit Profile - User edit email until verified ( tags: )', async({page}) =>
     await businessInfoPage.validateBusinessInfoPage('distributor');
     await businessInfoPage.skipBusinessInfo();
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
-    // Back to 1st tab
-    await loginPage.goToLoginPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Click edit profile menu
+    await homePage.clickEditProfileMenu();
     // Change email
     await editProfilePage.clickUbahEmailButton();
     // Update email using random email and verify email success updated
     await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email_data);
     // Redirect to Account Activation Page
-    //await accountActivationPage.validateAccountActivationPage(await new_user3.email);
+    await accountActivationPage.validateAccountActivationPage(await update_email_data.email);
     // Verify email
-    await mailtrapPage.verifyEmail(await new_user3.email);
+    await mailtrapPage.verifyEmailWithoutLogin(await update_email_data.email);
+    await loginPage.goToLoginPage();
     // Verify redirect to Main Dashboard
-    await homePage.verifySuccessLogin();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });

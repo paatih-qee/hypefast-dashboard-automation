@@ -23,7 +23,7 @@ test.beforeEach(async({page}, testInfo)=>
     registerPage.goToRegisterPage();
 });
 
-test('User success register with phone number data ( tags: @flacky-test-only @melaka-register @melaka-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('User success register with phone number data ( tags: @flacky-test-only @melaka-register @melaka-parallel )', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user1);
     await homePage.verifyAvatar(await new_user1.name);
@@ -35,13 +35,13 @@ test('User success register with phone number data ( tags: @flacky-test-only @me
     await homePage.verifyAvatar(await new_user1.name);
 });
 
-test('User success register without phone number data ( tags: @melaka-register @melaka-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('User success register without phone number data ( tags: @melaka-register @melaka-parallel )', async ({page})=>
 {
     await registerPage.registerNewUserToSAASDashboard(new_user2);
     await homePage.verifyAvatar(await new_user2.name);
 });
 
-test('Form register validation ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel )', async ({page})=>
+test('Form register validation ( tags: @melaka-register @melaka-parallel )', async ({page})=>
 {
     await registerPage.failedToAddRegisteredEmail(new_user1);
     await registerPage.validateRegisterFormWithEmptyText();
@@ -63,11 +63,11 @@ test('Go to Landing page from Register page ( tags: @melaka-register @melaka-par
     await registerPage.goToHomeFromRegisterPage();
 });
 
-test('Validate new register form empty state ( tags: @melaka-new-register )', async({page}) => {
+test('Validate new register form empty state ( tags: @melaka-new-register-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     await registerPage.validateNewRegisterEmptyState();
 });
 
-test('Validate new register form fields with invalid format ( tags: @melaka-new-register )', async({page}) =>{
+test('Validate new register form fields with invalid format ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) =>{
     await registerPage.validateNewRegisterEmptyState();
     await registerPage.inputNameWithInvalidFormat();
     await registerPage.inputPhoneNumberWithInvalidFormat();
@@ -76,14 +76,14 @@ test('Validate new register form fields with invalid format ( tags: @melaka-new-
     await registerPage.inputPasswordWithInvalidFormat();
 });
 
-test('Validate register with registered email and phone number ( tags: @melaka-new-register )', async({page}) => {
+test('Validate register with registered email and phone number ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     await registerPage.validateNewRegisterEmptyState();
     await registerPage.registerUsingRegisteredEmailAndPhoneNumber(registered_user);
     await registerPage.validateEmailAndPhoneNumberAlreadyRegistered();
 });
 
-test('New user register as Distributor until verified ( tags: @melaka-new-register )', async({page}) => {
-    const productType = ["Peralatan Dapur", "Peralatan Rumah Tangga"];
+test('New user register as Distributor until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
+    const productType = ["Peralatan Dapur", "Peralatan Rumah Tangga", "Pakaian Pria", "Pakaian Wanita"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
     await registerPage.validateNewRegisterEmptyState();
@@ -97,13 +97,13 @@ test('New user register as Distributor until verified ( tags: @melaka-new-regist
     await businessInfoPage.fillCity("KOTA JAKARTA BARAT");
     await businessInfoPage.fillPostalCode("10120");
     await businessInfoPage.fillProductType(productType);
-    await businessInfoPage.fillOrderPerMonth("500 - 1000 Order/bulan");
-    //await businessInfoPage.clickSaveButton();
-    //await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
+    await businessInfoPage.fillOrderPerMonth("501 - 2.500 Order/bulan");
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('New user register as Toko Retail until verified ( tags: @melaka-new-register )', async({page}) => {
-    const productType = ["Pakaian Wanita", "Pakaian Anak-anak", "Sepatu Sandal", "Pakaian Muslim"];
+test('New user register as Toko Retail until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
+    const productType = ["Pakaian Anak-anak", "Sepatu Sandal", "Pakaian Muslim", "Perawatan Kecantikan", "Telepon Elektronik", "Komputer Peralatan Kantor"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
     await registerPage.validateNewRegisterEmptyState();
@@ -117,13 +117,13 @@ test('New user register as Toko Retail until verified ( tags: @melaka-new-regist
     await businessInfoPage.fillCity("KOTA JAKARTA BARAT");
     await businessInfoPage.fillPostalCode("10120");
     await businessInfoPage.fillProductType(productType);
-    await businessInfoPage.fillOrderPerMonth("250 - 500 Order/bulan");
-    //await businessInfoPage.clickSaveButton();
-    //await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
+    await businessInfoPage.fillOrderPerMonth("100 - 500 Order/bulan");
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('New user register as Brand until verified ( tags: @melaka-new-register )', async({page}) => {
-    const productType = ["Pakaian Wanita", "Pakaian Pria"];
+test('New user register as Brand until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
+    const productType = ["Bayi Persalinan"];
     const sellingChannels = ["Tokopedia", "Tiktok", "Shopee"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
@@ -138,14 +138,14 @@ test('New user register as Brand until verified ( tags: @melaka-new-register )',
     await businessInfoPage.fillCity("KOTA JAKARTA BARAT");
     await businessInfoPage.fillPostalCode("10120");
     await businessInfoPage.fillProductType(productType);
-    await businessInfoPage.fillOrderPerMonth("1000 - 2000 Order/bulan");
+    await businessInfoPage.fillOrderPerMonth("> 5.000 Order/bulan");
     await businessInfoPage.fillSellingChannels(sellingChannels);
-    //await businessInfoPage.clickSaveButton();
-    //await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('New user register as Penjual Online until verified ( tags: @melaka-new-register )', async({page}) => {
-    const productType = ["Sepatu Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
+test('New user register as Penjual Online until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
+    const productType = ["Olahraga Outdoor", "Mainan Hobi", "Furnitur"];
     const sellingChannels = ["Blibli"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     
@@ -158,18 +158,18 @@ test('New user register as Penjual Online until verified ( tags: @melaka-new-reg
     await businessInfoPage.fillProductType(productType);
     await businessInfoPage.fillOrderPerMonth("< 100 Order/bulan");
     await businessInfoPage.fillSellingChannels(sellingChannels);
-    //await businessInfoPage.clickSaveButton();
-    //await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('Unverified user cannot redirect through Melaka using URL ( tags: @melaka-new-register )', async({page}) => {
+test('Unverified user cannot redirect through Melaka using URL ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     await registerPage.goToLoginPageFromRegisterPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await accountActivationPage.validateAccountActivationPage('unverified@mail.com');
     await accountActivationPage.hitURLFromAccountActivation();
 });
 
-test('New user register as Distributor and skipped business info ( tags: @melaka-new-register )', async({page}) => {
+test('New user register as Distributor and skipped business info ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     
     await registerPage.validateNewRegisterEmptyState();
@@ -182,7 +182,7 @@ test('New user register as Distributor and skipped business info ( tags: @melaka
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('New user register as Toko Retail and skipped business info ( tags: @melaka-new-register )', async({page}) => {
+test('New user register as Toko Retail and skipped business info ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     
     await registerPage.validateNewRegisterEmptyState();
@@ -195,7 +195,7 @@ test('New user register as Toko Retail and skipped business info ( tags: @melaka
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('New user register as Brand and skipped business info ( tags: @melaka-new-register )', async({page}) => {
+test('New user register as Brand and skipped business info ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     
     await registerPage.validateNewRegisterEmptyState();
@@ -205,11 +205,10 @@ test('New user register as Brand and skipped business info ( tags: @melaka-new-r
     await loginPage.goToLoginPage();
     await businessInfoPage.validateBusinessInfoPage('brand');
     await businessInfoPage.skipBusinessInfo();
-    //defect
-    //await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
 });
 
-test('New user register as Penjual Online and skipped business info ( tags: @melaka-new-register )', async({page}) => {
+test('New user register as Penjual Online and skipped business info ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     
     await registerPage.validateNewRegisterEmptyState();
@@ -219,24 +218,17 @@ test('New user register as Penjual Online and skipped business info ( tags: @mel
     await loginPage.goToLoginPage();
     await businessInfoPage.validateBusinessInfoPage('online seller');
     await businessInfoPage.skipBusinessInfo();
-    //defect
-    //await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
 });
 
-test('New user register using phone number start with 0 and business name using allowed special characters ( tags: @melaka-new-register )', async({page}) => {
-    const user = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: "0" + randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
-    await registerPage.validateNewRegisterEmptyState();
-    await registerPage.registerAsBrand(user);
-});
-
-test('New user register using only name & email ( tags: @melaka-new-register )', async({page}) => {
+test('New user register using only name & email ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     const user = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: "00834573212", password:randomizer.RandomPassword(), businessName: "Toko Bagus .,-"}
     await registerPage.validateNewRegisterEmptyState();
     await registerPage.registerUsingOnlyNameAndEmail(user);
 });
 
-test('Verified user as Distributor never visit business info page and fill only some business info ( tags: @melaka-new-register )', async({page}) => {
-    const productType = ["Sepatu Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
+test('Verified user as Distributor never visit business info page and fill only some business info ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
+    const productType = ["Perlengkapan Hewan Peliharaan", "Bayi Persalinan"];
     const account = {email: "auto.distributor@sdet.com", password: "Testingdev123!"};
 
 
@@ -248,7 +240,7 @@ test('Verified user as Distributor never visit business info page and fill only 
     await businessInfoPage.fillOrderPerMonth("< 100 Order/bulan");
 });
 
-test('Verified user as Toko Retail never visit business info page and fill only some business info ( tags: @melaka-new-register )', async({page}) => {
+test('Verified user as Toko Retail never visit business info page and fill only some business info ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     const account = {email: "auto.toko_retail@sdet.com", password: "Testingdev123!"};
 
     await registerPage.goToLoginPageFromRegisterPage();
@@ -257,11 +249,11 @@ test('Verified user as Toko Retail never visit business info page and fill only 
     await businessInfoPage.fillProvince("DKI JAKARTA");
     await businessInfoPage.fillCity("KOTA JAKARTA BARAT");
     await businessInfoPage.fillPostalCode("10120");
-    await businessInfoPage.fillOrderPerMonth("100 - 250 Order/bulan");
+    await businessInfoPage.fillOrderPerMonth("100 - 500 Order/bulan");
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('Verified user as Brand never visit business info page and fill only some business info ( tags: @melaka-new-register )', async({page}) => {
+test('Verified user as Brand never visit business info page and fill only some business info ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     const productType = ["Pakaian Pria"];
     const sellingChannels = ["Tokopedia", "Tiktok", "Shopee", "Lazada", "Blibli", "Toko Online Lainnya"];
     const account = {email: "auto.brand@sdet.com", password: "Testingdev123!"};
@@ -274,7 +266,7 @@ test('Verified user as Brand never visit business info page and fill only some b
     await businessInfoPage.fillSellingChannels(sellingChannels);
 });
 
-test('Verified user as Penjual Online never visit business info page and fill only some business info ( tags: @melaka-new-register )', async({page}) => {
+test('Verified user as Penjual Online never visit business info page and fill only some business info ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     const sellingChannels = ["Toko Online Lainnya"];
     const account = {email: "auto.online_seller@sdet.com", password: "Testingdev123!"};
     

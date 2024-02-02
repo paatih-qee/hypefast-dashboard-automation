@@ -339,6 +339,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-register-single-worker
+      name: 'E2E Test Melaka Dashboard - Nightly Register Single Worker'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-regression-register-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-login-multi-worker
       name: 'E2E Test Melaka Dashboard - Nightly Login Multi Worker'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -1386,6 +1397,28 @@ steps:
      artifacts:
        - playwright-report/**
        - test-results/**
+  - step: &e2e-test-saas-new-register-smoke-test-multi-worker
+    name: 'New Register Multi Worker - Smoke Test'
+    image: mcr.microsoft.com/playwright:v1.40.0-jammy
+    caches:
+      - playwright
+      - node
+    script:
+      - npx playwright test --grep @melaka-smoke-test-register-parallel --retries=1 --project=desktop --reporter=line,html
+    artifacts:
+      - playwright-report/**
+      - test-results/**
+  - step: &e2e-test-saas-new-register-smoke-test-single-worker
+      name: 'New Register Single Worker - Smoke Test'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-smoke-test-register-serial --workers=1 --retries=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # SAAS / Melaka Dashboard - Smoke Test - Mobile
   - step: &e2e-test-saas-dashboard-smoke-test-single-worker-mobile
       name: 'E2E Test Melaka Dashboard Mobile - Smoke Test Single Worker'
@@ -1864,6 +1897,7 @@ pipelines:
         - step: *saas-nightly-desktop-multiconnection-multi-worker
         - step: *saas-nightly-desktop-events-single-worker
         - step: *saas-nightly-desktop-register-multi-worker
+        - step: *saas-nightly-desktop-register-single-worker
         - step: *saas-nightly-desktop-login-multi-worker
         - step: *saas-nightly-desktop-resetpassword-multi-worker
         - step: *saas-nightly-desktop-edit-profile-multi-worker
@@ -1974,6 +2008,8 @@ pipelines:
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
         - step: *e2e-test-smoke-test-integration-gudang-io-paralel
         - step: *e2e-test-smoke-test-integration-gudang-io-serial
+        - step: *e2e-test-saas-new-register-smoke-test-multi-worker
+        - step: *e2e-test-saas-new-register-smoke-test-single-worker
     melaka-mobile-smoke-test-automation-test:
       - step: *install-dependencies
       - parallel:
@@ -2104,6 +2140,8 @@ pipelines:
         - step: *e2e-test-saas-shop-monitoring-detail-smoke-test-multi-worker
         - step: *e2e-test-smoke-test-integration-gudang-io-paralel
         - step: *e2e-test-smoke-test-integration-gudang-io-serial
+        - step: *e2e-test-saas-new-register-smoke-test-multi-worker
+        - step: *e2e-test-saas-new-register-smoke-test-single-worker
       # must be final step
       - step: *end-check
     for-deployment-melaka-sanity-test:

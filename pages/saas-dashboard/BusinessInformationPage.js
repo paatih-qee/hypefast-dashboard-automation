@@ -61,45 +61,42 @@ class BusinessInformationPage {
                 console.log("please input business type");
                 break;
         }
-        // await expect(this.page.locator(this.save_button)).toBeDisabled();
-        // await expect(this.page.locator(this.skip_text)).toBeVisible();
+        await expect(this.page.locator(this.save_button)).toBeDisabled();
+        await expect(this.page.locator(this.skip_text)).toBeVisible();
     }
 
-    async fillBusinessInfoForOnlineSeller(){
-        await this.page.locator(this.product_type_dropdown).selectOption('Peralatan Dapur');
-        await this.page.locator(this.selling_channels_dropdown).select_option('Tokopedia');
-        await this.page.locator(this.order_per_month_dropdown).select_option('101 - 500 Order/bulan');
-        await this.page.click(this.save_button, {timeout: 10000});
+    async fillBusinessInfoForOnlineSeller(businessInfo){
+        await this.fillProductType(businessInfo.productType);
+        await this.fillSellingChannels(businessInfo.sellingChannels);
+        await this.fillOrderPerMonth(businessInfo.orderPerMonth);
     }
 
-    async fillBusinessInfoForTokoRetail(){
-        await this.page.fill(this.address_field, 'Jalan ABC No 123 Toko Retail');
-        await this.page.locator(this.province_dropdown).select_option('DKI JAKARTA');
-        await this.page.locator(this.city_dropdown).select_option('KOTA JAKARTA TIMUR');
-        await this.page.fill(this.kode_pos_field, '13890');
-        await this.page.locator(this.product_type_dropdown).select_option('Peralatan Dapur');
-        await this.page.locator(this.order_per_month_dropdown).select_option('101 - 500 Order/bulan');
-        await this.page.click(this.save_button, {timeout: 10000});
+    async fillBusinessInfoForTokoRetail(businessInfo){
+        await this.fillAddressField(businessInfo.address);
+        await this.fillProvince(businessInfo.province);
+        await this.fillCity(businessInfo.city);
+        await this.fillPostalCode(businessInfo.postalCode);
+        await this.fillProductType(businessInfo.productType);
+        await this.fillOrderPerMonth(businessInfo.orderPerMonth);
     }
 
-    async fillBusinessInfoForDistributor(){
-        await this.page.fill(this.address_field, 'Jalan ABC No 123 Distributor');
-        await this.page.locator(this.province_dropdown).select_option('DKI JAKARTA');
-        await this.page.locator(this.city_dropdown).select_option('KOTA JAKARTA TIMUR');
-        await this.page.fill(this.kode_pos_field, '13890');
-        await this.page.locator(this.product_type_dropdown).select_option('Peralatan Dapur');
-        await this.page.locator(this.order_per_month_dropdown).select_option('501 - 2500 Order/bulan');
-        await this.page.click(this.save_button, {timeout: 10000});
+    async fillBusinessInfoForDistributor(businessInfo){
+        await this.fillAddressField(businessInfo.address);
+        await this.fillProvince(businessInfo.province);
+        await this.fillCity(businessInfo.city);
+        await this.fillPostalCode(businessInfo.postalCode);
+        await this.fillProductType(businessInfo.productType);
+        await this.fillOrderPerMonth(businessInfo.orderPerMonth);
     }
 
     async fillBusinessInfoForBrand(){
-        await this.page.fill(this.address_field, 'Jalan ABC No 123 Brand');
-        await this.page.locator(this.province_dropdown).select_option('DKI JAKARTA');
-        await this.page.locator(this.city_dropdown).select_option('KOTA JAKARTA TIMUR');
-        await this.page.fill(this.kode_pos_field, '13890');
-        await this.page.locator(this.product_type_dropdown).select_option('Pakaian Pria');
-        await this.page.locator(this.order_per_month_dropdown).select_option('501 - 2500 Order/bulan');
-        await this.page.click(this.save_button, {timeout: 10000});
+        await this.fillAddressField(businessInfo.address);
+        await this.fillProvince(businessInfo.province);
+        await this.fillCity(businessInfo.city);
+        await this.fillPostalCode(businessInfo.postalCode);
+        await this.fillSellingChannels(businessInfo.sellingChannels);
+        await this.fillProductType(businessInfo.productType);
+        await this.fillOrderPerMonth(businessInfo.orderPerMonth);
     }
 
     async validateRedirectToMarketplaceConnectionFromBizInfo(){
@@ -123,7 +120,7 @@ class BusinessInformationPage {
         await this.page.waitForSelector(this.product_type_dropdown);
         await this.page.click(this.product_type_dropdown);
         for (const option of listProductType) {
-            await this.page.getByText(option).click({timeout: 10000});
+            await this.page.getByRole('option', {name: option}).locator('span').first().click();
         }
         await this.page.click(this.product_type_dropdown);
 
@@ -134,7 +131,7 @@ class BusinessInformationPage {
         await this.page.waitForSelector(this.selling_channels_dropdown);
         await this.page.click(this.selling_channels_dropdown);
         for (const option of listSellingChannels) {
-            await this.page.getByText(option).click({timeout: 10000});
+            await this.page.getByRole('option', {name: option}).locator('span').first().click();
         }
         await this.page.click(this.selling_channels_dropdown);
     }
@@ -143,7 +140,6 @@ class BusinessInformationPage {
         await this.page.waitForSelector(this.order_per_month_dropdown);
         await this.page.click(this.order_per_month_dropdown);
         await this.page.getByText(orderPerMonth).click({timeout: 10000});
-        await this.page.click(this.order_per_month_dropdown);
     }
 
     async fillAddressField(address){
@@ -154,14 +150,14 @@ class BusinessInformationPage {
     async fillProvince(province){
         await this.page.waitForSelector(this.province_dropdown);
         await this.page.click(this.province_dropdown, {timeout: 10000});
-        await this.page.getByText(province).click();
+        await this.page.getByRole('option', {name: province}).locator('span').first().click();
         await this.page.waitForTimeout(1000);
     }
 
     async fillCity(city){
         await this.page.waitForSelector(this.city_dropdown);
         await this.page.click(this.city_dropdown, {timeout: 10000});
-        await this.page.getByText(city).click();
+        await this.page.getByRole('option', {name: city}).locator('span').first().click();
     }
 
     async fillPostalCode(postalCode){
