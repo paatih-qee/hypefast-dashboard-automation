@@ -2019,6 +2019,118 @@ async validateCustomerPhoneNumberAlreadyExist(recipient_data, phone_number_1, ph
     await this.page.click(this.cashier_add_recipient_email_field, {timeout:20000});
 }
 
+async validateSaveDraftButtonDisabled(){
+    await this.page.waitForSelector(this.cashier_product_list_save_button);
+    await expect(this.page.locator(this.cashier_product_list_save_button)).toBeDisabled();
+}
+
+async clickSaveAsDraft(){
+    await this.page.waitForSelector(this.cashier_product_list_save_button);
+    await this.page.locator(this.cashier_product_list_save_button).click();
+}
+
+async validateProductDraftDetails(){
+    await this.page.waitForSelector(this.cashier_draft_popup_title);
+    await expect(this.page.locator(this.cashier_draft_popup_title)).toHaveText('Placeholder');
+    await expect(this.page.locator(this.cashier_draft_popup_desc)).toHaveText('Placeholder');
+    await expect(this.page.locator(this.cashier_draft_popup_total_order_label)).toHaveText('Placeholder');
+    await expect(this.page.locator(this.cashier_draft_popup_total_product)).toHaveText(draft_data.total_product);
+    await expect(this.page.locator(this.cashier_draft_popup_total_qty)).toHaveText(draft_data.total_qty);
+    await expect(this.page.locator(this.cashier_draft_popup_total_price)).toHaveText(draft_data.total_amount);
+}
+
+async inputDraftDetails(draft_data){
+    await this.page.fill(this.cashier_draft_popup_draft_name, draft_data.name);
+    await this.page.fill(this.cashier_draft_popup_draft_notes, draft_data.notes);
+    await expect(this.page.locator(this.cashier_draft_popup_save_button)).toBeVisible();
+    await expect(this.page.locator(this.cashier_draft_popup_back_button)).toBeVisible();
+}
+
+async submitDraftOrderWithValidValue(draft_data){
+    await this.validateProductDraftDetails(draft_data);
+    await this.inputDraftDetails(draft_data);
+    await expect(this.page.locator(this.cashier_draft_popup_save_button)).toBeEnabled();
+    await this.page.locator(this.cashier_draft_popup_save_button).click();
+}
+
+async submitDraftOrderWithInvalidValue(draft_data){
+    await this.validateProductDraftDetails(draft_data);
+    await this.inputDraftDetails(draft_data);
+    await expect(this.page.locator(this.cashier_draft_popup_save_button)).toBeDisabled();
+    await expect(this.page.locator('error')).toHaveText('Placeholder');
+}
+
+async submitDraftOrderWithExsitingValue(draft_data){
+    await this.validateProductDraftDetails(draft_data);
+    await this.inputDraftDetails(draft_data);
+    await expect(this.page.locator(this.cashier_draft_popup_save_button)).toBeDisabled();
+    await expect(this.page.locator('error')).toHaveText('Placeholder');
+}
+
+async clickCancelSumbitDraftOrder(){
+    await expect(this.page.locator(this.cashier_draft_popup_back_button)).toBeEnabled();
+    await this.page.locator(this.cashier_draft_popup_back_button).click();
+}
+
+async validateSetDiscountProductButton(){
+    await this.page.waitForSelector(this.cashier_product_list_set_discount);
+    await expect(this.page.locator(this.cashier_product_list_set_discount)).toBeVisible()
+}
+
+async clickSetDiscountProduct(){
+    await this.page.waitForSelector(this.cashier_product_list_set_discount);
+    await this.page.locator(this.cashier_product_list_set_discount).click();
+}
+
+async inputDiscountProduct(discount_product_data){
+    if (discount_product_data.type === 'percentage') {
+        await this.page.locator(this.cashier_discount_product_popup_percentage_radio).click();
+    } else {
+        await this.page.locator(this.cashier_discount_product_popup_nominal_radio).click();
+    }
+    await this.page.fill(this.cashier_discount_product_popup_discount_value,discount_product_data.value);
+}
+
+async inputDiscountProductNotes(notes){
+    await this.page.waitForSelector(this.cashier_discount_product_popup_discount_notes);;
+    await this.page.fill(this.cashier_discount_product_popup_discount_notes,notes);
+}
+
+async validateDiscountProductPopupDetails(discount_product_data){
+    await this.page.waitForSelector(this.cashier_discount_product_popup_title);
+    await expect(this.page.locator(this.cashier_discount_product_popup_title)).toHaveText('Placeholder');
+    await expect(this.page.locator(this.cashier_discount_product_popup_desc)).toHaveText('Placeholder');
+    await expect(this.page.locator(this.cashier_discount_product_popup_img)).toBeVisible();
+    await expect(this.page.locator(this.cashier_discount_product_popup_product_name)).toHaveText(discount_product_data.product_name)
+    await expect(this.page.locator(this.cashier_discount_product_popup_discount_label)).toHaveText('Placeholder');
+    await expect(this.page.locator(this.cashier_discount_product_popup_nominal_radio)).toBeVisible();
+    await expect(this.page.locator(this.cashier_discount_product_popup_percentage_radio)).toBeVisible();
+    await expect(this.page.locator(this.cashier_discount_product_popup_discount_value)).toBeVisible();
+    await expect(this.page.locator(this.cashier_discount_product_popup_discount_notes)).toBeVisible();
+    await expect(this.page.locator(this.cashier_discount_product_popup_save)).toBeVisible();
+    await expect(this.page.locator(this.cashier_discount_product_popup_back)).toBeVisible();
+}
+
+async submitDiscountedProductWithValidData(discount_product_data){
+    await this.validateDiscountProductPopupDetails(discount_product_data);
+    await this.inputDiscountProduct(discount_product_data);
+    await this.inputDiscountProductNotes(discount_product_data.notes);
+    await expect(this.page.locator(this.cashier_discount_product_popup_save)).toBeEnabled();
+    await this.page.locator(this.cashier_discount_product_popup_save).click();
+}
+
+async submitDiscountedProductWithInvalidData(discount_product_data, error){
+    await this.validateDiscountProductPopupDetails(discount_product_data);
+    await this.inputDiscountProduct(discount_product_data);
+    await this.inputDiscountProductNotes(discount_product_data.notes);
+    await expect(this.page.locator(this.cashier_discount_product_popup_save)).toBeDisabled();
+    await expect(this.page.locator('error')).toHaveText(error);
+}
+
+async validateDiscountProductApplied(){
+    // TODO
+}
+
 }
 
 
