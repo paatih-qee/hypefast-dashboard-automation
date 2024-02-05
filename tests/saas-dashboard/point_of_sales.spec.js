@@ -379,7 +379,7 @@ test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-
     await pointOfSalesProductListpage.validatelabelNoStock(search_key_by_product_name);
 });
 
-test('Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 

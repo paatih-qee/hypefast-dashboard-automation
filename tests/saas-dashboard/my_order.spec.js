@@ -61,7 +61,7 @@ test('User open the order list page after marketplace connected and there is no 
     await myOrderPage.verifyNoOrderInTheListWithAssertSyncOrderIsVisible();
 });
 
-test('Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order @smoke-test-melaka-my-order-list-parallel-1 @melaka-regression-serial @melaka-my-order-shopee @melaka-my-order-tokopedia @melaka-my-order-tiktok )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Unverified user cannot access the order menu and hit direct order url ( tags: @melaka-my-order )', async ({page})=>
 {
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     var update_email_data = {email:randomizer.RandomEmail()}
