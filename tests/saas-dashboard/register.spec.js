@@ -103,7 +103,7 @@ test('New user register as Distributor until verified ( tags: @melaka-new-regist
 });
 
 test('New user register as Toko Retail until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
-    const productType = ["Pakaian Anak-anak", "Sepatu Sandal", "Pakaian Muslim", "Perawatan Kecantikan", "Telepon Elektronik", "Komputer Peralatan Kantor"];
+    const productType = ["Pakaian Anak-anak", "Sepatu & Sandal", "Pakaian Muslim", "Perawatan & Kecantikan", "Elektronik & Komputer", "Peralatan Kantor"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
     await registerPage.validateNewRegisterEmptyState();
@@ -123,7 +123,7 @@ test('New user register as Toko Retail until verified ( tags: @melaka-new-regist
 });
 
 test('New user register as Brand until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
-    const productType = ["Bayi Persalinan"];
+    const productType = ["Bayi & Persalinan"];
     const sellingChannels = ["Tokopedia", "Tiktok", "Shopee"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
 
@@ -145,7 +145,7 @@ test('New user register as Brand until verified ( tags: @melaka-new-register-ser
 });
 
 test('New user register as Penjual Online until verified ( tags: @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
-    const productType = ["Olahraga Outdoor", "Mainan Hobi", "Furnitur"];
+    const productType = ["Olahraga & Outdoor", "Mainan & Hobi", "Furnitur"];
     const sellingChannels = ["Blibli"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     
@@ -228,7 +228,7 @@ test('New user register using only name & email ( tags: @melaka-new-register-par
 });
 
 test('Verified user as Distributor never visit business info page and fill only some business info ( tags: @melaka-new-register-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
-    const productType = ["Perlengkapan Hewan Peliharaan", "Bayi Persalinan"];
+    const productType = ["Perlengkapan Hewan Peliharaan", "Bayi & Persalinan"];
     const account = {email: "auto.distributor@sdet.com", password: "Testingdev123!"};
 
 

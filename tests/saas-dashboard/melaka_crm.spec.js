@@ -214,7 +214,7 @@ test('User only connect to 1 shopee chat , no shop connection ( tags: @crm @crm-
     await melakaCrmPage.validateNoShopConnection(newTab, shopee);
 });
 
-test('Unverified user access chat page ( tags: @crm @crm-shopee-nightly-paralel @crm-shopee-smoke-paralel @crm-done )', async ({page})=>
+test('[Deprecated] Unverified user access chat page ( tags: @crm @crm-done )', async ({page})=>
 {
     const account = {email:'unverified@mail.com', password:'Testingdev123!'};
     const shopee = {name:'Shopee', shop_name:'tokohptest47', url:'/shop/1031865065'};

@@ -29,7 +29,7 @@ test.beforeEach(async({page}, testInfo)=>
     inventoryStockPage = saasDashboard.getInventoryStockPage();
 });
 
-test('Validate unverified pop up is shown if user open Stok Inventori page on unverified account  ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-usability-stock )', async ({page})=>
+test('[Deprecated] Validate unverified pop up is shown if user open Stok Inventori page on unverified account  ( tags: @melaka-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate unverified pop up is shown if user open Stok Inventori page on unverified account.txt
@@ -541,7 +541,7 @@ test('Validate Nama Produk, Penjualan Sebulan Terakhir and Stok Master able sort
 });
 
 // flaky test
-test('Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending ( tags: @melaka-usability-stock @nightly-usability-stock  )', async ({page})=> {
+test('Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending ( tags: @melaka-usability-stock @nightly-usability-stock)', async ({page})=> {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show all problematic stock only of variant & non-variant with sort Nama Produk ascending and Lihat Stok Produk Bermasalah become disabled and there is Stok Bermasalah filter is shown if user click Lihat Stok Produk Bermasalah and previous sort is Nama Produk ascending
     */

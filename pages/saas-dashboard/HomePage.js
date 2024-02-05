@@ -1749,6 +1749,8 @@ class HomePage {
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
   }
 
   async validateWarehouseRoleAccessMenu() {
@@ -1771,6 +1773,8 @@ class HomePage {
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
+    await this.page.click(this.manajemen_inventory_menu), { timeout: 10000 };
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
   }
 
   async validateMarketingRoleAccessMenu() {
@@ -1795,6 +1799,8 @@ class HomePage {
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).toBeVisible();
     //await expect(this.page.locator(this.promosi_toko_online_submenu)).toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
   }
 
   async validateFinanceRoleAccessMenu() {
@@ -1813,6 +1819,7 @@ class HomePage {
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
+    await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
   }
 
   async validateCashierRoleAccessMenu() {

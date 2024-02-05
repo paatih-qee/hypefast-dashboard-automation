@@ -240,12 +240,12 @@ test('Edit Profile - User edit email using registered email ( tags: @melaka-edit
     await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
 });
 
-test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial @test-run )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
-    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // Click edit profile menu from akunku menu (avatar)
     await homePage.clickEditProfileMenu();
     // Click ubah email button
@@ -260,7 +260,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var new_user2 = {name:randomizer.RandomName(), email: new_user1.email, phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_email_data = {email:randomizer.RandomEmail()}
-    const productType = ["Sepatu Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
+    const productType = ["Sepatu & Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
     const sellingChannels = ["Blibli"];
 
     test.slow();
@@ -306,7 +306,7 @@ test('Edit Profile - User successfully edit password and login using old passwor
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_password_data = {password:randomizer.RandomPassword()}
-    const productType = ["Sepatu Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
+    const productType = ["Sepatu & Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
     const sellingChannels = ["Blibli"];
 
     // Go to register page

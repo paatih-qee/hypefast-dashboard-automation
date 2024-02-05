@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('(X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
+test('[Deprecated] (X - Tooltip) Access marketplace connection from campaign when user unverified ( tags: @melaka-mp-connection @multi-connection)', async ({page})=>
 {
     const unverified_account = {email:'unverified@mail.com', password:'Testingdev123!'};
 
