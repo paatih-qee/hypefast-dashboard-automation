@@ -75,7 +75,7 @@ async inputInvalidEmail() {
 }
 
 async updateEmailWithRegisteredEmail() {
-    await this.page.fill(this.email_baru_field, process.env[this.env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'])
+    await this.page.fill(this.email_baru_field, process.env[this.env+'_SAAS_DASHBOARD_PROMOTION_EMAIL'])
     await this.page.click(this.ubah_email_button);
     await expect(this.page.locator(this.error_message_email_baru_field)).toHaveText('Email sudah terdaftar.');
 }

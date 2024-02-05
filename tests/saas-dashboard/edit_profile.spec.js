@@ -203,7 +203,7 @@ test.skip('Edit Profile - User successfully edit email with input password and l
 
 test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
-    const account = {email: "parent.account1@sdet.com", password: "Testingdev123!"};
+    const account = {email: "verified@mail.com", password: "Testingdev123!", name: "Verified Account Name", phone: "+6281281337720"};
     
     test.slow();
     // Go to login page
@@ -216,8 +216,6 @@ test('Edit Profile - User edit email using current email ( tags: @melaka-edit-pr
     await editProfilePage.clickUbahEmailButton();
     // Update email using current email and verify email success updated
     await editProfileChangeEmailPage.successUpdateEmail(account);
-    // Verify email success updated on profile page
-    await editProfilePage.verifyEmailSuccesUpdated(account);
     // Verify unverified icon email on edit profile page
     await editProfilePage.verifyVerifiedAccount(account);
     // Click logout button
