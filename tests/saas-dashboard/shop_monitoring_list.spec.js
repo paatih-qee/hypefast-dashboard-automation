@@ -32,7 +32,7 @@ test('When user access Shop Monitoring page from mobile web then user see blanke
 });
 
 // Unverified User
-test('No access to Shop Monitoring when user unverified ( tags: @shop-monitoring-list @smoke-shop-monitoring-list @nighly-shop-monitoring-list)', async ({ page }) => {
+test('[This test no longer valid due to this epic PORT-177] No access to Shop Monitoring when user unverified ( tags: )', async ({ page }) => {
   await loginPage.goToLoginPage();
   await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
   await homePage.goToShopMonitoringMenu();
@@ -92,8 +92,8 @@ test('Success inserting existing shop when user fill valid existing URL link hav
 // User add new shop that already exist --tokopedia
 test('Success inserting existing shop when user fill valid existing URL link have quota sufficient - tokopedia ( tags: @nighly-shop-monitoring-list @shop-monitoring-list)', async ({ page }) => {
   const existingShopUrl_tokped = 'https://shopee.co.id/polytron.id';
-  const email = process.env[env+'_SHOPMONITORING_3_EMAIL'];
-  const password = process.env[env+'_SHOPMONITORING_3_PASSWORD'];
+  const email = process.env[env+'_SHOPMONITORING_EMAIL'];
+  const password = process.env[env+'_SHOPMONITORING_PASSWORD'];
 
   await loginPage.goToLoginPage();
   await loginPage.loginWithCertainAccountToSaaSDashboard(email, password);
