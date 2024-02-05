@@ -713,9 +713,13 @@ async validateCatalogProductList(...products){
         await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_list_product_name_text);
         await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).nth(x)).toHaveText(await products[x].product_name);
         if (products[x].product_price === 'range-price'){
-            products[x].min_product_price = `Rp${products[x].min_product_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
-            products[x].max_product_price = `Rp${products[x].max_product_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
-            products[x].product_price = products[x].min_product_price + ' - ' + products[x].max_product_price
+            if (products[x].min_product_price !== products[x].max_product_price){
+                products[x].min_product_price = `Rp${products[x].min_product_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+                products[x].max_product_price = `Rp${products[x].max_product_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+                products[x].product_price = products[x].min_product_price + ' - ' + products[x].max_product_price
+            } else {
+                products[x].product_price = `Rp${products[x].max_product_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+            }
         } else {
             products[x].product_price = `Rp${products[x].product_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
         }

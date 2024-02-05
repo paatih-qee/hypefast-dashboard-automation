@@ -250,7 +250,7 @@ test('Validate catalog general settings with invalid format ( tags: @non-e2e-mel
 test('Validate user submit general settings with valid format and disclaimer popup create catalog ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     // Test data
-    var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:'', password:randomizer.RandomPassword()}
+    var new_user1 =  {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     const address = 'Jalan Juanda 44, Karang Getas';
     const shipping_method = 'Pilih Semua';
     const data = {shop_name: `Toko Katalog ${randomizer.RandomName()}`, phone_number:'86789987788', address: address, province:{query:'JAWA',value:'JAWA BARAT'}, city:{query:'BEKASI',value:'KOTA BEKASI'}, zipcode:'17111',shipping_method:shipping_method}

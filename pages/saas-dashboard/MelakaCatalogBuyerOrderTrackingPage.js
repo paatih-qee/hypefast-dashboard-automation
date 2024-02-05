@@ -179,7 +179,7 @@ async validateProductList(products){
     // verify products
     for (let x = 0; x < total_product; x++)  {
         let product_name = await products[x].product_name+' - '+products[x].product_variant
-        let price = await products[x].product_price+ ' x'+products[x].quantity
+        let price = (await products[x].product_price).replace(/\s/g, '')+ ' x'+products[x].quantity
         await expect(this.page.locator(this.catalog_buyer_order_tracking_order_list_product_name_text).nth(x)).toHaveText(product_name)
         await expect(this.page.locator(this.catalog_buyer_order_tracking_order_list_product_price_text).nth(x)).toHaveText(price)
     }
