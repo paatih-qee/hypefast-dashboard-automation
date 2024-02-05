@@ -3,7 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const env = process.env.ENV;
 
-let saaSDashboard,registerPage, loginPage, homePage, mailtrapPage, priceMonitor, addKeyword, keywordDetails
+let saaSDashboard,registerPage, loginPage, homePage, mailtrapPage, priceMonitor, addKeyword, keywordDetails,
+accountActivationPage,businessInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -19,9 +20,11 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saaSDashboard.getMailtrapPage();
     addKeyword = saaSDashboard.getPriceMonitoringAddKeywordPage();
     keywordDetails = saaSDashboard.getPriceMonitoringKeywordDetailsPage();
+    accountActivationPage = saaSDashboard.getAccountActivationPage();
+    businessInfoPage = saaSDashboard.getBusinessInformationPage();
 });
 
-test('No access to Price Monitoring when user unverified ( tags:@done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring)', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] No access to Price Monitoring when user unverified ( tags:)', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
@@ -277,7 +280,7 @@ test('Validate import keyword when reach maximum keyword limit ( tags: @done-tes
 test('Validate import using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @done-test-price @upload-keyword @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     // Test data
-    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
+    const new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD'], businessName: randomizer.RandomBusinessName()}
     const new_keyword_path = './utils/source-files/two-keyword-template.csv';
     const filename1 = 'two-keyword-template.csv';
     const new_keyword_data1 = {keyword:'Bohopanna Baby Jump Suite Rock',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
@@ -294,13 +297,13 @@ test('Validate import using new keyword, similar keyword, partial success keywor
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user1);
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    //await homePage.checkFinancingBannerAndClose();
-    await mailtrapPage.verifyEmail(await new_user1.email);
-    // Go to login page
+    await registerPage.registerAsOnlineSeller(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.newVerifyEmail(await new_user1.email);
     await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.skipBusinessInfo();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
@@ -408,7 +411,7 @@ test('Validate filter marketplace price monitoring ( tags:@done-test-price @pric
 test('Validate import(semi colon delimiter) using new keyword, similar keyword, partial success keyword, and reach maximum daily quota limit ( tags: @done-test-price @price-monitoring @smoke-price-monitor-parallel @nightly-price-monitoring )', async ({page})=>
 {
     // Test data
-    var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD']}
+    const new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:process.env[env+'_FREE_NO_KEYWORD_PASSWORD'], businessName: randomizer.RandomBusinessName()}
     const new_keyword_path = './utils/source-files/sc-two-keyword-template.csv';
     const filename1 = 'sc-two-keyword-template.csv';
     const new_keyword_data1 = {keyword:'Bohopanna Baby Jump Suite Rock',price_rules:'> Rp 62.000',discount_rules:'>= 3%',freq_rules:'Mingguan',channel_rules:'shopee & tokopedia'};
@@ -425,14 +428,13 @@ test('Validate import(semi colon delimiter) using new keyword, similar keyword, 
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user1);
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    //await homePage.checkFinancingBannerAndClose();
-    await mailtrapPage.verifyEmail(await new_user1.email);
-    // Go to login page
+    await registerPage.registerAsOnlineSeller(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.newVerifyEmail(await new_user1.email);
     await loginPage.goToLoginPage();
-    // Dismiss notification popup
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.skipBusinessInfo();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
     // price monitoring

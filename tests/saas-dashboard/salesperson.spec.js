@@ -17,7 +17,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate unverified user access salesperson menu ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Validate unverified user access salesperson menu ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/salesperson/unverified user access salesperson menu.txt

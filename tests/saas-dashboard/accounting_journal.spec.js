@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Unverified access accounting journal ( tags: @melaka-journal @melaka-regression-accjur-serial @melaka-smoke-test-accjur-serial @melaka-parallel-production )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Unverified access accounting journal ( tags:)', async ({page})=>
 {
     const email = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_EMAIL'];
     const password = process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_PASSWORD'];

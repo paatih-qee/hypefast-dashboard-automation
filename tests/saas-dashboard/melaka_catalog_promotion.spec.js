@@ -3,7 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
 let saaSDashboard, loginPage, registerPage, editProfilePage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage,
-mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env, melakaCatalogGeneralSettingPage, myBalancePage, melakaCatalogPromotionBuyerPage
+mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env, melakaCatalogGeneralSettingPage, myBalancePage, melakaCatalogPromotionBuyerPage,
+accountActivationPage,businessInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -24,6 +25,8 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogGeneralSettingPage = saaSDashboard.getMelakaCatalogGeneralSettingPage();
     myBalancePage = saaSDashboard.getMyBalancePage();
     melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
+    accountActivationPage = saaSDashboard.getAccountActivationPage();
+    businessInfoPage = saaSDashboard.getBusinessInformationPage();
     env = process.env.ENV;
 });
 
@@ -114,7 +117,7 @@ test('Create online catalog product no variant without discount ( tags: @non-e2e
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('User open the melaka catalog page with unverified user ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] User open the melaka catalog page with unverified user ( tags:  )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
     var update_email_data = {email:randomizer.RandomEmail()}
@@ -257,15 +260,16 @@ test('Validate user submit general settings with valid format and disclaimer pop
     // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user);
+    await registerPage.registerAsOnlineSeller(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.newVerifyEmail(await new_user1.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.skipBusinessInfo();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
-    //await homePage.checkFinancingBannerAndClose();
-    // verify email
-    await mailtrapPage.verifyEmail(await new_user.email);
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // access to melaka catalog promotion menu
+    // Go To Catalog Menu
     await homePage.goToMelakaCatalogMenu()
     //  open catalog general setting
     await melakaCatalogPromotionPage.clickIconSettingPhoneNumberAndBankAccount();

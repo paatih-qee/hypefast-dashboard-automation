@@ -399,10 +399,15 @@ async validateHeaderAsLogin(newPage = 'No New Tab') {
 }
 
 async goToSellingIdeasPageFromHeader() {
+    let page = this.page
     await this.checkMobileView();
     await this.page.waitForSelector(this.selling_ideas_btn);
-    await this.page.click(this.selling_ideas_btn);
-    return await this.page.context().waitForEvent('page');
+    const [newPage] = await Promise.all([
+        this.page.waitForEvent('popup'),
+        await this.page.click(this.selling_ideas_btn)
+    ]);
+    page = newPage
+    return page;
 }
 
 async goToSellingIdeasPageFromBanner() {

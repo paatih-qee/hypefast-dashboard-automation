@@ -27,7 +27,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags: @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Customer Demography - Login using verified Melaka account and change email using new account (unverified) then access Demography Overview menu ( tags:)', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}

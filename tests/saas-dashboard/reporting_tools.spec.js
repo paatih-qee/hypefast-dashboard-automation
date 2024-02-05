@@ -77,7 +77,7 @@ test('Validate report history when has data ( tags: @melaka-report-tool @smoke-m
     await downloadHistoryPage.validateDownloadHistoryHasData();
 });
 
-test('Validate unverified user access report list page ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel @nightly-melaka-report-tool-parallel )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Validate unverified user access report list page ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate unverified user access laporan page.txt

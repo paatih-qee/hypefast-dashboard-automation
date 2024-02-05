@@ -3,7 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
 let env = process.env.ENV;
 
-let saaSDashboard, loginPage, registerPage, homePage, mailtrapPage, myBalancePage, editProfilePage, editProfileChangeEmailPage
+let saaSDashboard, loginPage, registerPage, homePage, mailtrapPage, myBalancePage, editProfilePage, editProfileChangeEmailPage,
+accountActivationPage,businessInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -19,9 +20,11 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saaSDashboard.getMailtrapPage();
     editProfilePage = saaSDashboard.getEditProfilePage();
     editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
+    accountActivationPage = saaSDashboard.getAccountActivationPage();
+    businessInfoPage = saaSDashboard.getBusinessInformationPage();
 });
 
-test('Unverified user access my balance menu ( tags: @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Unverified user access my balance menu ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/payment-module/unverified user access "Saldo Saya" menu.txt
@@ -68,21 +71,26 @@ test('Validate success add new bank account ( tags: @melaka-my-balance @smoke-my
        - melaka/payment-module/validate email verification after add new bank account.txt
     */
 
-    let new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD']}
+    let new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD'], businessName: randomizer.RandomBusinessName()}
     let account = {email: await new_user1.email, name: await new_user1.name}
     const bank_account = {bank:'Bank Mandiri', number:'786543900', name:'Dummy Account Bank'}
     const query = 'Mandiri'
     test.slow();
-    // Go to register page from landing page
+
+    // Go to register page
     await registerPage.goToRegisterPage();
     // Register using new data
-    await registerPage.registerNewUserToSAASDashboard(await new_user1);
+    await registerPage.registerAsOnlineSeller(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.newVerifyEmail(await new_user1.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.skipBusinessInfo();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
+    // Dismiss notification popup
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
-    await mailtrapPage.verifyEmail(await new_user1.email);
-    // Go to login page
-    await loginPage.goToLoginPage();
-    // Dismiss notification popup
+    // price monitoring
     await homePage.checkNotificationReminder();
     //await homePage.checkFinancingBannerAndClose();
     await homePage.goToMyBalanceMenu();
@@ -366,7 +374,7 @@ test('Validate user successfully withdraw balance until processed ( tags: @melak
     await myBalancePage.validateNotificationBarWithdrawBalanceInprocess();
 });
 
-test('Verified user change email become Unverified user and access "Saldo Saya" menu when already has balance ( tags: @melaka-my-balance  @nightly-my-balance-parallel)', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Verified user change email become Unverified user and access "Saldo Saya" menu when already has balance ( tags:)', async ({page})=>
 {
     /* Test Cases Link :
        - melaka/payment-module/verified user change email become Unverified user and access "Saldo Saya" menu when already has balance.txt
