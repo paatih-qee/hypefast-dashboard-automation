@@ -548,7 +548,7 @@ test('Validate show all problematic stock only of variant & non-variant with sor
     const product_name = {name: 'Auto basic stock 02', sku: 'absp02'};
     const variation = {name: 'Auto basic stock 02', sku: 'absp02'};
     const last_month_sold = {last_month: '0', last_sold: '-'};
-    const master_stock = {stock: '418'};
+    const master_stock = {stock: '336'};
     const product_name1 = {name: '300801 botol minum plastik', sku: '300-Z-33627'};
     const variation1 = {name: 'Hitam-Medium', sku: '300-H-15471'};
     const last_month_sold1 = {last_month: '0', last_sold: '-'};

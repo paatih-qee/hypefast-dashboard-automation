@@ -36,7 +36,7 @@ constructor(page) {
     this.stock_mapping_ubah_stok_value = '[data-testid="stock-mapping-change-stock__value__table"]'; // example: 100
     // Buttons
     this.stock_mapping_make_all_button = '[data-testid="stock-mapping-make-all__text__table"]'
-    this.stock_mapping_close_button = '[data-testid="__close"]';
+    this.stock_mapping_close_button = '[data-testid="stock-mapping__close"]';
     this.stock_mapping_kembali_button = '//*[text()="Kembali"]';
     this.stock_mapping_simpan_button = '//*[text()="Simpan Perubahan"]';
     // dynamic component
