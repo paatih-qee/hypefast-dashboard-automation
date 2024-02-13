@@ -77,6 +77,8 @@ const { SubAccountSetupPasswordPage } = require('./SubAccount_SetupPasswordPage'
 const { EditAkunTambahanPage } = require('./EditProfile_EditAkunTambahanPage');
 const { ActivityLogPage } = require('./EditProfile_ActivityLogPage');
 const { NoAccessInfoPage } = require('./NoAccessInfoPage');
+const { MelakaLoyaltyPointDetailPage } = require('./MelakaLoyaltyPointDetailPage');
+const { MelakaLoyaltyPointCreatePage } = require('./MelakaLoyaltyPointCreatePage');
 // partner
 const { MailtrapPage } = require('../../helper/MailtrapPage');
 const { XenditPage } = require('../../helper/XenditPage');
@@ -171,6 +173,8 @@ class SaaSDashboard {
     this.shopMonitoringListPage = new ShopMonitoringListPage(this.page);
     this.shopMonitoringDetailPage = new ShopMonitoringDetailPage(this.page);
     this.melakaCrmPage = new MelakaCrmPage(this.page);
+    this.melakaLoyaltyPointDetailPage = new MelakaLoyaltyPointDetailPage(this.page);
+    this.melakaLoyaltyPointCreatePage = new MelakaLoyaltyPointCreatePage(this.page);
     this.accountActivationPage = new AccountActivationPage(this.page);
     this.businessInformationPage = new BusinessInformationPage(this.page);
   }
@@ -497,6 +501,14 @@ class SaaSDashboard {
 
   getMelakaCrmPage() {
     return this.melakaCrmPage;
+  }
+
+  getMelakaLoyaltyPointDetailPage() {
+    return this.melakaLoyaltyPointDetailPage;
+  }
+
+  getMelakaLoyaltyPointCreatePage() {
+    return this.melakaLoyaltyPointCreatePage;
   }
 
   getAccountActivationPage() {

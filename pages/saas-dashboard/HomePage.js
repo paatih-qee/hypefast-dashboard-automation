@@ -60,6 +60,7 @@ class HomePage {
     this.piutang_submenu = '[data-testid="home__menu__store-term-of-payment"]:visible';
     this.melaka_catalog_submenu = '[data-testid="home__menu__store-catalog"]:visible';
     this.promosi_melaka_submenu = '[data-id="home__menu__promotion-melaka"]';
+    this.loyalty_poin_submenu = '[data-id="home__menu__promotion-loyalty-point"]';
     // -- akunku menu -- //
     this.akunku_menu = '[data-testid="home__menu__my-account"]:visible';
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
@@ -1139,6 +1140,14 @@ class HomePage {
     await this.page.click(this.promosi_melaka_submenu);
   }
 
+  async goToMelakaLoyaltyPointSubMenu() {
+    // Check mobile view
+    await this.checkMobileView();
+    // Go to melaka loytalty point page
+    await this.page.click(this.promosi_saya_menu);
+    await this.page.click(this.loyalty_poin_submenu);
+  }
+
   async seeUnverifiedPopupNotification() {
     const title = 'Verifikasi Akun Kamu';
     const content = 'Untuk mengakses halaman ini, harap lakukan verifikasi akunmu terlebih dahulu melalui email yang kamu daftarkan di Melaka.';
@@ -1201,6 +1210,16 @@ class HomePage {
   async hitCreateCatalogMelakaPageUrl() {
     const createMelakaCatalogPageUrl = this.url + '/promotion/catalog/create';
     await this.page.goto(createMelakaCatalogPageUrl);
+  }
+
+  async hitLoyaltyPointDetailPageUrl() {
+    const LoyaltyPointPageUrl = this.url + '/loyalty-point';
+    await this.page.goto(LoyaltyPointPageUrl);
+  }
+
+  async hitLoyaltyPointCreatePageUrl() {
+    const createLoyaltyPointPageUrl = this.url + '/loyalty-point/setting';
+    await this.page.goto(createLoyaltyPointPageUrl);
   }
 
   async #validateExpiredMarketplaceNotificationBar(marketplace) {
@@ -1701,6 +1720,12 @@ class HomePage {
 
   async refreshPage() {
     await this.page.reload();
+  }
+
+  async validateSubAccountDontHaveGrantAccessLoyaltyPoint() {
+    // Loyalty point sub menu is hidden
+    await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
+    await expect(this.page.locator(this.loyalty_poin_submenu)).not.toBeVisible();
   }
 
   async validateManagerRoleAccessMenu() {
