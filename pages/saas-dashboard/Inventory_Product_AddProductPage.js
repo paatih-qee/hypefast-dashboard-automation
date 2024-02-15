@@ -198,6 +198,21 @@ constructor(page) {
     this.add_product_shop_hint = '[data-testid="info-content__text__shop-name"]';
     this.add_product_shop_product_link = '[data-testid="info-content__text__link-product-name"]';
     this.add_product_hint_problematic_variant = '[data-testid="info-content__image__error-info-message"]';
+    // min stock
+    this.add_product_min_stock_title = '[data-testid="melaka-add-product__text__product-low-stock-threshold-title"]';
+    this.add_product_min_stock_no_radio_button = '[data-testid="melaka-add-product__radio-button__product-low-stock-threshold-no"]';
+    this.add_product_min_stock_yes_radio_button = '[data-testid="melaka-add-product__radio-button__product-low-stock-threshold-yes"]';
+    this.add_product_min_stock_value_field = '[data-testid="melaka-add-product__field__product-low-stock-threshold-time"]';
+    this.add_product_min_stock_error = '[data-testid="melaka-add-product__field__product-low-stock-threshold-time__error"]';
+    // bpom number
+    this.add_product_bpom_title = '[data-testid="melaka-add-product__text__product-bpom-title"]';
+    this.add_product_bpom_value_field = '[data-testid="melaka-add-product__field__product-bpom-value"]';
+    // SNI
+    this.add_product_sni_title = '[data-testid="melaka-add-product__text__product-sni-title"]';
+    this.add_product_sni_value_field = '[data-testid="melaka-add-product__field__product-sni-value"]';
+    // Barcode
+    this.add_product_barcode_title = '[data-testid="melaka-add-product__text__barcode-title"]';
+    this.add_product_barcode = '[data-testid="melaka-add-product__field__barcode-value"]';
 }
 
 async validateAddProductInitialState(){
@@ -1056,6 +1071,64 @@ async validateProductLink(product_link){
 async validateProblematicHint(){
     await expect(this.page.locator(this.add_product_hint_problematic_variant)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.add_product_hint_problematic_variant)).toHaveText('Ups, Ada masalah pada variant produk, mohon perbaiki sebelum melakukan save kembali!');
+}
+
+async validateInitialStockTreshold(){
+    await expect(this.page.locator(this.add_product_min_stock_title)).toBeVisible({timeout:10000});
+    await expect(this.page.locator(this.add_product_min_stock_value_field)).not.toBeVisible();
+    await expect(this.page.locator(this.add_product_min_stock_no_radio_button)).toBeChecked();
+}
+
+async validateSelectStockTreshold(tabs){
+    switch (tabs){
+        case ('false'):
+            await this.page.click(this.add_product_min_stock_no_radio_button);
+            await expect(this.page.locator(this.add_product_min_stock_no_radio_button)).toBeChecked({timeout:10000});
+            await expect(this.page.locator(this.add_product_min_stock_value_field)).not.toBeVisible();
+            break;
+        case ('true'):
+            await this.page.click(this.add_product_min_stock_yes_radio_button);
+            await expect(this.page.locator(this.add_product_min_stock_yes_radio_button)).toBeChecked({timeout:10000});
+            await expect(this.page.locator(this.add_product_min_stock_value_field)).toBeVisible();
+            break;
+        default:
+            throw Error('Please input min stock treshold selection yes or no ');
+    }
+}
+
+async validateStockTresholdInput(){
+    await this.validateSelectStockTreshold('true');
+    await expect(this.page.locator(this.add_product_min_stock_error)).toHaveText('Wajib diisi.');
+    // validate input negative value
+    await this.page.fill(this.add_product_min_stock_value_field, '-1');
+    await expect(this.page.locator(this.add_product_min_stock_error)).toHaveText('Isi antara 1-10.000.');
+    // validate input o
+    await this.page.fill(this.add_product_min_stock_value_field, '0');
+    //await expect(this.page.locator(this.add_product_min_stock_error)).toHaveText('Isi antara 1-10.000.');
+    await expect(this.page.locator(this.add_product_min_stock_value_field)).toHaveAttribute('type','number');   
+}
+
+async validateInputBpom(){
+    await expect(this.page.locator(this.add_product_bpom_title)).toHaveText('BPOM');
+    await expect(this.page.locator(this.add_product_bpom_value_field)).toHaveText('');
+    await this.page.fill(this.add_product_bpom_value_field, 'bpom-12322');
+    await expect(this.page.locator(this.add_product_bpom_value_field)).toHaveValue('bpom-12322');
+    await this.page.fill(this.add_product_bpom_value_field, '');
+    await expect(this.page.locator(this.add_product_bpom_value_field)).toHaveValue('');
+}
+
+async validateInputSni(){
+    await expect(this.page.locator(this.add_product_sni_title)).toHaveText('SNI');
+    await expect(this.page.locator(this.add_product_sni_value_field)).toHaveText('');
+    await this.page.fill(this.add_product_sni_value_field, 'SNI-12322');
+    await expect(this.page.locator(this.add_product_sni_value_field)).toHaveValue('SNI-12322');
+    await this.page.fill(this.add_product_sni_value_field, '');
+    await expect(this.page.locator(this.add_product_sni_value_field)).toHaveValue('');
+}
+
+async validateBarcodeInput(){
+    await expect(this.page.locator(this.add_product_barcode_title)).toHaveText('Barcode');
+    await expect(this.page.locator(this.add_product_barcode)).toHaveText('');
 }
 
 }

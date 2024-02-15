@@ -1286,3 +1286,27 @@ test('Verified user validate hint product shop - validate hint for problematic p
     await inventoryProductAddProductPage.validateHintShopForm(melakamarket);
     await inventoryProductAddProductPage.validateProblematicHint();
 });
+
+test('function test new page add product (tags: @test-new-function)', async ({page})=>
+{
+    const add_product = {name: 'Auto charger HP tiktok A usb' , description:'', price:'', stock:'', weight:'', product_sku:'TIKTOK-CHARGER-A', min_purchase:'1'}
+    const shopee = 'Adii Shop';
+    const tokopedia = 'SellerAPI-SaaS Staging';
+    const tiktok = 'hypetest50';
+    const product_link = '';
+
+    // saas-224 , saas-3988 , saas-3989
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access add product
+    await inventoryProductPage.accessAddNewProduct();
+    await inventoryProductAddProductPage.validateInitialStockTreshold();
+    await inventoryProductAddProductPage.validateStockTresholdInput();
+    await inventoryProductAddProductPage.validateInputBpom();
+    await inventoryProductAddProductPage.validateInputSni();
+});
