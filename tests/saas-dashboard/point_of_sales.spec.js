@@ -379,7 +379,7 @@ test('Search product that has no stock ( tags: @point-of-sales  @smoke-point-of-
     await pointOfSalesProductListpage.validatelabelNoStock(search_key_by_product_name);
 });
 
-test('[This test no longer valid due to this epic PORT-177] Unverified user cannot access the cashier menu and hit direct order url ( tags: @point-of-sales )', async ({page})=>
+test('[This test no longer valid due to this epic PORT-177] Unverified user cannot access the cashier menu and hit direct order url ( tags: )', async ({page})=>
 {
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
@@ -739,7 +739,7 @@ test('Validate successfully created order using other payment method and general
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate submit order button on payment page ( tags: @point-of-sales )', async ({page})=>
+test('[Deprecated] Validate submit order button on payment page ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -860,7 +860,7 @@ test('Validate plus icon button will disable when user add quantity and already 
     await pointOfSalesProductListpage.validatePlusButtonWillDisable(product_data);
 });
 
-test('[Deprecated] Validate user successfully create order using cash payment method after user click pay now button from product list on mobile ( tags: @point-of-sales )', async ({page})=>
+test('[Deprecated] Validate user successfully create order using cash payment method after user click pay now button from product list on mobile ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -909,7 +909,7 @@ test('[Deprecated] Validate user successfully create order using cash payment me
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('[Deprecated] Validate user successfully create order using other payment method after user click pay now button from product list on mobile ( tags: @point-of-sales )', async ({page})=>
+test('[Deprecated] Validate user successfully create order using other payment method after user click pay now button from product list on mobile ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -1507,7 +1507,7 @@ test('Validate fixed amount and percentage field allow for integer only on mobil
     await pointOfSalesProductListpage.validateDiscountFieldOnlyAllowIntegerOnly('Percentage');
 });
 
-test('[deprecated] Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile ( tags: @point-of-sales )', async ({page})=>
+test('[deprecated] Validate total order price become normal after user input fixed amount discount and change to percentage discount on mobile ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -1552,7 +1552,7 @@ test('[deprecated] Validate total order price become normal after user input fix
     // await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
 });
 
-test('[deprecated] Validate total order price become normal after user input percentage discount and change to fixed amount discount on mobile ( tags: @point-of-sales )', async ({page})=>
+test('[deprecated] Validate total order price become normal after user input percentage discount and change to fixed amount discount on mobile ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -1833,7 +1833,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await pointOfSalesProductListpage.validateMinAndMaxZipCodeFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate pos blanket will shown when user access cashier menu on mobile phone ( tags: @point-of-sales @melaka-pos-production )', async ({page})=>
+test('Validate pos blanket will shown when user access cashier menu on mobile phone ( tags: @production-point-of-sales @melaka-pos-production )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
 
@@ -1921,7 +1921,7 @@ test('Validate user will redirected to the camera scanner when user go to previe
     await pointOfSalesProductListpage.validateCameraScannerOpened();
 });
 
-test('[deprecated] Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: @point-of-sales )', async ({page})=>
+test('[deprecated] Validate user will redirected to the camera scanner when user go to payment popup pass through the camera scanner entry point on mobile ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -1974,7 +1974,7 @@ test('Validate user will redirected to the product list when user go to preview 
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
 
-test('[deprecated] Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @point-of-sales )', async ({page})=>
+test('[deprecated] Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3037,7 +3037,7 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(existing_recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('[Deprecated] Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: @point-of-sales )', async ({page})=>
+test('[Deprecated] Validate user can send receipt from order detail when the order already has receipient data and the status order is outstanding ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3093,7 +3093,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is outstanding ( tags: @point-of-sales )', async ({page})=>
+test('[Deprecated] Validate user can send receipt from order detail when the order already has no receipient data and the status order is outstanding ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3367,7 +3367,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await myOrderPage.validateMinAndMaxZipCodeFieldOnOrderDetail(recipient_data);
 });
 
-test('Create order using cash payment method with discount percentage on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Create order using cash payment method with discount percentage on desktop ( tags: @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3419,7 +3419,7 @@ test('Create order using cash payment method with discount percentage on desktop
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3465,7 +3465,7 @@ test('Validate successfully created order using other payment method and existin
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using invoice payment method with discount fixed amount on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Create order using invoice payment method with discount fixed amount on desktop ( tags: @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3518,7 +3518,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
