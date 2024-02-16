@@ -357,7 +357,7 @@ test('Verified user validate add product shop - validate tiktok form (tags:@tikt
     await inventoryProductAddProductPage.validateInitialChannelForm('tiktok', add_product);
 });
 
-test('Verified user validate add product shop - validate tiktok is enabled(tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @tiktok-test-done @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate tiktok is enabled(tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @tiktok-test-done @inventory-product @product-crud )', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -612,7 +612,7 @@ test('[BUG - SAAS-13646] Verified user validate edit product shop - validate edi
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('[Splitted] Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('[Splitted] Verified user validate edit product shop - validate edit shopee form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud )', async ({page})=>
 {
     const add_product = {name: 'Auto shopee 221002' , description:'', price:'', stock:'', weight:'', product_sku:'SP221002', min_purchase:''}
     const shopee = 'Hype 13';

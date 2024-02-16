@@ -1826,12 +1826,13 @@ class HomePage {
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
     await this.page.click(this.my_store_menu, { timeout: 10000 });
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
+    await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
   }
 
   async validateFinanceRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).toBeVisible();
-    await expect(this.page.locator(this.my_store_menu)).not.toBeVisible();
+    await expect(this.page.locator(this.my_store_menu)).toBeVisible();
     await expect(this.page.locator(this.kasir_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();

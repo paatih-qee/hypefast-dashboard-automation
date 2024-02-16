@@ -356,5 +356,10 @@ class EditAkunTambahanPage {
     async clickKoneksiTokoOnlineAccess(){
         await this.page.click(this.pengaturan_checkbox, {timeout: 10000});
     }
+
+    async unCheckedKoneksiTokoOnlineAccess(){
+        await this.page.click(this.pengaturan_checkbox, {timeout: 10000});
+        await this.page.click(this.pengaturan_checkbox, {timeout: 10000});
+    }
 }
 module.exports = {EditAkunTambahanPage};

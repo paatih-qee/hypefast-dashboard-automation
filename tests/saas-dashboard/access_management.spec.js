@@ -236,7 +236,7 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @a
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Parent account revoke accesses (Main Features), validate sub account accesses is updated ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('Parent account revoke accesses (Main Features), validate sub account accesses is updated ( tags: @test-run @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -266,7 +266,7 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     await editAkunTambahan.clickProductAccess();
     await editAkunTambahan.clickOrderAccess();
     await editAkunTambahan.clickStockAccess();
-    await editAkunTambahan.clickKoneksiTokoOnlineAccess();
+    await editAkunTambahan.unCheckedKoneksiTokoOnlineAccess();
     await editAkunTambahan.clickSimpanButton();
     await editAkunTambahan.validateModalConfirmationEditAccount(sub_account.name, sub_account.email);
     await editAkunTambahan.clickModalSimpanButton();
