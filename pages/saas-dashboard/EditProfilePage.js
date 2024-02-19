@@ -321,6 +321,7 @@ class EditProfilePage {
   async getEmailList() {
     let email_list = [];
     await this.page.locator(this.email_akun_text).first().waitFor();
+    await this.page.waitForTimeout(2000);
     let count = await this.page.locator(this.email_akun_text).count();
     for (let i = 0; i < count; i++) {
       email_list.push(await this.page.locator(this.email_akun_text).nth(i).textContent());
@@ -431,6 +432,13 @@ class EditProfilePage {
     await expect(this.page.locator(this.kirim_ulang_undangan_button)).toBeEnabled();
     await expect(this.page.locator(this.hapus_akun_button)).toBeEnabled();
     await this.page.locator(this.status_akun_text).nth(index).click({ timeout: 15000 });
+  }
+
+  async clickPilihAkunBasedOnEmail(email){
+    const index = await this.getIndexByEmail(email);
+    await this.page.waitForSelector(this.pilih_button + '>> nth=' + index);
+    await this.page.locator(this.pilih_button + '>> nth=' + index).click({ timeout: 15000 });
+    await this.page.waitForTimeout(1000);
   }
 }
 

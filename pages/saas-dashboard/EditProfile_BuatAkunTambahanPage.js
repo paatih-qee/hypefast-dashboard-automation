@@ -95,7 +95,7 @@ class EditProfileBuatAkunTambahanPage {
         this.pengaturan_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-pengaturan"]';
         this.koneksi_toko_online_text = '[data-testid="buat-akun-tambahan__text__koneksi-toko-online"]';
         this.pengaturan_view_only_checkbox = '[data-testid="buat-akun-tambahan__checkbox__marketplace_connection:view-access"]';
-        this.pengaturan_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__persediaan-view-and-do-action"]';
+        this.pengaturan_view_and_do_action_checkbox = '[data-testid="buat-akun-tambahan__checkbox__marketplace_connection:action-access"]';
         // chat
         this.chat_checkbox = '[data-testid="buat-akun-tambahan__checkbox__chat"]';
         this.chat_expand_icon = '[data-testid="buat-akun-tambahan__icon__chat-expand-icon"]';
@@ -200,7 +200,9 @@ class EditProfileBuatAkunTambahanPage {
         expect(await this.page.locator(this.laporan_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.analisis_bisnis_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.katalog_and_promosi_checkbox).isChecked()).toBeTruthy();
-        expect(await this.page.locator(this.pengaturan_checkbox).isChecked()).toBeTruthy();
+        await this.page.click(this.pengaturan_expand_icon, {timeout: 10000});
+        expect(await this.page.locator(this.pengaturan_view_only_checkbox).isChecked()).toBeTruthy();
+        expect(await this.page.locator(this.pengaturan_view_and_do_action_checkbox).isChecked()).toBeTruthy();
         expect(await this.page.locator(this.chat_akses_penuh_checkbox).isChecked()).toBeTruthy();
     }
 

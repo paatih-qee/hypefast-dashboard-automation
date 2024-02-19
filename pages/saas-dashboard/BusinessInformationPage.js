@@ -35,7 +35,7 @@ class BusinessInformationPage {
             case "toko retail":
                 await expect(this.page.locator(this.address_field)).toBeVisible();
                 await expect(this.page.locator(this.province_dropdown)).toBeVisible();
-                await expect(this.page.locator(this.city_dropdown)).toBeVisible();
+                await expect(this.page.getByLabel('Kota/Kabupaten')).toBeDisabled();
                 await expect(this.page.locator(this.kode_pos_field)).toBeVisible();
                 await expect(this.page.locator(this.product_type_dropdown)).toBeVisible();
                 await expect(this.page.locator(this.order_per_month_dropdown)).toBeVisible();
@@ -43,7 +43,7 @@ class BusinessInformationPage {
             case "distributor":
                 await expect(this.page.locator(this.address_field)).toBeVisible();
                 await expect(this.page.locator(this.province_dropdown)).toBeVisible();
-                await expect(this.page.locator(this.city_dropdown)).toBeVisible();
+                await expect(this.page.getByLabel('Kota/Kabupaten')).toBeDisabled();
                 await expect(this.page.locator(this.kode_pos_field)).toBeVisible();
                 await expect(this.page.locator(this.product_type_dropdown)).toBeVisible();
                 await expect(this.page.locator(this.order_per_month_dropdown)).toBeVisible();
@@ -51,7 +51,7 @@ class BusinessInformationPage {
             case "brand":
                 await expect(this.page.locator(this.address_field)).toBeVisible();
                 await expect(this.page.locator(this.province_dropdown)).toBeVisible();
-                await expect(this.page.locator(this.city_dropdown)).toBeVisible();
+                await expect(this.page.getByLabel('Kota/Kabupaten')).toBeDisabled();
                 await expect(this.page.locator(this.kode_pos_field)).toBeVisible();
                 await expect(this.page.locator(this.product_type_dropdown)).toBeVisible();
                 await expect(this.page.locator(this.selling_channels_dropdown)).toBeVisible();
@@ -108,6 +108,7 @@ class BusinessInformationPage {
     }
 
     async skipBusinessInfo(){
+        await this.page.waitForSelector(this.skip_text);
         await this.page.click(this.skip_text, {timeout: 10000});
     }
 

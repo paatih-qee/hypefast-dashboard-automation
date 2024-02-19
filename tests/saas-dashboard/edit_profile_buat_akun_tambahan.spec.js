@@ -323,12 +323,12 @@ test('Sub Account - User add sub account until setup password page validate sub 
     // Fill name and email fields
     await buatAkunTambahanPage.fillNameAndEmail(await sub_account.name, await sub_account.email);
     // Select warehouse template role
-    await buatAkunTambahanPage.selectManagerRolesTemplate();
+    await buatAkunTambahanPage.selectSalesRolesTemplate();
     // Click simpan button
     await buatAkunTambahanPage.clickSimpanButton();
     // Validate information in modal confirmation
     await buatAkunTambahanPage.validateModalConfirmation(await sub_account.name, await sub_account.email);
-    await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
+    await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('sales');
     await buatAkunTambahanPage.clickModalConfirmSimpanButton();
     // this step to handle Defect SAAS-13217
     await homePage.clickKeluarMenu();
@@ -365,7 +365,7 @@ test('Sub Account - User add sub account until setup password page validate sub 
     await editProfilePage.validateAkunTambahanNoEmptyState();
     await editProfilePage.validateStatusAkunIsAktif(sub_account.index);
     // Delete account
-    await editProfilePage.clickPilihAkun(sub_account.index);
+    await editProfilePage.clickPilihAkunBasedOnEmail(await sub_account.email);
     await editProfilePage.selectDeleteAkun();
     await editProfilePage.validateDeleteAccPopUpModal(await sub_account.name, await sub_account.email);
     await editProfilePage.clickHapusAkun();
