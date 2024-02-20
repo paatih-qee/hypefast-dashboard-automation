@@ -2298,6 +2298,13 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *trigger-watch-pipeline
+        - step: *dekstop-e2e-pos-smoke-parallel
+        - step: *e2e-pos-smoke-parallel
+        - step: *e2e-register-staging-dekstop-serial
+        - step: *e2e-edit-profile-dekstop-serial
+        - step: *e2e-edit-profile-add-subaccount-staging-dekstop-paralel
+        - step: *e2e-predefined-promotion-staging-dekstop-serial
+        - step: *e2e-edit-profile-edit-subaccount-staging-dekstop-paralel
         - step: *e2e-login-staging-desktop-palarel
         - step: *e2e-pos-staging-mobile-view-palarel
         - step: *end-check
