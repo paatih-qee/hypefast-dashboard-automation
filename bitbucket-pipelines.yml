@@ -263,6 +263,18 @@ steps:
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
   # e2e smoke test 
+  # @e2e activation revamp main dashboard dekstop paralel 
+  - step: &e2e-activation-revamp-main-dashboard-dekstop-paralel
+      name: 'E2E activation revamp main dashboard dekstop paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-activation-revamp-main-dashboard-dekstop-paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # e2e loyalty point rules dekstop serial 
   - step: &e2e-loyalty-point-rules-dekstop-serial
       name: 'E2E loyalty point rules dekstop serial'
@@ -2319,6 +2331,7 @@ pipelines:
         - step: *e2e-edit-profile-edit-subaccount-staging-dekstop-paralel
         - step: *e2e-login-staging-desktop-palarel
         - step: *e2e-loyalty-point-rules-dekstop-serial
+        - step: *e2e-activation-revamp-main-dashboard-dekstop-paralel
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
