@@ -8,6 +8,8 @@ let saaSDashboard, loginPage, homePage, env, melakaLoyaltyPointDetailPage, melak
 //akunnya loyalty_point_1@sdet.com , loyalty_point_2@sdet.com, loyalty_point_3@sdet.com
 //dekstop only
 //subaccount loyalty 1, parentnya loyalty 1, dan seterusnya
+//e2e-loyalty-point-rules-dekstop-serial
+//kalo mau di run semua tagnya @melaka-loyalty-point
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -60,7 +62,7 @@ test('Validate sub account users will see empty state on desktop point loyalty p
     await melakaLoyaltyPointCreatePage.validateDefaultCreatePointRuleForm();
 });
 
-test('[Defect MARK-401] Validate sub account users can access loyalty point page and there is no rule yet then sub account only have ready only access from parent account on desktop point loyalty page ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Validate sub account users can access loyalty point page and there is no rule yet then sub account only have ready only access from parent account on desktop point loyalty page ( tags: @melaka-loyalty-point )', async ({page})=>
 {
     const account = {email:process.env[env+'_SUB_2_LP_1_EMAIL'], password:process.env[env+'_SUB_2_LP_1_PASSWORD']}
 
@@ -112,7 +114,7 @@ test('Validate sub account users cant access loyalty point page when there is no
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Parent account users success create point loyalty reward using percentage reward option and reset once year expired type ( tags: @melaka-loyalty-point @smoke-melaka-loyalty-point-parallel @nightly-melaka-loyalty-point-parallel )', async ({page})=>
+test('Parent account users success create point loyalty reward using percentage reward option and reset once year expired type ( tags: @e2e-loyalty-point-rules-dekstop-serial @melaka-loyalty-point @smoke-melaka-loyalty-point-parallel @nightly-melaka-loyalty-point-parallel )', async ({page})=>
 {
     const new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     const loyalty_point_data = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Pengulangan Waktu Tahunan', for_date:'1', duration:'', period:'', rounding_toggle:'On', rounding_format:'x00', date:'', month:'', status:'Aktif'}
@@ -155,7 +157,7 @@ test('Parent account users success create point loyalty reward using percentage 
     await melakaLoyaltyPointDetailPage.validateRoundingPoinOnDetailPage(loyalty_point_data.rounding_toggle, loyalty_point_data.rounding_format);
 })
 
-test('Parent account users success create point loyalty reward using percentage reward option and daily transaction time duration expired type ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account users success create point loyalty reward using percentage reward option and daily transaction time duration expired type ( tags: @e2e-loyalty-point-rules-dekstop-serial @melaka-loyalty-point )', async ({page})=>
 {
     const new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     const loyalty_point_data = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Durasi Berdasarkan Waktu Transaksi', for_date:'', duration:'100', period:'Harian', rounding_toggle:'On', rounding_format:'x00', date:'', month:'', status:'Aktif'}
@@ -198,7 +200,7 @@ test('Parent account users success create point loyalty reward using percentage 
     await melakaLoyaltyPointDetailPage.validateRoundingPoinOnDetailPage(loyalty_point_data.rounding_point_format)
 })
 
-test('Parent account users success create point loyalty reward using percentage reward option and weekly transaction time duration expired type ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account users success create point loyalty reward using percentage reward option and weekly transaction time duration expired type ( tags: @e2e-loyalty-point-rules-dekstop-serial @melaka-loyalty-point )', async ({page})=>
 {
     const new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     const loyalty_point_data = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Durasi Berdasarkan Waktu Transaksi', for_date:'', duration:'2', period:'Mingguan', rounding_toggle:'On', rounding_format:'x00', date:'', month:'', status:'Aktif'}
@@ -241,11 +243,9 @@ test('Parent account users success create point loyalty reward using percentage 
     await melakaLoyaltyPointDetailPage.validateRoundingPoinOnDetailPage(loyalty_point_data.rounding_point_format)
 })
 
-test('Parent account users success create point loyalty reward using percentage reward option and monthly transaction time duration expired type ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account users success create point loyalty reward using percentage reward option and monthly transaction time duration expired type ( tags: @e2e-loyalty-point-rules-dekstop-serial @melaka-loyalty-point )', async ({page})=>
 {
     const new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
-    console.log(new_user1.email)
-    console.log(new_user1.password)
     const loyalty_point_data = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Durasi Berdasarkan Waktu Transaksi', for_date:'', duration:'2', period:'Bulanan', rounding_toggle:'On', rounding_format:'x00', date:'', month:'', status:'Aktif'}
     const channel = 'Melaka Kasir'
 
@@ -308,7 +308,7 @@ test('Validate pos blanket will shown when user loyalty point menu on mobile pho
     await melakaLoyaltyPointDetailPage.validateLoyaltyPointBlanket();
 });
 
-test('Parent account users validate results of rounding of point calculations in simulation panel on the right side on rules form are obtained from the total minimum order multiplied by the percentage and with rounding format rule ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account users validate results of rounding of point calculations in simulation panel on the right side on rules form are obtained from the total minimum order multiplied by the percentage and with rounding format rule ( tags: @e2e-loyalty-point-rules-dekstop-serial @melaka-loyalty-point )', async ({page})=>
 {
     const account = {email:process.env[env+'_LP_1_EMAIL'], password:process.env[env+'_LP_1_PASSWORD']}
     const simulation_x00 = {mov:'1344240', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Pengulangan waktu Tahunan', for_date:'1', duration:'', period:'', rounding_toggle:'On', rounding_format:'x00', date:'', month:'', status:'On'}
@@ -340,7 +340,7 @@ test('Parent account users validate results of rounding of point calculations in
     await melakaLoyaltyPointCreatePage.customerPointRevenueSimulationPanel(simulation_x00000.mov, simulation_x00000.reward_method, simulation_x00000.reward_type_value, simulation_x00000.rounding_toggle, simulation_x00000.rounding_format);
 });
 
-test('Parent account users success edit point loyalty reward ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account users success edit point loyalty reward ( tags: @e2e-loyalty-point-rules-dekstop-serial @melaka-loyalty-point )', async ({page})=>
 {
     const account = {email:process.env[env+'_LP_4_EMAIL'], password:process.env[env+'_LP_4_PASSWORD']}
     const loyalty_point_data_1 = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Pengulangan Waktu Tahunan', for_date:'', duration:'', period:'', rounding_toggle:'Off', rounding_format:'', date:'1', month:'Januari', status:'Aktif'}
