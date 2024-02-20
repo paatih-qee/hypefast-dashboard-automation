@@ -766,6 +766,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &saas-nightly-desktop-melaka-catalog-brand-single-worker
+      name: 'Nightly - Melaka Catalog DS Single Worker'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-brand-single-nigtly --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &saas-nightly-desktop-melaka-catalog-brand-multi-worker
+      name: 'Nightly - Melaka Catalog DS Multi Worker'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-brand-multi-nigtly --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &saas-nightly-desktop-melaka-reporting-tool-multi-worker
       name: 'Reporting Tools Nightly - Multi Worker'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -1205,6 +1227,28 @@ steps:
         - node
       script:
         - npx playwright test --grep @melaka-catalog-ds-3-smoke-test --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-brand-parallel
+      name: 'Melaka Catalog DS No Shipment - Smoke Test - E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-brand-smoke-test-parallel --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-test-saas-dashboard-smoke-test-melaka-catalog-brand-single
+      name: 'Melaka Catalog DS No Shipment - Smoke Test - E2E Test Melaka Catalog Promotion'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @melaka-catalog-brand-smoke-test-single --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -2168,6 +2212,8 @@ pipelines:
         - step: *saas-nightly-desktop-melaka-catalog-promotion-multi-worker-non-e2e
         - step: *saas-nightly-desktop-melaka-catalog-ds-single-worker
         - step: *saas-nightly-desktop-melaka-catalog-ds-multi-worker
+        - step: *saas-nightly-desktop-melaka-catalog-brand-single-worker
+        - step: *saas-nightly-desktop-melaka-catalog-brand-multi-worker
     melaka-nightly-test-automation-test-mobile-non-promotion:
       - step: *install-dependencies
       - parallel:
@@ -2372,6 +2418,8 @@ pipelines:
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-1-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-2-parallel
         - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-ds-3-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-brand-parallel
+        - step: *e2e-test-saas-dashboard-smoke-test-melaka-catalog-brand-single
         - step: *e2e-test-saas-dashboard-smoke-test-reporting-tool-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-my-balance-multi-worker
         - step: *e2e-test-saas-dashboard-smoke-test-point-of-sales-1-multi-worker

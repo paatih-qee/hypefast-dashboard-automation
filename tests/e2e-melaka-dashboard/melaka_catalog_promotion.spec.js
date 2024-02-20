@@ -110,7 +110,7 @@ test('Create online catalog product no variant without discount ( tags: @non-e2e
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Delete catalog
@@ -487,7 +487,6 @@ test('Validate buyer see catalog product variant details and description with SK
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
@@ -513,7 +512,6 @@ test('Validate buyer see catalog product non variant details and description wit
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
@@ -537,7 +535,6 @@ test('Validate buyer see catalog product variant details and description with SK
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product_parent_1.stock);
@@ -563,7 +560,6 @@ test('Validate buyer see catalog product non variant details and description wit
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     await melakaCatalogPromotionBuyerPage.validateLogoIsExist();
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product_parent_1.stock);
@@ -614,7 +610,6 @@ test('Validate access proctected catalog with valid access code ( tags: @catalog
     // Validate header catalog buyer page
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(shop_info.store_name, shop_info.catalog_name, shop_info.total_product);
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);

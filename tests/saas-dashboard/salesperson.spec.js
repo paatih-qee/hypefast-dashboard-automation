@@ -1,7 +1,8 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
-let saaSDashboard, env, landingPage, homePage, loginPage, salespersonPage
+const { HomePage } = require('../../pages/saas-dashboard/HomePage');
+let saaSDashboard, env, landingPage, homePage, loginPage, salespersonPage, accountActivationPage, editProfileChangeEmailPage, editProfilePage, buatAkunTambahanPage, registerPage, editAkunTambahan, mailTrap, setupPassword
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -13,7 +14,15 @@ test.beforeEach(async({page}, testInfo)=>
     landingPage = saaSDashboard.getLandingPage();
     homePage = saaSDashboard.getHomePage();
     loginPage = saaSDashboard.getLoginPage();
+    registerPage = saaSDashboard.getRegisterPage()
     salespersonPage = saaSDashboard.getSalespersonPage();
+    buatAkunTambahanPage = saaSDashboard.getBuatAkunTambahanPage();
+    editAkunTambahan = saaSDashboard.getEditAkunTambahanPage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
+    mailTrap = saaSDashboard.getMailtrapPage();
+    setupPassword = saaSDashboard.getSubAccountSetupPasswordPage();
+    editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
+    accountActivationPage = saaSDashboard.getAccountActivationPage();
     env = process.env.ENV;
 });
 
@@ -110,7 +119,7 @@ test('Validate add salesperson with existing data ( tags: @melaka-salesperson @n
     */
 
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
-    const salesperson = {name: 'Maman Resing', phone:'088899998888'}
+    const salesperson = {name: 'Maman Resing', phone:'088899998888', email: await randomizer.RandomEmail()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -120,11 +129,11 @@ test('Validate add salesperson with existing data ( tags: @melaka-salesperson @n
     await salespersonPage.validateInputSalespersonDataIsExist();
 });
 
-test('Validate edit salesperson with valid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+test('[This test no longer valid due to this epic SANS-289] Validate edit salesperson with valid data ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with valid data.txt
-    */
+    */ //reason skip -> clickEditSalespersonButton not exist
 
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     let phoneNumber = await randomizer.RandomPhoneNumber()
@@ -139,14 +148,14 @@ test('Validate edit salesperson with valid data ( tags: @melaka-salesperson @nig
     await salespersonPage.validateEditSalespersonSuccess(updated_salesperson)
 });
 
-test('Validate edit salesperson with invalid data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+test('[This test no longer valid due to this epic SANS-289] Validate edit salesperson with invalid data ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with invalid phone number.txt
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with invalid name.txt
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data without phone number.txt
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data without name.txt
-    */
+    */ //reason skip -> clickEditSalespersonButton not exist
 
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
 
@@ -157,13 +166,13 @@ test('Validate edit salesperson with invalid data ( tags: @melaka-salesperson @n
     await salespersonPage.validateAddOrEditSalespersonWithInvalidData();
 });
 
-test('Validate edit salesperson with existing data ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+test('[This test no longer valid due to this epic SANS-289] Validate edit salesperson with existing data ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with existing name and phone number.txt
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with existing name.txt
         - melaka/salesperson/edit-salesperson/validate edit a new salesperson data with existing phone number.txt
-    */
+    */ //reason skip -> clickEditSalespersonButton not exist
 
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     const salesperson = {name: 'Maman Resing', phone:'088899998888'};
@@ -176,7 +185,7 @@ test('Validate edit salesperson with existing data ( tags: @melaka-salesperson @
     await salespersonPage.validateEditedSalespersonDataIsExist();
 });
 
-test('Validate activate and deactivate salesperson ( tags: @melaka-salesperson @nightly-melaka-salesperson @smoke-melaka-salesperson )', async ({page})=>
+test('Validate activate and deactivate salesperson ( tags: @melaka-salesperson )', async ({page})=>
 {
     /* Test Cases Link :
         - melaka/salesperson/activate-salesperson/validate activate salesperson.txt
@@ -249,14 +258,15 @@ test('Validate add salesperson with valid data ( tags: @melaka-salesperson @nigh
     const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
     let phoneNumber = await randomizer.RandomPhoneNumber()
     phoneNumber= phoneNumber.toString().substring(3);
-    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber}
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber, email: await randomizer.RandomEmail()}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
     await salespersonPage.validateAddSalespersonWithValidData(salesperson);
-    await salespersonPage.validateAddSalespersonSuccess(salesperson);
+    await salespersonPage.CloseSuccessAddSalespersonPopup();
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
 });
 
 test('[DEFECT SAAS-13008] Validate export salesperson performance report (tags: @melaka-salesperson )', async ({page})=>
@@ -272,3 +282,439 @@ test('[DEFECT SAAS-13008] Validate export salesperson performance report (tags: 
     await homePage.goToSalespersonMenu();
     await salespersonPage.validateExportReportButtonDisabled();
 });
+
+test('add salesperson with valid data on tim sales page then subaccount accept the invitation (tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD'], name: 'Shop Monitoring Dummy'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(3);
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber, email: await randomizer.RandomEmail(), lastUpdate:'-', status:'', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const account = {email_title: ParentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: salesperson.email, name: salesperson.name};
+    
+    test.slow()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    // add salesperson
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.CloseSuccessAddSalespersonPopup();
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
+    await salespersonPage.validateCantActiveToggleSalesperson(salesperson.name);
+    // ke subaccount page
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    // validate data sama seperti di salesperson
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson)
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    await homePage.clickKeluarMenu();
+    // go to setup password page by mailtrap
+    const newTab = await mailTrap.subAccountSetupPassword(ParentAccount.name, account);
+    // validate setup password
+    await setupPassword.validateSetupPasswordPage(newTab, account.email);
+    // input correct password and go to main dashboard
+    await setupPassword.fillPassword(newTab, salesperson.password);
+    await setupPassword.fillConfirmPassword(newTab, salesperson.password);
+    await setupPassword.clickSaveButton(newTab);
+    await setupPassword.validateGoToMainDashboard(newTab);
+    await setupPassword.closePage(newTab);
+    // login as parent
+    await loginPage.goToLoginPage();
+    await homePage.clickKeluarMenu();
+    // validate can login as sub account
+    await loginPage.loginWithCertainAccountToSaaSDashboard( salesperson.email, salesperson.password);
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.clickEditProfileMenu();
+    // Click akun tambahan tab
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson)
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Aktif')
+    // go to tim sales page
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateEnabledToggleSalesperson(salesperson.name);
+    await salespersonPage.validateCanActiveToggleSalesperson(salesperson.name);
+    // go to sub account page
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    // Delete account
+    await editProfilePage.hapusSubaccountByEmail(salesperson);
+})
+
+test('New user register with email that already use on salesperson email (tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
+    const Email = {salesperson: 'salesperson@mail.com', parent: process.env[env+'_SHOPMONITORING_EMAIL']}
+    const new_user_using_salesperson_email = {name:randomizer.RandomName(), email: Email.salesperson, phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+    const new_user_using_parent_email = {name:randomizer.RandomName(), email: Email.parent, phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+
+    await registerPage.goToRegisterPage()
+    await registerPage.registerAsBrand(new_user_using_salesperson_email)
+    await registerPage.validateEmailAlreadyRegisted()
+    await registerPage.goToRegisterPage()
+    await registerPage.registerAsBrand(new_user_using_parent_email)
+    await registerPage.validateEmailAlreadyRegisted()
+})
+
+test('subaccount change email on subaccount page when subaccount already verify (tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_1_EMAIL'], password:process.env[env+'_SHOPMONITORING_1_PASSWORD'], name: 'Shop Monitoring Dummy 1'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(3);
+    let salesperson = {name: 'Akun Change Email (Auto)', phone:phoneNumber, email: 'change1@sdet.com', lastupdate:'-', status: '-', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    let salesperson_update = {name: 'Akun Change Email (Auto)', phone:phoneNumber, email: 'change2@sdet.com', lastupdate:'-', status: '-', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const account = {email_title: ParentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: salesperson.email, name: salesperson.name};
+
+    test.slow()
+    // login as parent
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    // go to sub account page
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Aktif')
+    await homePage.clickKeluarMenu();
+    // login as salesperson's subaccount
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(salesperson.email, salesperson.password);
+    // Change email
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using random email and verify email success updated
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(salesperson_update);
+    // Redirect to Account Activation Page
+    await accountActivationPage.validateAccountActivationPage(salesperson_update.email);
+    // Keluar dari page
+    await homePage.clickKeluarMenu();
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateStatusSubaccount(salesperson_update, salesperson_update.status = 'Kadaluwarsa')
+    await homePage.clickKeluarMenu();
+    // Verify email
+    await mailTrap.verifyEmail(salesperson_update.email);
+    // validate setelah verify email
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateStatusSubaccount(salesperson_update, salesperson.status = 'Aktif')
+    // Back to default
+    await homePage.clickKeluarMenu();
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(salesperson_update.email, salesperson.password);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(salesperson);
+    await accountActivationPage.validateAccountActivationPage(salesperson.email);
+    await homePage.clickKeluarMenu();
+    await mailTrap.verifyEmailWithoutLogin(salesperson.email);
+})
+
+test('Parent Account resend email for sub account with status Undangan Kedaluwarsa, validate status changed to Menunggu Konfirmasi ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly )', async({page}) => {
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_1_EMAIL'], password:process.env[env+'_SHOPMONITORING_1_PASSWORD'], name: 'Shop Monitoring Dummy 1'}
+    const subaccount = {email:'waitconfirm_001@sdet.com', name:'Account for menunggu konfirmasi'};
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.clickEditProfileMenu();
+    // Click akun tambahan tab
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    // Validate sub account with status Undangan Kedaluwarsa
+    let index = await editProfilePage.getIndexByEmail(subaccount.email)
+    await editProfilePage.validateStatusAkunIsUndanganKadaluarsa(index);
+    await editProfilePage.clickKirimUlangUndangan(index);
+    // Validate status account is changed to Menunggu Konfirmasi
+    await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(index);
+    // Go to salesperson page and validate togggle can't be set active inactive
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateCantActiveToggleSalesperson(subaccount.name);
+
+
+});
+
+test('Parent account add new salesperson when sub account already reach the limit ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page}) => {
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_1_PASSWORD'], name: 'Shop Monitoring Dummy 2'}
+    const salesperson = {name: 'Akun Reach Limit', phone:'9999999997', email: 'reach@sdet.com', lastupdate:'-', status: '-', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateReachLimitPopup();
+    await salespersonPage.clickOkLimitPopup();
+    await salespersonPage.deleteSalesperson(salesperson);
+    await salespersonPage.validateDeletePopUp(salesperson);
+    await salespersonPage.clickConfirmDelete(salesperson);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountAlsoDeleted(salesperson);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.CloseSuccessAddSalespersonPopup();
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+})
+
+test('Parent account delete inactive status salesperson via Tim sales page then register new user with that salesperson email ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page}) => {
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_EMAIL'], password:process.env[env+'_SHOPMONITORING_PASSWORD'], name: 'Shop Monitoring Dummy'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(2);
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber, email: await randomizer.RandomEmail(), lastupdate:'-', status: 'Menunggu Konfirmasi', statusActive: 'Aktif', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const new_user_using_salesperson_email = {name:randomizer.RandomName(), email: salesperson.email, phone: salesperson.phone, password:salesperson.password, businessName: randomizer.RandomBusinessName()}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.DirectToSubaccountPageButton();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    // Tim Sales Page -> delete account
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateDataInSalesperson(salesperson);
+    await salespersonPage.deleteSalesperson(salesperson);
+    await salespersonPage.validateDeletePopUp(salesperson);
+    await salespersonPage.clickCancelDelete(salesperson);
+    await salespersonPage.deleteSalesperson(salesperson);
+    await salespersonPage.validateDeletePopUp(salesperson);
+    await salespersonPage.clickConfirmDelete(salesperson);
+    await salespersonPage.validateDeleteSalespersonSuccess(salesperson);
+    // Subaccount Page -> add subaccount -> delete
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateSubaccountAlsoDeleted(salesperson);
+    await editProfilePage.clickTambahAkun();
+    await buatAkunTambahanPage.fillNameAndEmail(salesperson.name, salesperson.email);
+    await buatAkunTambahanPage.selectWarehouseRolesTemplate();
+    await buatAkunTambahanPage.clickSimpanButton();
+    await buatAkunTambahanPage.validateModalConfirmation(salesperson.name, salesperson.email);
+    await buatAkunTambahanPage.validateRoleSelectionInModalConfirmation('warehouse');
+    await buatAkunTambahanPage.clickModalConfirmSimpanButton();
+    await buatAkunTambahanPage.validateGoToSubAccount();
+    await editProfilePage.hapusSubaccountByEmail(salesperson);
+    // logout -> register new user -> can login
+    await homePage.clickKeluarMenu();
+    await registerPage.goToRegisterPage()
+    await registerPage.registerAsBrand(new_user_using_salesperson_email)
+    await accountActivationPage.validateAccountActivationPage(new_user_using_salesperson_email.email)
+})
+
+test('Parent account delete inactive status salesperson via subaccount page ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly )', async({page}) => {
+
+    const ParentAccount = {email:process.env[env+'_CATALOG_4_USERNAME'], password:process.env[env+'_CATALOG_4_PASSWORD'], name: 'Catalog Integration 4'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(3);
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber, email: await randomizer.RandomEmail(), lastupdate:'-', status: 'Menunggu Konfirmasi', statusActive: 'Aktif', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const new_user_using_salesperson_email = {name:randomizer.RandomName(), email: salesperson.email, phone: salesperson.phone, password:salesperson.password, businessName: randomizer.RandomBusinessName()}
+
+    test.slow()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.CloseSuccessAddSalespersonPopup();
+    // Sub account page -> delete
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    await editProfilePage.hapusSubaccountByEmail(salesperson);
+    await editProfilePage.validateSubaccountAlsoDeleted(salesperson);
+    // Tim Sales Page -> add -> validate data is avail on Tim sales page
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateDataInSalesperson(salesperson);
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.CloseSuccessAddSalespersonPopup();
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    // delete
+    await editProfilePage.hapusSubaccountByEmail(salesperson);
+})
+
+test('[DEFECT SANS-573] Parent account delete salesperson via tim sales page when salespersons subaccount change name and email ( tags: @catalog-support-r2-defect )', async({page}) => {
+    
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_EMAIL'], password:process.env[env+'_SHOPMONITORING_PASSWORD'], name: 'Shop Monitoring Dummy'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(1);
+    console.log(phoneNumber);
+    let email = await randomizer.RandomEmail()
+    let name = await randomizer.RandomName()
+    const salesperson = {name: name, phone:phoneNumber, email: email, lastupdate:'-', status: 'Menunggu Konfirmasi', statusActive: 'Aktif', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const new_user_using_salesperson_email = {name:await randomizer.RandomName(), email: await randomizer.RandomEmail(), phone: await phoneNumber.toString().substring(1), password:salesperson.password, businessName: await randomizer.RandomBusinessName()}
+    const account = {email_title: ParentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: salesperson.email, name: salesperson.name};
+
+    test.slow()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.CloseSuccessAddSalespersonPopup();
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
+    await homePage.clickKeluarMenu();
+    // setup password
+    const newTab = await mailTrap.subAccountSetupPassword(ParentAccount.name, account);
+    await setupPassword.validateSetupPasswordPage(newTab, account.email);
+    await setupPassword.fillPassword(newTab, salesperson.password);
+    await setupPassword.fillConfirmPassword(newTab, salesperson.password);
+    await setupPassword.clickSaveButton(newTab);
+    await setupPassword.validateGoToMainDashboard(newTab);
+    await setupPassword.closePage(newTab);
+    await loginPage.goToLoginPage();
+    await homePage.clickKeluarMenu();
+    // login as salesperson's subaccount
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard( salesperson.email, salesperson.password);
+    // Change name and phone
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(new_user_using_salesperson_email);
+    // change email 
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(new_user_using_salesperson_email);
+    // Redirect to Account Activation Page
+    await accountActivationPage.validateAccountActivationPage(new_user_using_salesperson_email.email);
+    // Keluar Subaccount -> login as Parent -> validate subaccount status -> validate salesperson status -> delete
+    await homePage.clickKeluarMenu();
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(new_user_using_salesperson_email);
+    await editProfilePage.validateStatusSubaccount(new_user_using_salesperson_email, new_user_using_salesperson_email.status = 'Kadaluwarsa')
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateDataInSalesperson(new_user_using_salesperson_email);
+    await salespersonPage.deleteSalesperson(new_user_using_salesperson_email);
+    await salespersonPage.validateDeletePopUp(new_user_using_salesperson_email);
+    await salespersonPage.clickConfirmDelete(new_user_using_salesperson_email);
+    await salespersonPage.validateDeleteSalespersonSuccess(new_user_using_salesperson_email);
+})
+
+test('Parent account delete salesperson via subaccount page when salespersons subaccount change name and email ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly )', async({page}) => {
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_1_EMAIL'], password:process.env[env+'_SHOPMONITORING_PASSWORD'], name: 'Shop Monitoring Dummy 1'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(1);
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber, email: await randomizer.RandomEmail(), lastupdate:'-', status: 'Menunggu Konfirmasi', statusActive: 'Aktif', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const new_user_using_salesperson_email = {name: await randomizer.RandomName(), email: await randomizer.RandomEmail(), phone: phoneNumber.toString().substring(1), password:salesperson.password, businessName: await randomizer.RandomBusinessName()}
+    const account = {email_title: ParentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: salesperson.email, name: salesperson.name};
+
+    test.slow()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.DirectToSubaccountPageButton();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    await homePage.clickKeluarMenu();
+    // setup password
+    const newTab = await mailTrap.subAccountSetupPassword(ParentAccount.name, account);
+    await setupPassword.validateSetupPasswordPage(newTab, account.email);
+    await setupPassword.fillPassword(newTab, salesperson.password);
+    await setupPassword.fillConfirmPassword(newTab, salesperson.password);
+    await setupPassword.clickSaveButton(newTab);
+    await setupPassword.validateGoToMainDashboard(newTab);
+    await setupPassword.closePage(newTab);
+    await loginPage.goToLoginPage();
+    await homePage.clickKeluarMenu();
+    // login as salesperson's subaccount
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(salesperson.email, salesperson.password);
+    // Change name and phone
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(new_user_using_salesperson_email);
+    // change email 
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(new_user_using_salesperson_email);
+    // Redirect to Account Activation Page
+    await accountActivationPage.validateAccountActivationPage(new_user_using_salesperson_email.email);
+    // Keluar Subaccount -> login as Parent -> validate salesperson status -> validate subaccount status -> delete
+    await homePage.clickKeluarMenu();
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.validateDataInSalesperson(new_user_using_salesperson_email);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(new_user_using_salesperson_email);
+    await editProfilePage.validateStatusSubaccount(new_user_using_salesperson_email, new_user_using_salesperson_email.status = 'Kadaluwarsa')
+    await editProfilePage.hapusSubaccountByEmail(new_user_using_salesperson_email);
+    await editProfilePage.validateSubaccountAlsoDeleted(new_user_using_salesperson_email);
+})
+
+test('Salespersons subaccount delete theirself via tim sales page when has access into Tim sales page ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly )', async({page}) => {
+
+    const ParentAccount = {email:process.env[env+'_SHOPMONITORING_1_EMAIL'], password:process.env[env+'_SHOPMONITORING_PASSWORD'], name: 'Shop Monitoring Dummy 1'}
+    let phoneNumber = await randomizer.RandomPhoneNumber()
+    phoneNumber= phoneNumber.toString().substring(3);
+    const salesperson = {name: await randomizer.RandomName(), phone:phoneNumber, email: await randomizer.RandomEmail(), lastupdate:'-', status: 'Menunggu Konfirmasi', statusActive: 'Aktif', password:process.env[env+'_SHOPMONITORING_PASSWORD']}
+    const account = {email_title: ParentAccount.name + ' Telah Mengundangmu Untuk Bergabung di Melaka!', email: salesperson.email, name: salesperson.name};
+
+    test.slow()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    console.log(salesperson.name);
+    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.DirectToSubaccountPageButton();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    await homePage.clickKeluarMenu();
+    // setup password
+    console.log(account.name);
+    const newTab = await mailTrap.subAccountSetupPassword(ParentAccount.name, account);
+    await setupPassword.validateSetupPasswordPage(newTab, account.email);
+    await setupPassword.fillPassword(newTab, salesperson.password);
+    await setupPassword.fillConfirmPassword(newTab, salesperson.password);
+    await setupPassword.clickSaveButton(newTab);
+    await setupPassword.validateGoToMainDashboard(newTab);
+    await setupPassword.closePage(newTab);
+    await loginPage.goToLoginPage();
+    await homePage.clickKeluarMenu();
+    // login as parent account to change access
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.clickUbahPengaturanByEmail(salesperson)
+    await editAkunTambahan.validateUbahAkunTambahanForm(salesperson.name, salesperson.email);
+    await editAkunTambahan.clickTimSalesAccess();
+    await editAkunTambahan.clickSimpanButton();
+    await editAkunTambahan.validateModalConfirmationEditAccount(salesperson.name, salesperson.email);
+    await editAkunTambahan.clickModalSimpanButton();
+    await homePage.clickKeluarMenu();
+    // login as salesperson's subaccount
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(salesperson.email, salesperson.password);
+    await homePage.goToTimSalesURL();
+    await salespersonPage.validateDataInSalesperson(salesperson);
+    await salespersonPage.deleteSalesperson(salesperson);
+    await salespersonPage.validateDeletePopUp(salesperson);
+    await salespersonPage.clickConfirmDelete(salesperson);
+    await salespersonPage.validateDeleteTheirSelf();
+})

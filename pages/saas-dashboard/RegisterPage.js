@@ -641,5 +641,10 @@ async validateBusinessTypeToolTip() {
     await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content).nth(2)).toHaveText(brand);
     await expect(this.page.locator(this.tipe_bisnis_tooltip_text_content).nth(3)).toHaveText(penjualOnline);
 }
+
+async validateEmailAlreadyRegisted(){
+    await expect(this.page.locator(this.email_error_message)).toHaveText('Maaf, identitas sudah digunakan. Silakan coba yang lain.');
+    await expect(this.page.locator(this.email_error_message)).toHaveAttribute('class', /text-red-R700/);
+}
 }
 module.exports = {RegisterPage};

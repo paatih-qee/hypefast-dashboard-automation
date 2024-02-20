@@ -89,8 +89,8 @@ async validateDefaultManualShippingPageHeader(){
 }
 
 async validateDeliveyInfoSection(){
-    // await expect(this.page.getByRole('heading', { name: 'Informasi' })).toHaveText('Informasi')
-    await expect(this.page.getByText('Detail Penerima')).toBeVisible();
+    await expect(this.page.getByRole('heading', { name: 'Informasi' })).toHaveText('Informasi')
+    // await expect(this.page.getByText('Detail Penerima')).toBeVisible();
 }
 
 async validateManualDeliveyInfoSection(){

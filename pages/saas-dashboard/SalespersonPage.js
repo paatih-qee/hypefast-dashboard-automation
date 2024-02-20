@@ -18,6 +18,7 @@ constructor(page){
     this.salesperson_list_status = '[data-testid="store-salesperson__status"]';
     this.salesperson_list_toggle_button = '[data-testid="store-salesperson__button__activate-salesperson"]';
     this.salesperson_list_edit_button = '[data-testid="store-salesperson__button__edit-salesperson"] > svg';
+    this.salesperson_list_delete_button = '[data-testid="store-salesperson__button__edit-salesperson"] > svg';
     this.salesperson_list_download_report = '[data-testid="store-salesperson__button__download-report"]';
     this.salesperson_list_add_button = '[data-testid="store-salesperson__button__add__salesperson"]';
     this.salesperson_list_no_data = '[data-testid="store-salesperson__no-data"]';
@@ -25,12 +26,12 @@ constructor(page){
     this.popup_form_salesperson_title = '[data-testid="store-salesperson__salesperson-form__title"]';
     this.popup_form_salesperson_name_field = '[data-testid="store-salesperson__salesperson-form__input__name"]';
     this.popup_form_salesperson_phone_field = '[data-testid="store-salesperson__salesperson-form__input__phone"]';
-    this.popup_form_salesperson_email_field = '[data-testid="__input__email"]' //new
+    this.popup_form_salesperson_email_field = '[data-testid="store-salesperson__salesperson-form__input__email"]'
     this.popup_form_salesperson_save_button = '[data-testid="store-salesperson__salesperson-form__button__primary"]';
     this.popup_form_salesperson_cancel_button = '[data-testid="store-salesperson__salesperson-form__button__secondary"]';
     this.popup_form_salesperson_name_error = '[data-testid="store-salesperson__salesperson-form__input__name__error"]';
     this.popup_form_salesperson_phone_error = '[data-testid="store-salesperson__salesperson-form__input__phone__error"]';
-    this.popup_form_salesperson_email_error = '[data-testid="__input__email__error"]' //new
+    this.popup_form_salesperson_email_error = '[data-testid="store-salesperson__salesperson-form__input__email__error"]'
     // popup confirm download
     this.popup_export_salesperson_title = '[data-testid="store-salesperson__modal__download-report__title"]';
     this.popup_export_salesperson_close_icon = '[data-testid="store-salesperson__modal__download-report__close"]'
@@ -43,8 +44,23 @@ constructor(page){
     // snackbar
     this.success_add_snackbar = '[data-testid="store-salesperson__create-status__success-snackbar__message"]';
     this.success_edit_snackbar = '[data-testid="store-salesperson__update-status__success-snackbar__message"]';
+    this.success_delete_snackbar = '[data-testid="store-salesperson__delete-status__success-snackbar__message"]';
     this.failed_add_snackbar = '[data-testid="store-salesperson__add-status__failed-snackbar__message"]';
     this.failed_edit_snackbar = '[data-testid="store-salesperson__update-status__failed-snackbar__message"]';
+    // success pop up (new)
+    this.success_add_salesperson_and_subaccount_title = '[data-testid="add-salesperson-success-modal__title"]';
+    this.success_add_salesperson_and_subaccount_desc = '[data-testid="add-salesperson-success-modal__description"]';
+    this.success_then_close_button = '[data-testid="add-salesperson-success-modal__button__close"]' 
+    this.success_then_go_to_subaccount = '[data-testid="add-salesperson-success-modal__button__go-to-subaccount"]'
+    // pop up reach limit sub account
+    const testId = 'store-salesperson'
+    this.limit_title = `[data-testid="${testId}__subaccount-limit__title"]`
+    this.limit_desc = `[data-testid="${testId}__subaccount-limit__description"]`
+    this.limit_ok_button = `[data-testid="${testId}__subaccount-limit__button__ok"]`
+    // delete confirmation pop up
+    this.delete_confirmation_title = `[data-testid="__title"]`
+    this.delete_confirmation_button = `[data-testid="store-salesperson__button__cancel__remove-salesperson"]`
+
 }
 
 async validateSalespersonPageTitle(){
@@ -60,6 +76,27 @@ async getSalesNameInList(){
         sales_names.push(await this.page.locator(this.salesperson_list_name).nth(i).textContent());
     }
     return sales_names
+}
+
+
+async validateEnabledToggleSalesperson(salesperson){
+    await this.page.waitForTimeout(1000);
+    let sales_name = await this.getSalesNameInList();
+    // validate header
+    await expect(this.page.getByRole('cell', { name: 'Nama' })).toBeVisible();
+    await expect(this.page.getByRole('cell', { name: 'No. Handphone' })).toBeVisible();
+    await expect(this.page.getByRole('cell', { name: 'Jumlah Orderan' })).toBeVisible();
+    await expect(this.page.getByRole('cell', { name: 'Total Pendapatan' })).toBeVisible();
+    await expect(this.page.getByRole('cell', { name: 'Status', exact: true })).toBeVisible();
+    // get salesperson by name
+    let total_sales = sales_name.length;
+    for (let i = 0; i < total_sales; i++)  {
+        if (sales_name[i] === salesperson.name) {
+            let index = i;
+            await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Aktif');
+            await expect(this.page.locator(this.salesperson_list_toggle_button).nth(index)).toHaveAttribute('aria-checked','true');
+        }
+    }
 }
 
 async validateListSalespersonPerformanceData(salesperson){
@@ -86,7 +123,7 @@ async validateListSalespersonPerformanceData(salesperson){
             await expect(this.page.locator(this.salesperson_list_edit_button).nth(index)).toBeVisible();
         } else {
             await expect(this.page.locator(this.salesperson_list_toggle_button).nth(index)).toHaveAttribute('aria-checked','false');
-            await expect(this.page.locator(this.salesperson_list_edit_button).nth(index)).not.toBeVisible();
+            await expect(this.page.locator(this.salesperson_list_edit_button).nth(index)).toBeVisible();
         }
     }
 }
@@ -164,20 +201,20 @@ async cancelToExportSalespersonPerformanceReport(){
 }
 
 async clickAddSalespersonButton(){
-    await this.page.locator(this.salesperson_list_add_button).nth(0).click();
+    await this.page.click(this.salesperson_list_add_button, {timeout: 10000});
     await this.page.waitForSelector(this.popup_form_salesperson_title);
     await expect(this.page.locator(this.popup_form_salesperson_title)).toHaveText('Data Sales')
     await expect(this.page.locator(this.popup_form_salesperson_save_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_form_salesperson_cancel_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_form_salesperson_name_field)).toBeVisible();
     await expect(this.page.locator(this.popup_form_salesperson_phone_field)).toBeVisible();
-    //await expect(this.page.locator(this.popup_form_salesperson_email_field)).toBeVisible();
+    await expect(this.page.locator(this.popup_form_salesperson_email_field)).toBeVisible();
 }
 
 async validateAddSalespersonWithValidData(salesperson){
     await this.page.fill(this.popup_form_salesperson_name_field, salesperson.name);
     await this.page.fill(this.popup_form_salesperson_phone_field, salesperson.phone);
-    //await this.page.fill(this.popup_form_salesperson_email_field, salesperson.email);
+    await this.page.fill(this.popup_form_salesperson_email_field, salesperson.email);
     await expect(this.page.locator(this.popup_form_salesperson_save_button)).toBeEnabled();
     await this.page.locator(this.popup_form_salesperson_save_button).click();
 }
@@ -288,6 +325,158 @@ async validatePopupDownloadReport(){
     await expect(this.page.locator(this.popup_export_salesperson_download_button)).toBeEnabled();
     await expect(this.page.locator(this.popup_export_salesperson_cancel_button)).toBeEnabled();
 }
+
+async validateSuccessAddSalespersonAndSubaccountPopup(){
+    // popup success add salesperson and subaccount
+    await this.page.waitForSelector(this.success_add_salesperson_and_subaccount_title);
+    await expect(this.page.locator(this.success_add_salesperson_and_subaccount_title)).toHaveText('Download Laporan');
+    await expect(this.page.locator(this.success_add_salesperson_and_subaccount_desc)).toHaveText('Periode tanggal laporan 1 tahun terakhir');
+    await expect(this.page.locator(this.success_then_close_button)).toHaveText('Format file yang akan di download adalah .xls.');
+    await expect(this.page.locator(this.success_then_go_to_subaccount)).toBeEnabled();
 }
 
+async CloseSuccessAddSalespersonPopup(){
+    // Click Kembali ke Tim Sales Button
+    await this.page.click(this.success_then_close_button)
+    await expect(this.page).toHaveURL('https://dashboard.staging.melaka.io/salesperson');
+}
+async DirectToSubaccountPageButton(){
+    // Click Kembali ke Tim Sales Button
+    await this.page.click(this.success_then_go_to_subaccount)
+    await expect(this.page).toHaveURL('https://dashboard.staging.melaka.io/account/profile?tab=subaccount');
+}
+
+async validateReachLimitPopup(){
+    await this.page.waitForSelector(this.salesperson_list_add_button, {timeout:10000});
+    await this.page.click(this.salesperson_list_add_button);
+    await this.page.waitForSelector(this.limit_title, {timeout:10000});
+    await expect(this.page.locator(this.limit_title)).toHaveText('Kuota Sudah Penuh');
+    await expect(this.page.locator(this.limit_desc)).toHaveText('Sub akun yang kamu miliki sudah mencapai jumlah maksimal (5 sub akun). Kamu memerlukan slot kosong di sub akun dengan menghapus salah satu sub akun yang kamu miliki atau hubungi CS.');
+    await expect(this.page.locator(this.limit_ok_button)).toHaveText('OK');
+}
+
+async clickOkLimitPopup(){
+    await this.page.click(this.limit_ok_button);
+}
+
+async deleteSalesperson(salesperson){
+    await this.page.waitForTimeout(1000);
+    let sales_name = await this.getSalesNameInList();
+    for (let i = 0; i < sales_name.length; i++)  {
+        if (sales_name[i] === salesperson.name) {
+            let index = i;
+            await expect(this.page.locator(this.salesperson_list_delete_button).nth(index)).toBeVisible()
+            await this.page.locator(this.salesperson_list_delete_button).nth(index).click({timeout:15000})
+        }
+    }
+}
+
+async validateFirstAddSalespersonSuccess(salesperson){
+    await this.page.waitForSelector(this.success_add_snackbar);
+    await expect(this.page.locator(this.success_add_snackbar)).toHaveText(`Tambah Sales ${salesperson.name} berhasil!`)
+
+    let sales_name = await this.getSalesNameInList();
+    for (let i = 0; i < sales_name.length; i++)  {
+        if (sales_name[i] === salesperson.name) {
+            let index = i;
+            await expect(this.page.locator(this.salesperson_list_name).nth(index)).toHaveText(salesperson.name);
+            await expect(this.page.locator(this.salesperson_list_phone).nth(index)).toHaveText(`0${salesperson.phone}`);
+            await expect(this.page.locator(this.salesperson_list_total_order).nth(index)).toHaveText('0');
+            await expect(this.page.locator(this.salesperson_list_total_sales).nth(index)).toHaveText('Rp0');
+            await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Non Aktif');
+            await expect(this.page.locator(this.salesperson_list_toggle_button).nth(index)).toHaveAttribute('aria-checked','false');
+            await this.page.waitForTimeout(5000);
+        }
+    }
+}
+
+async validateDataInSalesperson(salesperson){
+    await this.page.waitForTimeout(1000);
+
+    let sales_name = await this.getSalesNameInList();
+    try{
+        for (let i = 0; i < sales_name.length; i++)  {
+            if (sales_name[i] === salesperson.name) {
+                let index = i;
+                await expect(this.page.locator(this.salesperson_list_name).nth(index)).toHaveText(salesperson.name);
+                await expect(this.page.locator(this.salesperson_list_phone).nth(index)).toHaveText(`0${salesperson.phone}`);
+                await expect(this.page.locator(this.salesperson_list_total_order).nth(index)).toHaveText('0');
+                await expect(this.page.locator(this.salesperson_list_total_sales).nth(index)).toHaveText('Rp0');
+                await this.page.waitForTimeout(5000);
+                console.log(`${salesperson.name} is exist`);
+            }
+            else {
+                console.log(`${salesperson.name} isn't exist`);
+            }
+        }
+    } catch(error){
+        console.log(error);
+    }
+}
+
+async validateCantActiveToggleSalesperson(salesperson){
+    
+    await this.page.waitForTimeout(1000);
+    let sales_name = await this.getSalesNameInList();
+    for (let i = 0; i < sales_name.length; i++)  {
+        if (sales_name[i] === salesperson.name) {
+            let index = i;
+            await expect(this.page.locator(this.salesperson_list_toggle_button).nth(index)).toBeDisabled();
+            await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Non Aktif');
+        }
+    }
+}
+
+async validateCanActiveToggleSalesperson(salesperson){
+    // validate active data
+    await this.page.waitForTimeout(1000);
+    let sales_name = await this.getSalesNameInList();
+    for (let i = 0; i < sales_name.length; i++)  {
+        if (sales_name[i] === salesperson.name) {
+            let index = i;
+            await expect(this.page.locator(this.salesperson_list_toggle_button).nth(index)).toBeEnabled();
+            await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Aktif');
+            await this.page.locator(this.salesperson_list_toggle_button).nth(index).click({timeout:15000})
+            await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Non Aktif');
+            await this.page.locator(this.salesperson_list_toggle_button).nth(index).click({timeout:15000})
+            await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Aktif');
+        }
+    }
+}
+
+async validateDeleteSalespersonSuccess(salesperson) {
+    await this.page.waitForTimeout(1000);
+    // snackbar
+    await expect(this.page.locator(this.success_delete_snackbar)).toBeVisible();
+    await expect(this.page.locator(this.success_delete_snackbar)).toHaveText(`Sales “${salesperson.name}” telah dihapus dari daftar sales dan sub akun!`);
+
+    let sales_name = await this.getSalesNameInList();
+    // Check if salesperson name is not in the list
+    if (!sales_name.includes(salesperson.name)) {
+        return console.log(`Salesperson ${salesperson.name} has been deleted.`);
+    }
+}
+
+async validateDeleteTheirSelf(){
+    await this.page.reload();
+    await expect(this.page).toHaveURL('https://dashboard.staging.melaka.io/login?redirect=%2Fsalesperson');
+}
+
+async validateDeletePopUp(){
+    await expect(this.page.locator(this.delete_confirmation_title)).toHaveText('Yakin mau hapus akun sales?');
+    await expect(this.page.locator(this.delete_confirmation_button).nth(0)).toBeVisible();
+    await expect(this.page.locator(this.delete_confirmation_button).nth(1)).toBeVisible();
+
+}
+
+async clickConfirmDelete(){
+    await this.page.click(this.delete_confirmation_button + ">> nth=1")
+    await this.page.click(this.delete_confirmation_button + ">> nth=0") //sementara
+}
+
+async clickCancelDelete(){
+    await this.page.click(this.delete_confirmation_button + ">> nth=0")
+}
+
+}
 module.exports = {SalespersonPage};

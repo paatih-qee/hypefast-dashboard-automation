@@ -1033,7 +1033,7 @@ test('Validate buyer online shipment dropoff catalog checkout new catalog with v
     const parent_product = {product_name:'Produk Catalog X', product_variant:'-', product_sku:'-', product_price:'range-price',min_product_price:'5000', max_product_price:'5000', quantity:'5', variants:[product_1, product_2, product_3]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
+    const shipping_option = 'JNE Express CTCYES';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
@@ -1080,7 +1080,7 @@ test('Validate buyer online shipment dropoff catalog checkout new catalog with v
     const parent_product = {product_name:'Produk Catalog X', product_variant:'-', product_sku:'-', product_price:'range-price',min_product_price:'5000', max_product_price:'5000', quantity:'5', variants:[product_1, product_2, product_3]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
+    const shipping_option = 'JNE Express CTCYES';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
@@ -1128,10 +1128,10 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     const parent_product = {product_name:'Sticker Warna', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'4', variants:[product_1, product_2, product_3,product_4]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
+    const shipping_option = 'JNE Express CTCYES';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
-    const shipping_fee = 10000
+    const shipping_fee = 18000
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     let order_id_mcp_unpaid = ''
     const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
@@ -1188,10 +1188,10 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     const parent_product = {product_name:'Sticker Warna', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'4', variants:[product_1, product_2, product_3,product_4]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'Anteraja REG';
+    const shipping_option = 'JNE Express CTCYES';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
-    const shipping_fee = 10000
+    const shipping_fee = 18000
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
     let order_id_mcp_unpaid = ''
     const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
@@ -1312,4 +1312,79 @@ test('Validate search with result when has no results ( tags: @non-e2e-melaka-re
     // Search Catalog
     await melakaCatalogPromotionBuyerPage.searchProduct('Karimun');
     await melakaCatalogPromotionBuyerPage.validateSearchWithNoResult();
+});
+
+test('Salesperson make an order catalog with discount price and original price with notes on Online Payment ( tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
+{
+    test.slow();
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/6145-automation-catalog-online-payment'}
+    const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
+    const variant_product_a = {product_name:'Automation Variation Product',product_variant:'Variation 1', product_sku:'AUT-V-94138', discount:'10000', ori_price:'30000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const variant_product_b = {product_name:'Automation Variation Product',product_variant:'Variation 2', product_sku:'AUT-V-30271', discount:'10000', ori_price:'50000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const variant_product_c = {product_name:'Automation Variation Product',product_variant:'Variation 3', product_sku:'AUT-V-32300', discount:'5000', ori_price:'10000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const parent_product = {product_name:'Automation Variation Product',product_variant:'-', product_sku:'AUT-Z-05155', quantity:'1', range_price:'Rp5.000 - Rp50.000', variants:[variant_product_a, variant_product_b, variant_product_c]}
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
+    const notes = {
+        incorrect_case: 'Saya Ingin Product Ini Jangan Sampai Salah ya karena saya tidak mau return barang ini lagi karena menyebabkan saya rugi untuk mengirim product ini ke anda lagi. Ongkos kirimnya sangat mahal jika terjadi kesalahan, tolong jangan sampai salah', 
+        correct_case:'Tolong Jangan Sampai Salah Productnya'}
+    const shipping_option = 'Anteraja REG';
+    const discount = 'Rp 0'
+    let total_payment = 'Rp 0'
+    const isCheckout = "yes"
+    const shipping_fee = 30000
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+    let order_id_mcp_unpaid = ''
+    const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
+    const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'3',payment_method:'E-Wallet DANA',products:[variant_product_a, variant_product_b, variant_product_c]}
+
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // edit price -> save price -> validate strikethroug price
+    await melakaCatalogPromotionBuyerPage.clickVariantButton(parent_product)
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_a, variant_product_a.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_a, variant_product_a.quantity);
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_b, variant_product_b.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_b, variant_product_b.quantity);
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_c, variant_product_c.quantity);
+    await melakaCatalogPromotionBuyerPage.clickSubmitOnVariantProduct()
+    await melakaCatalogPromotionBuyerPage.validateStrikePrice()
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(variant_product_a, variant_product_b, variant_product_c);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
+    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('Online Shipment',total_payment,discount,variant_product_a, variant_product_b, variant_product_c);
+    await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,variant_product_a, variant_product_b, variant_product_c);
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
+    await melakaCatalogBuyerDeliveryInfoPage.validateNotesIsMax();
+    await melakaCatalogBuyerDeliveryInfoPage.inputRecipientNotes(notes.correct_case);
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.selectShippingMethod(shipping_option);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingFee(shipping_option)
+    await melakaCatalogBuyerShippingInfoPage.clickDisclaimerChecbox();
+    await melakaCatalogBuyerShippingInfoPage.validatePayNowButton('Enabled');
+    await melakaCatalogBuyerShippingInfoPage.clickPayNowButton();
+    // xendit pages
+    await xenditPage.validateXenditPageLoaded();
+    await xenditPage.payWithEWallet('DANA');
+    await xenditPage.waitForNavigationToOrderSummary();
+    let total_paymentString = total_payment.replace(/[^\d]/g, '');
+    let total_paymentInt = parseInt(total_paymentString, 10);
+    let totalPayment = total_paymentInt + shipping_fee
+    let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
+    total_payment = totalPaymentString
+    order_data.total_payment = total_payment
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.validateBuyerNotes(notes.correct_case);
 });

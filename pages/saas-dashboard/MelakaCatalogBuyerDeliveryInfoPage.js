@@ -58,6 +58,8 @@ constructor(page) {
     // custom shipment radio
     this.catalog_buyer_manual_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__manual"]';
     this.catalog_buyer_no_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__no_shipment"]';
+    // back icon
+    this.catalog_buyer_back_icon = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__back"]';
 }
 
 async validateDefaultDeliveryInfoPageHeader(){
@@ -88,7 +90,8 @@ async validateRecipientPhoneNumberInput(){
     await expect(this.page.getByText('Harap isi dengan min. 10 karakter dan maks. 13 karakter.')).toBeVisible();
     await this.page.getByLabel('Nomor Handphone*').click();
     await this.page.getByLabel('Nomor Handphone*').fill('');
-    await expect(this.page.locator('div').filter({ hasText: /^Wajib diisi\.$/ }).nth(1)).toBeVisible();
+    await expect(this.page.getByText('Harap isi dengan min. 10 karakter dan maks. 13 karakter.')).toBeVisible();
+    // await expect(this.page.locator('div').filter({ hasText: /^Wajib diisi\.$/ }).nth(1)).toBeVisible();
     await this.page.getByLabel('Nomor Handphone*').click();
     await this.page.getByLabel('Nomor Handphone*').fill('08123493993999');
     await expect(this.page.getByText('Harap isi dengan min. 10 karakter dan maks. 13 karakter.')).toBeVisible();
@@ -408,6 +411,33 @@ async selectShipment(shipping_method){
         default:
             break;
     }
+}
+
+async backToCatalogBuyerPage(){
+    await this.page.click(this.catalog_buyer_back_icon);
+}
+
+async inputRecipientNotes(notes){
+    await expect(this.page.getByText('0/220')).toBeVisible();
+    await this.page.getByLabel('Catatan').click();
+    await this.page.getByLabel('Catatan').fill(notes);
+}
+
+async validateNotesIsMax(){
+    await expect(this.page.getByRole('220/220')).toBeVisible();
+}
+async validateNotesIsMax() {
+    const note_max_char_exceed = 'Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for note is 220 Maximum char for notes is 220'
+    const note_max_char_expected = 'Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for notes is 220 Maximum char for note is 220 Maximum cha'
+
+    await this.page.getByLabel('Catatan', {timeout:20000}).click();
+    await this.page.getByLabel('Catatan').fill(note_max_char_exceed);
+    // Validate char max notes
+    // const get_notes_value = await this.page.inputValue(this.page.getByLabel('Catatan'));
+    const get_notes_value = await this.page.inputValue('//*[@name="notes"]');
+    expect(get_notes_value).toBe(note_max_char_expected);
+    await this.page.waitForTimeout(900)
+    await this.page.getByLabel('Catatan').fill('');
 }
 
 }

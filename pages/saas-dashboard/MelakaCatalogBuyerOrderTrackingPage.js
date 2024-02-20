@@ -106,6 +106,9 @@ constructor(page) {
     this.bank_transfer_info_bank_holder_name = '[data-testid="catalog-buyer-order-tracking__payment-method__bank_transfer__bank-owner-name"]'
     this.pembayaran_tempo_instructions_label = '[data-testid="catalog-buyer-order-tracking__payment-method__term_of_payment__label"]'
     this.pembayaran_tempo_instructions_list = '[data-testid="catalog-buyer-order-tracking__payment-method__term_of_payment__list"] li span'
+    // notes input
+    this.buyer_notes_title = '[data-testid="catalog-buyer-order-tracking__notes__title__text"]'
+    this.buyer_notes_text = '[data-testid="catalog-buyer-order-tracking__notes__value__text"]'
 }
 
 async validateOrderTrackingPageDisplayed(){
@@ -228,6 +231,23 @@ async copyOrderId(){
     await this.page.waitForSelector(this.catalog_buyer_order_tracking_order_id_value);
     const orderId = await this.page.locator(this.catalog_buyer_order_tracking_order_id_value).textContent();
     return orderId
+}
+
+async validateBuyerNotes(notes){
+    await this.page.waitForSelector(this.buyer_notes_text);
+    await expect(this.page.locator(this.buyer_notes_text)).toHaveText(notes);
+}
+
+async validateBuyerNotesEmpty(){
+    await this.page.waitForSelector(this.buyer_notes_title);
+    await expect(this.page.locator(this.buyer_notes_text)).toBeHidden();
+}
+
+async getUrlOrderTrackingPage(){
+    const currentURL = await this.page.url();
+    console.log('URL Saat Ini:', currentURL);
+    return currentURL
+
 }
 }
 

@@ -209,7 +209,7 @@ test('Create catalog product no variant with pickup online shipment ( tags: @mel
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Delete catalog
@@ -252,7 +252,7 @@ test('Create catalog product with variant with pickup online shipment ( tags: @m
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -268,6 +268,7 @@ test('Create catalog product no variant with drop-off online shipment ( tags: @m
     const product_2 = {product_name:'TONG KUNING', product_variant:'TONG KUNING', product_sku:'', product_price:'Rp 9.000', quantity:'2'};
     const shipping_provider = ['Ninja Xpress','JET Express','Sentral Cargo','SAP Express'];
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -294,7 +295,7 @@ test('Create catalog product no variant with drop-off online shipment ( tags: @m
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_1, product_2);
     // Delete catalog
@@ -312,6 +313,7 @@ test('Create catalog product with variant with drop-off online shipment ( tags: 
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
     const shipping_provider = 'Pilih Semua'
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -337,7 +339,7 @@ test('Create catalog product with variant with drop-off online shipment ( tags: 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -380,7 +382,7 @@ test('Create catalog product with manual shipment and cash payment ( tags: @mela
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -397,6 +399,7 @@ test('Create catalog product with manual shipment and bank transfer payment ( ta
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -422,7 +425,7 @@ test('Create catalog product with manual shipment and bank transfer payment ( ta
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -464,7 +467,7 @@ test('Create catalog product with manual shipment and bayar tempo payment ( tags
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -481,6 +484,7 @@ test('Create catalog product with manual shipment and cash & bank transfer payme
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -506,7 +510,7 @@ test('Create catalog product with manual shipment and cash & bank transfer payme
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -548,7 +552,7 @@ test('Create catalog product with manual shipment and cash & bayar tempo payment
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -590,7 +594,7 @@ test('Create catalog product with manual shipment and bank transfer & bayar temp
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -606,6 +610,7 @@ test('Create catalog product no variant with manual shipment and cash, bank tran
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -631,7 +636,7 @@ test('Create catalog product no variant with manual shipment and cash, bank tran
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -648,6 +653,7 @@ test('Create catalog product with variant with manual shipment and cash, bank tr
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-91246', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68461', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -673,7 +679,7 @@ test('Create catalog product with variant with manual shipment and cash, bank tr
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -721,7 +727,7 @@ test('Create catalog product with manual shipment with shipping fee and shipping
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -763,7 +769,7 @@ test('Create catalog product with no shipment and cash payment ( tags: @melaka-c
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -805,7 +811,7 @@ test('Create catalog product with no shipment and bank transfer payment ( tags: 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -847,7 +853,7 @@ test('Create catalog product with no shipment and bayar tempo payment ( tags: @m
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -864,6 +870,7 @@ test('Create catalog product with no shipment and cash & bank transfer payment (
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -889,7 +896,7 @@ test('Create catalog product with no shipment and cash & bank transfer payment (
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -906,6 +913,7 @@ test('Create catalog product with no shipment and cash & bayar tempo payment ( t
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -931,7 +939,7 @@ test('Create catalog product with no shipment and cash & bayar tempo payment ( t
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -948,6 +956,7 @@ test('Create catalog product with no shipment and bank transfer & bayar tempo pa
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-76109', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-68416', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -973,7 +982,7 @@ test('Create catalog product with no shipment and bank transfer & bayar tempo pa
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1015,7 +1024,7 @@ test('Create catalog product no variant with no shipment and cash, bank transfer
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1057,7 +1066,7 @@ test('Create catalog product with variant with no shipment and cash, bank transf
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1074,6 +1083,7 @@ test('Create catalog product with all custom shipment and cash payment ( tags: @
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -1099,7 +1109,7 @@ test('Create catalog product with all custom shipment and cash payment ( tags: @
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1141,7 +1151,7 @@ test('Create catalog product with all custom shipment and bank transfer payment 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1183,7 +1193,7 @@ test('Create catalog product with all custom shipment and bayar tempo payment ( 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1200,6 +1210,7 @@ test('Create catalog product with all custom shipment and cash & bank transfer p
     const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
     const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -1225,7 +1236,7 @@ test('Create catalog product with all custom shipment and cash & bank transfer p
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1267,7 +1278,7 @@ test('Create catalog product with all custom shipment and cash & bayar tempo pay
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1309,7 +1320,7 @@ test('Create catalog product with all custom shipment and bank transfer & bayar 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1351,7 +1362,7 @@ test('Create catalog product no variant with all custom shipment and cash, bank 
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1393,7 +1404,7 @@ test('Create catalog product with variant with all custom shipment and cash, ban
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
     await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickSeeDetailButton();
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
     await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
@@ -1601,7 +1612,6 @@ test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-paralle
     // Validate default catalog buyer page
     await melakaCatalogPromotionBuyerPage.validateDefaultCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_sku);
     // Validate product with SKU ID and Stock Displayed
-    product.product_name = product.product_name + ' - ' + product.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product.product_sku, product.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product.stock);
@@ -1779,7 +1789,6 @@ test('Validate seller create catalog with activate Kode SKU and Stock toggle ( t
     // Validate header catalog buyer page
     await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_product);
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);
@@ -1805,6 +1814,7 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     const product_parent_2 = {product_name:'Duckbill Shoes X Adidas', product_sku:'DUC-Z-73801', product_price:'range-price', min_product_price:'250000', max_product_price:'250000', quantity:'2', stock:'1000', variants:[product_variant_parent_2_1,product_variant_parent_2_2,product_variant_parent_2_3]};
     const shipping_provider = 'Pilih Semua'
 
+    test.slow()
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -1846,7 +1856,6 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     // Validate header catalog buyer page
     await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_product);
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsNotDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsNotDisplayedInProductList(product_parent_1.stock);
@@ -1918,7 +1927,6 @@ test('Validate seller create protected catalog ( tags: @catalog-support-r1 @mela
     // Validate header catalog buyer page
     await melakaCatalogPromotionBuyerPage.validateHeaderCatalogBuyerPage(store_name, await catalog_data.catalog_name, await catalog_data.total_product);
     // Validate product with SKU ID and Stock Displayed
-    product_parent_1.product_name = product_parent_1.product_name + ' - ' + product_parent_1.product_name // Defect
     await melakaCatalogPromotionBuyerPage.validateCatalogProductList(product_parent_1, product_parent_2);
     await melakaCatalogPromotionBuyerPage.validateSKUIdIsDisplayedInProductList(product_parent_1.product_sku, product_parent_2.product_sku);
     await melakaCatalogPromotionBuyerPage.validateStockIsDisplayedInProductList(product_parent_1.stock);

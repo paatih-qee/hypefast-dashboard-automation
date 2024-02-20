@@ -388,8 +388,9 @@ async deleteCatalog(...catalog_data) {
             await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
         } else {
             // Click see more detail
-            await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button);
+            await this.page.click(this.promotion_melaka_catalog_card_catalog_see_more_button+`>> nth=${index_catalog}`);
             await this.page.locator(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button).click();
+            await this.page.waitForTimeout(2000)
         }
 
         // Validate catalog already removed fro catalog list

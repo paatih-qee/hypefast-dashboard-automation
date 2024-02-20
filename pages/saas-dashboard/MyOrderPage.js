@@ -428,6 +428,7 @@ constructor(page) {
     this.my_order_detail_popup_history_notes_value = '[data-testid="my-order-detail-popup__history-notes"]'
     this.my_order_detail_popup_save_notes_button = '[data-testid="my-order-detail-popup__button__save-edit-notes"]';
     this.my_order_detail_popup_cancel_notes_button = '[data-testid="my-order-detail-popup__button_cancel-edit-notes"]';
+    this.my_order_detail_popup_empty_notes = '[data-testid="my-order-detail-popup__text__buyer-notes__value-empty"]';
     // Payment Confirmation
     this.my_order_detail_popup_pay_button = '[data-testid="my-order-detail-popup__pay-button"]';
     this.my_order_detail_popup_select_payment_method_dropdownlist = '[data-testid="my-order-detail-popup__modal__order-select-form__select__payment-method"]';
@@ -4273,6 +4274,45 @@ async validateSearchOrderGudang() {
     // Validate header export popup
     await this.validateExporDataPopupHeader();
     await expect(this.page.locator(this.my_order_export_popup_total_order_value)).toContainText('1');
+}
+
+async validateNotesEmpty(){
+    await expect(this.page.locator(this.my_order_detail_popup_empty_notes, {timeout:20000})).toBeVisible();
+}
+
+async inputNewNotesFromEmpty(new_notes_value) {
+    // Validate old notes value
+    await expect(this.page.locator(this.my_order_detail_popup_empty_notes, {timeout:20000})).toBeVisible();
+    // Click edit notes button
+    await this.page.click(this.my_order_detail_popup_edit_notes_button, {timeout:20000});
+    // Input notes value
+    await this.page.fill(this.my_order_detail_popup_edit_notes_text_area, new_notes_value, {timeout:50000});
+}
+
+async editNotesFromEmpty(new_notes_value) {
+    // Input new notes
+    await this.inputNewNotes(new_notes_value);
+    // Click save notes button
+    await this.page.click(this.my_order_detail_popup_save_notes_button, {timeout:20000});
+    // Validate notes value already updated
+    await expect(this.page.locator(this.my_order_detail_popup_edit_notes_value, {timeout:50000})).toHaveText(new_notes_value);
+}
+
+async cancelInputNewNotesFromEmpty(new_notes_value) {
+    // Input new notes
+    await this.inputNewNotesFromEmpty(new_notes_value);
+    // Cancel edit notes
+    await this.page.click(this.my_order_detail_popup_cancel_notes_button, {timeout:20000});
+    // validate old notes not changed
+    await expect(this.page.locator(this.my_order_detail_popup_empty_notes, {timeout:20000})).toBeVisible();
+}
+
+async cancelInputNotes(){
+    await this.page.click(this.my_order_detail_popup_cancel_notes_button, {timeout:20000});
+}
+
+async historyNotes(new_notes_value){
+    await expect(this.page.locator(this.my_order_detail_popup_history_notes_value+">> nth=0")).not.toHaveText('Catatan Order Diubah: '+new_notes_value);
 }
 
 }

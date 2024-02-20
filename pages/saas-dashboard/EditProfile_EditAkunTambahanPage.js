@@ -70,6 +70,8 @@ class EditAkunTambahanPage {
         this.keuangan_expand_icon = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-keuangan"]';
         this.catatan_keuangan_text = '[data-testid="ubah-akun-tambahan__text__catatan-keuangan"]';
         this.keuangan_akses_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__accounting_journal:all-access"]';
+        this.piutang_text = '[data-testid="ubah-akun-tambahan__text__access-menu-title"]';
+        this.piutang_akes_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__term_of_payment:all-access"]';
         // laporan
         this.laporan_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__laporan-access"]';
         this.laporan_expand_icon = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-laporan"]';
@@ -103,6 +105,11 @@ class EditAkunTambahanPage {
         this.chat_expand_icon = '[data-testid="ubah-akun-tambahan__icon__chat-expand-icon"]';
         this.chat_view_only_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__chat-view-only"]';
         this.chat_view_and_do_action_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__marketplace_connection:action-access"]';
+        // tim sales 
+        this.tim_sales_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__tim sales-access"]';
+        this.tim_sales_text = '[data-testid="ubah-akun-tambahan__checkbox__tim sales-access__text"]';
+        this.tim_sales_expand = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-tim sales"]';
+        this.tim_sales_all_access = '[data-testid="ubah-akun-tambahan__checkbox__salesperson:all-access"]';
         // button
         this.kembali_button = '[data-testid="ubah-akun-tambahan__button__cancel"]';
         this.simpan_button = '[data-testid="ubah-akun-tambahan__button__save"]';
@@ -360,6 +367,16 @@ class EditAkunTambahanPage {
     async unCheckedKoneksiTokoOnlineAccess(){
         await this.page.click(this.pengaturan_checkbox, {timeout: 10000});
         await this.page.click(this.pengaturan_checkbox, {timeout: 10000});
+    }
+
+    async clickTimSalesAccess(){
+        await this.page.click(this.tim_sales_expand, {timeout: 10000});
+        await this.page.click(this.tim_sales_all_access, {timeout: 10000});
+    }
+
+    async clickPiutangAccess(){
+        await this.page.click(this.keuangan_expand_icon, {timeout: 10000});
+        await this.page.click(this.piutang_akes_penuh_checkbox, {timeout: 10000});
     }
 }
 module.exports = {EditAkunTambahanPage};

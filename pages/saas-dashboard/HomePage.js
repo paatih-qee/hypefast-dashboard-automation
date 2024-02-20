@@ -1962,6 +1962,32 @@ class HomePage {
     await expect(this.page.locator(this.inapp_chat_no_new_chat)).toHaveText('Tidak ada notifikasi');
     await this.page.click(this.inapp_chat_notif);
   }
+
+  async validatePiutangAccessMenu(){
+    await expect(this.page.locator(this.my_store_menu)).toBeVisible();
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
+    await expect(this.page.locator(this.piutang_submenu)).toBeVisible();
+    await this.page.click(this.piutang_submenu, { timeout: 10000 });
+    await expect(this.page).toHaveURL(/.\/term-of-payment/);
+  }
+
+  async validateTimSalesAccessMenu(){
+    await expect(this.page.locator(this.my_store_menu)).toBeVisible();
+    await this.page.click(this.my_store_menu, { timeout: 10000 });
+    await expect(this.page.locator(this.salesperson_submenu)).toBeVisible();
+    await this.page.click(this.salesperson_submenu, { timeout: 10000 });
+    await expect(this.page).toHaveURL(/.\/salesperson/);
+  }
+
+  async goToPiutangURL() {
+    const pageUrl = this.url + '/term-of-payment';
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+  }
+
+  async goToTimSalesURL() {
+    const pageUrl = this.url + '/salesperson';
+    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+  }
 }
 
 module.exports = { HomePage };

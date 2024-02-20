@@ -271,5 +271,24 @@ async validateLoginForm(){
     await expect(this.page.locator(this.login_button)).toBeVisible();
 }
 
+async loginViaCatalogBuyerPage(email, password, url){
+    await this.page.waitForSelector(this.email_text_field);
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, await email);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await password);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
+    await this.page.click(this.login_button);
+    const cookies = await this.page.context().cookies();
+    await this.page.waitForTimeout(5000)
+    await expect(this.page).toHaveURL(url);
+}
+
 }
 module.exports = {LoginPage};

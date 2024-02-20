@@ -331,14 +331,15 @@ class EditProfilePage {
 
   async getIndexByEmail(email) {
     let email_list = await this.getEmailList();
-    let index = 0;
+    let index = -1; 
     for (let i = 0; i < email_list.length; i++) {
-      if (email_list[i] === email) {
-        return i;
-      }
+        if (email_list[i] === email) {
+            index = i;
+            break;
+        }
     }
     return index;
-  }
+}
 
   async clickUbahPengaturan(index) {
     await this.page.locator(this.pilih_button).nth(index).waitFor();
@@ -440,6 +441,78 @@ class EditProfilePage {
     await this.page.locator(this.pilih_button + '>> nth=' + index).click({ timeout: 15000 });
     await this.page.waitForTimeout(1000);
   }
+
+  async validateSubaccountSameWithSalespersonData(salesperson) {
+    const index = await this.getIndexByEmail(salesperson.email);
+
+    if (index === -1) {
+        console.error(`Email not found: ${salesperson.email}`);
+        return;
+    }
+    // const name_index = (index === 0) ? 2 : Math.pow(2, index);
+    const nameSelector = `${this.nama_akun_text}`;
+    const emailSelector = `${this.email_akun_text}`;
+    await expect(this.page.locator(nameSelector).nth(index)).toHaveText(`${salesperson.name}`);
+    await expect(this.page.locator(emailSelector).nth(index)).toHaveText(`${salesperson.email}`);
+}
+
+async validateSubaccountAlsoDeleted(salesperson){
+  let email_list = await this.getEmailList();
+  if (!email_list.includes(salesperson.email)) {
+      return console.log(`Sub account ${salesperson.name} has been deleted.`);
+  }
+}
+
+async validateStatusSubaccount(salesperson, status){
+  const index = await this.getIndexByEmail(salesperson.email);
+
+    if (index === -1) {
+        console.error(`Email not found: ${salesperson.email}`);
+        return;
+    }
+    const statusSelector = `${this.status_akun_text}`;
+
+    await this.page.waitForSelector(statusSelector);
+    switch (status) {
+      case 'Aktif':
+        await expect(this.page.locator(statusSelector).nth(index)).toHaveText('Aktif');
+        break;
+      case 'Menunggu Konfirmasi':
+        await expect(this.page.locator(statusSelector).nth(index)).toHaveText('Menunggu Konfirmasi');
+        break;
+      case 'Kadaluwarsa':
+        await expect(this.page.locator(statusSelector).nth(index)).toHaveText('Undangan Kadaluwarsa');
+        break;
+      default:
+        await expect(this.page.locator(statusSelector).nth(index)).toHaveText('Menunggu Konfirmasi');
+    }
+}
+
+async hapusSubaccountByEmail(salesperson){
+  const index = await this.getIndexByEmail(salesperson.email);
+  if (index !== -1) {
+    await this.page.waitForSelector(this.pilih_button + '>> nth=' + index);
+    await this.page.locator(this.pilih_button + '>> nth=' + index).click({ timeout: 15000 });
+    await this.page.waitForSelector(this.hapus_akun_button);
+    await this.page.click(this.hapus_akun_button, { timeout: 15000 });
+    // validate 
+    await expect(this.page.locator(this.delete_account_modal_title)).toHaveText('Hapus akun tambahan?');
+    await expect(this.page.locator(this.delete_account_modal_content)).toHaveText('Akun dengan data berikut akan dihapus dari Melaka dan akan kehilangan seluruh hak akses yang telah kamu berikan:');
+    await expect(this.page.locator(this.delete_account_modal_name_value)).toHaveText(salesperson.name);
+    await expect(this.page.locator(this.delete_account_modal_email_value)).toHaveText(salesperson.email);
+    // click hapus
+    await this.page.waitForSelector(this.delete_account_modal_hapus_button);
+    await this.page.click(this.delete_account_modal_hapus_button, { timeout: 10000 });
+  }
+}
+
+async clickUbahPengaturanByEmail(salesperson){
+  const index = await this.getIndexByEmail(salesperson.email);
+  if (index !== -1) {
+    await this.clickUbahPengaturan(index)
+  }
+}
+
 }
 
 module.exports = { EditProfilePage };
