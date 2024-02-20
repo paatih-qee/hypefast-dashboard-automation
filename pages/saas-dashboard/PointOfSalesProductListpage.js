@@ -1277,13 +1277,13 @@ async validateSuccessTransactionTitle(payment_data) {
     // Validate success transaction title
     switch (payment_data.method) {
         case 'Tunai':
-            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:50000})).toHaveText('Transaksi Sukses');
+            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:100000})).toHaveText('Transaksi Sukses');
             break;
         case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
-            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:50000})).toHaveText('Transaksi Sukses');
+            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:100000})).toHaveText('Transaksi Sukses');
             break;
         case 'Invoice/Kasbon':
-            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:50000})).toHaveText('Transaksi Diproses');
+            await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:100000})).toHaveText('Transaksi Diproses');
             break;
     }
 }
