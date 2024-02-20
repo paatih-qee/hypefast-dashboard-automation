@@ -54,7 +54,7 @@ constructor(page) {
     // Choose product popup
     this.predefined_promotion_choose_product_button = '[data-testid="melaka-promo__button__select-product"]';
     this.predefined_promotion_edit_product_button = '[data-testid="melaka-promo__button__edit-selected-product"]';
-    this.predefined_promotion_choose_product_popup_title = '[data-testid="melaka-promo__text__choose-sku-popup-title"]';
+    this.predefined_promotion_choose_product_popup_title = '[data-testid="__title"]';
     this.predefined_promotion_choose_product_list_product_name = '[data-testid="melaka-promo__text__choose-sku-popup-product-name"]';
     this.predefined_promotion_choose_product_search_field = '[data-testid="melaka-promo__field__choose-sku-popup-search"]';
     this.predefined_promotion_choose_product_radio_button = '[data-testid="melaka-promo__checkbox__choose-sku-popup-product-radio"]';

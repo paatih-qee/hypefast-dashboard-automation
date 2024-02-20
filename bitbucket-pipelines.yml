@@ -262,6 +262,211 @@ steps:
         - playwright-report/**
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
+  # e2e smoke test 
+  # @dekstop e2e pos smoke parallel 
+  - step: &dekstop-e2e-pos-smoke-parallel
+      name: 'E2E dekstop e2e pos smoke parallel '
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @dekstop-e2e-pos-smoke-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # @e2e pos smoke parallel mobile view
+  - step: &e2e-pos-smoke-parallel
+      name: 'E2E pos smoke parallel mobile view'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-pos-smoke-parallel --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # @e2e register staging dekstop serial @e2e-register-staging-dekstop-serial
+  - step: &e2e-register-staging-dekstop-serial
+      name: 'E2E register staging dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-register-staging-dekstop-serial --workers=1  --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # e2e edit profile dekstop serial 
+  - step: &e2e-edit-profile-dekstop-serial
+      name: 'E2E edit profile dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-edit-profile-dekstop-serial --workers=1  --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # e2e edit profile add subacoount staging dekstop paralel 
+  - step: &e2e-edit-profile-add-subaccount-staging-dekstop-paralel
+      name: 'E2E edit profile add subaccount staging dekstop paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-edit-profile-add-subaccount-staging-dekstop-paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # e2e predefined promotion staging dekstop serial 
+  - step: &e2e-predefined-promotion-staging-dekstop-serial
+      name: 'E2E predefined promotion staging dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-predefined-promotion-staging-dekstop-serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # @e2e edit profile edit subaccount staging dekstop paralel 
+  - step: &e2e-edit-profile-edit-subaccount-staging-dekstop-paralel
+      name: 'E2E edit profile edit subaccount staging dekstop paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-edit-profile-edit-subaccount-staging-dekstop-paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # e2e login palarel mobile staging
+  - step: &e2e-login-staging-desktop-palarel
+      name: 'E2E Smoketest login desktop view'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-login --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # e2e POS mobilde view
+  - step: &e2e-pos-staging-mobile-view-palarel  
+      name: 'E2E Smoketest POS mobile view'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-pos-smoke-parallel --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  #e2e inventori add podak melaka serial
+  - step: &e2e-inventory-add-product-staging-dekstop-view-serial  
+      name: 'E2E Smoketest inventory add product staging dekstop view serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-add-product-staging-dekstop-serial --project=phone --workers=1 --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  #e2e inventori add podak melaka palarel
+  - step: &e2e-inventory-add-product-staging-dekstop-view-palarel  
+      name: 'E2E Smoketest inventory add product staging dekstop view paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-add-product-staging-dekstop-palarel --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  #e2e inventory product list staging dekstop palarel 
+  - step: &e2e-inventory-product-list-staging-dekstop-palarel  
+      name: 'E2E inventory product list staging dekstop palarel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-product-list-staging-dekstop-palarel --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+    #@e2e inventory sku mapping staging dekstop serial
+  - step: &e2e-inventory-sku-mapping-staging-dekstop-serial  
+      name: 'E2E inventory sku mapping staging dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-sku-mapping-staging-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+    #@e2e inventory stock movement dekstop serial 
+  - step: &e2e-inventory-stock-movement-dekstop-serial  
+      name: 'E2E inventory stock movement staging dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-stock-movement-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+    #@e2e inventory stock movement dekstop paralel 
+  - step: &e2e-inventory-stock-movement-dekstop-paralel  
+      name: 'E2E inventory stock movement staging dekstop paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-stock-movement-dekstop-paralel --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+    #@e2e-inventory-stock-out-dekstop-serial
+  - step: &e2e-inventory-stock-out-dekstop-serial  
+      name: 'E2E inventory stock out staging dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-stock-out-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+    #e2e inventory stock in dekstop serial 
+  - step: &e2e-inventory-stock-in-dekstop-serial  
+      name: 'E2E inventory stock in staging dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-inventory-stock-in-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**  
   - step: &saas-nightly-api-inventory-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -2078,6 +2283,25 @@ pipelines:
     melaka-cleanup-promotion:
       - step: *install-dependencies
       - step: *cleanup-promotion
+    # pipeline baru ntuk sanity smoke test
+    for-deployment-e2e-melaka-smoke-test:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=smoke_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *trigger-watch-pipeline
+        - step: *e2e-login-staging-desktop-palarel
+        - step: *e2e-pos-staging-mobile-view-palarel
+        - step: *end-check
+      #--------------------------------
     for-deployment-melaka-smoke-test:
       - variables:
         - name: JIRA_ISSUE_KEY
