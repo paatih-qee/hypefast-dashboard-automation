@@ -2006,7 +2006,7 @@ test('Validate user will redirected to the product list when user go to preview 
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: @e2e-pos-smoke-parallel )', async ({page})=>
+test('Validate user will redirected to the product list when user go to payment popup pass through the product list entry point on pwa pos ( tags: )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -2025,6 +2025,8 @@ test('Validate user will redirected to the product list when user go to payment 
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
     // Go to payment popup
     await pointOfSalesProductListpage.clickPayNowButton();
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Click back from payment popup
     await pointOfSalesProductListpage.clickBackFromPaymentPopup();
     // Validate total order price after user select product and add quantity

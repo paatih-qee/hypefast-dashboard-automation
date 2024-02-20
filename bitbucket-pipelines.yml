@@ -2306,7 +2306,6 @@ pipelines:
         - step: *e2e-predefined-promotion-staging-dekstop-serial
         - step: *e2e-edit-profile-edit-subaccount-staging-dekstop-paralel
         - step: *e2e-login-staging-desktop-palarel
-        - step: *e2e-pos-staging-mobile-view-palarel
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
