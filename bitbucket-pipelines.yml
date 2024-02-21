@@ -262,7 +262,103 @@ steps:
         - playwright-report/**
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
-  # e2e smoke test 
+# e2e smoke test 
+# @e2e_inventory_stock_out_dekstop_staging_smoke_paralel
+  - step: &e2e_inventory_stock_out_dekstop_staging_smoke_paralel
+      name: 'E2E e2e inventory stock out dekstop staging smoke serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_stock_out_dekstop_staging_smoke_paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e_inventory_stock_movement_dekstop_staging_smoke_serial
+  - step: &e2e_inventory_stock_movement_dekstop_staging_smoke_serial
+      name: 'E2E e2e inventory stock movement dekstop staging smoke serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_stock_movement_dekstop_staging_smoke_serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e_inventory_stock_mapping_dekstop_staging_smoke_serial
+  - step: &e2e_inventory_stock_mapping_dekstop_staging_smoke_serial
+      name: 'E2E e2e inventory stock mapping dekstop staging smoke serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_stock_mapping_dekstop_staging_smoke_serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e_inventory_stock_list_dekstop_staging_smoke_serial
+  - step: &e2e_inventory_stock_list_dekstop_staging_smoke_serial
+      name: 'E2E inventory stock list dekstop staging smoke serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_stock_list_dekstop_staging_smoke_serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e_inventory_stock_in_dekstop_staging_smoke_serial 
+  - step: &e2e_inventory_stock_in_dekstop_staging_smoke_serial
+      name: 'E2E inventory stock in dekstop staging smoke serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_stock_in_dekstop_staging_smoke_serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  #@e2e_inventory_stock_in_dekstop_staging_smoke_paralel
+  - step: &e2e_inventory_stock_in_dekstop_staging_smoke_paralel
+      name: 'E2E inventory stock in dekstop staging smoke paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_stock_in_dekstop_staging_smoke_paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # @e2e_inventory_product_list_dekstop_staging_smoke_serial
+  - step: &e2e_inventory_product_list_dekstop_staging_smoke_serial
+      name: 'E2E inventory product list dekstop staging smoke serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_product_list_dekstop_staging_smoke_serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  # @e2e_inventory_product_create_dekstop_staging_smoke_paralel 
+  - step: &e2e_inventory_product_create_dekstop_staging_smoke_paralel
+      name: 'E2E inventory product create dekstop staging smoke paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e_inventory_product_create_dekstop_staging_smoke_paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # @e2e activation revamp main dashboard dekstop paralel 
   - step: &e2e-activation-revamp-main-dashboard-dekstop-paralel
       name: 'E2E activation revamp main dashboard dekstop paralel'
@@ -383,114 +479,6 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # e2e POS mobilde view
-  - step: &e2e-pos-staging-mobile-view-palarel  
-      name: 'E2E Smoketest POS mobile view'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-pos-smoke-parallel --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  #e2e inventori add podak melaka serial
-  - step: &e2e-inventory-add-product-staging-dekstop-view-serial  
-      name: 'E2E Smoketest inventory add product staging dekstop view serial'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-add-product-staging-dekstop-serial --project=phone --workers=1 --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  #e2e inventori add podak melaka palarel
-  - step: &e2e-inventory-add-product-staging-dekstop-view-palarel  
-      name: 'E2E Smoketest inventory add product staging dekstop view paralel'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-add-product-staging-dekstop-palarel --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  #e2e inventory product list staging dekstop palarel 
-  - step: &e2e-inventory-product-list-staging-dekstop-palarel  
-      name: 'E2E inventory product list staging dekstop palarel'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-product-list-staging-dekstop-palarel --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-    #@e2e inventory sku mapping staging dekstop serial
-  - step: &e2e-inventory-sku-mapping-staging-dekstop-serial  
-      name: 'E2E inventory sku mapping staging dekstop serial'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-sku-mapping-staging-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-    #@e2e inventory stock movement dekstop serial 
-  - step: &e2e-inventory-stock-movement-dekstop-serial  
-      name: 'E2E inventory stock movement staging dekstop serial'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-stock-movement-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-    #@e2e inventory stock movement dekstop paralel 
-  - step: &e2e-inventory-stock-movement-dekstop-paralel  
-      name: 'E2E inventory stock movement staging dekstop paralel'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-stock-movement-dekstop-paralel --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-    #@e2e-inventory-stock-out-dekstop-serial
-  - step: &e2e-inventory-stock-out-dekstop-serial  
-      name: 'E2E inventory stock out staging dekstop serial'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-stock-out-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-    #e2e inventory stock in dekstop serial 
-  - step: &e2e-inventory-stock-in-dekstop-serial  
-      name: 'E2E inventory stock in staging dekstop serial'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-inventory-stock-in-dekstop-serial --workers=1 --project=phone --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**  
   - step: &saas-nightly-api-inventory-single-worker
       name: 'E2E Test Melaka Dashboard - Nightly API Inventory Single Worker'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -2353,7 +2341,7 @@ pipelines:
     melaka-cleanup-promotion:
       - step: *install-dependencies
       - step: *cleanup-promotion
-    # pipeline baru ntuk sanity smoke test
+# pipeline baru ntuk sanity smoke test ---------------------------------------------------------------
     for-deployment-e2e-melaka-smoke-test:
       - variables:
         - name: JIRA_ISSUE_KEY
@@ -2378,6 +2366,14 @@ pipelines:
         - step: *e2e-login-staging-desktop-palarel
         - step: *e2e-loyalty-point-rules-dekstop-serial
         - step: *e2e-activation-revamp-main-dashboard-dekstop-paralel
+        - step: *e2e_inventory_product_create_dekstop_staging_smoke_paralel
+        - step: *e2e_inventory_product_list_dekstop_staging_smoke_serial
+        - step: *e2e_inventory_stock_in_dekstop_staging_smoke_paralel
+        - step: *e2e_inventory_stock_in_dekstop_staging_smoke_serial
+        - step: *e2e_inventory_stock_list_dekstop_staging_smoke_serial
+        - step: *e2e_inventory_stock_mapping_dekstop_staging_smoke_serial
+        - step: *e2e_inventory_stock_movement_dekstop_staging_smoke_serial
+        - step: *e2e_inventory_stock_out_dekstop_staging_smoke_paralel
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
