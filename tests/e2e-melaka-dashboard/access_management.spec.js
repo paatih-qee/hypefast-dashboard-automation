@@ -9,6 +9,8 @@ test.describe.configure({ mode: 'parallel' });
 //semua test ini bisa palarel
 //hanya dekstop
 //ga jalan production
+//@e2e-multiple-account
+//semua paralel
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -313,7 +315,7 @@ test('Sub account with view only accesses, validate all button in not empty stat
     await koneksiTokoOnline.validateAllButtonAreDisabled();
 });
 
-test('Sub account with view only accesses, validate all button in empty state pages will be disabled ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('Sub account with view only accesses, validate all button in empty state pages will be disabled ( tags: @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
 
     const sub_account = {email: 'sub.viewonlyempty@sdet.com', password: 'Testingdev123!'};
     await loginPage.goToLoginPage();
@@ -334,4 +336,48 @@ test('Sub account with view only accesses, validate all button in empty state pa
     await homePage.clickKoneksiTokoOnlineMenu();
     // Components are not read as disabled
     await koneksiTokoOnline.validateEmptyStateAllButtonsAreDisabled();
+});
+
+test('Parent account revoke accesses (Piutang and Tim Sales), validate sub account accesses is updated ( tags: @e2e-multiple-account @testsekali @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly )', async({page}) => {
+    
+    test.slow()
+    const sub_account = {email: 'sdet_all@sdet.com', password: 'Testingdev123!', index: 1, name: 'SDET All Access', user_id: '6f9f8e2e-d042-4023-a5e3-3fea93ceba0f'};
+    const parent_account = {email: 'shop_monitor_dummy2@sdet.com', password: 'Testingdev123!'};
+
+    apiContext = await request.newContext();
+    login = new SaasAPIBase(apiContext);
+    const subAccountAPI = new SubAccountAPI(apiContext);
+    const cookies = await login.loginViaAPI(parent_account.email, parent_account.password);
+
+    // Hit API to make sure access data
+    const response1 = await subAccountAPI.editSubAccountAccessToAllAccessLatest(cookies, sub_account.user_id);
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(parent_account.email, parent_account.password);
+    // Click akun tambahan tab
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.goToAkunTambahanTab();
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateAkunTambahanNoEmptyState();
+    // Edit access
+    await editProfilePage.clickUbahPengaturan(sub_account.index);
+    await editAkunTambahan.validateUbahAkunTambahanForm(sub_account.name, sub_account.email);
+    await editAkunTambahan.clickTimSalesAccess();
+    await editAkunTambahan.clickPiutangAccess();
+    await editAkunTambahan.clickSimpanButton();
+    await editAkunTambahan.validateModalConfirmationEditAccount(sub_account.name, sub_account.email);
+    await editAkunTambahan.clickModalSimpanButton();
+    // Logout and login to sub account
+    await homePage.clickKeluarMenu();
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
+    // Validate access
+    await homePage.goToPiutangURL();
+    await noAccessInfoPage.validateNoAccessInfoPage();
+    await homePage.goToTimSalesURL();
+    await noAccessInfoPage.validateNoAccessInfoPage();
+
+    // Hit API to change access data
+    const response2 = await subAccountAPI.editSubAccountAccessToAllAccessLatest(cookies, sub_account.user_id);
+
 });

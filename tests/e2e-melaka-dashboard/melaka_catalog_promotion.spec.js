@@ -6,6 +6,13 @@ let saaSDashboard, loginPage, registerPage, editProfilePage, homePage,melakaCata
 mailtrapPage, mpConnectionPage, editProfileChangeEmailPage, env, melakaCatalogGeneralSettingPage, myBalancePage, melakaCatalogPromotionBuyerPage,
 accountActivationPage,businessInfoPage
 
+//serial
+//staging only
+//testnya bayu bisa palarel
+//dekstop only
+//flakyless
+//@e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
@@ -17,6 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     loginPage = saaSDashboard.getLoginPage();
     melakaCatalogPromotionPage = saaSDashboard.getMelakaCatalogPromotionPage();
     melakaCatalogPromotionCreatePage = saaSDashboard.getMelakaCatalogPromotionCreatePage();
+    melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
     editProfilePage = saaSDashboard.getEditProfilePage();
     registerPage = saaSDashboard.getRegisterPage();
     mailtrapPage = saaSDashboard.getMailtrapPage();
@@ -628,3 +636,71 @@ test('Validate access proctected catalog with invalid access code ( tags: @catal
     await melakaCatalogPromotionBuyerPage.openExclusiveCatalogWithAccessCode(access_code);
     await melakaCatalogPromotionBuyerPage.validateFailedToAccessCatalog();
 });
+
+test('Salesperson that not belong to their parent account, login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
+    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const anotherSales = {email:'salesperson_shop1@sdet.com', password: 'Testingdev123!'}
+    /// Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(anotherSales.email, anotherSales.password, catalog_url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('hidden')
+})
+
+test('Salesperson that belong to their parent account, login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+    const catalog_url = 'https://c.market.staging.melaka.io/6149-piutang-catalog'
+    const sales = {email:'new_email@sdet.com', password: 'Testingdev123!'}
+    const update_email = {email:'old_email@sdet.com'}
+
+    test.slow()
+    /// Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // Goto Login Page -> Change Email -> Login with new email -> logout
+    await loginPage.goToLoginPage();
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email);
+    await accountActivationPage.validateAccountActivationPage(update_email.email);
+    await homePage.clickKeluarMenu();
+    await mailtrapPage.verifyEmail(update_email.email);
+    await loginPage.goToLoginPage();
+    await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(sales);
+    /// Open catalog buyer page -> Login with salesperson that belong their parent account (after change email)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginSaasDashboardUsingOldEmailAndOldPassword(sales);
+    await loginPage.loginViaCatalogBuyerPage(update_email.email, sales.password, catalog_url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // reset password
+    await loginPage.goToLoginPage();
+    await homePage.clickEditProfileMenu();
+    await editProfilePage.clickUbahEmailButton();
+    await editProfileChangeEmailPage.newSuccessUpdateEmail(sales);
+    await accountActivationPage.validateAccountActivationPage(sales.email);
+    await homePage.clickKeluarMenu();
+    await mailtrapPage.verifyEmailWithoutLogin(sales.email);
+})
+
+test('Parent Account login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
+    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const parentAccount = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD'], name: 'Shop Monitoring Dummy 2'}
+    const anotherParentAccount = {email:process.env[env+'_SHOPMONITORING_1_EMAIL'], password:process.env[env+'_SHOPMONITORING_1_PASSWORD'], name: 'Shop Monitoring Dummy 1'}
+    /// Open catalog buyer page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(anotherParentAccount.email, anotherParentAccount.password, catalog_url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('hidden')
+    await loginPage.goToLoginPage();
+    await homePage.clickKeluarMenu();
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(parentAccount.email, parentAccount.password, catalog_url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('hidden')
+})

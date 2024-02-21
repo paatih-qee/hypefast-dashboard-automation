@@ -263,6 +263,66 @@ steps:
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
 # e2e smoke test 
+#@e2e-create-sels-person-dekstop-staging-paralel
+  - step: &e2e-create-sels-person-dekstop-staging-paralel
+      name: 'E2E create sels person dekstop staging paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-create-sels-person-dekstop-staging-paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial
+  - step: &e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial
+      name: 'E2E catalog login as sels support brand dekstop staging serial '
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
+  - step: &e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
+      name: 'E2E e2e catalog checkout Online support brand dekstop staging paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e-catalog-checkout-support-brand-dekstop-staging-paralel
+  - step: &e2e-catalog-checkout-support-brand-dekstop-staging-paralel
+      name: 'E2E e2e catalog checkout Custom support brand dekstop staging paralel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-catalog-checkout-support-brand-dekstop-staging-paralel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+# @e2e-multiple-account
+  - step: &e2e-multiple-account
+      name: 'E2E multiple account'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-multiple-account --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # @e2e_inventory_stock_out_dekstop_staging_smoke_paralel
   - step: &e2e_inventory_stock_out_dekstop_staging_smoke_paralel
       name: 'E2E e2e inventory stock out dekstop staging smoke serial'
@@ -2374,6 +2434,11 @@ pipelines:
         - step: *e2e_inventory_stock_mapping_dekstop_staging_smoke_serial
         - step: *e2e_inventory_stock_movement_dekstop_staging_smoke_serial
         - step: *e2e_inventory_stock_out_dekstop_staging_smoke_paralel
+        - step: *e2e-multiple-account
+        - step: *e2e-catalog-checkout-support-brand-dekstop-staging-paralel
+        - step: *e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
+        - step: *e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial
+        - step: *e2e-create-sels-person-dekstop-staging-paralel
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:

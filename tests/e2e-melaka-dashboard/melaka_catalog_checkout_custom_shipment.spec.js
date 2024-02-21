@@ -7,6 +7,13 @@ melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerPaymentInfoPag
 
 test.describe.configure({ mode: 'parallel' });
 
+//paralel
+//staging only
+//testnya bayu bisa palarel
+//dekstop only
+//flakyless
+//@e2e-catalog-checkout-support-brand-dekstop-staging-paralel
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -1249,4 +1256,222 @@ test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment w
     await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data,  product_1, product_2, product_3, product_4, product_5);
     await myOrderPage.clickSeeOrderDetailButton();
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
+});
+
+test('Salesperson see checkout with change product price in single product on Catalog Buyer Page (tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/6144-automation-catalog-no-shipment', name:'Automation Catalog (No Shipment)'}
+    const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
+    const single_product_a = {product_name:'Automation Single Product 2',product_variant:'Automation Single Product 2', product_sku:'AUT-Z-71568', discount:'15000', ori_price:'30000', quantity:'1', default_qty:'0', product_price: 'Rp 15.000'}
+    const single_product_b = {product_name:'Automation Single Product',product_variant:'Automation Single Product', product_sku:'AUT-Z-05442', discount:'10000', ori_price:'20000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const footer_price = {default: 'Rp 0', step_1: 'Rp 15.000', step_2:'Rp 20.000', step_3:'Rp 10.000', step_4: 'Rp 25.000'}
+    const isCheckout = "yes"
+    const discount = 'Rp 0'
+    let total_payment = footer_price.step_4
+    
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // edit price -> save price -> validate strikethroug price
+    await melakaCatalogPromotionBuyerPage.fillDiscountPriceProduct(single_product_a.product_sku, single_product_a.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceProduct()
+    await melakaCatalogPromotionBuyerPage.validateStrikePrice()
+    // add qty -> validate footer price -> remove qty
+    await melakaCatalogPromotionBuyerPage.fillQuantityProduct(single_product_a.quantity);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_1);
+    await melakaCatalogPromotionBuyerPage.fillQuantityProduct(single_product_a.default_qty);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.default);
+    // add qty product B -> edit price (unfinish) -> validate footer price -> refresh
+    await melakaCatalogPromotionBuyerPage.fillDiscountPriceProduct(single_product_b.product_sku, single_product_b.discount)
+    await melakaCatalogPromotionBuyerPage.fillQuantityProduct(single_product_b.quantity);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_2);
+    await homePage.refreshPage();
+    // validate product B price (ori) -> add qty product B -> edit price (saved) -> validate footer price -> refresh
+    await melakaCatalogPromotionBuyerPage.fillDiscountPriceProduct(single_product_b.product_sku, single_product_b.discount)
+    await melakaCatalogPromotionBuyerPage.fillQuantityProduct(single_product_b.quantity);
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceProduct()
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_3);
+    await homePage.refreshPage();
+    // back to original price product A -> validate footer price -> add product A -> go to pop up
+    await melakaCatalogPromotionBuyerPage.fillDiscountPriceProduct(single_product_a.product_sku, single_product_a.ori_price)
+    await melakaCatalogPromotionBuyerPage.fillQuantityProduct(single_product_a.quantity);
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceProduct()
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_4);
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // go to change price pop up -> checkout page 
+    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
+    // validate subtotal price, product name, and product price -> back into catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,single_product_a,single_product_b);
+    await melakaCatalogBuyerDeliveryInfoPage.backToCatalogBuyerPage()
+})
+
+test('[Defect SANS-677] Salesperson see checkout page with change product price in variant product on Catalog Buyer Page (tags: @catalog-support-r2-defect)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/6144-automation-catalog-no-shipment', name:'Automation Catalog (No Shipment)'}
+    const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
+    const parent_product = {product_name:'Automation Variation Product',product_variant:'-', product_sku:'AUT-Z-05155', range_price:'Rp5.000 - Rp50.000', single_price: 'Rp5.000'}
+    const variant_product_a = {product_name:'Automation Variation Product',product_variant:'Variation 1', product_sku:'AUT-V-94138', discount:'5000', ori_price:'30000', quantity:'1', default_qty:'0', product_price: 'Rp 30.000'}
+    const variant_product_b = {product_name:'Automation Variation Product',product_variant:'Variation 2', product_sku:'AUT-V-30271', discount:'5000', ori_price:'50000', quantity:'1', default_qty:'0', product_price: 'Rp 50.000'}
+    const variant_product_c = {product_name:'Automation Variation Product',product_variant:'Variation 3', product_sku:'AUT-V-32300', discount:'5000', ori_price:'10000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const footer_price = {default: 'Rp 0', step_1: 'Rp 5.000', step_2:'Rp 50.000', step_3:'Rp 5.000', step_4: 'Rp 10.000'}
+    const isCheckout = "yes"
+    const discount = 'Rp 0'
+    let total_payment = footer_price.step_4
+    
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // edit price -> save price -> validate strikethroug price
+    await melakaCatalogPromotionBuyerPage.clickVariantButton(parent_product)
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_c, variant_product_c.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.clickSubmitOnVariantProduct()
+    await melakaCatalogPromotionBuyerPage.validateStrikePrice()
+    await melakaCatalogPromotionBuyerPage.validateUpdatedPriceVariantProduct(parent_product.range_price)
+    // add qty -> validate footer price -> remove qty
+    await melakaCatalogPromotionBuyerPage.clickVariantButton(parent_product)
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_c, variant_product_c.quantity);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_1);
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_c, variant_product_c.default_qty);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.default);
+    // add qty product B -> edit price (unfinish) -> validate footer price -> refresh
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_b, variant_product_b.discount)
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_b, variant_product_b.quantity);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_2);
+    await homePage.refreshPage();
+    await melakaCatalogPromotionBuyerPage.clickVariantButton(parent_product)
+    // validate product B price (ori) -> add qty product B -> edit price (saved) -> validate footer price -> refresh
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_b, variant_product_b.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_b, variant_product_b.quantity);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_3);
+    await homePage.refreshPage();
+    // validate single price -> add product a -> go to pop up
+    await melakaCatalogPromotionBuyerPage.clickVariantButton(parent_product)
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_a, variant_product_a.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_a, variant_product_a.quantity);
+    await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_4);
+    await melakaCatalogPromotionBuyerPage.clickSubmitOnVariantProduct()
+    await melakaCatalogPromotionBuyerPage.validateUpdatedPriceVariantProduct(parent_product.single_price) //defect
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    // go to change price pop up -> checkout page 
+    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
+    // validate subtotal price, product name, and product price -> back into catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,variant_product_a,variant_product_b);
+    await melakaCatalogBuyerDeliveryInfoPage.backToCatalogBuyerPage()
+    // Reset Harga
+    await melakaCatalogPromotionBuyerPage.clickResetPriceButton()
+    await melakaCatalogPromotionBuyerPage.validateResetPricePopup()
+    await melakaCatalogPromotionBuyerPage.clickBackResetPricePopup()
+    await melakaCatalogPromotionBuyerPage.clickResetPriceButton()
+    await melakaCatalogPromotionBuyerPage.clickSubmitResetPricePopup()
+})
+
+
+test('Salesperson make an order catalog with discount price and original price with notes on Manual Payment ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
+{
+    test.slow();
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/6148-automation-catalog-manual-payment'}
+    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Automation Catalog Manual Payment', total_sku:'5', total_product:'3'}
+    const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
+    const variant_product_a = {product_name:'Automation Variation Product',product_variant:'Variation 1', product_sku:'AUT-V-94138', discount:'10000', ori_price:'30000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const variant_product_b = {product_name:'Automation Variation Product',product_variant:'Variation 2', product_sku:'AUT-V-30271', discount:'10000', ori_price:'50000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const variant_product_c = {product_name:'Automation Variation Product',product_variant:'Variation 3', product_sku:'AUT-V-32300', discount:'5000', ori_price:'10000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const parent_product = {product_name:'Automation Variation Product',product_variant:'-', product_sku:'AUT-Z-05155', quantity:'1', range_price:'Rp5.000 - Rp50.000', variants:[variant_product_a, variant_product_b, variant_product_c]}
+    const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
+    const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
+    const notes = {
+        correct_case:'Tolong Jangan Sampai Salah Productnya',
+        null_case: ''
+    }
+    const discount = 'Rp 0'
+    let total_payment = 'Rp 0'
+    const isCheckout = "yes"
+    const shipping_fee = '0'
+    const shipping_notes = 'gratis'
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+    let order_id_mcp_unpaid = ''
+    const order_status = {value:'Pesanan menunggu dikirim',desc:'Terima kasih telah melakukan pembayaran! Pesananmu sedang disiapkan untuk pengiriman.'}
+    const order_data = {status:order_status, total_payment:total_payment, status_payment:'Sudah Dibayar',total_product:'3',payment_method:'Pembayaran Tempo',products:[variant_product_a, variant_product_b,variant_product_c]}
+
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // edit price -> save price -> validate strikethroug price
+    await melakaCatalogPromotionBuyerPage.clickVariantButton(parent_product)
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_a, variant_product_a.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_a, variant_product_a.quantity);
+    await melakaCatalogPromotionBuyerPage.editPriceProductVariant(variant_product_b, variant_product_b.discount)
+    await melakaCatalogPromotionBuyerPage.saveDiscountPriceVariantProduct()
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_b, variant_product_b.quantity);
+    await melakaCatalogPromotionBuyerPage.fillQuantityVariantProduct(variant_product_c, variant_product_c.quantity);
+    await melakaCatalogPromotionBuyerPage.clickSubmitOnVariantProduct()
+    await melakaCatalogPromotionBuyerPage.validateStrikePrice()
+    // Validate total payment
+    await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(variant_product_a, variant_product_b, variant_product_c);
+    // click checkout button
+    await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
+    // Input recipient data on checkout catalog buyer page
+    await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
+    await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
+    await melakaCatalogBuyerDeliveryInfoPage.selectShipment('Manual Shipment');
+    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('Manual Shipment',total_payment,discount,variant_product_a, variant_product_b,variant_product_c);
+    order_data.total_payment = total_payment
+    await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,variant_product_a, variant_product_b,variant_product_c);
+    await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
+    await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
+    await melakaCatalogBuyerShippingInfoPage.validateDefaultManualShippingPageHeader();
+    await melakaCatalogBuyerShippingInfoPage.validateManualDeliveyInfoSection();
+    await melakaCatalogBuyerShippingInfoPage.validateDeliveryInfoValue(recepient_data.email, address_info.address);
+    await melakaCatalogBuyerShippingInfoPage.validateShippingMethod('Manual Shipment');
+    await melakaCatalogBuyerShippingInfoPage.validateManualShippingFee('Rp'+shipping_fee)
+    await melakaCatalogBuyerShippingInfoPage.validateShippingNotes(shipping_notes)
+    await melakaCatalogBuyerShippingInfoPage.clickContinueButton();
+    await melakaCatalogBuyerPaymentInfoPage.validateDefaultPaymentInfoPageHeader('Manual Shipment');
+    await melakaCatalogBuyerPaymentInfoPage.validateRecipientDeliveryInfoValue(recepient_data.email, address_info.address);
+    await melakaCatalogBuyerPaymentInfoPage.validatePaymentInfoSection();
+    await melakaCatalogBuyerPaymentInfoPage.validatePembayaranTempoInstructions();
+    await melakaCatalogBuyerPaymentInfoPage.selectPaymentMethod('Pembayaran Tempo');
+    await melakaCatalogBuyerPaymentInfoPage.clickDisclaimerChecbox();
+    await melakaCatalogBuyerPaymentInfoPage.clickBayarSekarang();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderTrackingPageDisplayed();
+    await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
+    await melakaCatalogBuyerOrderTrackingPage.validateBuyerNotesEmpty();
+    order_id_mcp_unpaid = await melakaCatalogBuyerOrderTrackingPage.copyOrderId()
+    let catalog_data = {order_id:order_id_mcp_unpaid, status:order_status.value, total_payment:total_payment, name:shop_info.catalog_name}
+    // Login to Melaka dashboard
+    await loginPage.goToLoginPage();
+    await homePage.refreshPage();
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to my order page
+    await homePage.refreshPage();
+    await homePage.goToMyOrderMenu();
+    // Search order that have status created by order id
+    await myOrderPage.searchOrder('Order Id', order_id_mcp_unpaid);
+    // Validate order card
+    await myOrderPage.validateOrderCardMelakacatalog(catalog_data, recepient_data,variant_product_a, variant_product_b,variant_product_c);
+    await myOrderPage.clickSeeOrderDetailButton();
+    await myOrderPage.cancelInputNewNotesFromEmpty(notes.correct_case);
+    await myOrderPage.validateMaximumCharacterNotes();
+    await myOrderPage.cancelInputNotes();
+    await myOrderPage.inputNewNotesFromEmpty(notes.correct_case);
+    await myOrderPage.historyNotes(notes.correct_case);
+    await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee,variant_product_a, variant_product_b,variant_product_c);
+    
 });
