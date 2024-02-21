@@ -1116,7 +1116,7 @@ test('Validate buyer online shipment dropoff catalog checkout new catalog with v
     await xenditPage.waitForNavigationToOrderSummary();
 });
 
-test.only('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/5277-pickup-catalog'

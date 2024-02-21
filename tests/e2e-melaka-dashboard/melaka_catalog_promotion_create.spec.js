@@ -1558,7 +1558,7 @@ test('Validate user can choose and create product that have less than 5 stock ( 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test.only('Validate default catalog buyer page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate default catalog buyer page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
