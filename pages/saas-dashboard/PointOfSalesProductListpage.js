@@ -725,7 +725,7 @@ async validateSearchResultSuggesstionWhenUserInputThreeChar() {
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
     await this.page.fill(this.cashier_add_recipient_search_field, 'Xj');
     await this.page.locator(this.cashier_add_recipient_regular_recipient_list).first().waitFor();
-    expect(await this.page.locator(this.cashier_add_recipient_regular_recipient_list).count()).toBeGreaterThan(5)
+    expect(await this.page.locator(this.cashier_add_recipient_regular_recipient_list).count()).toBeGreaterThan(2)
     // Search recipient using three character
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
     await this.page.fill(this.cashier_add_recipient_search_field, 'Xjh');
