@@ -59,8 +59,8 @@ constructor(page) {
 }
 
 async validateDisclaimerPopupCreateFirstTimeLoyaltyPointRule() {
-    const tnc_popup_title = 'Waiting title from legal team'
-    const tnc_popup_description = 'Waiting description from legal team'
+    const tnc_popup_title = 'Disclaimer'
+    const tnc_popup_description = 'Anda memahami bahwa untuk menggunakan fitur ini, Anda mungkin perlu mengungkapkan data pribadi pelanggan dan/atau mitra Anda kepada kami. Anda menjamin kepada kami bahwa: (i) Anda telah mendapatkan persetujuan yang diperlukan dari pelanggan dan/atau mitra Anda sebelum Anda mengungkapkan data pribadi pelanggan dan/atau mitra Anda kepada kami; dan (ii) Anda akan membebaskan kami dari segala tuntutan dari pelanggan dan/atau mitra Anda atas penggunaan data pribadi mereka untuk tujuan fitur ini.'
 
     // Click create loyalty point rule button on detail page
     await this.page.click(this.melaka_loyalty_point_detail_page_create_loyalty_point_rule_button, {timeout:20000});

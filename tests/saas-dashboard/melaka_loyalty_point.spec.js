@@ -57,7 +57,7 @@ test('Validate sub account users will see empty state on desktop point loyalty p
     await melakaLoyaltyPointCreatePage.validateDefaultCreatePointRuleForm();
 });
 
-test('[Defect MARK-401] Validate sub account users can access loyalty point page and there is no rule yet then sub account only have ready only access from parent account on desktop point loyalty page ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Validate sub account users can access loyalty point page and there is no rule yet then sub account only have ready only access from parent account on desktop point loyalty page ( tags: @melaka-loyalty-point )', async ({page})=>
 {
     const account = {email:process.env[env+'_SUB_2_LP_1_EMAIL'], password:process.env[env+'_SUB_2_LP_1_PASSWORD']}
 
@@ -409,7 +409,7 @@ test('Parent account users success update status rule on desktop ( tags: @melaka
     await melakaLoyaltyPointDetailPage.changeStatusAndValidateTheNewStatuspointLoyaltyRule();
 });
 
-test('[The story still not finished yet] Parent account receive a disclaimer pop up for the first time creation of rules on desktop ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account receive a disclaimer pop up for the first time creation of rules on desktop ( tags: @melaka-loyalty-point )', async ({page})=>
 {
     const account = {email:process.env[env+'_LP_1_EMAIL'], password:process.env[env+'_LP_1_PASSWORD']}
 
