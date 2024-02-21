@@ -1310,3 +1310,22 @@ test('function test new page add product (tags: @test-new-function)', async ({pa
     await inventoryProductAddProductPage.validateInputBpom();
     await inventoryProductAddProductPage.validateInputSni();
 });
+
+test('[Mobile] Verified user validate add product form using mobile view - wrong input (tags: @mobile-nightly-product-paralel @mobile-smoke-test-product-paralel)', async ({page})=>
+{
+    const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
+
+    // saas-224
+    // Go to login page from landing page
+    await landingPage.goToLandingpage();
+    await landingPage.goToLoginPage();
+    // login using verified user (no connection to any marketplace)
+    await loginPage.loginWithPromotionAccount();
+    // access to daftar produk page
+    await homePage.goToInventoryManagementMenu();
+    await homePage.goToProductListSubmenu();
+    // access to add product page
+    await inventoryProductPage.accessAddNewProduct();
+    // validate add melaka product form
+    await inventoryProductAddProductPage.validateAddProductWrongInput(add_product);
+});

@@ -1041,7 +1041,12 @@ class HomePage {
 
   async goToProductListSubmenu() {
     // Check mobile view
-    await this.checkMobileView();
+    try {
+      await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).toBeVisible({ timeout: 5000 });
+    } catch (error) {
+      await this.checkMobileView();
+      console.log('mobile view');
+    }
     // Go to pemetaan produk (live)
     await this.page.waitForSelector(this.manajemen_inventory_product_list_submenu);
     await this.page.locator(this.manajemen_inventory_product_list_submenu).click();

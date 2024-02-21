@@ -213,6 +213,10 @@ constructor(page) {
     // Barcode
     this.add_product_barcode_title = '[data-testid="melaka-add-product__text__barcode-title"]';
     this.add_product_barcode = '[data-testid="melaka-add-product__field__barcode-value"]';
+    // volume
+    this.add_product_volume_width = '[data-testid="melaka-add-product__field_product-dimension-width"]';
+    this.add_product_volume_length = '[data-testid="melaka-add-product__field_product-dimension-length"]';
+    this.add_product_volume_height = '[data-testid="melaka-add-product__field_product-dimension-height"]';
 }
 
 async validateAddProductInitialState(){
@@ -398,11 +402,11 @@ async validatePreOrderTime(){
     await this.page.fill(this.product_pre_order_time, '');
     await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Wajib diisi.');
     // validate input less than min time
-    await this.page.fill(this.product_pre_order_time, '2');
-    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Harap isi antara 7-30 hari.');
+    await this.page.fill(this.product_pre_order_time, '-2');
+    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Atur waktu PO antara 1-30 hari.');
     // validate input more than min time
     await this.page.fill(this.product_pre_order_time, '40');
-    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Harap isi antara 7-30 hari.');
+    await expect(this.page.locator(this.product_pre_order_error)).toHaveText('Atur waktu PO antara 1-30 hari.');
 }
 
 async inputValidPreOrderTime(product_weight){
@@ -856,6 +860,9 @@ async validateEditShopTabForm(add_product){
     await this.page.fill(this.product_description_value,await add_product.description + " was edited");
     await this.page.fill(this.product_min_purchase_value, '5');
     await this.page.fill(this.product_weight_value, '300');
+    await this.page.fill(this.add_product_volume_width, '5');
+    await this.page.fill(this.add_product_volume_length, '5');
+    await this.page.fill(this.add_product_volume_height, '5');
     try {
         await expect(this.page.locator(this.edit_save)).toBeEnabled({timeout:5000});
         await this.page.click(this.edit_save);
@@ -877,6 +884,9 @@ async validateReEditShopTabForm(add_product){
     await this.page.fill(this.product_description_value,await add_product.description);
     await this.page.fill(this.product_min_purchase_value,await add_product.min_purchase);
     await this.page.fill(this.product_weight_value,await add_product.weight);
+    await this.page.fill(this.add_product_volume_width, '5');
+    await this.page.fill(this.add_product_volume_length, '5');
+    await this.page.fill(this.add_product_volume_height, '5');
     await this.page.click(this.edit_save);
     await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
 }

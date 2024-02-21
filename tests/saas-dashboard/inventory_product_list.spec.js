@@ -447,7 +447,8 @@ test('[Defect - SAAS-12212] Go to product list page with unverified user ( tags:
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
 });
 
-test('[Splitted] Go to product list page with unverified user ( tags: @nightly-product-paralel @smoke-test-product-paralel )', async ({page})=>
+// test is deprecated, unverified no longer can acccess melaka feature
+test('[Splitted] Go to product list page with unverified user ( tags: )', async ({page})=>
 {
     await loginPage.goToLoginPage();
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();

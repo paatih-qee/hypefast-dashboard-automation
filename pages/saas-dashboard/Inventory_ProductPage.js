@@ -108,7 +108,8 @@ constructor(page) {
     this.export_product_popup_alert_title = '[data-testid="product-list__export-modal__alert__title"]';
     this.export_product_popup_alert_content = '[data-testid="product-list__export-modal__alert__content"]';
     this.import_snackbar_onprogress = '[data-testid="upload-on-progress__snackbar__success__message"]';
-
+    // action mobile
+    this.mobile_product_action = '[data-testid="product-list__select-more__button"]';
 }
     
 async validateProductListInitialState(){
@@ -143,14 +144,26 @@ async validateProductSearch(product) {
 }
 
 async accessEditProduct(){
-    await this.page.click(this.product_list_action_button);
-    await expect(this.page.locator(this.product_list_edit_button)).toBeVisible();
+    try {
+        await expect(this.page.locator(this.product_list_action_button)).toBeVisible({timeout:5000});
+        await this.page.click(this.product_list_action_button);
+    } catch (error) {
+        await expect(this.page.locator(this.mobile_product_action)).toBeVisible({timeout:5000});
+        await this.page.click(this.mobile_product_action);
+    }
+    await expect(this.page.locator(this.product_list_edit_button)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.product_list_attach_button)).toBeVisible();
     await this.page.click(this.product_list_edit_button);
 }
 
 async accessEditMMProduct(){
-    await this.page.click(this.product_list_action_button);
+    try {
+        await expect(this.page.locator(this.product_list_action_button)).toBeVisible({timeout:5000});
+        await this.page.click(this.product_list_action_button);
+    } catch (error) {
+        await expect(this.page.locator(this.mobile_product_action)).toBeVisible({timeout:5000});
+        await this.page.click(this.mobile_product_action);
+    }
     await expect(this.page.locator(this.product_list_edit_button)).toBeVisible();
     await expect(this.page.locator(this.product_list_attach_button)).toBeVisible();
     await this.page.click(this.product_list_edit_button);
@@ -208,14 +221,26 @@ async validateProductNoShopChannel(marketplace){
 async validateProblematicVariant(){
     await expect(this.page.locator(this.product_list_problematic_variant)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.product_list_problematic_variant)).toHaveText('Variasi bermasalah');
-    await this.page.click(this.product_list_action_button);
+    try {
+        await expect(this.page.locator(this.product_list_action_button)).toBeVisible({timeout:5000});
+        await this.page.click(this.product_list_action_button);
+    } catch (error) {
+        await expect(this.page.locator(this.mobile_product_action)).toBeVisible({timeout:5000});
+        await this.page.click(this.mobile_product_action);
+    }
     await expect(this.page.locator(this.product_list_attach_button)).toBeDisabled({timeout:10000});
     await expect(this.page.locator(this.product_list_edit_button)).toBeEnabled();
 }
 
 async accessAttach(){
     await this.page.waitForTimeout(1000);
-    await this.page.click(this.product_list_action_button);
+    try {
+        await expect(this.page.locator(this.product_list_action_button)).toBeVisible({timeout:5000});
+        await this.page.click(this.product_list_action_button);
+    } catch (error) {
+        await expect(this.page.locator(this.mobile_product_action)).toBeVisible({timeout:5000});
+        await this.page.click(this.mobile_product_action);
+    }
     await this.page.click(this.product_list_attach_button);
     await expect(this.page.locator(this.popup_attach_title)).toBeVisible({timeout:10000});
     await expect(this.page.locator(this.popup_attach_title)).toHaveText('Ikat Produk Lain ke Master Produk Ini');
