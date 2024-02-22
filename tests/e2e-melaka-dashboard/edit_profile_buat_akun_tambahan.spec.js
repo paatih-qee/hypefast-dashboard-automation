@@ -135,7 +135,7 @@ test('Parent account - Validate user choose all template roles ( tags: @e2e-edit
         - testcase/melaka/multiple-accounts/SAAS-11315/User choose Cashier as template, validate checked on selected access template.txt
         - testcase/melaka/multiple-accounts/SAAS-11315/User check Berikan semua akses option, validate all option are checked.txt
     */
-    const account = {email:'parent.account2@sdet.com', password:'Testingdev123!'};
+    const account = {email:'pos1@sdet.com', password:'Testingdev123!'};
     const sub_account = {name:'test111', email:'test111@gmail.com'};
     // Go to login page
     await loginPage.goToLoginPage();
