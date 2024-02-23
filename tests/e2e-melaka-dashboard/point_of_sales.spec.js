@@ -529,7 +529,7 @@ test('Validate successfully created order using cash payment method and existing
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -1121,7 +1121,7 @@ test('Validate buyer successfully open the receipt order when user input phone n
 test('Validate notes value on receipt page when user order pos without notes ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'c0d75f38-042d-4e3e-8634-1cb96773f5a5', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ez'}
@@ -1137,7 +1137,7 @@ test('Validate notes value on receipt page when user order pos without notes ( t
 test('Validate notes value on receipt page when user order pos with notes ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'e46a89a9-00d8-4fff-99c0-cbf23818dd98', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
@@ -1153,7 +1153,7 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
 test('Validate payment method value when user order using other payment method on receipt page ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'bfcfc1ac-8257-49b9-a2bc-047f8f9a86d9', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
@@ -1169,7 +1169,7 @@ test('Validate payment method value when user order using other payment method o
 test('Validate seller phone number if the seller has a phone number on receipt page ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'131001 test product - 131001 test product', product_price:'Rp 100.000', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:'Jakarta', zip_code:'127837', notes:'-', initial_name:'M******'}
+    const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:' ', zip_code:'127837', notes:'-', initial_name:'M******'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 100.000', no_order:'977c503c-381a-457f-8349-d0185ec712a2', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'multia akun', seller_phone_number:'+628817572330'}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ic'}
@@ -1267,7 +1267,7 @@ test('Create order using cash payment method with discount percentage ( tags: @e
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
@@ -1375,7 +1375,7 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
@@ -1707,7 +1707,7 @@ test('Validate minimum and maximum character of name field on add recipient form
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -1734,7 +1734,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -1761,7 +1761,7 @@ test('Validate minimum and maximum character of email field on add recipient for
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -1788,7 +1788,7 @@ test('Validate minimum and maximum character of address field on add recipient f
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -1816,7 +1816,7 @@ test('Validate save button will enable if user input blank city value on mobile 
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -1843,7 +1843,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -2248,7 +2248,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
@@ -2304,7 +2304,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
@@ -3016,7 +3016,7 @@ test('Validate user can send receipt from order detail when the order already ha
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
-    const existing_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const existing_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     test.slow();
@@ -3076,7 +3076,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', due_date:'', no_order_numeric:''}
     const channel = 'Point of Sales 1 Account'
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
@@ -3135,7 +3135,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     const recipient_data = {type:'General', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Belum Lunas', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
-    const new_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const new_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
 
     test.slow()
     // Go to login page
@@ -3241,7 +3241,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -3285,7 +3285,7 @@ test('Validate send receipt button will not shown on order detail when the statu
 test('Validate minimum and maximum character of name field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -3305,7 +3305,7 @@ test('Validate minimum and maximum character of name field on add recipient form
 test('Validate minimum and maximum character of phone number field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -3325,7 +3325,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
 test('Validate minimum and maximum character of email field on add recipient form on detail order ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -3345,7 +3345,7 @@ test('Validate minimum and maximum character of email field on add recipient for
 test('Validate minimum and maximum character of address field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -3365,7 +3365,7 @@ test('Validate minimum and maximum character of address field on add recipient f
 test('Validate save button will disable if user input blank city value on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -3385,7 +3385,7 @@ test('Validate save button will disable if user input blank city value on order 
 test('Validate minimum and maximum character of zip code field on add recipient form on order detail ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
@@ -3408,7 +3408,7 @@ test('Create order using cash payment method with discount percentage on desktop
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Kasir'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
@@ -3506,7 +3506,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Jakarta', zip_code:'17222', notes:'-'}
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Kasir'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
@@ -3692,7 +3692,7 @@ test('Validate user pos will failed to add new customer phone number with any fo
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number_1:'08817572174', phone_number_2:'628817572174',phone_number_3:'+628817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Jakarta', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number_1:'08817572174', phone_number_2:'628817572174',phone_number_3:'+628817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
 
     // Go to login page
     await loginPage.goToLoginPage();
