@@ -3,6 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saasDashboard, loginPage, homePage, mpConnectionPage
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=> {
     console.log(`Running ${testInfo.title}`);
     console.log(`Running ${testInfo.parallelIndex}`);
@@ -13,7 +15,7 @@ test.beforeEach(async({page}, testInfo)=> {
     await loginPage.goToLoginPage();
 });
 
-test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=> {
+test('Validate Adding TikTok Shop Connection Until Tiktok Authorize ( tags:@e2e-conn @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=> {
     const account = {email: 'no_shop_verified@mail.com', password: 'Testingdev123!'};
 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

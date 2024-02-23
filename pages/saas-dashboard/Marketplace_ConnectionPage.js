@@ -320,22 +320,9 @@ async clickAddNewConnectionFromBody(){
 }*/
 
 async getMarketplaceList(){
-    let flag = process.env[this.env+'_MULTI_CONNECTION'];
-    if (flag === 'TRUE'){
-        await this.getTokopediapedList();
-        await this.getShopeeList();
-        await this.getTiktokList();
-    } else {
-        let marketplace_list = [];
-        await this.page.waitForTimeout(1000);
-        await this.page.locator(this.marketplace_connection_list_toko_online).first().waitFor();
-        let total_list = await this.page.locator(this.marketplace_connection_list_toko_online).count();
-        // get product name in list
-        for (let i = 0; i < total_list; i++)  {
-            marketplace_list.push(await this.page.locator(this.marketplace_connection_list_toko_online).nth(i).textContent());
-        }
-        return marketplace_list
-    }
+    await this.getTokopediapedList();
+    await this.getShopeeList();
+    await this.getTiktokList();
 }
 
 async getTokopediapedList(){
@@ -850,23 +837,9 @@ async validateDeleteFailedActivePromotion(marketplace){
 }
 
 async validateTotalConnectedStores() {
-    let flag = process.env[this.env+'_MULTI_CONNECTION'];
-    if (flag === 'TRUE'){
-        await this.getTokopediapedList();
-        await this.getShopeeList();
-        await this.getTiktokList();
-    } else {
-        let marketplace_list = await this.getMarketplaceList();
-        let total_connected = marketplace_list.length.toString();
-
-        // If there are expired marketplaces, the total connected marketplaces should be subtracted with expired marketplaces
-        if (await this.page.locator(this.marketplace_connection_list_expired).isVisible()) {
-            let total_expired = await this.page.locator(this.marketplace_connection_list_expired).count();
-            await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected - total_expired + ' toko online sudah terkoneksi');
-        } else {
-            await expect(this.page.locator(this.marketplace_connection_list_total_marketplace)).toHaveText(total_connected + ' toko online sudah terkoneksi');
-        }
-    }
+    await this.getTokopediapedList();
+    await this.getShopeeList();
+    await this.getTiktokList();
 }
 
 async connectionDeletion(marketplace, action) {
@@ -950,7 +923,7 @@ async connectionDeletionTiktokConnected(marketplace, action) {
     if (action.toLowerCase() === 'arahkan ke tiktok shop seller center') {
         await this.page.click(this.popup_delete_connection_hapus_button);
         await this.page.click(this.popup_delete_connection_arahkan_button_tiktok_connected);
-        await expect(this.page).toHaveURL(/.*seller-id.tokopedia.com\/account*/, {timeout:10000});
+        await expect(this.page).toHaveURL(/.*seller-id.tokopedia.com\/services\/authorizations*/, {timeout:10000});
     } else if (action.toLowerCase() === 'batalkan') {
         await this.page.click(this.popup_delete_connection_cancel_button);
         await expect(this.page.locator(this.connection_list_tiktok_shop_name)).toBeVisible();

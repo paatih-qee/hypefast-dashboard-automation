@@ -33,7 +33,7 @@ test.skip('(-) Success to Add Tokopedia Connection ( tags: @melaka-jobs)', async
     // validate snackbar
 });
 
-test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
+test('Failed to Add Tokopedia Connection with Incorrect Value ( tags:@e2e-conn @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
@@ -44,7 +44,7 @@ test('Failed to Add Tokopedia Connection with Incorrect Value ( tags: @melaka-mu
     await mpConnectionPage.addIncorrectURLTokopediaConnection();
 });
 
-test('Cancel to Add Tokopedia Connection ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
+test('Cancel to Add Tokopedia Connection ( tags:@e2e-conn @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
     const shop_url = 'sellerapi-saasstaging'

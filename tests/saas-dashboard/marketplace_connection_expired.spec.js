@@ -3,6 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saaSDashboard, editProfilePage, loginPage, homePage, mpConnectionPage, promotionPage, mailtrapPage
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);

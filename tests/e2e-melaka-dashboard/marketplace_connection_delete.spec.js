@@ -3,6 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saaSDashboard, landingPage, loginPage, homePage, mpConnectionPage
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -115,7 +117,7 @@ test('[Defect - SAAS-13631] Validate Delete process - Batalkan ( tags: @melaka-m
     await mpConnectionPage.connectionDeletion('shopee', 'batalkan');
 });
 
-test('[splitted] Validate Delete process - Batalkan ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('[splitted] Validate Delete process - Batalkan ( tags:@e2e-conn @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
     /**
      * 
@@ -185,7 +187,7 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
 });
 
-test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @e2e-conn @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
 {
     /**
      * 

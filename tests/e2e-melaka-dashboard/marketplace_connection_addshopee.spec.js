@@ -3,6 +3,8 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saaSDashboard, loginPage, homePage, mpConnectionPage
 
+test.describe.configure({ mode: 'parallel' });
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -51,7 +53,7 @@ test.skip('(-) Failed add Shopee Connection failed login ( tags: @melaka-jobs)',
     //await mpConnectionPage.verifyAddShopeeFailed();
 });
 
-test('Add shopee - validate pop up add shopee ( tags: @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
+test('Add shopee - validate pop up add shopee ( tags:@e2e-conn @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
 {
     const account = {email:'no_shop_verified@mail.com', password:'Testingdev123!'};
 
