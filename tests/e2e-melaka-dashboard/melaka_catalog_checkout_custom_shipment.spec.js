@@ -819,7 +819,7 @@ test('Validate all manual payment available ( tags: @melaka-catalog-ds-multi-nig
     await melakaCatalogBuyerPaymentInfoPage.validatePaymentAvailable(['Cash','Bank Transfer','Pembayaran Tempo']);
 });
 
-test('[E2E] Validate buyer select no shipment and cash payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select no shipment and cash payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -1108,7 +1108,7 @@ test('[E2E] Validate buyer select manual shipment and cash payment when checkout
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('[E2E] Validate buyer select manual shipment and bank transfer payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select manual shipment and bank transfer payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -1184,7 +1184,7 @@ test('[E2E] Validate buyer select manual shipment and bank transfer payment when
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Menunggu Pembayaran', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}

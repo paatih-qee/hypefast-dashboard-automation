@@ -16,6 +16,11 @@ melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingP
 //flakyless
 //@e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
 
+// test wahyu ada yang bisa di runing 
+// palarel
+// sama tahnya kaya puya bayu
+
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>
@@ -40,6 +45,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Checkout online catalog product with no variant without discount ( tags:@old-catalog )', async ({page})=>
 {
+    // depricated
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' ,url:'',total_payment:'', order_id: ''};
     const store_name = 'Account B'
@@ -107,6 +113,7 @@ test('Checkout online catalog product with no variant without discount ( tags:@o
 
 test('Checkout online catalog product with variant without discount ( tags:@old-catalog )', async ({page})=>
 {
+    //depricated
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Account B'
@@ -174,6 +181,7 @@ test('Checkout online catalog product with variant without discount ( tags:@old-
 
 test('Check catalog checkout buyer recepient data validation ( tags:@old-catalog )', async ({page})=>
 {
+    //depricated
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
@@ -206,6 +214,7 @@ test('Check catalog checkout buyer recepient data validation ( tags:@old-catalog
 
 test('Validate tnc on checkout buyer page ( tags:@old-catalog )', async ({page})=>
 {
+    //depricated
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
@@ -227,6 +236,7 @@ test('Validate tnc on checkout buyer page ( tags:@old-catalog )', async ({page})
 
 test('Validate whatsapp link on catalog checkout payment buyer page ( tags:@old-catalog )', async ({page})=>
 {
+    //deptricated
     const catalog_data = {catalog_name: 'Catalog checkout validation', total_sku:'1' ,url:'https://discover.staging.melaka.io/catalog/561-catalog-checkout-validation',total_payment:'', order_id: ''};
     const store_name = 'Promotion Catalog 2'
     const product = {product_name:'Kompor Listrik', product_variant:'Kompor Listrik', product_sku:'KOM-Z-86749', product_price:'Rp 100.000', quantity:'1'};
@@ -255,6 +265,7 @@ test('Validate whatsapp link on catalog checkout payment buyer page ( tags:@old-
 
 test('Validate order list and order detail ( tags:@old-catalog )', async ({page})=>
 {
+    //depricated
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -308,6 +319,7 @@ test('Validate order list and order detail ( tags:@old-catalog )', async ({page}
 
 test('Validate order status will change from unpaid to cancelled ( tags:@old-catalog )', async ({page})=>
 {
+    //depricated
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -361,6 +373,7 @@ test('Validate order status will change from unpaid to cancelled ( tags:@old-cat
 
 test('Validate user can input and edit shipping fee and validate on order detail ( tags:@old-catalog )', async ({page})=>
 {
+    //depricated
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_data = {catalog_name: 'Melaka catalog product variant', total_sku:'4' ,url:'https://discover.staging.melaka.io/catalog/587-melaka-catalog-product-variant',total_payment:'', order_id: '', status:'Menunggu Pembayaran'};
     const store_name = 'ACCOUNT TESTING PROMOTION CATALOG 1'
@@ -1029,8 +1042,9 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     await xenditPage.validateXenditPageLoaded();
 });
 
-test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
 {
+    console.log("kalo ada update transaksi fee, ini mesti di update stepnya");
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
@@ -1078,6 +1092,7 @@ test('Validate buyer online shipment dropoff catalog checkout new catalog with v
 
 test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
 {
+    console.log("ini mesti di update pas paymentnya karena ada perubahan pas pilih payment dan kena feenya")
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
@@ -1183,8 +1198,9 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
 });
 
-test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
 {
+    console.log("ini pas payment akan berubah karena ada tambahan page pilih payment yang nambah service fee")
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/5277-pickup-catalog'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Pickup Catalog', total_sku:'4', total_product:'1'}

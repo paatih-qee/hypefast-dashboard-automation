@@ -10,6 +10,8 @@ let saaSDashboard, melakaCatalogPromotionBuyerPage, melakaCatalogPromotionBuyerC
 
 test.describe.configure({ mode: 'parallel' });
 
+// ytidak ada yang jalan karena transaksinya expired, jdi ga bisa pake statik data
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);

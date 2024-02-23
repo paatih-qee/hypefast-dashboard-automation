@@ -10,6 +10,14 @@ let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalog
 
 test.describe.configure({ mode: 'parallel' });
 
+//serial
+//staging only
+//dekstop only
+//flakyless
+//@e2e-catalog-promotion-create-dekstop-staging-serial
+// per tanggal 23 feb 2024, ini belum ada update buat milih katalok yang di spit katalok b2b atau b2c
+// kalo PRD Service Fee based on Payment Method akan naik, harus di tambahin atau update buat bikin b2c atau b2b
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -1358,8 +1366,9 @@ test('Create catalog product no variant with all custom shipment and cash, bank 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with variant with all custom shipment and cash, bank transfer & bayar tempo payment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Create catalog product with variant with all custom shipment and cash, bank transfer & bayar tempo payment ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
+    console.log("jangan lupa update nanti step buat create ini b2b atau b2c");
     const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
     const store_name = 'Catalog DS Satu'
@@ -1400,7 +1409,7 @@ test('Create catalog product with variant with all custom shipment and cash, ban
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog when seller has no bank account ( tags: @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+test('Create catalog when seller has no bank account ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_NO_BANK_USERNAME'], password:process.env[env+'_NO_BANK_PASSWORD']}
     const catalog_name = await randomizer.RandomCatalogName()
@@ -1725,8 +1734,9 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
 });
 
-test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
+    console.log("jangan lupa update pilihan kataloknya b2b atau b2c");
     const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', total_product:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
     const store_name = 'Duckbill Fashion Store'
@@ -1857,8 +1867,9 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate seller create protected catalog ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Validate seller create protected catalog ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
+    console.log("jangan lupa update pilih b2b atau b2c");
     const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', total_product:'2' ,url:'',shipping:'Pengiriman Online (Tracking Otomatis)',payment:'Pembayaran Online (Verifikasi Otomatis)'}
     const store_name = 'Duckbill Fashion Store'
