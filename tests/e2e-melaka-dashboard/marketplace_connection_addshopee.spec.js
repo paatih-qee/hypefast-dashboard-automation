@@ -3,6 +3,9 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saaSDashboard, loginPage, homePage, mpConnectionPage
 
+// ini pake tag @e2e-conn
+// file addshopee addtiktok,addtokped,delete,expired ini sama tagnya dan bisa palarel
+
 test.describe.configure({ mode: 'parallel' });
 
 test.beforeEach(async({page}, testInfo)=>

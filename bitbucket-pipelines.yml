@@ -263,6 +263,18 @@ steps:
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
 # e2e smoke test 
+#*e2e-conn
+  - step: &e2e-conn
+      name: 'e2e-conn market place connection buat toped, shopee, tiktok'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-conn --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 # @serial_e2e_reporting_tools_staging_dekstop
   - step: &serial_e2e_reporting_tools_staging_dekstop
       name: 'serial e2e reporting tools staging dekstop'
@@ -2491,6 +2503,7 @@ pipelines:
         - step: *my_balance_dekstop_staging_paralel
         - step: *e2e_reporting_tools_staging_dekstop_paralel
         - step: *serial_e2e_reporting_tools_staging_dekstop
+        - step: *e2e-conn
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
