@@ -29,7 +29,7 @@ test('Landingpage - Verify click home text link on header ( tags: @melaka-landin
     await landingPage.goToHomePage();
 });
 
-test('Landingpage - Verify click join our event text link from edukasi dropdown list on header ( tags: @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verify click join our event text link from edukasi dropdown list on header ( tags: @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     await landingPage.goToEventPageFromEdukasiDroplist();
     // wait join our event page file for assert already move to event page after click join our event text link from dropdown list edukasi
@@ -125,7 +125,7 @@ test('Landingpage - Verify click hubungi kami button on footer ( tags: )', async
     // wait hubungi kami page / chat box file for assert already move to login page after click hubungi kami button
 });
 
-test('Landingpage - Verify click join our event text link on footer ( tags: @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Verify click join our event text link on footer ( tags: @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     await landingPage.goToEventPage();
     // wait join our event page file for assert already move to event page after click join our event text link from footer
@@ -263,7 +263,7 @@ test('[splitted] Landingpage - Validate schedule demo and contact us via whatsap
 });
 
 //improvement
-test('Landingpage - Validate landing page header sub menu ( tags:@new-header-lp @improvement-landing-page  @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Validate landing page header sub menu ( tags:@new-header-lp @improvement-landing-page  @melaka-landing-parallel )', async ({page})=>
 {
     // checking header menu and sub menu
     await landingPage.validateLandingPageHeaderMenu();
@@ -659,7 +659,7 @@ test('Landingpage - Verified logged in user access "Ngide Jualan" from footer ( 
     await landingPage.clickFooterSellingIdea();
 });
 
-test('Landingpage - Guest user access "Ngide Jualan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel @melaka-lp-production )', async ({page})=>
+test('Landingpage - Guest user access "Ngide Jualan" from footer( tags:@landing-footer @improvement-landing-page @melaka-landing-page @nightly-melaka-landing-page @smoke-melaka-landing-page @melaka-landing-parallel )', async ({page})=>
 {
     // access integrasi marketplace from feature section
     await landingPage.clickFooterSellingIdea();

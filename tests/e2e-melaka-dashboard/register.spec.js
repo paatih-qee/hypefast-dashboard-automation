@@ -55,22 +55,22 @@ test('Form register validation ( tags: @e2e-register @e2e-parallel )', async ({p
     await registerPage.validateRegisterFormWithInvalidFormat();
 });
 
-test('Go to Login page from Register page ( tags: @e2e-register @e2e-parallel @melaka-register @melaka-parallel @melaka-onb-production @melaka-regression-register-parallel)', async ({page})=>
+test('Go to Login page from Register page ( tags: @e2e-register @e2e-parallel @melaka-register @melaka-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToLoginPageFromRegisterPage();
 });
 
-test('Go to TnC page from Register page ( tags: @e2e-register @e2e-parallel @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('Go to TnC page from Register page ( tags: @e2e-register @e2e-parallel @melaka-register @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToSyaratdanKentuanPageFromRegisterPage();
 });
 
-test('Go to Landing page from Register page ( tags: @e2e-register @e2e-parallel @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('Go to Landing page from Register page ( tags: @e2e-register @e2e-parallel @melaka-register @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToHomeFromRegisterPage();
 });
 
-test('Validate new register form empty state ( tags: @e2e-register @e2e-parallel @melaka-new-register-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
+test('Validate new register form empty state ( tags: @e2e-register @e2e-parallel @melaka-new-register-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
     await registerPage.validateNewRegisterEmptyState();
 });
 

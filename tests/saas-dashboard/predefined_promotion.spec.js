@@ -155,7 +155,7 @@ test('Validate error message will shown when user input minimum pembelian for ne
 });
 
 /* [Create discount promotion minimum order value] */
-test('Create a new promotion minimum order value with fixed amount discount single tier for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov )', async ({page})=>
+test('Create a new promotion minimum order value with fixed amount discount single tier for cashier only ( tags: @predefined-promo  @smoke-predefined-promo-serial-mov @nightly-predefined-promo-serial-mov @production-predefined-promotion )', async ({page})=>
 {
     const account = {email:process.env[env+'_PP_1_EMAIL'], password:process.env[env+'_PP_1_PASSWORD']}
     const promotion_data = {promotion_name: await randomizer.RandomPromotionName(), promotion_rule:'Nominal Pembelian Minimum'}

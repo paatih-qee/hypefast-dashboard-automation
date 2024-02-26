@@ -9,6 +9,7 @@ test.describe.configure({ mode: 'parallel' });
 // user ada di chat dock yang adi kasih
 //dekstop semua
 //@e2e-predefined-promotion-staging-dekstop-serial
+//tag production : @production-predefined-promotion
 
 test.beforeEach(async({page}, testInfo)=>
 {

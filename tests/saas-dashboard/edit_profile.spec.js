@@ -29,7 +29,7 @@ test.beforeEach(async({page}, testInfo)=>
     businessInfoPage = saasDashboard.getBusinessInformationPage();
 });
 
-test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User verify verified account on profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -70,7 +70,7 @@ test('Edit Profile - User successfully update new name & phone number ( tags: @m
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('Edit Profile - User can not input empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User can not input empty phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Test data
     var update_general_information_data_2 = {name:randomizer.RandomName(), phone:''};
@@ -85,7 +85,7 @@ test('Edit Profile - User can not input empty phone number ( tags: @melaka-edit-
     await editProfilePage.validateCanNotInputEmptyPhoneNumber();
 });
 
-test('Edit Profile - User successfully update name & phone number using current name and phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User successfully update name & phone number using current name and phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -97,7 +97,7 @@ test('Edit Profile - User successfully update name & phone number using current 
     await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
 });
 
-test('Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User edit informasi umum then input empty string/value in the name and nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -109,7 +109,7 @@ test('Edit Profile - User edit informasi umum then input empty string/value in t
     await editProfilePage.inputEmptyStringInNameAndPhoneNumberField();
 });
 
-test('Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User edit informasi umum then input name less than 5 char in the name field and 10 char in the nomor telepon field ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -121,7 +121,7 @@ test('Edit Profile - User edit informasi umum then input name less than 5 char i
     await editProfilePage.inputLessThanFiveCharInNameAndLessThanTenCharPhoneNumberField();
 });
 
-test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
+test('Edit Profile - User successfully edit email and login using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
@@ -201,7 +201,7 @@ test.skip('Edit Profile - User successfully edit email with input password and l
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User edit email using current email ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     const account = {email: "verified@mail.com", password: "Testingdev123!", name: "Verified Account Name", phone: "+6281281337720"};
     
@@ -240,7 +240,7 @@ test('Edit Profile - User edit email using registered email ( tags: @melaka-edit
     await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
 });
 
-test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -344,7 +344,7 @@ test('Edit Profile - User successfully edit password and login using old passwor
     await homePage.verifySuccessLogin();
 });
 
-test('Edit Profile - User successfully edit password using current password ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User successfully edit password using current password ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -366,7 +366,7 @@ test('Edit Profile - User successfully edit password using current password ( ta
     await editProfilePage.verifyVerifiedAccount(verified_account_data);
 });
 
-test('Edit Profile - User edit password using invalid password ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - User edit password using invalid password ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -492,7 +492,7 @@ test.skip('Edit Profile - Verify expired verification link ( tags: @melaka-edit-
     await editProfilePage.verifyUnverifiedAccount(new_user1);
 });
 
-test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
+test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial)', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();
@@ -506,7 +506,7 @@ test('Edit Profile - Logout from edit profile page ( tags: @melaka-edit-profile 
     await loginPage.verifySucessLogout();
 });
 
-test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+test('Edit Profile - Logout from avatar ( tags: @melaka-edit-profile @melaka-serial @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
 {
     // Go to login page
     await loginPage.goToLoginPage();

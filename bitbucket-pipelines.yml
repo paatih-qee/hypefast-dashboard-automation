@@ -261,6 +261,42 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-production-pos-desktop
+      name: 'Desktop Production E2E Test Point Of Sales'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @desktop-melaka-pos-production --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-production-predefine-promotion-desktop
+      name: 'Desktop Production E2E Test Predefine Promotion'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @production-predefined-promotion --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-production-loyalty-point-desktop
+      name: 'Desktop Production E2E Test Loyalty Point'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @desktop-melaka-loyalty-point-production --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
 # e2e smoke test 
 #*e2e-conn
@@ -2268,6 +2304,9 @@ pipelines:
         - step: *e2e-production-dashboard-user-onb
         - step: *e2e-production-dashboard-others-parallel
         - step: *e2e-production-pos-mobile-mobile-phone
+        - step: *e2e-production-pos-desktop
+        - step: *e2e-production-predefine-promotion-desktop
+        - step: *e2e-production-loyalty-point-desktop
     melaka-nightly-test-automation-test-non-promotion:
       - step: *install-dependencies
       - parallel:
@@ -2592,6 +2631,9 @@ pipelines:
         - step: *e2e-production-dashboard-user-onb
         - step: *e2e-production-dashboard-others-parallel
         - step: *e2e-production-pos-mobile-mobile-phone
+        - step: *e2e-production-pos-desktop
+        - step: *e2e-production-predefine-promotion-desktop
+        - step: *e2e-production-loyalty-point-desktop
       # must be final step
       - step: *end-check
     watch-pipeline:

@@ -337,7 +337,7 @@ test('Parent account users validate results of rounding of point calculations in
     await melakaLoyaltyPointCreatePage.customerPointRevenueSimulationPanel(simulation_x00000.mov, simulation_x00000.reward_method, simulation_x00000.reward_type_value, simulation_x00000.rounding_toggle, simulation_x00000.rounding_format);
 });
 
-test('Parent account users success edit point loyalty reward ( tags: @melaka-loyalty-point )', async ({page})=>
+test('Parent account users success edit point loyalty reward ( tags: @melaka-loyalty-point @desktop-melaka-loyalty-point-production )', async ({page})=>
 {
     const account = {email:process.env[env+'_LP_4_EMAIL'], password:process.env[env+'_LP_4_PASSWORD']}
     const loyalty_point_data_1 = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Pengulangan Waktu Tahunan', for_date:'', duration:'', period:'', rounding_toggle:'Off', rounding_format:'', date:'1', month:'Januari', status:'Aktif'}

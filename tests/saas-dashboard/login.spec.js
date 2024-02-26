@@ -16,13 +16,13 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Valid Login as verified user SAAS Dashboard ( tags: @flacky-test-only @pr-check @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
+test('Valid Login as verified user SAAS Dashboard ( tags: @flacky-test-only @pr-check @melaka-login @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
 });
 
-test('Valid Login as a unverified user SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
+test('Valid Login as a unverified user SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
@@ -30,6 +30,7 @@ test('Valid Login as a unverified user SAAS Dashboard ( tags: @flacky-test-only 
 
 test('Relogin with different account SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
 {
+    // Ini pernah ada kejadian di production bug terkait login session nyangkut
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
     await homePage.clickKeluarMenu();
@@ -37,24 +38,24 @@ test('Relogin with different account SAAS Dashboard ( tags: @flacky-test-only @m
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
 });
 
-test('Failed login to SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
+test('Failed login to SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.failedLoginWithEmptyData();
     await loginPage.failedLoginWithInvalidData();
     await loginPage.failedLoginWithInvalidPassword();
 });
 
-test('Go to Register page from Login page ( tags: @melaka-login @melaka-parallel @melaka-onb-production @melaka-regression-login-parallel )', async ({page})=>
+test('Go to Register page from Login page ( tags: @melaka-login @melaka-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.goToRegisterFromLoginPage();
 });
 
-test('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
+test('Go to Forgot Password page from Login page ( tags: @melaka-login @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.goToForgotPasswordFromLoginPage();
 });
 
-test('Go to Landing page from Login page ( tags: @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
+test('Go to Landing page from Login page ( tags: @melaka-login @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel )', async ({page})=>
 {
     await loginPage.goToHomeFromLoginPage();
 });

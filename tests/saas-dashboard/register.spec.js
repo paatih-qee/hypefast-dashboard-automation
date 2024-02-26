@@ -48,17 +48,17 @@ test('Form register validation ( tags: @melaka-register @melaka-parallel )', asy
     await registerPage.validateRegisterFormWithInvalidFormat();
 });
 
-test('Go to Login page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-regression-register-parallel)', async ({page})=>
+test('Go to Login page from Register page ( tags: @melaka-register @melaka-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToLoginPageFromRegisterPage();
 });
 
-test('Go to TnC page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('Go to TnC page from Register page ( tags: @melaka-register @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToSyaratdanKentuanPageFromRegisterPage();
 });
 
-test('Go to Landing page from Register page ( tags: @melaka-register @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
+test('Go to Landing page from Register page ( tags: @melaka-register @melaka-parallel @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel)', async ({page})=>
 {
     await registerPage.goToHomeFromRegisterPage();
 });
