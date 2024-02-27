@@ -3546,9 +3546,9 @@ test('Validate successfully created order using cash payment and using ALL point
     const loyalty_point = {list_popup_loyalty_point:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
+    await loginPage.goToPosLoginPage();
     // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Go to cashier page
     await homePage.goToCashierMenu();
     // Open cashier menu
