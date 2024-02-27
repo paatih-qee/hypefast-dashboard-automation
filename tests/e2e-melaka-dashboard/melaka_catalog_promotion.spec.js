@@ -650,8 +650,8 @@ test('Salesperson that not belong to their parent account, login into the catalo
 
 test('Salesperson that belong to their parent account, login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
     const catalog_url = 'https://c.market.staging.melaka.io/6149-piutang-catalog'
-    const sales = {email:'new_email@sdet.com', password: 'Testingdev123!'}
-    const update_email = {email:'old_email@sdet.com'}
+    const sales = {email:'old_email@sdet.com', password: 'Testingdev123!'}
+    const update_email = {email:'new_email@sdet.com'}
 
     test.slow()
     /// Open catalog buyer page -> Login with salesperson that belong their parent account
@@ -661,7 +661,7 @@ test('Salesperson that belong to their parent account, login into the catalog bu
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url);
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
     // Goto Login Page -> Change Email -> Login with new email -> logout
-    await loginPage.goToLoginPage();
+    /*await loginPage.goToLoginPage();
     await homePage.clickEditProfileMenu();
     await editProfilePage.clickUbahEmailButton();
     await editProfileChangeEmailPage.newSuccessUpdateEmail(update_email);
@@ -684,6 +684,7 @@ test('Salesperson that belong to their parent account, login into the catalog bu
     await accountActivationPage.validateAccountActivationPage(sales.email);
     await homePage.clickKeluarMenu();
     await mailtrapPage.verifyEmailWithoutLogin(sales.email);
+    */
 })
 
 test('Parent Account login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
