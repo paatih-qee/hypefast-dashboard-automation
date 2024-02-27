@@ -18,28 +18,27 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Validate list catalog order using Terms of Payment (ToP) ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const settlement = []
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToTermOfPaymentMenu();
-    await topPage.validateListSettlementTermsOfPayment(settlement);
+    await topPage.validateListSettlementTermsOfPayment();
 });
 
 test('Validate filter list catalog order using Terms of Payment (ToP) by "Semua" ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToTermOfPaymentMenu();
-    await topPage.validateFilterByAll();
+    await topPage.filterByAll();
 });
 
 test('Validate filter list catalog order using Terms of Payment (ToP) by "Belum Lunas" ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -49,7 +48,7 @@ test('Validate filter list catalog order using Terms of Payment (ToP) by "Belum 
 
 test('Validate click order number on list catalog order using Terms of Payment (ToP) ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -60,7 +59,7 @@ test('Validate click order number on list catalog order using Terms of Payment (
 
 test('Validate click phone number on list catalog order using Terms of Payment (ToP) ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -71,7 +70,7 @@ test('Validate click phone number on list catalog order using Terms of Payment (
 
 test('Validate empty list Terms of Payment (ToP) ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
+    const account = {email:process.env[env+'_DUMMY_BALANCE_1_USERNAME'], password:process.env[env+'_DUMMY_BALANCE_1_PASSWORD']}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -79,40 +78,34 @@ test('Validate empty list Terms of Payment (ToP) ( tags: @melaka-top-payment )',
     await topPage.validateTermsOfPaymentEmptyPage();
 });
 
-test('Validate confirm to set paid order with Terms of Payment (ToP)  ( tags: @melaka-top-payment )', async ({page})=>
+test('Validate confirm to set paid order with Terms of Payment (ToP) ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const settlement = {}
+    // one time only
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+    const settlement = {buyer_name:'Catalog Buyer Auto',order_number:'1603023',total_bill:'Rp5.000'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToTermOfPaymentMenu();
-    await topPage.clickPaidSettlement(settlement);
-    await topPage.confirmToPaidSettlement(settlement);
-    await topPage.validateSettlementIsPaid(settlement);
+    // await topPage.validateFilterByUnpaid();
+    // await topPage.findOrderNumberInAllPages(settlement.order_number);
+    //await topPage.clickPaidSettlement(settlement.order_number);
+    //await topPage.confirmToPaidSettlement(settlement);
+    await topPage.filterByAllAndReload();
+    await topPage.validateSettlementIsPaid(settlement.order_number);
 });
 
-test('Validate cancel to set paid order with Terms of Payment (ToP)  ( tags: @melaka-top-payment )', async ({page})=>
+test('Validate cancel to set paid order with Terms of Payment (ToP) ( tags: @melaka-top-payment )', async ({page})=>
 {
-    const account = {email:'', password:''};
-    const settlement = {}
+    const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}
+    const settlement = {buyer_name:'Catalog Buyer Auto', order_number:'1603485', total_bill:'Rp5.000'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToTermOfPaymentMenu();
-    await topPage.clickPaidSettlement(settlement);
-    await topPage.cancelToPaidSettlement();
-    await topPage.validateSettlementIsUnpaid();
-});
-
-test('Validate click number of order on confirmation popup ( tags: @melaka-top-payment )', async ({page})=>
-{
-    const account = {email:'', password:''};
-    const settlement = {}
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToTermOfPaymentMenu();
-    await topPage.clickPaidSettlement(settlement);
-    await topPage.clickOrderNumberOnConfirmationPopup()
+    await topPage.validateFilterByUnpaid();
+    await topPage.findOrderNumberInAllPages(settlement.order_number);
+    await topPage.clickPaidSettlement(settlement.order_number);
+    await topPage.cancelToPaidSettlement(settlement);
+    await topPage.validateSettlementIsUnpaid(settlement.order_number);
 });

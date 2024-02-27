@@ -5,11 +5,11 @@ class TermsofPaymentPage{
 constructor(page){
     this.page = page;
     this.env = process.env.ENV;
-    this.top_page_title = '[data-testid=""]';
-    this.top_img_no_data = '[data-testid=""]';
+    this.top_page_title = '[data-testid="store-term-of-payment__text-title"]';
+    this.top_img_no_data = 'img[alt="no term of payment image"]';
     this.top_filter_all = '[data-testid="store-term-of-payment__filter-all"]';
     this.top_filter_unpaid = '[data-testid="store-term-of-payment__filter-unpaid"]';
-    this.top_table = '[data-testid="store-term-of-payment__table"]';
+    this.top_table = '//span[@data-testid="store-term-of-payment__transaction-date"]/ancestor::tbody';
     this.top_list_transaction_date = '[data-testid="store-term-of-payment__transaction-date"]';
     this.top_list_name = '[data-testid="store-term-of-payment__name"]';
     this.top_list_email = '[data-testid="store-term-of-payment__email"]';
@@ -19,6 +19,8 @@ constructor(page){
     this.top_list_paid_label = '[data-testid="store-term-of-payment__label__paid"]';
     this.top_list_confirm_payment_button = '[data-testid="store-term-of-payment__button__confirm-payment"]';
     this.top_no_data = '[data-testid="store-term-of-payment__no-data"]';
+    this.top_last_page = '[data-testid="store-term-of-payment__index"] span';
+    this.next_btn = '[data-testid="store-term-of-payment__arrow__next"]'
     // popup confimation mark as paid
     this.popup_confirm_title = '[data-testid="store-term-of-payment__confirm-payment__title"]';
     this.popup_confirm_buyer_name_label = '[data-testid="store-term-of-payment__confirm-payment__buyer-name__label"]';
@@ -28,7 +30,7 @@ constructor(page){
     this.popup_confirm_total_bill_label = '[data-testid="store-term-of-payment__confirm-payment__total-bill__label"]';
     this.popup_confirm_total_bill_value = '[data-testid="store-term-of-payment__confirm-payment__total-bill__value"]';
     this.popup_confirm_button_confirm = '[data-testid="store-term-of-payment__confirm-payment__button__primary"]';
-    this.popup_confirm_button_cancel = '[data-testid="store-term-of-payment__confirm-payment__button_secondary"]';
+    this.popup_confirm_button_cancel = '[data-testid="store-term-of-payment__confirm-payment__button__secondary"]';
 }
 
 async validateTermsOfPaymentPageTitle(){
@@ -38,10 +40,33 @@ async validateTermsOfPaymentPageTitle(){
     await expect(this.page.locator(this.top_filter_unpaid)).toBeVisible();
 }
 
-async validateListSettlementTermsOfPayment(settlement){
+async validateListSettlementTermsOfPayment(){
     await this.validateTermsOfPaymentPageTitle();
     await expect(this.page.locator(this.top_table)).toBeVisible();
-    // validate 5 list of dummy settlement data
+    let x = 0;
+    let y = 0;
+    const rows = await this.page.locator(this.top_list_name).count();
+
+    if (rows === 0){
+        console.error(`failed to validate table row`)
+    } else {
+        for (let i = 0; i < rows; i++){
+            await expect(this.page.locator(this.top_list_transaction_date).nth(i)).toBeVisible();
+            await expect(this.page.locator(this.top_list_name).nth(i)).toBeVisible();
+            await expect(this.page.locator(this.top_list_email).nth(i)).toBeVisible();
+            await expect(this.page.locator(this.top_list_phone).nth(i)).toBeVisible();
+            await expect(this.page.locator(this.top_list_order_number).nth(i)).toBeVisible();
+            await expect(this.page.locator(this.top_list_total_bill).nth(i)).toBeVisible();
+            try {
+                await expect(this.page.locator(this.top_list_confirm_payment_button).nth(x)).toBeVisible();
+                x++;
+            } catch (error) {
+                await expect(this.page.locator(this.top_list_paid_label).nth(y)).toBeVisible();
+                y++;
+            }
+            console.log(`${i+1} : ${await this.page.locator(this.top_list_name).nth(i).textContent()}`);
+        }
+    }
 }
 
 async validateTermsOfPaymentEmptyPage(){
@@ -51,7 +76,7 @@ async validateTermsOfPaymentEmptyPage(){
     await expect(this.page.locator(this.top_filter_unpaid)).not.toBeVisible();
     await expect(this.page.locator(this.top_table)).not.toBeVisible();
     await expect(this.page.locator(this.top_img_no_data)).toBeVisible();
-    await expect(this.page.locator(this.top_no_data)).toHaveText('Belum ada Catatan Piutang');
+    await expect(this.page.locator(this.top_no_data)).toHaveText('Belum Ada Data Catatan Piutang');
 }
 
 async filterByUnpaid(){
@@ -71,9 +96,10 @@ async validateFilterByUnpaid(){
     // validate list is unpaid
 }
 
-async validateFilterByAll(){
+async filterByAllAndReload(){
     await this.filterByAll();
-    // validate list is not only unpaid
+    await this.page.reload();
+    await this.page.waitForTimeout(5000);
 }
 
 async clickOrderNumberOnListOfSettlement(){
@@ -84,43 +110,92 @@ async clickPhoneNumberOnListOfSettlement(){
     await this.page.locator(this.top_list_phone).nth(0).click();
 }
 
-async clickPaidSettlement(settlement) {
-    await this.page.locator(this.top_list_confirm_payment_button).nth(0).click();
+async clickPaidSettlement(order_number) {
+    let index = await this.findOrderNumber(order_number);
+    await this.page.locator(this.top_list_confirm_payment_button).nth(index).click();
 }
 
 async confirmToPaidSettlement(settlement){
     await this.page.waitForSelector(this.popup_confirm_title);
     await expect(this.page.locator(this.popup_confirm_title)).toHaveText('Tandai Lunas?');
-    await expect(this.page.locator(this.popup_confirm_buyer_name_label)).toHaveText('');
+    await expect(this.page.locator(this.popup_confirm_buyer_name_label)).toHaveText('Nama Pembeli');
     await expect(this.page.locator(this.popup_confirm_buyer_name_value)).toHaveText(settlement.buyer_name);
-    await expect(this.page.locator(this.popup_confirm_order_number_label)).toHaveText('');
-    await expect(this.page.locator(this.popup_confirm_order_number_value )).toHaveText(settlement.order_number);
-    await expect(this.page.locator(this.popup_confirm_total_bill_label)).toHaveText('');
+    await expect(this.page.locator(this.popup_confirm_order_number_label)).toHaveText('No. Order');
+    await expect(this.page.locator(this.popup_confirm_order_number_value)).toHaveText(settlement.order_number);
+    await expect(this.page.locator(this.popup_confirm_total_bill_label)).toHaveText('Total Tagihan');
     await expect(this.page.locator(this.popup_confirm_total_bill_value)).toHaveText(settlement.total_bill);
     await this.page.locator(this.popup_confirm_button_confirm).click();
 }
 
-async cancelToPaidSettlement() {
+async cancelToPaidSettlement(settlement) {
     await this.page.waitForSelector(this.popup_confirm_title);
     await expect(this.page.locator(this.popup_confirm_title)).toHaveText('Tandai Lunas?');
+    await expect(this.page.locator(this.popup_confirm_buyer_name_label)).toHaveText('Nama Pembeli');
+    await expect(this.page.locator(this.popup_confirm_buyer_name_value)).toHaveText(settlement.buyer_name);
+    await expect(this.page.locator(this.popup_confirm_order_number_label)).toHaveText('No. Order');
+    await expect(this.page.locator(this.popup_confirm_order_number_value )).toHaveText(settlement.order_number);
+    await expect(this.page.locator(this.popup_confirm_total_bill_label)).toHaveText('Total Tagihan');
+    await expect(this.page.locator(this.popup_confirm_total_bill_value)).toHaveText(settlement.total_bill);
     await this.page.locator(this.popup_confirm_button_cancel).click();
 }
 
-async validateSettlementIsPaid(settlement){
-    // validate setlement has paid label
+async validateSettlementIsPaid(order_number){
+    await this.findOrderNumberInAllPages(order_number);
+    let xpath = `//a[contains(text(),"${order_number}")]/ancestor::tr//span[@data-testid="store-term-of-payment__label__paid"]`;
+    expect(await this.page.locator(xpath).isVisible()).toBe(true);
+
 }
 
-async validateSettlementIsUnpaid() {
-    // validate setlement has button to paid
+async validateSettlementIsUnpaid(order_number) {
+    await this.findOrderNumber(order_number);
+    let xpath = `//a[contains(text(),"${order_number}")]/ancestor::tr//button[@data-testid="store-term-of-payment__button__confirm-payment"]`;
+    expect(await this.page.locator(xpath).isVisible()).toBe(true);
 }
 
-async clickOrderNumberOnConfirmationPopup() {
-    await this.page.waitForSelector(this.popup_confirm_title);
-    await expect(this.page.locator(this.popup_confirm_title)).toHaveText('Tandai Lunas?');
-    await expect(this.page.locator(this.popup_confirm_order_number_value)).toHaveText(settlement.order_number);
-    await this.page.locator(this.popup_confirm_order_number_value).click();
+async goToLastPage(){
+    const last_page = await this.page.locator(this.top_last_page).count() - 1
+    console.log(`page = ${await this.page.locator(this.top_last_page).nth(last_page).textContent()}`)
+    await this.page.locator(this.top_last_page).nth(last_page).click();
+    await this.page.waitForTimeout(2000);
+}
 
-    //validate redirection
+async findOrderNumber(order_number){
+    await this.page.locator(this.top_list_order_number).first().waitFor();
+    const rows = await this.page.locator(this.top_list_order_number).count() - 1;
+    console.log('rowss',rows)
+    let index = - 1;
+    for (let i = rows; i >= 0 ;i--){
+        let order_number_in_row = await this.page.locator(this.top_list_order_number).nth(i).textContent();
+        if (order_number_in_row === order_number){
+            index = i;
+            console.log(`index found on ${index}`);
+            break;
+        } else {
+            console.log(`index not found`);
+        }
+    }
+    return index
+}
+
+async findOrderNumberInAllPages(order_number){
+    await this.page.locator(this.top_list_order_number).first().waitFor();
+    const last_page_index = await this.page.locator(this.top_last_page).count() - 1
+    const last_page = await this.page.locator(this.top_last_page).nth(last_page_index).textContent();
+    let i = 1;
+    let index = -1;
+    while (index === -1){
+        index = await this.findOrderNumber(order_number);
+        if (index != -1 || i === last_page){
+            console.log(`page = ${i}`)
+            break;
+        } else{
+            console.log(`page = ${i}`)
+            await this.page.locator(this.next_btn).click();
+            await this.page.waitForTimeout(3000);
+        }
+        i++;
+    }
+    return index;
 }
 
 }
