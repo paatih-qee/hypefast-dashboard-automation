@@ -107,6 +107,11 @@ constructor(page) {
     this.promotion_melaka_catalog_setting_gross_income_value = '[data-testid="__catalog-information__total-sale-amount__value"]';
     this.promotion_melaka_catalog_setting_net_income_label = 'span[data-testid="__catalog-information__revenue-amount__label"]';
     this.promotion_melaka_catalog_setting_net_income_value = '[data-testid="__catalog-information__revenue-amount__value"]';
+
+    // Duplicate Pop-up Confirmation
+    this.duplicate_confirmation_title = '[data-testid="catalog-melaka-promotion__catalog-card__duplicate-confirmation__title"]'
+    this.duplicate_confirmation_cancel_button = '[data-testid="catalog-melaka-promotion__catalog-card__duplicate-confirmation__button__cancel"]'
+    this.duplicate_confirmation_confirm_button = '[data-testid="catalog-melaka-promotion__catalog-card__duplicate-confirmation__button__duplicate"]'
 }
 
 async clickAddCatalogButton() {
@@ -936,6 +941,74 @@ async clickDuplicateCatalogButton() {
     // Click see duplicate catalog button
     await this.page.waitForSelector(this.promotion_melaka_catalog_card_catalog_duplicate_catalog_detail_button,{timeout:25000});
     await this.page.click(this.promotion_melaka_catalog_card_catalog_duplicate_catalog_detail_button);
+}
+
+async clickDeleteCatalogButton() {
+    // Click see duplicate catalog button
+    await this.page.waitForSelector(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button,{timeout:25000});
+    await this.page.click(this.promotion_melaka_catalog_card_catalog_remove_catalog_detail_button);
+}
+
+async getCatalogNameInList() {
+    let all_catalog_list = [];
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).first().waitFor();
+    let catalog_all = await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).count();
+    // get product name in list
+    for (let i = 0; i < catalog_all; i++)  {
+        all_catalog_list.push(await this.page.locator(this.promotion_melaka_catalog_card_catalog_name).nth(i).textContent());
+    }
+    return all_catalog_list
+}
+
+async getSpesificIndexCatalog(catalog_name){
+    let all_catalog_list = await this.getCatalogNameInList();
+    let all_catalog = all_catalog_list.length;
+    for (let i = 0; i < all_catalog; i++)  {
+        let index = all_catalog_list.indexOf(await catalog_name);
+        return index
+    }
+}
+
+async clickSpesificMoreButton(catalog_name){
+    let index_catalog = await this.getSpesificIndexCatalog(catalog_name)
+    await this.page.locator(this.promotion_melaka_catalog_card_catalog_see_more_button).nth(index_catalog).click();
+}
+
+async validateOnMelakaCatalogPromotionPage(){
+    await expect(this.page.locator(this.promotion_melaka_catalog_header)).toHaveText('Promosi Katalog Melaka');
+}
+
+async validateCatalogExist(name){
+    let all_catalog_list = await this.getCatalogNameInList();
+    let all_catalog = all_catalog_list.length;
+    for (let i = 0; i < all_catalog; i++)  {
+        let index = all_catalog_list.indexOf(await name);
+        await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_name + `>> nth=${index}`)).toHaveText(name);
+    }
+
+}
+
+async validateTotalSKUAdjust(catalog_name, total_sku){
+    let index_catalog = await this.getSpesificIndexCatalog(catalog_name)
+    await this.page.waitForTimeout(4000);
+    await expect(this.page.locator(this.promotion_melaka_catalog_card_catalog_total_sku_value).nth(index_catalog)).toHaveText(total_sku);
+}
+
+async validateDuplicateConfirmationPopup(){
+    await expect(this.page.locator(this.duplicate_confirmation_title)).toHaveText('Yakin mau duplikat katalog?');
+    await expect(this.page.locator(this.duplicate_confirmation_cancel_button)).toBeVisible();
+    await expect(this.page.locator(this.duplicate_confirmation_confirm_button)).toBeVisible();
+    console.log('confirmation dupliate pop up alreadt validate');
+}
+
+async clickCancelDuplicateConfirmationPopup(){
+    await this.page.click(this.duplicate_confirmation_cancel_button, {timeout: 1000})
+    console.log('cancel dupliate pop up clicked');
+}
+
+async clickConfirmDuplicateConfirmationPopup(){
+    await this.page.click(this.duplicate_confirmation_confirm_button, {timeout: 1000})
+    console.log('confirm dupliate pop up clicked');
 }
 
 }

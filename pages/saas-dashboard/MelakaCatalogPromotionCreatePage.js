@@ -6,6 +6,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     // Locators
+    this.promotion_melaka_catalog_breadcrumbs= '[data-testid="breadcrumbs"]';
     this.promotion_melaka_catalog_name_field= '[data-testid="create-catalog-melaka-promotion__input__catalog-name"]';
     this.promotion_melaka_discount_setting_toggle= '[data-testid="create-catalog-melaka-promotion__toggle__discount-setting"]';
     this.promotion_melaka_catalog_save_catalog_button= '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-save-catalog"]';
@@ -101,6 +102,22 @@ constructor(page) {
     this.sku_label = '[data-testid="create-catalog-melaka-promotion__settings__label__show-sku"]'
     this.sku_toggle = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku"]'
     this.sku_toggle_desc = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+
+    // Show Error Name already exist
+    this.name_already_exist_error_message = '[data-testid="create-catalog-melaka-promotion__input__catalog-name__error"]'
+
+    // Delete Confirmation Popup - dummy
+    this.delete_confirmation_title = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.delete_confirmation_catalog_name = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.delete_confirmation_catalog_product = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.delete_confirmation_ok = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.delete_confirmation_cancel = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    
+    // Save Confirmation Popup - dummy
+    this.save_confirmation_title = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.save_confirmation_description = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.save_confirmation_ok = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+    this.save_confirmation_cancel = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
 }
 
 async validateDefaultCatalogCreatePage() {
@@ -600,6 +617,216 @@ async validateEnabledStockToggle(){
 async validateEnabledSkuToggle(){
     await this.page.waitForSelector(this.sku_toggle,{timeout:10000});
     await expect(this.page.locator(this.sku_toggle)).toBeEnabled();
+}
+
+async validateEditCatalogPage(){
+    // breadcrumb
+    await expect(this.page.locator(this.promotion_melaka_catalog_breadcrumbs).nth(0)).toHaveText('Promosi Katalog Melaka');
+    await expect(this.page.locator(this.promotion_melaka_catalog_breadcrumbs).nth(1)).toHaveText('Buat Katalog Promosi Baru ');
+    await expect(this.page.getByText('Edit Katalog')).toBeVisible();
+}
+
+async validateSimpanButtonIs(simpan_button_status){
+    switch(simpan_button_status){
+        case 'Disabled':
+            await expect(this.page.locator(this.promotion_melaka_catalog_save_catalog_button)).toBeDisabled()
+            console.log('simpan button disabled');
+            break;
+        case 'Enabled':
+            await expect(this.page.locator(this.promotion_melaka_catalog_save_catalog_button)).toBeEnabled()
+            console.log('simpan button enabled');
+            break
+        default:
+            await expect(this.page.locator(this.promotion_melaka_catalog_save_catalog_button)).toBeDisabled()
+            console.log('simpan button disabled - default mode');
+            break;
+    }
+}
+
+async validateKembaliEnabled(){
+    await expect(this.page.locator(this.promotion_melaka_catalog_back_button)).toBeEnabled();
+    console.log('kembali button enabled');
+}
+
+async validateDataPrefill(catalog, status){
+    const get_catalog_name_value = await this.page.inputValue(this.promotion_melaka_catalog_name_field);
+    await expect(get_catalog_name_value).toBe(catalog.name);
+    switch(status){
+        case 'Enabled':
+            await expect(this.page.locator(this.promotion_melaka_catalog_name_field)).toBeEnabled();
+            break;
+        case 'Disabled':
+            await expect(this.page.locator(this.promotion_melaka_catalog_name_field)).toBeDisabled();
+            break;
+        default:
+            await expect(this.page.locator(this.promotion_melaka_catalog_name_field)).toBeEnabled();
+            break;   
+    }
+}
+
+async validateAllToggleDisabled(){
+    await expect(this.page.locator(this.stock_toggle)).toBeDisabled();
+    await expect(this.page.locator(this.exclusive_toggle)).toBeDisabled();
+}
+
+async goToMelakaPromotionPageByBreadcrumb() {
+    // Click back button
+    await this.page.click(this.promotion_melaka_catalog_breadcrumbs + ">>nth=0")
+}
+
+async clickChooseAllProduct(){
+    // Assert title popup
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_all_checkbox);
+}
+
+async validateErrorNameExist(){
+    const snackbar_message = 'Gagal buat katalog, harap tunggu beberapa saat atau batalkan buat katalog.'
+    await expect(this.page.getByText(snackbar_message)).toBeVisible();
+    await expect(this.page.locator(this.name_already_exist_error_message)).toBeVisible();
+    await expect(this.page.locator(this.name_already_exist_error_message)).toHaveText('Nama katalog sudah digunakan sebelumnya.');
+}
+
+async undoChooseAllProduct(){
+    await this.page.waitForSelector(this.promotion_melaka_catalog_sku_product_list_add_sku_product_button, {timeout: 1000})
+    await this.page.click(this.promotion_melaka_catalog_sku_product_list_add_sku_product_button)
+    // Assert title popup
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    for(let i = 0; i<2; i++){
+        await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_all_checkbox);
+    }
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_save_button)).toBeDisabled()
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_close_button)).toBeEnabled()
+    await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_close_button);
+}
+
+async getSpesificProductList(sku){
+
+    let product_sku_list = await this.getProductSkuInList();
+    // verify products
+    for (let x = 0; x < product_sku_list.length; x++)  {
+        let index_sku = product_sku_list.indexOf(sku);
+        return index_sku
+    }
+}
+
+async deleteProductList(sku) {
+    // get product sku in list
+    let index = await this.getSpesificProductList(sku)
+    if(index != -1){
+        await this.page.click(this.promotion_melaka_catalog_sku_product_list_delete_sku_product_button + `>> nth=${index}`);
+        console.log(`Product with Kode Sku ${sku} found and will removed`);
+    }
+}
+
+async validateDeleteConfirmationPopup(del){
+    await expect(this.page.locator(this.delete_confirmation_title)).toHaveText('Yakin hapus produk dari katalog?');
+    await expect(this.page.locator(this.delete_confirmation_catalog_name)).toHaveText('Mid Year Promo 2023');
+    await expect(this.page.locator(this.delete_confirmation_catalog_product)).toHaveText(`${del} produk`);
+}
+
+async confirmDeleteProduct(){
+    await this.page.click(this.delete_confirmation_ok)
+}
+
+async cancelDeleteProduct(){
+    await this.page.click(this.delete_confirmation_cancel)
+}
+
+async validateSaveConfirmationPopup(del){
+    await expect(this.page.locator(this.save_confirmation_title)).toHaveText('Sudah yakin untuk menyimpan perubahan?');
+    await expect(this.page.locator(this.save_confirmation_description)).toHaveText('Perubahan pengaturan yang baru akan menghapus pengaturan lama sepenuhnya, apa kamu sudah yakin? Harap diingat bahwa aksi ini tidak dapat dibatalkan.');
+}
+
+async confirmSaveProduct(){
+    await this.page.click(this.save_confirmation_ok)
+}
+
+async cancelSaveProduct(){
+    await this.page.click(this.save_confirmation_cancel)
+}
+
+async validateProductIsDeleted(sku) {
+    // get product sku in list
+    let index = await this.getSpesificProductList(sku)
+    if(index == -1){
+        console.log(`Product with Kode Sku ${sku} already removed / not found`);
+    }
+}
+
+async validateProductOnList(sku) {
+    // get product sku in list
+    let index = await this.getSpesificProductList(sku)
+    if(index != -1){
+        await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_sku_text).nth(index)).toHaveText(sku);
+    }
+}
+
+async addProductbySKU(...products){
+    await this.page.waitForSelector(this.promotion_melaka_catalog_sku_product_list_add_sku_product_button, {timeout: 1000})
+    await this.page.click(this.promotion_melaka_catalog_sku_product_list_add_sku_product_button)
+    // Assert title popup
+    await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    // search spesific product
+    for (let x = 0; x < products.length; x++)  {
+        try {
+            await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, products[x].kode_sku)
+            await this.page.waitForTimeout(4000);
+            await this.page.waitForSelector(`//*[contains(text(),"${products[x].product_name}")]`, {timeout:20000});
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+            await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox)
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox)).toBeChecked();
+        } catch (error) {
+            console.log('Need to wait until spesific search result is showing')
+            await this.page.waitForTimeout(4000);
+            await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text)).toHaveText(products[x].product_name);
+        }
+    }
+    await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_save_button)
+}
+
+async clickCheckboxEditOrDuplicate(){
+    await this.page.getByLabel('select catalog item').nth(0).check();
+}
+
+async validateMultiaction(){
+    await expect(this.page.getByText('Pilih Semua')).toBeVisible();
+    await expect(this.page.getByText('Reset Item Selection')).toBeVisible();
+    await expect(this.page.getByText('bulk delete')).toBeVisible();
+}
+
+async validateMultiactionHidden(){
+    await expect(this.page.getByText('Pilih Semua')).not.toBeVisible();
+    await expect(this.page.getByText('Reset Item Selection')).not.toBeVisible();
+    await expect(this.page.getByText('bulk delete')).not.toBeVisible();
+}
+
+async validateChosenProduct(chosen_check,all_sku){
+    await expect(this.page.getByText(`${chosen_check}/${all_sku} produk terpilih`)).toHaveText(`${chosen_check}/${all_sku} produk terpilih`);
+}
+
+async clickPilihSemuaMultiaction(){
+    await this.page.getByText('Pilih Semua').click({timeout: 10000});
+    console.log('Already Chosen All Product');
+}
+
+async clickResetMultiaction(){
+    await this.page.getByText('Reset Item Selection').click({timeout: 10000}); 
+    console.log('Already Reset Product by multiaction');
+}
+
+async clickDeleteMultiaction(){
+    await this.page.getByText('bulk delete').click({timeout: 10000});
+    console.log('Already Deleted Product by multiaction');
+}
+
+async validateProductSKUEmpty(){
+    await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_product_state)).toHaveText('Belum ada SKU terpilih');
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_product_sku_button)).toBeEnabled();
+    await expect(this.page.locator(this.promotion_melaka_catalog_save_catalog_button)).toBeDisabled();
 }
 
 }

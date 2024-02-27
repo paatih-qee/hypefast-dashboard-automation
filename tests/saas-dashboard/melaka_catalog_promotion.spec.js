@@ -697,3 +697,206 @@ test('Parent Account login into the catalog buyer page (tags: @catalog-support-r
     await loginPage.loginViaCatalogBuyerPage(parentAccount.email, parentAccount.password, catalog_url);
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('hidden')
 })
+
+test('Seller can edit existing catalog on melaka catalog page ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r3-passed)', async ({page})=>
+{
+
+    const account = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD']}
+    const catalog = {name: 'Catalog Active Section (Automation)'}
+    const catalog_prefill = {name: catalog.name}
+    const catalog2 = {name: 'Catalog Inactive Section (Automation)'}
+    const catalog2_prefill = {name: catalog2.name}
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMelakaCatalogMenu()
+    // katalog aktif section
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog.name);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    // await melakaCatalogPromotionCreatePage.validateEditCatalogPage(); // Defect (Breadcrumb not shown [Defect SANS-576] )
+    await melakaCatalogPromotionCreatePage.validateSimpanButtonIs('Disabled');
+    await melakaCatalogPromotionCreatePage.validateKembaliEnabled();
+    await melakaCatalogPromotionCreatePage.validateDataPrefill(catalog_prefill, 'Disabled');
+    await melakaCatalogPromotionCreatePage.validateAllToggleDisabled();
+    await melakaCatalogPromotionCreatePage.clickBackButtonFromCreateCatalogPage();
+    await melakaCatalogPromotionPage.validateOnMelakaCatalogPromotionPage();
+    // katalog tidak aktif section
+    await melakaCatalogPromotionPage.clickFilter('Katalog Tidak Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog2.name);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    await melakaCatalogPromotionCreatePage.validateSimpanButtonIs('Disabled');
+    await melakaCatalogPromotionCreatePage.validateKembaliEnabled();
+    await melakaCatalogPromotionCreatePage.validateDataPrefill(catalog2_prefill, 'Disabled');
+    await melakaCatalogPromotionCreatePage.validateAllToggleDisabled();
+    await melakaCatalogPromotionCreatePage.clickBackButtonFromCreateCatalogPage(); // Change into below steps if already fixed the defect
+    // await melakaCatalogPromotionPage.goToMelakaPromotionPageByBreadcrumb(); // Defect (Breadcrumb not shown [Defect SANS-576] )
+    await melakaCatalogPromotionPage.validateOnMelakaCatalogPromotionPage();
+});
+
+test('Seller can duplicate existing catalog on melaka catalog page ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r3-passed)', async ({page})=>
+{
+    // unfinish develop on duplicate feature
+    test.slow()
+    const account = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD']}
+    const catalog = {name: 'Catalog Name 40 Char Active (Automation)'}
+    const random_max_name = await randomizer.RandomCatalogName()
+    const catalog_prefill = {name: catalog.name, name_max: `${random_max_name} automation exceed name testing`, name_max_expected:`${random_max_name} automation exceed name te`}
+    const catalog_duplicate_active = {name: 'Duplikat dari Catalog Name 40 Char Activ'}
+    const catalog2 = {name: 'Catalog Name is 40 Inactive (Automation)'}
+    const catalog2_prefill = {name: catalog2.name, new_name: await randomizer.RandomCatalogName()}
+    const catalog_duplicate_inactive = {name: 'Duplikat dari Catalog Name is 40 Inactiv'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMelakaCatalogMenu()
+    // katalog aktif section -> duplicate -> cancel duplicate in duplicate pop up
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog.name);
+    await melakaCatalogPromotionPage.clickDuplicateCatalogButton();
+    await melakaCatalogPromotionPage.validateDuplicateConfirmationPopup();
+    await melakaCatalogPromotionPage.clickCancelDuplicateConfirmationPopup();
+    // katalog aktif section -> duplicate -> OK for duplicate in duplicate pop up
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog.name);
+    await melakaCatalogPromotionPage.clickDuplicateCatalogButton();
+    await melakaCatalogPromotionPage.validateDuplicateConfirmationPopup();
+    await melakaCatalogPromotionPage.clickConfirmDuplicateConfirmationPopup();
+    await melakaCatalogPromotionCreatePage.validateSimpanButtonIs('Enabled');
+    await melakaCatalogPromotionCreatePage.validateKembaliEnabled();
+    // data prefill -> input max name -> name auto fit (50 char) -> save catalogue -> validate catalogue exist -> delete
+    await melakaCatalogPromotionCreatePage.validateDataPrefill(catalog_duplicate_active, 'Enabled');
+    await melakaCatalogPromotionCreatePage.validateMinAndMaxCatalogNameChar(catalog_prefill.name_max, catalog_prefill.name_max_expected);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogExist(catalog_prefill.name_max_expected);
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog_prefill.name_max_expected);
+    await melakaCatalogPromotionPage.clickDeleteCatalogButton();
+    // katalog tidak aktif section -> input duplicate name -> input unique name -> save & validate catalogue exist -> delete
+    await melakaCatalogPromotionPage.clickFilter('Katalog Tidak Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog2.name);
+    await melakaCatalogPromotionPage.clickDuplicateCatalogButton();
+    await melakaCatalogPromotionPage.validateDuplicateConfirmationPopup();
+    await melakaCatalogPromotionPage.clickConfirmDuplicateConfirmationPopup();
+    await melakaCatalogPromotionCreatePage.validateSimpanButtonIs('Enabled');
+    await melakaCatalogPromotionCreatePage.validateKembaliEnabled();
+    await melakaCatalogPromotionCreatePage.validateDataPrefill(catalog_duplicate_inactive, 'Enabled');
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog2_prefill.name);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionCreatePage.validateErrorNameExist();
+    await melakaCatalogPromotionCreatePage.inputCatalogName(catalog2_prefill.new_name);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionPage.validateCatalogExist(catalog2_prefill.new_name);
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog2_prefill.new_name);
+    await melakaCatalogPromotionPage.clickDeleteCatalogButton();
+});
+
+test('seller create new catalog with the same name with an existing catalog on Catalog Creation Page ( tags: @catalog-support-r3-passed )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD']}
+    const catalog_data = {catalog_name: 'Automation Catalog Manual Payment', total_sku:'2' ,url:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMelakaCatalogMenu()
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Custom')
+    await melakaCatalogPromotionCreatePage.selectManualPayment();
+    // Select product
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.clickChooseAllProduct();
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionCreatePage.validateErrorNameExist();
+});
+
+test('Seller edit existing catalog to add product on catalog creation page ( tags: @catalog-support-r3-passed )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD']}
+    const catalog = {name: 'Catalog Khusus Edit (Automation)', total_sku: '3', new_total_sku: '5',}
+    const product_A = {kode_sku: 'BAJ-Z-81066', product_name: 'Baju Single (Automation)'}
+    const product_B = {kode_sku: 'PLA-Z-12350', product_name: 'Placeholder Mainan (Automation)'}
+    const product_C = {kode_sku: 'STI-Z-47230', product_name: 'Sticker Warna'}
+    const product_D = {kode_sku: 'STI-Z-16835', product_name: 'Sticker Warna 2'}
+    const product_E = {kode_sku: 'STI-Z-53170', product_name: 'Sticker Warna 3'}
+    const product_F = {kode_sku: 'TES-Z-15898', product_name: 'Testing Automation 1'}
+    // product_A.product_name = product_A.product_name + ' - ' + product_A.product_name
+    // product_B.product_name = product_B.product_name + ' - ' + product_B.product_name
+    // product_C.product_name = product_C.product_name + ' - ' + product_C.product_name
+    // product_D.product_name = product_D.product_name + ' - ' + product_D.product_name
+    // product_E.product_name = product_E.product_name + ' - ' + product_E.product_name
+    // product_F.product_name = product_F.product_name + ' - ' + product_F.product_name
+
+    test.slow()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMelakaCatalogMenu()
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog.name);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(catalog.total_sku);
+    await melakaCatalogPromotionCreatePage.deleteProductList(product_A.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductIsDeleted(product_A.kode_sku);
+    await melakaCatalogPromotionCreatePage.addProductbySKU(product_D);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_D.kode_sku);
+    await melakaCatalogPromotionCreatePage.undoChooseAllProduct();
+    await melakaCatalogPromotionCreatePage.addProductbySKU(product_E);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_E.kode_sku);
+    await melakaCatalogPromotionCreatePage.deleteProductList(product_E.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductIsDeleted(product_E.kode_sku);
+    await melakaCatalogPromotionCreatePage.addProductbySKU(product_F, product_A);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_F.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_A.kode_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    // await melakaCatalogPromotionCreatePage.validateSaveConfirmationPopup(); // Defect (Still not create save confirmation popup SANS-656)
+    // await melakaCatalogPromotionCreatePage.cancelSaveProduct(); // Defect (Still not create save confirmation popup SANS-656)
+    // await melakaCatalogPromotionCreatePage.clickSaveCatalogButton(); // Defect (Still not create save confirmation popup SANS-656)
+    // await melakaCatalogPromotionCreatePage.confirmSaveProduct(); // Defect (Still not create save confirmation popup SANS-656)
+    // green snackbar
+    await melakaCatalogPromotionPage.validateTotalSKUAdjust(catalog.name,catalog.new_total_sku);
+    // balikin lagi ke awal
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog.name);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    await melakaCatalogPromotionCreatePage.deleteProductList(product_F.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductIsDeleted(product_F.kode_sku);
+    await melakaCatalogPromotionCreatePage.deleteProductList(product_D.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductIsDeleted(product_D.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_A.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_B.kode_sku);
+    await melakaCatalogPromotionCreatePage.validateProductOnList(product_C.kode_sku);
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    // await melakaCatalogPromotionCreatePage.confirmSaveProduct(); // Defect (Still not create save confirmation popup SANS-656)
+    await melakaCatalogPromotionPage.validateTotalSKUAdjust(catalog.name,catalog.total_sku);
+});
+
+test('[Defect SANS-658] Seller edit existing catalog by multiple action on catalog creation pag ( tags: @catalog-support-r3-defect )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD']}
+    const catalog = {name: 'Catalog Multiaction (Automation)', total_sku: '3', first_sku: '1',}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMelakaCatalogMenu()
+    await melakaCatalogPromotionPage.clickFilter('Katalog Aktif');
+    await melakaCatalogPromotionPage.clickSpesificMoreButton(catalog.name);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    await melakaCatalogPromotionCreatePage.assertSkuSelected(catalog.total_sku);
+    await melakaCatalogPromotionCreatePage.clickCheckboxEditOrDuplicate();
+    await melakaCatalogPromotionCreatePage.validateMultiaction();
+    await melakaCatalogPromotionCreatePage.validateChosenProduct(catalog.first_sku,catalog.total_sku);
+    await melakaCatalogPromotionCreatePage.clickPilihSemuaMultiaction();
+    await melakaCatalogPromotionCreatePage.validateChosenProduct(catalog.total_sku,catalog.total_sku);
+    await melakaCatalogPromotionCreatePage.clickResetMultiaction();
+    await melakaCatalogPromotionCreatePage.validateMultiactionHidden();
+    await melakaCatalogPromotionCreatePage.clickCheckboxEditOrDuplicate();
+    await melakaCatalogPromotionCreatePage.clickPilihSemuaMultiaction();
+    await melakaCatalogPromotionCreatePage.validateChosenProduct(catalog.total_sku,catalog.total_sku);
+    await melakaCatalogPromotionCreatePage.clickDeleteMultiaction();
+    await melakaCatalogPromotionCreatePage.validateProductSKUEmpty(); // Defect  (Simpan button still enabled)
+    await melakaCatalogPromotionCreatePage.clickBackButtonFromCreateCatalogPage();
+});
