@@ -8,6 +8,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
+    this.pos_url = process.env[this.env+'_POS_URL'];
     //locators
     this.goto_mp_connection_button = '[data-testid="no-transaction-popup__button__goto-mp-connection"]';
     this.no_marketplace_popup_title = '[data-testid="no-transaction-popup__text__title"]';
@@ -510,6 +511,11 @@ constructor(page) {
 async directlyGoToMyOrderPage() {
     const pageUrl = this.url + '/order';
     await this.page.goto(pageUrl, {timeout:30000});
+}
+
+async directlyGoToPosMyOrderPage() {
+    const orderPosUrl = this.pos_url + '/?shopId=offline#orderView';
+    await this.page.goto(orderPosUrl, {timeout:30000});
 }
 
 async verifyNoMPConnected() {

@@ -39,11 +39,9 @@ test('Validate default product list if there are product available ( tags: @poin
     const open_cashier_balance = '1000'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate default plus button is enable and minus button is disable on mobile
@@ -58,11 +56,9 @@ test('Validate total order price after user select product and add quantity ( ta
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -75,11 +71,9 @@ test('Validate product name on the product list if the product has no variant ( 
     const product_name = 'Tong Kuning'
 //ngecek prodak kalo ga ada varian, munculnya hanya 1 di list
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate product name on the product list if the product there is no variant
@@ -94,11 +88,9 @@ test('Validate product name on the product list if the product has variant ( tag
     const product = {product_name:'2010 radio', product_variant_name:'radio silver-mini'};
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate product name on the product list if the product there is no variant
@@ -112,11 +104,9 @@ test('Validate empty product list state will shown when there is no product on m
     const open_cashier_balance = '1000'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate empty product list state will shown when there is no product on master product
@@ -131,11 +121,9 @@ test('Validate preview and pay now button will be enable when user has added pro
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate empty product list state will shown when there is no product on master product
@@ -157,11 +145,11 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Go to cashier page
-    await homePage.goToCashierMenu();
+    // await homePage.goToCashierMenu();
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -180,11 +168,9 @@ test('Validate system will be redirected to the product list when user remove al
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -203,11 +189,9 @@ test('Validate system will be redirected to the product list when user remove al
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -225,11 +209,9 @@ test('Validate system will be redirected to the product list when user refresh p
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 // adcases kalo di refres lagi di page preview card popup, akan balik ke prodak list
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -248,11 +230,9 @@ test('Validate after user remove product total price order value decrease follow
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -272,11 +252,9 @@ test('Validate if the input three char text of product name on the search field 
     const search_key = 'Ton'
 // terkait search, untuk cek minimal input 3 karakter
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
@@ -294,11 +272,9 @@ test('Validate if the input full sku number on the search field then search resu
     const product_name = 'Soft Case Handphone - Hitam Merah'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
@@ -315,11 +291,9 @@ test('Validate the total number of found product on hint is shown ( tags: @point
     const search_key = 'Tong Kuning'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
@@ -337,11 +311,9 @@ test('Validate filter empty state of product not found will shown ( tags: @e2e-p
     const search_key_invalid_sku = '6523tx-2626'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate empty state of product not found will shown if user input invalid variant name
@@ -363,11 +335,9 @@ test('Validate if the input full product name and variant on the search field th
     const search_key_by_product_name = 'Soft Case Handphone - Hitam Merah'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
@@ -383,11 +353,9 @@ test('Search product that has no stock ( tags: @e2e-pos-smoke-parallel @point-of
     const search_key_by_product_name = 'Kupon Timezone'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search type some character
@@ -401,7 +369,7 @@ test('[This test no longer valid due to this epic PORT-177] Unverified user cann
     var new_user = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:randomizer.RandomPassword()}
 
     // Go to login page
-    await loginPage.goToLoginPage();
+    await loginPage.goToPosLoginPage();
     // Go to register page from login page
     test.slow();
     await loginPage.goToRegisterFromLoginPage();
@@ -415,8 +383,6 @@ test('[This test no longer valid due to this epic PORT-177] Unverified user cann
     await homePage.seeUnverifiedPopupNotification();
     await homePage.checkNotificationReminder();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
-    // Go to cashier page
-    await homePage.goToCashierMenu();
     await homePage.seeUnverifiedPopupNotification();
 });
 
@@ -427,11 +393,9 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -452,11 +416,9 @@ test('Validate user can change payment method ( tags: @e2e-pos-smoke-parallel @p
     const payment_data_2 = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -484,11 +446,11 @@ test('Validate successfully created order using cash payment method and add new 
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Go to cashier page
-    await homePage.goToCashierMenu();
+    // await homePage.goToCashierMenu();
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -510,7 +472,7 @@ test('Validate successfully created order using cash payment method and add new 
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -535,11 +497,9 @@ test('Validate successfully created order using cash payment method and existing
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -559,7 +519,7 @@ test('Validate successfully created order using cash payment method and existing
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -584,11 +544,9 @@ test('Validate successfully created order using cash payment method and general 
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -608,7 +566,7 @@ test('Validate successfully created order using cash payment method and general 
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -633,11 +591,9 @@ test('Validate successfully created order using other payment method and add new
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -655,7 +611,7 @@ test('Validate successfully created order using other payment method and add new
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -679,11 +635,9 @@ test('Validate successfully created order using other payment method and existin
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -703,7 +657,7 @@ test('Validate successfully created order using other payment method and existin
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -727,11 +681,9 @@ test('Validate successfully created order using other payment method and general
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -749,7 +701,7 @@ test('Validate successfully created order using other payment method and general
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -771,11 +723,9 @@ test('[Deprecated] Validate submit order button on payment page ( tags: )', asyn
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -805,11 +755,9 @@ test('Validate total amount will be reset after user back from bayar page to ord
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -839,11 +787,9 @@ test('Validate user will be redirected to product list after user click create n
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -871,11 +817,9 @@ test('Validate plus icon button will disable when user add quantity and already 
     const product_data = {product_name:'Product stock always 5', product_price:'', quantity:'5'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Search product by product name
@@ -895,11 +839,9 @@ test('[Deprecated] Validate user successfully create order using cash payment me
     const discount_data = {type:'Fixed Amount', value:'1500', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
     // Click continue button
@@ -921,7 +863,7 @@ test('[Deprecated] Validate user successfully create order using cash payment me
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -944,11 +886,9 @@ test('[Deprecated] Validate user successfully create order using other payment m
     const discount_data = {type:'Fixed Amount', value:'1500', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1, product_variant_2);
     // Click continue button
@@ -966,7 +906,7 @@ test('[Deprecated] Validate user successfully create order using other payment m
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -988,11 +928,9 @@ test('Validate tunai payment method still selected after user change payment fro
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1016,11 +954,9 @@ test('Validate receipt order using tunai payment order and user input value of a
     const channel = 'Point of Sales 1 Account'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1052,11 +988,9 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1190,11 +1124,9 @@ test('Validate default discount type fixed amount is selected and discount fixed
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1216,11 +1148,9 @@ test('Validate user can change discount type from fixed amount to percentage and
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1238,11 +1168,9 @@ test('Validate maximum value discount for fixed amount and percentage on mobile 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1273,11 +1201,9 @@ test('Create order using cash payment method with discount percentage ( tags: @e
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1303,7 +1229,7 @@ test('Create order using cash payment method with discount percentage ( tags: @e
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -1327,11 +1253,9 @@ test('Create order using other payment method with discount percentage ( tags: @
     const discount_data = {type:'Percentage', value:'5', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1357,7 +1281,7 @@ test('Create order using other payment method with discount percentage ( tags: @
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -1381,11 +1305,9 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1411,7 +1333,7 @@ test('Create order using cash payment method with discount fixed amount ( tags: 
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -1435,11 +1357,9 @@ test('Create order using other payment method with discount fixed amount ( tags:
     const discount_data = {type:'Fixed Amount', value:'1500', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1465,7 +1385,7 @@ test('Create order using other payment method with discount fixed amount ( tags:
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -1488,11 +1408,9 @@ test('Validate field discount will be reset after user click remove icon on mobi
     const discount_data = {type:'Percentage', value:'5', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1517,11 +1435,9 @@ test('Validate fixed amount and percentage field allow for integer only on mobil
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1546,11 +1462,9 @@ test('[deprecated] Validate total order price become normal after user input fix
     const discount_data = {type:'Fixed Amount', value:'1000', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1591,11 +1505,9 @@ test('[deprecated] Validate total order price become normal after user input per
     const discount_data = {type:'Percentage', value:'100', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1633,11 +1545,9 @@ test('Validate successfully order from pos when the total product price is zero 
     const discount_data = {type:'Percentage', value:'100', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1663,7 +1573,7 @@ test('Validate successfully order from pos when the total product price is zero 
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -1684,11 +1594,9 @@ test('Validate search result suggestion will shown when user input minimum three
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1711,11 +1619,9 @@ test('Validate minimum and maximum character of name field on add recipient form
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1738,11 +1644,9 @@ test('Validate minimum and maximum character of phone number field on add recipi
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1765,11 +1669,9 @@ test('Validate minimum and maximum character of email field on add recipient for
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1792,11 +1694,9 @@ test('Validate minimum and maximum character of address field on add recipient f
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1820,11 +1720,9 @@ test('Validate save button will enable if user input blank city value on mobile 
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1847,11 +1745,9 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1870,11 +1766,9 @@ test('Validate pos blanket will shown when user access cashier menu on mobile ph
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos blanket will shown when user access cashier menu on mobile phone
     await pointOfSalesProductListpage.validatePosBlanket();
 });
@@ -1885,11 +1779,9 @@ test('Validate scan icon will shown beside search field on mobile ( tags: @point
     const open_cashier_balance = '1000'
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate scan icon will shown beside search field on mobile
@@ -1903,11 +1795,9 @@ test('Validate existing cart not resetting and still on the cart when user open 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1930,11 +1820,9 @@ test('Validate user will redirected to the camera scanner when user go to previe
     const payment_data = {method:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1960,11 +1848,9 @@ test('[deprecated] Validate user will redirected to the camera scanner when user
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -1989,11 +1875,9 @@ test('Validate user will redirected to the product list when user go to preview 
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2014,11 +1898,9 @@ test('Validate user will redirected to the product list when user go to payment 
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2047,11 +1929,9 @@ test('Validate successfully created order using invoice payment method and add n
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2071,7 +1951,7 @@ test('Validate successfully created order using invoice payment method and add n
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -2105,11 +1985,9 @@ test('Validate successfully created order using invoice payment method and exist
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2129,7 +2007,7 @@ test('Validate successfully created order using invoice payment method and exist
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -2160,11 +2038,9 @@ test('Validate successfully created order using invoice payment method and gener
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2182,7 +2058,7 @@ test('Validate successfully created order using invoice payment method and gener
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -2207,11 +2083,9 @@ test('Validate receipt page when user create order using invoice payment method 
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2254,11 +2128,9 @@ test('Create order using invoice payment method with discount percentage ( tags:
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2282,7 +2154,7 @@ test('Create order using invoice payment method with discount percentage ( tags:
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -2310,11 +2182,9 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2338,7 +2208,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -2366,11 +2236,9 @@ test('Validate successfully created order and add new regular customer from than
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2396,7 +2264,7 @@ test('Validate successfully created order and add new regular customer from than
     // Validate send receipt will be disable due to order with general customer
     await pointOfSalesProductListpage.validateCustomerInfoAndReceiptButton(recipient_data1, payment_data)
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -2422,11 +2290,9 @@ test('Validate successfully created order and choose regular customer from thank
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2465,7 +2331,7 @@ test('Validate successfully created order and choose regular customer from thank
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data1, payment_data, seller_data, product_variant_1)
     test.slow();
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -2487,11 +2353,9 @@ test('Validate successfully created order and regular customer is selected then 
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2524,11 +2388,9 @@ test('Validate search result suggestion will shown when user input minimum three
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2562,11 +2424,9 @@ test('Validate minimum and maximum character of name field on add recipient form
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2600,11 +2460,9 @@ test('Validate minimum and maximum character of phone number field on add recipi
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2638,11 +2496,9 @@ test('Validate minimum and maximum character of email field on add recipient for
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2676,11 +2532,9 @@ test('Validate minimum and maximum character of address field on add recipient f
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2714,11 +2568,9 @@ test('Validate save button will disable if user input blank city value on add re
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2752,11 +2604,9 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2791,11 +2641,9 @@ test('Validate user can edit notes when the status order is complete ( tags: @e2
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2817,7 +2665,7 @@ test('Validate user can edit notes when the status order is complete ( tags: @e2
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -2847,11 +2695,9 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2871,7 +2717,7 @@ test('Validate user can edit notes when the status order is outstanding ( tags: 
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -2904,11 +2750,9 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2930,7 +2774,7 @@ test('Validate notes not change after user edit notes and user cancel edit notes
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -2960,11 +2804,9 @@ test('Validate user can send receipt from order detail when the order already ha
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -2984,7 +2826,7 @@ test('Validate user can send receipt from order detail when the order already ha
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3021,11 +2863,9 @@ test('Validate user can send receipt from order detail when the order already ha
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3045,7 +2885,7 @@ test('Validate user can send receipt from order detail when the order already ha
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3082,11 +2922,9 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3104,7 +2942,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3139,11 +2977,9 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
 
     test.slow()
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3161,7 +2997,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3197,11 +3033,9 @@ test('[depricated] Validate send receipt button will not shown on order detail w
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3221,7 +3055,7 @@ test('[depricated] Validate send receipt button will not shown on order detail w
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -3247,11 +3081,9 @@ test('Validate send receipt button will not shown on order detail when the statu
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3271,7 +3103,7 @@ test('Validate send receipt button will not shown on order detail when the statu
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3289,11 +3121,11 @@ test('Validate minimum and maximum character of name field on add recipient form
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3309,11 +3141,11 @@ test('Validate minimum and maximum character of phone number field on add recipi
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3329,11 +3161,11 @@ test('Validate minimum and maximum character of email field on add recipient for
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3349,11 +3181,11 @@ test('Validate minimum and maximum character of address field on add recipient f
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3369,11 +3201,11 @@ test('Validate save button will disable if user input blank city value on order 
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3389,11 +3221,11 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'2C5E2788-D7F8-48C5-9B3A-AB1C80DFDCEA', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3414,11 +3246,9 @@ test('Create order using cash payment method with discount percentage on desktop
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3442,7 +3272,7 @@ test('Create order using cash payment method with discount percentage on desktop
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3466,11 +3296,9 @@ test('Validate successfully created order using other payment method and existin
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3488,7 +3316,7 @@ test('Validate successfully created order using other payment method and existin
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3512,11 +3340,9 @@ test('Create order using invoice payment method with discount fixed amount on de
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3538,7 +3364,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -3567,11 +3393,9 @@ test('Validate successfully created order using invoice payment method and add n
 
     test.slow();
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3589,7 +3413,7 @@ test('Validate successfully created order using invoice payment method and add n
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Go to outstanding child tab
@@ -3620,11 +3444,9 @@ test('Validate user can return the order ( tags: @e2e-pos-smoke-parallel @point-
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
@@ -3646,7 +3468,7 @@ test('Validate user can return the order ( tags: @e2e-pos-smoke-parallel @point-
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3671,11 +3493,11 @@ test('Validate user can input return quanitity greater than order quantity ( tag
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'827128D5-54FF-429A-86F8-A9A4D2B92D12', status_order:'Order Selesai',new_status_order:'Order Telah Diretur', payment_changes:'Rp 0'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
@@ -3695,11 +3517,9 @@ test('Validate user pos will failed to add new customer phone number with any fo
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number_1:'08817572174', phone_number_2:'628817572174',phone_number_3:'+628817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
 
     // Go to login page
-    await loginPage.goToLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity

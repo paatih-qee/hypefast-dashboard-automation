@@ -8,6 +8,7 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
+    this.pos_url = process.env[this.env+'_POS_URL'];
     this.header = new LandingPage(this.page);
     this.home = new HomePage(this.page);
     // headers
@@ -36,6 +37,15 @@ async goToLoginPage() {
     console.log(`Browser Version: ${browserVersion}`);
     // login
     const pageUrl = this.url + '/login';
+    await this.page.goto(pageUrl, {waitUntil:"domcontentloaded", timeout:15000});
+}
+
+async goToPosLoginPage() {
+    // log browser version
+    const browserVersion = this.page.context().browser().version();
+    console.log(`Browser Version: ${browserVersion}`);
+    // login
+    const pageUrl = this.pos_url + '/login';
     await this.page.goto(pageUrl, {waitUntil:"domcontentloaded", timeout:15000});
 }
 
@@ -132,6 +142,24 @@ async loginWithCertainAccountToSaaSDashboard(email, password) {
     await expect(this.page).toHaveURL(/.*\//);
     await this.home.checkNotificationReminder();
     //await this.home.checkFinancingBannerAndClose();
+}
+
+async loginWithValidEmailToPos(email, password) {
+    await this.page.waitForSelector(this.email_text_field);
+    await this.page.click(this.email_text_field);
+    await this.page.fill(this.email_text_field, await email);
+    await this.page.click(this.kata_sandi_text_field);
+    await this.page.fill(this.kata_sandi_text_field, await password);
+    try {
+        await expect(this.page.locator(this.login_button)).toBeDisabled();
+        console.log('Login button is disable')
+    } catch (error) {
+        console.log('Login button is enable')
+    }
+    await expect(this.page.locator(this.login_button)).toBeEnabled();
+    await this.page.click(this.login_button);
+    const cookies = await this.page.context().cookies();
+    await expect(this.page).toHaveURL(/.*\//);
 }
 
 async failedLoginWithEmptyData() {
