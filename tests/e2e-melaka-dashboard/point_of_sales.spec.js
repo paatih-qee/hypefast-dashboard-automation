@@ -3529,3 +3529,57 @@ test('Validate user pos will failed to add new customer phone number with any fo
     // Validate user pos will failed to add new customer phone number with format 0xx if the phone number already exist and user will see failed snackbar when user change focus to another field
     await pointOfSalesProductListpage.validateCustomerPhoneNumberAlreadyExist(recipient_data, recipient_data.phone_number_1, recipient_data.phone_number_2, recipient_data.phone_number_3);
 });
+
+test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @wip-pos-point-redem )', async ({page})=>
+{
+    /*
+    bikin transaksi pake data customer yang udah di simpan dan 
+    ada pointnya unlimit dan transaksinya jadi Rp.0 pake bayar cash
+    */
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const open_cashier_balance = '1000'
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'test redem point', phone_number:'087733221177', email:'test_redem_point@mail.com', address:'jalan jalan', city:'KABUPATEN ACEH BARAT', zip_code:'17222', notes:'-'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Point of Sales 1 Account'
+    const discount_data = {type:'', value:'', discount_price:''}
+    const loyalty_point = {list_popup_loyalty_point:''}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to cashier page
+    await homePage.goToCashierMenu();
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
+    // Click continue button
+    await pointOfSalesProductListpage.clickContinueButton();
+    // chooce new regular customer yang ada loyalty pointnya
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+     // ngecek untuk apply loyalty point
+     await pointOfSalesProductListpage.selectToglePaymentUsingLoyaltyPoint();
+     // Validate preview cart popop
+    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    // Input amount on payment page
+    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+});

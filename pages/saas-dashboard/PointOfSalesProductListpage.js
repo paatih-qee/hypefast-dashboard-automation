@@ -95,6 +95,14 @@ constructor(page) {
     this.cashier_add_recipient_zip_code_field = '[data-testid="order-cashier__input__add-recipient-modal-zip-code"]';
     this.cashier_add_recipient_zip_code_field_error = '[data-testid="order-cashier__input__add-recipient-modal-zip-code__error"]';
     this.cashier_add_recipient_save_button = '[data-testid="order-cashier__button__add-recipient-modal-save"]';
+    // point
+    this.loyalty_point_list_customer_popup = '[data-testid="TBA"]';
+    this.loyalty_point_list_informasi_tambahan_popup = '[data-testid="TBA"]';
+    // point di detail order
+    this.loyalty_point_detail_order_value = '[data-testid="TBA"]';
+    //togle penggunaan loyalty
+    this.togle_loyalty_point = '[data-testid="TBA"]';
+
     // Choose payment method popup
     this.cashier_choose_payment_popup_title = '[data-testid="order-cashier__payment-select__text__modal-title"]';
     this.cashier_choose_payment_popup_choose_payment_title = '[data-testid="order-cashier__payment-select__text__input-title"]';
@@ -2131,7 +2139,41 @@ async validateDiscountProductApplied(){
     // TODO
 }
 
+async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point) {
+    // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
+    // Click other info
+    await this.goToOtherInfoPopupOnDesktop();
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    // Select new recipient untuk mastiin ini listnya bener yang di search bener kluar sesuai atau engga
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+//get loyalty point dari hasil user yang udah di search
+    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
+    loyalty_point.list_popup_loyalty_point = loyalty_point_list_customer_popup_value;
+    // di bawah ini buat klik user milih dari list yang keluar dr search
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+// cek loyaltu point muncul atayu engga di informasi gtambahan popup dan bandingkan nilainya
+    await expect(this.page.locator(this.loyalty_point_list_informasi_tambahan_popup)).toHaveText(loyalty_point_list_customer_popup_value);
+    // Validate recipent name on other info popup
+    await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // Click save button from other info popup
+    await this.page.click(this.cashier_other_info_recipient_save_button);
 }
 
+async selectToglePaymentUsingLoyaltyPoint(){
+    // function buat aktifin apply loyalty point , tapi function ini khusus di gunakan untuk yang make semua point, karena perhitungannya total yang di bayarkan 0
+    var loyalty_point_detail_order_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
+    await expect(this.page.locator(this.cashier_preview_product_price)).toHaveText(loyalty_point_detail_order_value);
+    await this.page.click(this.togle_loyalty_point);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText("Rp.0");
+}
+
+
+
+}
 
 module.exports = { PointOfSalesProductListPage };
