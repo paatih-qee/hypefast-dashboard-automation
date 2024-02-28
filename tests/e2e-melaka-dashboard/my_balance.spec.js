@@ -68,7 +68,7 @@ test('Verified user access my balance menu when no data ( tags: @melaka-my-balan
     await myBalancePage.validateNoMutationBalanceData();
 });
 
-test('Validate success add new bank account ( tags:  @my_balance_dekstop_staging_paralel @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
+test('Validate success add new bank account ( tags: @my_balance_dekstop_staging_paralel @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     // gagal biasanya di rerun aja
     /* Test Cases Link :
@@ -79,7 +79,7 @@ test('Validate success add new bank account ( tags:  @my_balance_dekstop_staging
        - melaka/payment-module/validate email verification after add new bank account.txt
     */
 
-    let new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.RandomPhoneNumber(), password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD'], businessName: randomizer.RandomBusinessName()}
+    let new_user1 = {name:randomizer.RandomName(), email:randomizer.RandomEmail(), phone:randomizer.phonNumber(), password:process.env[env+'_DUMMY_BALANCE_4_PASSWORD'], businessName: randomizer.RandomBusinessName()}
     let account = {email: await new_user1.email, name: await new_user1.name}
     const bank_account = {bank:'Bank Mandiri', number:'786543900', name:'Dummy Account Bank'}
     const query = 'Mandiri'

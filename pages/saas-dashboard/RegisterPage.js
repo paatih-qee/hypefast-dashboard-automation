@@ -355,13 +355,18 @@ async checkPenjualOnline(){
 }
 
 async registerAsOnlineSeller(user){
+    await this.page.waitForTimeout(5000);
     await this.page.click(this.nama_text_field, {timeout: 10000});
     await this.page.fill(this.nama_text_field, await user.name);
     await this.page.click(this.nomor_telepon_text_field);
     await this.page.fill(this.nomor_telepon_text_field, await user.phone);
     await this.page.click(this.nama_bisnis_field);
     await this.page.fill(this.nama_bisnis_field, await user.businessName);
-    await this.checkPenjualOnline();
+
+    await this.page.click(this.penjual_online_radio_button);
+    // code atas ganttiin code bawah, langsung aja klik element buttonnya
+    //await this.checkPenjualOnline();
+
     await this.page.click(this.email_text_field);
     await this.page.fill(this.email_text_field, await user.email);
     await this.page.click(this.kata_sandi_text_field);
@@ -373,10 +378,10 @@ async registerAsOnlineSeller(user){
     if (isSelected) {
         await this.page.locator(this.register_tnc_checkbox).uncheck();
     }
-
     await this.page.click(this.register_tnc_checkbox);
-    await this.page.waitForTimeout(1000);
+    await this.page.waitForTimeout(3000);
     await this.page.click(this.daftar_sekarang_button);
+
 }
 
 async registerAsBrand(user){
