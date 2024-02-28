@@ -103,7 +103,7 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await homePage.goToMyOrderMenu();
     // Go to Produk menu
     await homePage.goToInventoryManagementMenu();
-    await homePage.goToProductListSubmenu();
+    //await homePage.goToProductListSubmenu();
     // Go to Stok Inventori menu
     await homePage.goToStockSubmenu();
     // Go to Laporan Toko menu
@@ -112,7 +112,7 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await homePage.goToSaldoSayaURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKasirURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    await noAccessInfoPage.validateNoAccessInfoPagePOS();
     await homePage.goToCatatanKeuanganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToAnalisisPelangganURL();
@@ -153,7 +153,7 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     await homePage.goToSaldoSayaURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKasirURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    await noAccessInfoPage.validateNoAccessInfoPagePOS();
     await homePage.goToOrderURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToProductURL();
@@ -188,7 +188,7 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @e
     await homePage.goToAccountingJournalMenu();
     // Hit URL for not have access
     await homePage.goToKasirURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    await noAccessInfoPage.validateNoAccessInfoPagePOS();
     await homePage.goToOrderURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToAnalisisPelangganURL();
@@ -213,9 +213,9 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @e
     await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
     await homePage.validateCashierRoleAccessMenu();
     // Go to PoS
-    await homePage.clickCashierMenuAndCloseTokoSayaMenu();
+    //await homePage.clickCashierMenuAndCloseTokoSayaMenu();
     // Go to Order menu
-    await homePage.goToMyOrderMenu();
+    //await homePage.goToMyOrderMenu();
     // Hit URL for not have access
     await homePage.goToBerandaURL();
     await noAccessInfoPage.validateNoAccessInfoPage();

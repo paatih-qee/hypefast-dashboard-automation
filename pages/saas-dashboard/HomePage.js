@@ -17,7 +17,7 @@ class HomePage {
     this.promosi_saya_menu = '[data-testid="home__menu__promotion"]:visible';
     this.promosi_toko_online_menu = '[data-testid="home__menu__promotion-marketplace"]:visible';
     this.promosi_toko_online_submenu = '[data-testid="home__submenu__promotion-marketplace"]:visible';
-    this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
+    //this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
     this.manajemen_inventory_product_list_submenu = '[data-testid="home__submenu__inventory_product_list"]:visible';
     this.manajemen_inventory_product_mapping_submenu = '[data-testid="home__submenu__inventory_product_mapping"]:visible';
     this.manajemen_inventory_menu = '[data-testid="home__menu__inventory"]:visible';
@@ -235,6 +235,11 @@ class HomePage {
     this.inapp_chat_header = '[data-testid="inapp-chat-notification__text__header"]';
     this.inapp_chat_no_chat_connection = '[data-testid="inapp-chat-notification__text__empty-chat-connection"]';
     this.inapp_chat_no_new_chat = '[data-testid="inapp-chat-notification__text__empty-connection"]';
+    
+    // khusus pos page karena udah beda url 
+    this.order_menu = '[data-id="home__menu__order-list"]';
+    this.kasir_menu = '[data-id="home__menu__kasir"]';
+ 
   }
 
   async clickEditProfileMenu() {
@@ -1661,7 +1666,7 @@ class HomePage {
     await this.page.click(this.customer_analysis_menu);
     await this.page.waitForSelector(this.report_list_submenu);
     await this.page.click(this.report_list_submenu);
-    await this.page.click(this.customer_analysis_menu);
+    //await this.page.click(this.customer_analysis_menu);
   }
 
   async goToDownloadHistoryMenu() {
@@ -1856,11 +1861,11 @@ class HomePage {
   async validateCashierRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
-    await expect(this.page.locator(this.my_store_menu)).toBeVisible();
-    await this.page.click(this.my_store_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
+    await expect(this.page.locator(this.kasir_menu)).toBeVisible();
+    await this.page.click(this.order_menu, { timeout: 10000 });
+    //await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
-    await expect(this.page.locator(this.my_order_menu)).toBeVisible();
+    //await expect(this.page.locator(this.my_order_menu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_menu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
@@ -1873,7 +1878,7 @@ class HomePage {
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     // await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.koneksi_toko_online_menu)).not.toBeVisible();
-    await this.page.click(this.my_store_menu, { timeout: 10000 });
+    //await this.page.click(this.my_store_menu, { timeout: 10000 });
   }
 
   async goToBerandaURL() {

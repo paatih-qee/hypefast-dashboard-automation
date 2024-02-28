@@ -11,13 +11,21 @@ class NoAccessInfoPage {
     }
 
     async validateNoAccessInfoPage(){
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(3000);
         await this.page.waitForSelector(this.no_access_info_page_image, {timeout: 10000});
         await expect(this.page.locator(this.no_access_info_page_image)).toBeVisible();
         await expect(this.page.locator(this.no_access_info_text_title)).toHaveText('Kamu tidak memiliki akses ke halaman !');
         await expect(this.page.locator(this.no_access_info_text_subtitle)).toHaveText('Hubungi akun yang mengundangmu untuk memberikan akses.');
         await this.page.waitForSelector(this.no_access_info_button_kembali);
         await expect(this.page.locator(this.no_access_info_button_kembali)).toBeVisible();
+    }
+
+    async validateNoAccessInfoPagePOS(){
+        await this.page.waitForTimeout(3000);
+        await this.page.waitForSelector(this.no_access_info_page_image, {timeout: 10000});
+        await expect(this.page.locator(this.no_access_info_page_image)).toBeVisible();
+        await expect(this.page.locator(this.no_access_info_text_title)).toHaveText('Kamu tidak memiliki akses ke halaman ini!');
+        await expect(this.page.locator(this.no_access_info_text_subtitle)).toHaveText('Hubungi akun yang mengundangmu untuk memberikan akses.');
     }
 
 }
