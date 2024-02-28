@@ -3242,7 +3242,7 @@ test('Create order using cash payment method with discount percentage on desktop
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Kasir'
+    const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
     // Go to login page
@@ -3292,7 +3292,7 @@ test('Validate successfully created order using other payment method and existin
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Kasir'
+    const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
@@ -3336,7 +3336,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Kasir'
+    const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
     // Go to login page
@@ -3387,7 +3387,7 @@ test('Validate successfully created order using invoice payment method and add n
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
-    const channel = 'Kasir'
+    const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
 

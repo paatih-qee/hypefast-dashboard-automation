@@ -3314,7 +3314,7 @@ async validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_dat
     // Click see detail order button
     await this.page.locator(this.my_order_detail_order_button+">> nth=1", {timeout:20000}).click();
     // Validate channel on order detail
-    await expect(this.page.locator(this.my_order_detail_popup_store_name)).toHaveText(channel);
+    await expect(this.page.locator(this.my_order_detail_popup_store)).toHaveText(channel);
     // Validate no order on order detail
     await expect(this.page.locator(this.my_order_detail_popup_oder_number)).toHaveText(payment_data.no_order);
     // Validate status order
