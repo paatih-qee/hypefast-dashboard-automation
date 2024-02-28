@@ -60,6 +60,7 @@ constructor(page) {
     this.catalog_buyer_no_shipment = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__no_shipment"]';
     // back icon
     this.catalog_buyer_back_icon = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__back"]';
+    this.service_fee = '[data-testid="TBA"]'
 }
 
 async validateDefaultDeliveryInfoPageHeader(){
@@ -258,7 +259,9 @@ async validateProductListOrderDetails(shipment,total_payment,discount,...product
     let discountString = discount.replace(/[^\d]/g, ''); // Remove non-numeric characters
     let discountInt = parseInt(discountString, 10); // Parse the string as an integer
     let adminFeeString = `Rp ${adminFeeInt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
-    let totalPayment = subtotal - discountInt + adminFeeInt
+    // let biayaLayananString = await this.page.locator(this.service_fee).textContent();
+    // let biayaLayananInt = parseInt(biayaLayananString);
+    let totalPayment = subtotal - discountInt + adminFeeInt // + biayaLayananInt
     let subtotalString = `Rp${subtotal.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     let totalPaymentString = `Rp ${totalPayment.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`;
     // Assert details order

@@ -111,19 +111,21 @@ async clickPhoneNumberOnListOfSettlement(){
 }
 
 async clickPaidSettlement(order_number) {
+    console.log('Order Number :',order_number)
     let index = await this.findOrderNumber(order_number);
     await this.page.locator(this.top_list_confirm_payment_button).nth(index).click();
 }
 
 async confirmToPaidSettlement(settlement){
     await this.page.waitForSelector(this.popup_confirm_title);
+    let total = await this.page.locator(this.popup_confirm_total_bill_value).textContent();
     await expect(this.page.locator(this.popup_confirm_title)).toHaveText('Tandai Lunas?');
     await expect(this.page.locator(this.popup_confirm_buyer_name_label)).toHaveText('Nama Pembeli');
     await expect(this.page.locator(this.popup_confirm_buyer_name_value)).toHaveText(settlement.buyer_name);
     await expect(this.page.locator(this.popup_confirm_order_number_label)).toHaveText('No. Order');
     await expect(this.page.locator(this.popup_confirm_order_number_value)).toHaveText(settlement.order_number);
     await expect(this.page.locator(this.popup_confirm_total_bill_label)).toHaveText('Total Tagihan');
-    await expect(this.page.locator(this.popup_confirm_total_bill_value)).toHaveText(settlement.total_bill);
+    await expect(total.replace(/\D/g, "")).toBe(settlement.total_bill.replace(/\D/g, ""));
     await this.page.locator(this.popup_confirm_button_confirm).click();
 }
 

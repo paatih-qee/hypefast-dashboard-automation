@@ -3,7 +3,7 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
-melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerPaymentInfoPage, melakaCatalogBuyerOrderTrackingPage
+melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerPaymentInfoPage, melakaCatalogBuyerOrderTrackingPage, topPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -32,6 +32,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogBuyerOrderTrackingPage = saaSDashboard.getMelakaCatalogBuyerOrderTrackingPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
     xenditPage = saaSDashboard.getXenditPage();
+    topPage = saaSDashboard.getTermsOfPaymentPage();
     env = process.env.ENV;
 });
 
@@ -963,7 +964,7 @@ test('[E2E] Validate buyer select no shipment and bank transfer payment when che
     await myOrderPage.validateOrderDetailMelakaCatalogManual('No Shipment','Menunggu Pembayaran', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -983,6 +984,7 @@ test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when 
     const order_status = {value:'Pesanan selesai',desc:'Terima kasih sudah berbelanja.'}
     const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'5',payment_method:'Pembayaran Tempo',products:[product_1,product_2,product_3,product_4,product_5]}
     const shipping_fee = '0'
+    const settlement = {buyer_name:'Catalog Buyer Auto',order_number:'',total_bill:''}
 
     test.slow()
     // Open catalog buyer page
@@ -1002,6 +1004,7 @@ test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when 
     await melakaCatalogBuyerDeliveryInfoPage.selectShipment('No Shipment');
     total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('No Shipment',total_payment,discount,product_1, product_2, product_3, product_4, product_5);
     order_data.total_payment = total_payment
+    settlement.total_bill = total_payment
     await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3, product_4, product_5);
     await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
     await melakaCatalogBuyerDeliveryInfoPage.clickContinueButton();
@@ -1024,6 +1027,15 @@ test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when 
     // Login to Melaka dashboard
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Pay settlement
+    settlement.order_number = order_id_mcp_unpaid
+    await homePage.goToTermOfPaymentMenu();
+    await topPage.validateFilterByUnpaid();
+    await topPage.goToLastPage();
+    await topPage.clickPaidSettlement(settlement.order_number);
+    await topPage.confirmToPaidSettlement(settlement);
+    await topPage.filterByAllAndReload();
+    await topPage.validateSettlementIsPaid(settlement.order_number);
     // Go to my order page
     await homePage.goToMyOrderMenu();
     // Search order that have status created by order id
@@ -1184,7 +1196,7 @@ test('[E2E] Validate buyer select manual shipment and bank transfer payment when
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Menunggu Pembayaran', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -1267,7 +1279,7 @@ test('Salesperson see checkout with change product price in single product on Ca
     const isCheckout = "yes"
     const discount = 'Rp 0'
     let total_payment = footer_price.step_4
-    
+
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
@@ -1301,7 +1313,7 @@ test('Salesperson see checkout with change product price in single product on Ca
     await melakaCatalogPromotionBuyerPage.saveDiscountPriceProduct()
     await melakaCatalogPromotionBuyerPage.validateFooterPrice(footer_price.step_4);
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
-    // go to change price pop up -> checkout page 
+    // go to change price pop up -> checkout page
     await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
     // validate subtotal price, product name, and product price -> back into catalog buyer page
@@ -1320,7 +1332,7 @@ test('[Defect SANS-677] Salesperson see checkout page with change product price 
     const isCheckout = "yes"
     const discount = 'Rp 0'
     let total_payment = footer_price.step_4
-    
+
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
@@ -1362,7 +1374,7 @@ test('[Defect SANS-677] Salesperson see checkout page with change product price 
     await melakaCatalogPromotionBuyerPage.clickSubmitOnVariantProduct()
     await melakaCatalogPromotionBuyerPage.validateUpdatedPriceVariantProduct(parent_product.single_price) //defect
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
-    // go to change price pop up -> checkout page 
+    // go to change price pop up -> checkout page
     await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
     // validate subtotal price, product name, and product price -> back into catalog buyer page
@@ -1473,5 +1485,5 @@ test('Salesperson make an order catalog with discount price and original price w
     await myOrderPage.inputNewNotesFromEmpty(notes.correct_case);
     await myOrderPage.historyNotes(notes.correct_case);
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee,variant_product_a, variant_product_b,variant_product_c);
-    
+
 });

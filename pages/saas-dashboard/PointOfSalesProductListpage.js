@@ -2153,7 +2153,7 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
     await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
 //get loyalty point dari hasil user yang udah di search
     var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
-    loyalty_point.list_popup_loyalty_point = loyalty_point_list_customer_popup_value.replace(/\D/g, "");
+    loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
     // di bawah ini buat klik user milih dari list yang keluar dr search
     await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
 // cek loyaltu point muncul atayu engga di informasi gtambahan popup dan bandingkan nilainya
@@ -2167,7 +2167,7 @@ async selectToglePaymentUsingLoyaltyPoint(loyalty_point){
     await this.page.click(this.togle_loyalty_point);
     // function buat aktifin apply loyalty point , tapi function ini khusus di gunakan untuk yang make semua point, karena perhitungannya total yang di bayarkan 0
     var loyalty_point_detail_order_value = await this.page.textContent(this.loyalty_point_list_customer_popup).replace(/\D/g, "");
-    loyalty_point.list_popup_loyalty_point = loyalty_point_detail_order_value
+    loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_detail_order_value);
     await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText("Rp.0");
 }
 
