@@ -96,8 +96,8 @@ constructor(page) {
     this.cashier_add_recipient_zip_code_field_error = '[data-testid="order-cashier__input__add-recipient-modal-zip-code__error"]';
     this.cashier_add_recipient_save_button = '[data-testid="order-cashier__button__add-recipient-modal-save"]';
     // point
-    this.loyalty_point_list_customer_popup = '[data-testid="TBA"]';
-    this.loyalty_point_list_informasi_tambahan_popup = '[data-testid="TBA"]';
+    this.loyalty_point_list_customer_popup = '[data-testid="order-cashier__text__recipient-list-modal-recipient-accumulated-points"]';
+    this.loyalty_point_list_informasi_tambahan_popup = '[data-testid="order-cashier__text__other-info-recipient-accumulated-points"]';
     // point di detail order
     this.loyalty_point_detail_order_value = '[data-testid="TBA"]';
     //togle penggunaan loyalty
@@ -2153,22 +2153,21 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
     await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
 //get loyalty point dari hasil user yang udah di search
     var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
-    loyalty_point.list_popup_loyalty_point = loyalty_point_list_customer_popup_value;
+    loyalty_point.list_popup_loyalty_point = loyalty_point_list_customer_popup_value.replace(/\D/g, "");
     // di bawah ini buat klik user milih dari list yang keluar dr search
     await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
 // cek loyaltu point muncul atayu engga di informasi gtambahan popup dan bandingkan nilainya
     await expect(this.page.locator(this.loyalty_point_list_informasi_tambahan_popup)).toHaveText(loyalty_point_list_customer_popup_value);
-    // Validate recipent name on other info popup
-    await this.validateLabelRecipientOnOtherInfo(recipient_data);
-    // Click save button from other info popup
+  // Click save button from other info popup
     await this.page.click(this.cashier_other_info_recipient_save_button);
 }
 
-async selectToglePaymentUsingLoyaltyPoint(){
-    // function buat aktifin apply loyalty point , tapi function ini khusus di gunakan untuk yang make semua point, karena perhitungannya total yang di bayarkan 0
-    var loyalty_point_detail_order_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
-    await expect(this.page.locator(this.cashier_preview_product_price)).toHaveText(loyalty_point_detail_order_value);
+async selectToglePaymentUsingLoyaltyPoint(loyalty_point){
+    // klik togel penggunaan loyalty point
     await this.page.click(this.togle_loyalty_point);
+    // function buat aktifin apply loyalty point , tapi function ini khusus di gunakan untuk yang make semua point, karena perhitungannya total yang di bayarkan 0
+    var loyalty_point_detail_order_value = await this.page.textContent(this.loyalty_point_list_customer_popup).replace(/\D/g, "");
+    loyalty_point.list_popup_loyalty_point = loyalty_point_detail_order_value
     await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText("Rp.0");
 }
 

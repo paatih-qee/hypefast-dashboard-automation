@@ -3561,9 +3561,11 @@ test('Validate successfully created order using cash payment and using ALL point
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
-     // ngecek untuk apply loyalty point
-     await pointOfSalesProductListpage.selectToglePaymentUsingLoyaltyPoint();
-     // Validate preview cart popop
+    // ngecek untuk apply loyalty point dan includ cek harganya, jadi  jadi 0
+    await pointOfSalesProductListpage.selectToglePaymentUsingLoyaltyPoint();
+    // bikin validasi ngecek harga popupnya
+
+    // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
     // Click continue button from preview button
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
