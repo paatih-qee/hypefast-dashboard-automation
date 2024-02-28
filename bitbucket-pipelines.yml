@@ -298,7 +298,19 @@ steps:
         - playwright-report/**
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
-# e2e smoke test 
+# e2e smoke test
+#*e2e-customer-analysis
+  - step: &e2e-customer-analysis
+      name: 'e2e-customer-analysis'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @e2e-customer-analysis-dekstop-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #*e2e-conn
   - step: &e2e-conn
       name: 'e2e-conn market place connection buat toped, shopee, tiktok'
@@ -467,7 +479,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-# @e2e_inventory_stock_in_dekstop_staging_smoke_serial 
+# @e2e_inventory_stock_in_dekstop_staging_smoke_serial
   - step: &e2e_inventory_stock_in_dekstop_staging_smoke_serial
       name: 'E2E inventory stock in dekstop staging smoke serial'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -503,7 +515,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # @e2e_inventory_product_create_dekstop_staging_smoke_paralel 
+  # @e2e_inventory_product_create_dekstop_staging_smoke_paralel
   - step: &e2e_inventory_product_create_dekstop_staging_smoke_paralel
       name: 'E2E inventory product create dekstop staging smoke paralel'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -515,7 +527,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # @e2e activation revamp main dashboard dekstop paralel 
+  # @e2e activation revamp main dashboard dekstop paralel
   - step: &e2e-activation-revamp-main-dashboard-dekstop-paralel
       name: 'E2E activation revamp main dashboard dekstop paralel'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -527,7 +539,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # e2e loyalty point rules dekstop serial 
+  # e2e loyalty point rules dekstop serial
   - step: &e2e-loyalty-point-rules-dekstop-serial
       name: 'E2E loyalty point rules dekstop serial'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -539,7 +551,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # @dekstop e2e pos smoke parallel 
+  # @dekstop e2e pos smoke parallel
   - step: &dekstop-e2e-pos-smoke-parallel
       name: 'E2E dekstop e2e pos smoke parallel '
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -575,7 +587,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # e2e edit profile dekstop serial 
+  # e2e edit profile dekstop serial
   - step: &e2e-edit-profile-dekstop-serial
       name: 'E2E edit profile dekstop serial'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -587,7 +599,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # e2e edit profile add subacoount staging dekstop paralel 
+  # e2e edit profile add subacoount staging dekstop paralel
   - step: &e2e-edit-profile-add-subaccount-staging-dekstop-paralel
       name: 'E2E edit profile add subaccount staging dekstop paralel'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -599,7 +611,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # e2e predefined promotion staging dekstop serial 
+  # e2e predefined promotion staging dekstop serial
   - step: &e2e-predefined-promotion-staging-dekstop-serial
       name: 'E2E predefined promotion staging dekstop serial'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -611,7 +623,7 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  # @e2e edit profile edit subaccount staging dekstop paralel 
+  # @e2e edit profile edit subaccount staging dekstop paralel
   - step: &e2e-edit-profile-edit-subaccount-staging-dekstop-paralel
       name: 'E2E edit profile edit subaccount staging dekstop paralel'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -2543,6 +2555,7 @@ pipelines:
         - step: *e2e_reporting_tools_staging_dekstop_paralel
         - step: *serial_e2e_reporting_tools_staging_dekstop
         - step: *e2e-conn
+        - step: *e2e-customer-analysis
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
