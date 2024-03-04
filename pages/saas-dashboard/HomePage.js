@@ -239,6 +239,10 @@ class HomePage {
     // khusus pos page karena udah beda url 
     this.order_menu = '[data-id="home__menu__order-list"]';
     this.kasir_menu = '[data-id="home__menu__kasir"]';
+    // ini masih di dashboard
+    this.kasir_menu_dahboard = '[data-id="home__menu__order-cashier"]';
+    this.order_menu_dashboard = '[data-testid="home__menu__store"]';
+
  
   }
 
@@ -1861,8 +1865,8 @@ class HomePage {
   async validateCashierRoleAccessMenu() {
     await expect(this.page.locator(this.home_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
-    await expect(this.page.locator(this.kasir_menu)).toBeVisible();
-    await this.page.click(this.order_menu, { timeout: 10000 });
+    await expect(this.page.locator(this.kasir_menu_dahboard)).toBeVisible();
+    await this.page.click(this.order_menu_dashboard, { timeout: 10000 });
     //await expect(this.page.locator(this.kasir_submenu)).toBeVisible();
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.my_order_menu)).toBeVisible();
