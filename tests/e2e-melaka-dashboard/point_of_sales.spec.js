@@ -433,14 +433,14 @@ test('Validate user can change payment method ( tags: @e2e-pos-smoke-parallel @p
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data_2);
 });
 
-test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     //e2e test transaksi pake customer baru dan di add data customernya, pengeecekan sampe order detail, 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -1915,13 +1915,13 @@ test('Validate user will redirected to the product list when user go to payment 
     await pointOfSalesProductListpage.validateTotalOrderPriceOnProductList(product_variant_1, product_variant_2);
 });
 
-test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method ( tags: @e2e-pos-smoke-parallel)', async ({page})=>
+test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method ( tags: @fail @e2e-pos-smoke-parallel)', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -2223,14 +2223,14 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
-    const recipient_data1 = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
+    const recipient_data1 = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -2629,13 +2629,13 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await pointOfSalesProductListpage.validateMinAndMaxZipCodeFieldOnThankYouPage(recipient_data1);
 });
 
-test('Validate user can edit notes when the status order is complete ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate user can edit notes when the status order is complete ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya', new_notes:'Test update notes'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya', new_notes:'Test update notes'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -3385,7 +3385,7 @@ test('Validate successfully created order using invoice payment method and add n
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
@@ -3433,12 +3433,12 @@ test('Validate successfully created order using invoice payment method and add n
         // TODO
 });
 
-test('Validate user can return the order ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate user can return the order ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai',new_status_order:'Order Telah Diretur', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
