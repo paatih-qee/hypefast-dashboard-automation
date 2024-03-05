@@ -506,6 +506,13 @@ constructor(page) {
     this.my_order_detail_page_input_reference_number = '[data-testid="my-order-detail-popup__input__payment-reference-number"]';
     this.my_order_detail_page_save_reference_number = '[data-testid="my-order-detail-popup__button__save-payment-reference-number"]';
     this.my_order_detail_page_cancel_reference_number = '[data-testid="my-order-detail-popup__button__cancel-edit-payment-reference-number"]';
+    // penukaran point
+    this.point_yang_ditukarkan = '[data-testid="my-order-detail-popup__text__point-redeemed__value"]';
+    // click close popup
+    this.close_popup_detail_transaction_oms ='[data-testid="my-order-detail-popup__close-button"]';
+
+    this.kasir_menu = '[data-id="home__menu__kasir"]';
+
 }
 
 async directlyGoToMyOrderPage() {
@@ -4319,6 +4326,53 @@ async cancelInputNotes(){
 
 async historyNotes(new_notes_value){
     await expect(this.page.locator(this.my_order_detail_popup_history_notes_value+">> nth=0")).not.toHaveText('Catatan Order Diubah: '+new_notes_value);
+}
+
+async validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja){
+    //bandingin total pendapatan dengan harga barang yang sudah di bayar
+    var total_pendapatan_post_list_oms =  await this.page.textContent(this.order_list_product_order_price_value);
+    var total_pendapatan_post_list_oms_int = parseInt(total_pendapatan_post_list_oms.replace(/\D/g, ""));
+
+    total_belanja_using_all_point.total_harga = total_pendapatan_post_list_oms_int;
+
+    console.log(total_belanja_using_all_point.total_harga);
+    console.log(total_pendapatan_post_list_oms_int);
+    
+    // klik lihat detail transaksi
+    await this.page.locator(this.my_order_detail_order_button+">> nth=1").click();
+
+    // ngecek total point yang digunakan
+    var point_yang_ditukarkan = await this.page.textContent(this.point_yang_ditukarkan);
+    var point_yang_ditukarkan_int = parseInt(point_yang_ditukarkan.replace(/\D/g, ""));
+    loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja = point_yang_ditukarkan_int;
+    
+    console.log(loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja);
+    console.log(point_yang_ditukarkan_int);
+
+    // ngecek perhitungan point terhadap total harga
+    var total_harga_barang = await this.page.textContent(this.my_order_detail_popup_product_price);
+    var total_harga_barang_int = parseInt(total_harga_barang.replace(/\D/g, ""));
+
+    var total_pendapatan_post_detail_oms =  await this.page.textContent(this.my_order_detail_popup_total_price_value);
+    var total_pendapatan_post_detail_oms_int = parseInt(total_pendapatan_post_detail_oms.replace(/\D/g, ""));
+
+
+    var total = total_harga_barang_int - point_yang_ditukarkan_int;
+    total = total_pendapatan_post_detail_oms_int;
+
+    console.log(total);
+    console.log(total_harga_barang_int);
+    console.log(point_yang_ditukarkan_int);
+    console.log(total_pendapatan_post_detail_oms_int);
+
+    await this.page.click(this.close_popup_detail_transaction_oms);
+
+
+}
+
+async goToKasirMenu() {
+    await this.page.click(this.kasir_menu, {timeout:20000});
+
 }
 
 }

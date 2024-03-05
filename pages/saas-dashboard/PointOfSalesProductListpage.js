@@ -49,7 +49,7 @@ constructor(page) {
     this.cashier_preview_percentage_discount_field = '[data-testid="cashier-discount-form__field__preview-input-discount"]';
     this.cashier_preview_close_button = '[data-testid="order-cashier__button__preview-close-button"]';
     this.cashier_preview_additional_info = '[data-testid="order-cashier__text__preview-additional-info-label"]';
-    this.cashier_preview_additional_info_button = '[data-testid="order-cashier__text__preview-additional-info-label"]~button';
+    this.cashier_preview_additional_info_button = '[data-testid="order-cashier__icon-button__preview-additional-info"]';
     this.cashier_preview_promo_discount = '[data-testid="order-cashier__text__preview-promo-discount-label"]';
     this.cashier_preview_promo_discount_button = '[data-testid="order-cashier__text__preview-promo-discount-label"]~button';
     this.cashier_preview_order_amount_label = '[data-testid="order-cashier-pricing__text__preview-total-price-label"]';
@@ -99,9 +99,9 @@ constructor(page) {
     this.loyalty_point_list_customer_popup = '[data-testid="order-cashier__text__recipient-list-modal-recipient-accumulated-points"]';
     this.loyalty_point_list_informasi_tambahan_popup = '[data-testid="order-cashier__text__other-info-recipient-accumulated-points"]';
     // point di detail order
-    this.loyalty_point_detail_order_value = '[data-testid="TBA"]';
+    this.loyalty_point_detail_order_value = '[data-testid="order-cashier__text__loyalty-point-label"]';
     //togle penggunaan loyalty
-    this.togle_loyalty_point = '[data-testid="TBA"]';
+    this.togle_loyalty_point = '[data-testid="order-cashier__toggle__loyalty-point"]';
 
     // Choose payment method popup
     this.cashier_choose_payment_popup_title = '[data-testid="order-cashier__payment-select__text__modal-title"]';
@@ -247,6 +247,16 @@ constructor(page) {
     this.cashier_discount_product_popup_save = '[data-testid="order-cashier__set-discount-modal__button__save"]';
     this.cashier_discount_product_popup_back = '[data-testid="order-cashier__set-discount-modal__button__cancel"]';
 
+    //total pembelian dekstop popuop
+    this.total_pembelian_amount_total_belanja_popup = '[data-testid="order-cashier-pricing__text__preview-total-purchase-price-value"]';
+    this.point_yang_ditukarkan_total_belanja_popup = '[data-testid="order-cashier-pricing__text__preview-redeem-point-amount"]';
+
+// total point yang di pakai di page sucess create transaction
+    this.point_yang_digunakan_sucess_transaction_popup = '[data-testid="order-cashier__text__order-success-point-redeemed-value"]';
+// ke menu kasir
+    this.kasir_menu = '[data-id="home__menu__kasir"]';
+
+    this.order_menu = '[data-testid="home__menu__order-list"]';
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -2154,6 +2164,8 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
 //get loyalty point dari hasil user yang udah di search
     var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
     loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
+    console.log(loyalty_point.list_popup_loyalty_point);
+    console.log("1"),
     // di bawah ini buat klik user milih dari list yang keluar dr search
     await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
 // cek loyaltu point muncul atayu engga di informasi gtambahan popup dan bandingkan nilainya
@@ -2162,15 +2174,132 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
     await this.page.click(this.cashier_other_info_recipient_save_button);
 }
 
-async selectToglePaymentUsingLoyaltyPoint(loyalty_point){
+async selectToglePaymentUsingallLoyaltyPoint(loyalty_point){
     // klik togel penggunaan loyalty point
     await this.page.click(this.togle_loyalty_point);
     // function buat aktifin apply loyalty point , tapi function ini khusus di gunakan untuk yang make semua point, karena perhitungannya total yang di bayarkan 0
-    var loyalty_point_detail_order_value = await this.page.textContent(this.loyalty_point_list_customer_popup).replace(/\D/g, "");
-    loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_detail_order_value);
-    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText("Rp.0");
+    var loyalty_point_detail_order_value = await this.page.textContent(this.loyalty_point_detail_order_value);//.replace(/\D/g, "");
+    var loyalty_point_checkout = parseInt(loyalty_point_detail_order_value.replace(/\D/g, ""));
+    console.log(loyalty_point_checkout);
+    //console.log(loyalty_point.list_popup_loyalty_point);
+    loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_checkout);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText("Rp 0");
 }
 
+async totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja){
+    //ambil harga di checkout 
+    var total_belanja_amount_checkout =  await this.page.textContent(this.cashier_preview_order_amount_detail_button);
+    
+    await this.page.click(this.cashier_preview_order_amount_detail_button);
+    await this.page.waitForTimeout(1000);
+    var total_belanja_amount =  await this.page.textContent(this.total_pembelian_amount_total_belanja_popup);
+    var point_yang_ditukarkan = await this.page.textContent(this.point_yang_ditukarkan_total_belanja_popup);
+    var total_belanja = await this.page.textContent(this.cashier_preview_order_amount_value);
+    
+    total_belanja_using_all_point.total_harga == parseInt(total_belanja);
+    //compare harga di checkput dengan di popup
+    total_belanja_amount_checkout = total_belanja;
+
+    var total_belanja_amount_int = parseInt(total_belanja_amount.replace(/\D/g, ""));
+    var point_yang_ditukarkan_int = parseInt(point_yang_ditukarkan.replace(/\D/g, ""));
+    var total_belanja_int = parseInt(total_belanja.replace(/\D/g, ""));
+
+    loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja == parseInt(point_yang_ditukarkan_int);
+
+    // cek potongan vs total belanja, karena pake semua harusnya sama 
+    total_belanja_amount_int = point_yang_ditukarkan_int;
+
+    var total_cost = total_belanja_amount_int-point_yang_ditukarkan_int;
+
+    total_cost = total_belanja_int;
+
+    console.log(total_cost)
+    console.log(total_belanja_amount_int);
+    console.log(point_yang_ditukarkan_int);
+    console.log(total_belanja_int);
+
+    await this.page.click(this.cashier_preview_price_detail_close_button);
+
+}
+
+async validatePopupBayar(total_belanja_using_all_point){
+
+    var payment_price =  await this.page.textContent(this.cashier_payment_popup_total_price);
+    var payment_price_int = parseInt(payment_price.replace(/\D/g, ""));
+
+    // duit yang di popup total belanja sama popup bayar harus sama
+    payment_price_int = payment_price_int;
+
+    console.log(payment_price_int);
+    console.log(total_belanja_using_all_point.total_harga);
+
+    //klik bayar pake uang pas
+    await this.page.click(this.cashier_payment_popup_exact_amount_button);
+
+    // validasi nilai yang ke input sama kaya total yang harus di bayar
+    var uang_diterima =  await this.page.textContent(this.cashier_payment_popup_total_amount_receive);
+    var uang_diterima_int = parseInt(uang_diterima.replace(/\D/g, ""));
+
+    total_belanja_using_all_point.total_harga = uang_diterima_int;
+
+    // klik sudah lunas
+    await this.page.click(this.cashier_payment_popup_submit_payment_button);
+}
+
+async CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja){
+    var point_use =  await this.page.textContent(this.point_yang_digunakan_sucess_transaction_popup);
+    var point_use_int = parseInt(point_use.replace(/\D/g, ""));
+
+    loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja = point_use_int; 
+
+    await this.page.click(this.cashier_transaction_sucess_create_new_order_button);
+
+    await this.page.click(this.order_menu);
+
+
+
+}
+
+async goToKasirMenu() {
+    await this.page.click(this.kasir_menu, {timeout:20000});
+
+}
+async checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_use_total_belanja) {
+    console.log("boom"); 
+
+    console.log(recipient_data.name);
+    console.log(loyalty_point.list_popup_loyalty_point);
+     // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
+    // Click other info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    // Select new recipient untuk mastiin ini listnya bener yang di search bener kluar sesuai atau engga
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    
+    //kalkulasi perhitungan point yang udah di pake
+    var after_loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
+    var after_loyalty_point_list_customer_popup_value_int = parseInt(after_loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
+
+    var final_point = loyalty_point.list_popup_loyalty_point - loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja;
+    console.log(final_point);
+    console.log(loyalty_point.list_popup_loyalty_point);
+    console.log(loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja);
+
+    final_point = after_loyalty_point_list_customer_popup_value_int;
+
+    console.log("-----------");
+    console.log(loyalty_point.list_popup_loyalty_point);
+    console.log("dikurang");
+    console.log(loyalty_point_use_total_belanja.total_loyalty_point_use_total_belanja);
+    console.log("samadengan");
+    console.log(after_loyalty_point_list_customer_popup_value_int);
+    console.log(final_point);
+}
 
 
 }

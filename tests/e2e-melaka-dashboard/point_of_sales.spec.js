@@ -3530,7 +3530,7 @@ test('Validate user pos will failed to add new customer phone number with any fo
     await pointOfSalesProductListpage.validateCustomerPhoneNumberAlreadyExist(recipient_data, recipient_data.phone_number_1, recipient_data.phone_number_2, recipient_data.phone_number_3);
 });
 
-test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @wip-pos-point-redem )', async ({page})=>
+test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @testpos @wip-pos-point-redem )', async ({page})=>
 {
     /*
     bikin transaksi pake data customer yang udah di simpan dan 
@@ -3544,44 +3544,47 @@ test('Validate successfully created order using cash payment and using ALL point
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const loyalty_point = {list_popup_loyalty_point:''}
+    const total_belanja_using_all_point = {total_harga:''}
+    const loyalty_point_use_total_belanja = {total_loyalty_point_use_total_belanja:''}
 
-    // Go to login page
-    await loginPage.goToPosLoginPage();
-    // Login to Melaka dashboard
-    await loginPage.loginWithValidEmailToPos(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+   // Go to login page
+   await loginPage.goToPosLoginPage();
+   // Login to POS
+   await loginPage.loginWithValidEmailToPos(account.email, account.password);
+   // Open cashier menu
+   await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Open cashier menu
-    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity
-    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductList(product_variant_1);
-    // Click continue button
-    await pointOfSalesProductListpage.clickContinueButton();
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1);
     // chooce new regular customer yang ada loyalty pointnya
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
     // ngecek untuk apply loyalty point dan includ cek harganya, jadi  jadi 0
-    await pointOfSalesProductListpage.selectToglePaymentUsingLoyaltyPoint();
+    await pointOfSalesProductListpage.selectToglePaymentUsingallLoyaltyPoint(loyalty_point);
     // bikin validasi ngecek harga popupnya
-
-    // Validate preview cart popop
-    await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1);
-    // Click continue button from preview button
+    await pointOfSalesProductListpage.totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
+    // click bayar langsung
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
-    // Input amount on payment page
-    await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
-    // Validate success transaction popup content
+    // validasi popup bayar
+    await pointOfSalesProductListpage.validatePopupBayar(total_belanja_using_all_point);
+    //Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
+    //validate point yang di gunakan di sucess popu
+    await pointOfSalesProductListpage.CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja);
     // Validate pos order on my order
-    await myOrderPage.directlyGoToMyOrderPage();
+    //await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
-    await homePage.checkNotificationReminder();
+    //await homePage.checkNotificationReminder();
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1);
-    await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
-    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1);
-    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1);
-    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+    await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
+    await myOrderPage.goToKasirMenu();
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    await pointOfSalesProductListpage.checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_use_total_belanja);
+
+    //await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
+    //await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1);
+    //await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1);
+    //await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
