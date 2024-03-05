@@ -3385,11 +3385,13 @@ test('Validate successfully created order using invoice payment method and add n
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
+    const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:await randomizer.RandomPhoneNumber(), email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
+    const get_loyalty_point = {get_loyalty_point_value:''}
+    const buyer_name_detail = {recipient_name_detail:''}
 
     test.slow();
     // Go to login page
@@ -3412,6 +3414,8 @@ test('Validate successfully created order using invoice payment method and add n
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // validate poin yang di dapetin di popup sukses
+    await pointOfSalesProductListpage.getpoinValidateSucessPopup(get_loyalty_point);
     // Validate pos order on my order
     await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
@@ -3424,9 +3428,16 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
     await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
     await myOrderPage.validatePaymentMethodOnOrderDetail(payment_data.method)
+    await myOrderPage.validategetpoin(get_loyalty_point, buyer_name_detail);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+    await myOrderPage.closeDetailPopuptransaction();
+    await myOrderPage.goToKasirMenu();
+    await pointOfSalesProductListpage.checkgetPoinInRecipientList(get_loyalty_point, buyer_name_detail);
+
+    
+    
     // Validate pos order shown on piutang page and click tandai lunas button
         // TODO
     // Validate user will see entry in the Accounting Journal as Pembayaran Piutang POS
@@ -3530,7 +3541,7 @@ test('Validate user pos will failed to add new customer phone number with any fo
     await pointOfSalesProductListpage.validateCustomerPhoneNumberAlreadyExist(recipient_data, recipient_data.phone_number_1, recipient_data.phone_number_2, recipient_data.phone_number_3);
 });
 
-test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @testpos @wip-pos-point-redem )', async ({page})=>
+test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @dekstop-e2e-pos-smoke-parallel )', async ({page})=>
 {
     /*
     bikin transaksi pake data customer yang udah di simpan dan 

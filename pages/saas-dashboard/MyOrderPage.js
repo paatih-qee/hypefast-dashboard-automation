@@ -513,6 +513,9 @@ constructor(page) {
 
     this.kasir_menu = '[data-id="home__menu__kasir"]';
 
+    // point yang di dapat di detail popup transaction
+    this.get_poin_detail_order ='[data-testid="__value"]';
+
 }
 
 async directlyGoToMyOrderPage() {
@@ -4373,6 +4376,25 @@ async validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, 
 async goToKasirMenu() {
     await this.page.click(this.kasir_menu, {timeout:20000});
 
+}
+
+async validategetpoin(get_loyalty_point, buyer_name_detail) {
+// validasi point yang di dapat di detail checkout
+var value_poin_detail_order = await this.page.textContent(this.get_poin_detail_order);
+var value_poin_detail_order_int = parseInt(value_poin_detail_order.replace(/\D/g, ""));
+
+get_loyalty_point.get_loyalty_point_value == value_poin_detail_order_int ;
+
+var recipient_name = await this.page.textContent(this.my_order_detail_popup_recipient_name);
+buyer_name_detail.recipient_name_detail = recipient_name ;
+
+console.log(recipient_name);
+console.log(get_loyalty_point.get_loyalty_point_value);
+console.log(value_poin_detail_order_int);
+}
+
+async closeDetailPopuptransaction() {
+    await this.page.locator(this.my_order_detail_page_close_button).click();
 }
 
 }

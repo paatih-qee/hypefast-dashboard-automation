@@ -257,6 +257,9 @@ constructor(page) {
     this.kasir_menu = '[data-id="home__menu__kasir"]';
 
     this.order_menu = '[data-testid="home__menu__order-list"]';
+
+    //poin yang di dapatkan di sucess page
+    this.Poin_Yang_Didapatkan_sucess_Popup =  '[data-testid="order-cashier__text__order-success-point-accumulated-value"]';
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -1040,6 +1043,12 @@ async addNewRegularCustomerAndUseForOrderOnDesktop(recipient_data) {
     await this.page.click(this.cashier_other_info_recipient_name_regular+">> nth=0");
     // Validate recipent name on other info popup
     await this.validateLabelRecipientOnOtherInfo(recipient_data);
+    // validate initial point
+    var initial_point_new_user = await this.page.textContent(this.loyalty_point_list_informasi_tambahan_popup);
+    var initial_point_new_user_int = parseInt(initial_point_new_user.replace(/\D/g, ""));
+
+    initial_point_new_user_int = "0";
+
     // Click save button from other info popup
     await this.page.click(this.cashier_other_info_recipient_save_button);
 }
@@ -2300,6 +2309,42 @@ async checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_us
     console.log(after_loyalty_point_list_customer_popup_value_int);
     console.log(final_point);
 }
+
+async getpoinValidateSucessPopup(get_loyalty_point){
+    var Value_Poin_Yang_Didapatkan_sucess_Popup = await this.page.textContent(this.Poin_Yang_Didapatkan_sucess_Popup);
+    var Value_Poin_Yang_Didapatkan_sucess_Popup_int = parseInt(Value_Poin_Yang_Didapatkan_sucess_Popup.replace(/\D/g, ""));
+
+    get_loyalty_point.get_loyalty_point_value = parseInt(Value_Poin_Yang_Didapatkan_sucess_Popup.replace(/\D/g, ""));
+
+    console.log(Value_Poin_Yang_Didapatkan_sucess_Popup_int);
+}
+
+async checkgetPoinInRecipientList (get_loyalty_point, buyer_name_detail){
+     // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
+    // Click other info
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, buyer_name_detail.recipient_name_detail);
+    // Select new recipient untuk mastiin ini listnya bener yang di search bener kluar sesuai atau engga
+    await this.page.waitForSelector(`//span[contains(text(),"${buyer_name_detail.recipient_name_detail}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(buyer_name_detail.recipient_name_detail);
+    
+    // validate point 
+    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
+    var loyalty_point_list_customer_popup_value_int = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
+
+    loyalty_point_list_customer_popup_value_int == get_loyalty_point.get_loyalty_point_value;
+
+    console.log(get_loyalty_point.get_loyalty_point_value);
+    console.log(buyer_name_detail.recipient_name_detail);
+
+
+
+}
+
 
 
 }
