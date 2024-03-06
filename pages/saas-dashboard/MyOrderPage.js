@@ -4375,7 +4375,6 @@ async validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, 
 
 async goToKasirMenu() {
     await this.page.click(this.kasir_menu, {timeout:20000});
-
 }
 
 async validategetpoin(get_loyalty_point, buyer_name_detail) {

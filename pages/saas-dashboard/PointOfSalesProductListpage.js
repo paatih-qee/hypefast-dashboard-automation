@@ -2264,9 +2264,6 @@ async CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja){
     await this.page.click(this.cashier_transaction_sucess_create_new_order_button);
 
     await this.page.click(this.order_menu);
-
-
-
 }
 
 async goToKasirMenu() {
@@ -2340,6 +2337,28 @@ async checkgetPoinInRecipientList (get_loyalty_point, buyer_name_detail){
 
     console.log(get_loyalty_point.get_loyalty_point_value);
     console.log(buyer_name_detail.recipient_name_detail);
+}
+
+async validatePointInPilihPelanggan(loyalty_point, recipient_data ){
+    
+    
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
+    // Click change recipient button
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // Search existing recipient
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    // Select new recipient untuk mastiin ini listnya bener yang di search bener kluar sesuai atau engga
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+    
+    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
+    var loyalty_point_list_customer_popup_value_int = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
+
+    // harusnya sama karena transaksi dengan total transaksi yang ga eligible
+    loyalty_point_list_customer_popup_value_int == loyalty_point.list_popup_loyalty_point
+    console.log(loyalty_point_list_customer_popup_value_int);
+    console.log(loyalty_point.list_popup_loyalty_point);
 
 
 

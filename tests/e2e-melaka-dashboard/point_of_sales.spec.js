@@ -3234,8 +3234,9 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await myOrderPage.validateMinAndMaxZipCodeFieldOnOrderDetail(recipient_data);
 });
 
-test('Create order using cash payment method with discount percentage on desktop ( tags: @dekstop-e2e-pos-smoke-parallel @dekstop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Create order using cash payment method with discount percentage on desktop and not eligible get point ( tags: @123 @dekstop-e2e-pos-smoke-parallel @dekstop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
+    // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
@@ -3244,6 +3245,7 @@ test('Create order using cash payment method with discount percentage on desktop
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Toko Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
+    const loyalty_point = {list_popup_loyalty_point:'',}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -3256,7 +3258,7 @@ test('Create order using cash payment method with discount percentage on desktop
     // Validate preview cart popop
     await pointOfSalesProductListpage.validatePreviewOrderCartPopup(payment_data, product_variant_1, product_variant_2);
     // Add new regular customer
-    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
     // Open discount on the fly popup
@@ -3282,6 +3284,10 @@ test('Create order using cash payment method with discount percentage on desktop
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
+    await myOrderPage.closeDetailPopuptransaction();
+    await myOrderPage.goToKasirMenu();
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    await pointOfSalesProductListpage.validatePointInPilihPelanggan(loyalty_point, recipient_data );
 });
 
 test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>

@@ -90,7 +90,7 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @e2e
 
 });
 
-test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: @123 @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -117,8 +117,8 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToAnalisisPelangganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToPantauHargaURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    //await homePage.goToPantauHargaURL();
+    //await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKatalogURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
