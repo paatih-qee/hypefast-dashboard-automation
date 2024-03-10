@@ -3385,7 +3385,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @111 @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'

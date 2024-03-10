@@ -47,7 +47,14 @@ const RegisterRandomName = async ()  => {
 }
 
 const RandomPhoneNumber = async ()  => {
-    const phone_number = "+62866"+Math.floor(100000 + Math.random() * 900000)+""
+    const phone_number1 = "+62866"+Math.floor(100000 + Math.random() * 900000)+""
+    console.log(phone_number1 + "pertama");
+    let str = phone_number1;
+    let phone_number = str.replace(/0/g, "2");
+    console.log("--------");
+    console.log(phone_number);
+    console.log("--------");
+
     return phone_number;
 }
 

@@ -129,7 +129,7 @@ test('New user register as Toko Retail until verified ( tags: @e2e-register-stag
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
 
-test('New user register as Brand until verified ( tags: @e2e-register-staging-dekstop-serial @e2e-register @e2e-parallel @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
+test('New user register as Brand until verified ( tags: @111 @e2e-register-staging-dekstop-serial @e2e-register @e2e-parallel @melaka-new-register-serial @melaka-regression-register-serial @melaka-smoke-test-register-serial )', async({page}) => {
     const productType = ["Bayi & Persalinan"];
     const sellingChannels = ["Tokopedia", "Tiktok", "Shopee"];
     const new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
