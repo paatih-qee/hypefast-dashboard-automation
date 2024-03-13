@@ -40,6 +40,14 @@ async goToLoginPage() {
     await this.page.goto(pageUrl, {waitUntil:"domcontentloaded", timeout:15000});
 }
 
+async goToPosproductionLoginPage() {
+    // log browser version
+    const browserVersion = this.page.context().browser().version();
+    console.log(`Browser Version: ${browserVersion}`);
+    // login
+    await this.page.goto('https://pos.melaka.app/login', {waitUntil:"domcontentloaded", timeout:15000});
+}
+
 async goToPosLoginPage() {
     // log browser version
     const browserVersion = this.page.context().browser().version();

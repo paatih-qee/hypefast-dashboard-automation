@@ -9,7 +9,7 @@ let saaSDashboard, homePage, loginPage, journalPage, reportListPage, downloadHis
 // ga ada depedency sama test lain
 // staging
 // @e2e_reporting_tools_staging_dekstop_paralel
-// @serial_e2e_reporting_tools_staging_dekstop
+// @seriale2e_reporting_tools_staging_dekstop
 
 test.describe.configure({ mode: 'parallel' });
 

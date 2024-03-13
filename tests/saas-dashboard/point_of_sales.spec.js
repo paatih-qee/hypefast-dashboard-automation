@@ -3369,7 +3369,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
 
 test('Create order using cash payment method with discount percentage on desktop ( tags: @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop @desktop-melaka-pos-production )', async ({page})=>
 {
-    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
+    const account = {email:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
@@ -3379,11 +3379,11 @@ test('Create order using cash payment method with discount percentage on desktop
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
 
     // Go to login page
-    await loginPage.goToLoginPage();
+    await loginPage.goToPosproductionLoginPage();
     // Login to Melaka dashboard
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    // Go to cashier page
-    await homePage.goToCashierMenu();
+    // ga perlu karena langsung ke aplikasi kasir
+    //await homePage.goToCashierMenu();
     // Open cashier menu
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     // Validate total order price after user select product and add quantity

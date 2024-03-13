@@ -86,6 +86,7 @@ async filterByUnpaid(){
 }
 
 async filterByAll(){
+    await this.page.waitForTimeout(2000)
     await this.page.waitForSelector(this.top_filter_all);
     await this.page.locator(this.top_filter_all).click();
     await this.page.waitForTimeout(1000);

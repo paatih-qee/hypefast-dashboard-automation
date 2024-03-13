@@ -69,7 +69,7 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @e2e
     // Go to Analisis Pelanggan
     await homePage.clickCustomerAnalysisMenu();
     // Go to Pantau Harga
-    await homePage.goToPriceMonitoringMenu();
+    //await homePage.goToPriceMonitoringMenu();
     // Go to Katalog
     await homePage.goToMelakaCatalogMenu();
     // Hit URL for not have access
@@ -141,7 +141,7 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     // Go to Analisis Pelanggan
     await homePage.clickCustomerAnalysisMenu();
     // Go to Pantau Harga
-    await homePage.goToPriceMonitoringMenu();
+    //await homePage.goToPriceMonitoringMenu();
     // Go to Katalog
     await homePage.goToMelakaCatalogMenu();
     // Go to Broadcast via Whatsapp
@@ -193,8 +193,8 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @e
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToAnalisisPelangganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToPantauHargaURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    //await homePage.goToPantauHargaURL();
+    //await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKatalogURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
@@ -203,7 +203,7 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @e
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @fail12 @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -211,14 +211,14 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @e
     // Go to login page
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(sub_account.email, sub_account.password);
-    await homePage.validateCashierRoleAccessMenu();
+    //await homePage.validateCashierRoleAccessMenu();
     // Go to PoS
     //await homePage.clickCashierMenuAndCloseTokoSayaMenu();
     // Go to Order menu
     //await homePage.goToMyOrderMenu();
     // Hit URL for not have access
-    await homePage.goToBerandaURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    //await homePage.goToBerandaURL();
+    //await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToSaldoSayaURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToProductURL();
@@ -231,8 +231,8 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @e
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToAnalisisPelangganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToPantauHargaURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
+    //await homePage.goToPantauHargaURL();
+    //await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKatalogURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();

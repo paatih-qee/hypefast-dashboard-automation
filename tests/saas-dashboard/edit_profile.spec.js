@@ -301,7 +301,7 @@ test('Edit Profile - User edit email using new email and register using old emai
     await accountActivationPage.validateAccountActivationPage(await new_user2.email);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel )', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @prod1 @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel )', async ({page})=>
 {
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}

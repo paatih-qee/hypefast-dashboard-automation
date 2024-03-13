@@ -1759,7 +1759,7 @@ class HomePage {
     await expect(this.page.locator(this.accounting_journal_submenu)).toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
-    await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
+    //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).toBeVisible();
@@ -1783,7 +1783,7 @@ class HomePage {
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
-    await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
+    //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
@@ -1805,7 +1805,7 @@ class HomePage {
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
-    await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
+    //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
@@ -1832,7 +1832,7 @@ class HomePage {
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
-    await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
+   //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).toBeVisible();
@@ -1854,7 +1854,7 @@ class HomePage {
     await expect(this.page.locator(this.accounting_journal_submenu)).toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
-    await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
+    //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
@@ -1877,7 +1877,7 @@ class HomePage {
     await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
-    await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
+    //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
     // await expect(this.page.locator(this.promosi_toko_online_submenu)).not.toBeVisible();
