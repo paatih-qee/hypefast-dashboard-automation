@@ -86,9 +86,12 @@ const { MelakaCrmPage } = require('./Melaka_CrmPage');
 const { AccountActivationPage } = require('./AccountActivationPage');
 const { BusinessInformationPage } = require('./BusinessInformationPage');
 
+const { PointOfSalesDraftOrderListpage } = require('./PointOfSalesDraftOrderListpage');
+
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
+    this.pointOfSalesDraftOrderListpage = new PointOfSalesDraftOrderListpage(this.page);
     this.landingPage = new LandingPage(this.page);
     this.registerPage = new RegisterPage(this.page);
     this.loginPage = new LoginPage(this.page);
@@ -179,6 +182,9 @@ class SaaSDashboard {
     this.businessInformationPage = new BusinessInformationPage(this.page);
   }
 
+  getPointOfSalesDraftOrderListpage(){
+    return this.pointOfSalesDraftOrderListpage;
+  }
   getLandingPage() {
     return this.landingPage;
   }

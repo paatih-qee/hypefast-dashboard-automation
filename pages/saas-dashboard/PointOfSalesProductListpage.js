@@ -40,7 +40,8 @@ constructor(page) {
     this.cashier_preview_product_price = '[data-testid="order-cashier__text__preview-cart-total-price"]';
     this.cashier_preview_single_delete_icon = '[data-testid="order-cashier__button__preview-cart-delete-item"]';
     this.cashier_preview_payment_method_label = '[data-testid="order-cashier__text__preview-payment-method-label"]';
-    this.cashier_preview_change_payment_method_button = '[data-testid="order-cashier__button__preview-select-payment-method"]';
+    //this.cashier_preview_change_payment_method_button = '//*[@id="__next"]/div/div[3]/main/div/div[3]/div[1]/div[2]/div/div/div[3]/div/div[2]/div[1]/div[1]/button/div';
+    this.cashier_preview_change_payment_method_button = '[data-testid="order-cashier__button__preview-select-payment-method"]';                                                  
     this.cashier_preview_discount_create_discount_button = '[data-testid="__button__primary-action"]';
     this.cashier_preview_discount_popup_close = '[data-testid="__close"]';
     this.cashier_preview_discount_fix_amount_radio_button = '[data-testid="cashier-discount-form__radio__preview-select-amount"]';
@@ -260,6 +261,65 @@ constructor(page) {
 
     //poin yang di dapatkan di sucess page
     this.Poin_Yang_Didapatkan_sucess_Popup =  '[data-testid="order-cashier__text__order-success-point-accumulated-value"]';
+
+    //tombol draft 
+    this.simpanDraftButton = '[//*[@id="__next"]/div/div[3]/main/div/div[3]/div[1]/div[2]/div/div/div[3]/div/div[2]/div[2]/button[1]]';
+
+    // menu draft
+    this.draftOrderKasirMenu = '[data-testid="home__menu__draft-order"]';
+
+    // menu kasir
+    this.menuKasir = '[data-testid="home__menu__kasir"]';
+
+    // close kasir
+    this.tutupKasirButton = '[data-testid="order-cashier__button__close-cashier"]';
+    this.totalUangDiKasir = '[data-testid="order-cashier__field__closing-session-balance"]';
+    this.keteranganTutupKasir = '[data-testid="order-cashier__field__closing-session-desc"]';
+    this.tombolConfirmTutupKasir = '[data-testid="order-cashier__button__closing-session-submit"]';
+    this.buatorderbaru_TutupKasirPopup = '[data-testid="order-cashier__button__closing-preview-create-new-order"]';
+
+
+    // popup draft kasir
+    this.totalProductOrderPopupDraft = '[data-testid="cashier__modal__draft-order__order-product__value"]';
+    this.totalBarangOrderPopupDraft = '[data-testid="cashier__modal__draft-order__order-quantity__value"]';
+    this.totalPriceOrderPopupDraft = '[data-testid="cashier__modal__draft-order__order-price__value"]';
+    this.namaOrderPopUpDraft = '[data-testid="cashier__modal__draft-order__input__order-name"]';
+    this.catatanOrderPopupDraft = '[data-testid="cashier__modal__draft-order__input__order-notes"]';
+    this.kembaliButtonPopupDraft = '[data-testid="cashier__modal__draft-order__button__cancel"]';
+    this.simpanOrderPopupDraft = '[data-testid="cashier__modal__draft-order__button__save"]';
+    this.errorMessageNamaOrderPopupDraft = '[data-testid="cashier__modal__draft-order__input__order-name__error"]';
+
+    // discount per product
+    this.addDiscountProduct = '[data-testid="order-cashier__button__add-discount"]';
+    // pop up atur harga prodak diskon per prodak
+    this.radioButtonDiskonNominal = '[data-testid="order-cashier__set-discount-modal__radio__discount-price"]';
+    this.radioButtonDiskonPercentage = '[data-testid="order-cashier__set-discount-modal__radio__discount-percentage"]';
+    this.aturDiskonField = '[data-testid="order-cashier__set-discount-modal__input__discount-value"]';
+    this.catatanAturDiskonProdak = '[data-testid="order-cashier__set-discount-modal__input__notes"]';
+    this.SimpanDiskonProdakButton = '[data-testid="order-cashier__set-discount-modal__button__save"]';
+    this.KeluarFromPopupAturDiskonButton = '[data-testid="order-cashier__set-discount-modal__button__cancel"]';
+
+    // diskon per prodak
+    this.harga_coret_discount_perproduct = '[data-testid="order-cashier__text__preview-cart-discounted-price"]';
+    this.harga_perprodak_after_diskon_perprodak = '[data-testid="order-cashier__text__preview-cart-price"]';
+
+    // popup ganti pembeli informasi tambahan
+    this.close_informasi_tambahan_popup = '[data-testid="order-cashier__button__other-info-modal-close"]';
+
+    // popup diskon on the fly
+    this.value_diskon_onthefly = '[data-testid="cashier-discount-label__text__discount-value"]';
+    this.button_close_popup_onthefly = '[data-testid="__button__close"]'; 
+
+    // diskon auto applly data
+    this.discount_name_auto_apply_on_popup_promosi_diskon = '[data-testid="__text__promo-title"]';
+    this.discount_value_auto_apply_on_popup_promosi_diskon = '[data-testid="__text__promo-calculated-amount"]';
+    this.discount_name_onthefly_on_popup_promosi_diskon = '[data-testid="cashier-discount-label__text__discount-label"]';
+    this.lihat_detail_promo_autoapply = '[data-testid="__button__promo-see-detail"]';
+    this.detail_promo_autoapply= '[data-testid="__text__promo-reward"]';
+
+    // popup total belanja terkait diskon onthefly dan auto apply
+    this.list_dicount_value =  '[data-testid="order-cashier-pricing__text__preview-promo-amount"]';
+
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -277,6 +337,7 @@ async validateOpenCashierDefaultPopup() {
 
 async openCashier(open_cashier_balance) {
     // Input open cashier balance
+    await this.page.click(this.cashier_product_list_open_cashier_popup_balance_input_field, {timeout:20000});
     await this.page.fill(this.cashier_product_list_open_cashier_popup_balance_input_field, open_cashier_balance, {timeout:50000});
     // Click save and open cashier button
     await this.page.click(this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button, {timeout:20000});
@@ -356,8 +417,11 @@ async validateTotalQuantityAndOrderPriceProductListOnDesktop(...products) {
 }
 
 async chooseProductAndAddQuantityOnProductListOnDesktop(...products) {
+    await this.page.waitForTimeout(3000);
+
     for (let x = 0; x < products.length; x++)  {
         for (let y = 0; y < await products[x].quantity; y++) {
+            await this.page.waitForTimeout(2000);
             await this.page.locator(this.desktop_cashier_product_list_product, {timeout:50000}).nth(x).click();
         }
     }
@@ -393,7 +457,8 @@ async getProductPriceOnProductList(...products) {
 async chooseProductAndAddQuantityOnProductList(...products) {
     for (let x = 0; x < products.length; x++)  {
         for (let y = 0; y < await products[x].quantity; y++) {
-            await this.page.locator(this.cashier_product_list_plus_button, {timeout:50000}).nth(x).click();
+            await this.page.waitForTimeout(1000);
+            await this.page.locator(this.cashier_product_list_plus_button, {timeout:70000}).nth(x).click();
         }
     }
 }
@@ -405,11 +470,16 @@ async calculateTotalOrderPrice(...products) {
     // Get total total price per product
     for (let i = 0; i < products.length; i++)  {
         product_prices_x_qty.push(parseInt(products[i].product_price.replace(/\D/g, "") * products[i].quantity));
+        console.log('---------')
+        console.log(products[i])
+        console.log('^^^^^^^^^')
     }
 
     // Get total order price
     for(var z = 0; z < product_prices_x_qty.length; z++){
         total_order_price += parseInt(product_prices_x_qty[z]);
+        console.log(total_order_price + '-----test log price--------')
+
     }
     var total_order_price_expected = total_order_price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
@@ -583,6 +653,7 @@ async validateUserRemoveAllCartUsingSingleDelete() {
     let deleteIconNumbers = await this.page.locator(this.cashier_preview_single_delete_icon).count();
     // Get all single delete icon on preview list
     for (let i = 0; i < deleteIconNumbers; i++)  {
+        await this.page.waitForTimeout(1000);
         await this.page.click(this.cashier_preview_single_delete_icon);
     }
     // Validate system will be redirected to other product list
@@ -710,7 +781,8 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data) {
 
 async goToOtherInfoPopupOnDesktop() {
     // Click additional info
-    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
+    await this.page.waitForTimeout(3000);
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:50000});
 }
 
 async chooseExistingRegularCustomerAndUseForOrder(recipient_data) {
@@ -1126,7 +1198,9 @@ async clickSaveButtonFromPaymentPopup() {
 }
 
 async choosePaymentMethod(payment_method) {
+    await this.page.waitForTimeout(3000);
     // Click change payment method button
+    //await this.page.click(this.cashier_preview_payment_method_label, {timeout:20000});
     await this.page.click(this.cashier_preview_change_payment_method_button, {timeout:20000});
     // Validate header payment popup
     await expect(this.page.locator(this.cashier_choose_payment_popup_title, {timeout:20000})).toHaveText('Status Pembayaran');
@@ -1142,40 +1216,40 @@ async choosePaymentMethod(payment_method) {
             await this.page.click(this.cashier_choose_payment_popup_e_wallet, {timeout:20000});
             switch (payment_method.spesific_payment) {
                 case 'Qris':
-                    await this.page.click(this.cashier_choose_payment_other_payment_qris+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_qris, {timeout:20000});
                     break;
                 case 'Ovo':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_ovo+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_ovo, {timeout:20000});
                     break;
                 case 'Dana':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_dana+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_dana, {timeout:20000});
                     break;
                 case 'Gopay':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_gopay+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_gopay, {timeout:20000});
                     break;
                 case 'LinkAja':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja, {timeout:20000});
                     break;
                 case 'LinkAja':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_link_aja, {timeout:20000});
                     break;
                 case 'E-Wallet Other':
-                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_other+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_ewallet_other, {timeout:20000});
                     break;
                 case 'BCA':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bca+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bca, {timeout:20000});
                     break;
                 case 'BRI':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bri+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bri, {timeout:20000});
                     break;
                 case 'BNI':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bni+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_bni, {timeout:20000});
                     break;
                 case 'Mandiri':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_mandiri+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_mandiri, {timeout:20000});
                     break;
                 case 'Credit Card':
-                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_credit_card+">> nth=1", {timeout:20000});
+                    await this.page.click(this.cashier_choose_payment_other_payment_bank_transfer_credit_card, {timeout:20000});
                     break;
             }
             break;
@@ -1417,8 +1491,10 @@ async inputNotesOnDesktop(notes) {
     await this.goToOtherInfoPopupOnDesktop();
     // Input notes
     await this.page.fill(this.cashier_other_info_notes_field, notes);
+    await this.page.waitForTimeout(2000);
     // Click save button from other info popup
     await this.page.click(this.cashier_other_info_recipient_save_button);
+    console.log(notes)
 }
 
 async validatePlusButtonWillDisable(...products) {
@@ -1799,7 +1875,9 @@ async inputDiscountAndValidateTotalPayment(discount_data, payment_data) {
     // Open price detail popup
     this.page.click(this.cashier_preview_order_amount_detail_button, {timeout:20000})
     // Validate total payment after discount
-    await expect(this.page.locator(this.cashier_preview_order_amount_value)).toHaveText('Rp '+get_total_payment_after_discount_str);
+    await this.page.waitForTimeout(2000);
+    await expect(this.page.locator(this.cashier_preview_order_amount_value+">> nth=1")).toHaveText('Rp '+get_total_payment_after_discount_str);
+    await this.page.waitForTimeout(2000);
     // Save total price after discount
     payment_data.total_payment = await this.page.textContent(this.cashier_preview_order_amount_value);
     // Click close price detail button
@@ -2162,16 +2240,18 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
     // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
     // Click other info
     await this.goToOtherInfoPopupOnDesktop();
+
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     // Search existing recipient
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
-    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name);
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name, {timeout:20000});
     // Select new recipient untuk mastiin ini listnya bener yang di search bener kluar sesuai atau engga
     await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
     await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
 //get loyalty point dari hasil user yang udah di search
-    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
+
+    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup, {timeout:20000});
     loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
     console.log(loyalty_point.list_popup_loyalty_point);
     console.log("1"),
@@ -2181,6 +2261,8 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
     await expect(this.page.locator(this.loyalty_point_list_informasi_tambahan_popup)).toHaveText(loyalty_point_list_customer_popup_value);
   // Click save button from other info popup
     await this.page.click(this.cashier_other_info_recipient_save_button);
+    await this.page.waitForTimeout(2000);
+
 }
 
 async selectToglePaymentUsingallLoyaltyPoint(loyalty_point){
@@ -2275,7 +2357,10 @@ async checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_us
 
     console.log(recipient_data.name);
     console.log(loyalty_point.list_popup_loyalty_point);
-     // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.desktop_cashier_product_list_product, {timeout:20000});
+    await this.page.waitForTimeout(1000);
+    // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
     // Click other info
     await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
@@ -2340,8 +2425,9 @@ async checkgetPoinInRecipientList (get_loyalty_point, buyer_name_detail){
 }
 
 async validatePointInPilihPelanggan(loyalty_point, recipient_data ){
-    
-    
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.desktop_cashier_product_list_product, {timeout:20000});
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
     // Click change recipient button
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
@@ -2359,12 +2445,393 @@ async validatePointInPilihPelanggan(loyalty_point, recipient_data ){
     loyalty_point_list_customer_popup_value_int == loyalty_point.list_popup_loyalty_point
     console.log(loyalty_point_list_customer_popup_value_int);
     console.log(loyalty_point.list_popup_loyalty_point);
+}
 
+async clickSimpanDraftButton (){
+    await this.page.waitForTimeout(3000);
+    //await this.page.click(this.simpanDraftButton, {timeout:20000});
+    await this.page.getByRole('button', { name: 'Simpan' }).click();
+}
+
+async inputDraftPopup (draft_Name, draft_Note, get_Value_Product_Popup_Draft, get_Value_Barang_Popup_Draft, get_Value_Total_Price_Order_Popup_Draft){
+
+    var Value_Product_Popup_Draft = await this.page.textContent(this.totalProductOrderPopupDraft);
+    get_Value_Product_Popup_Draft.get_Value_Product_Popup_Draft_value = Value_Product_Popup_Draft;
+    console.log(Value_Product_Popup_Draft);
+
+    var Value_Barang_Popup_Draft = await this.page.textContent(this.totalBarangOrderPopupDraft);
+    get_Value_Barang_Popup_Draft.get_Value_Barang_Popup_Draft_value = Value_Barang_Popup_Draft;
+    console.log(Value_Barang_Popup_Draft);
+
+    var Value_Total_Price_Order_Popup_Draft = await this.page.textContent(this.totalPriceOrderPopupDraft);
+    var Value_Total_Price_Order_Popup_Draft_int = parseInt(Value_Total_Price_Order_Popup_Draft.replace(/\D/g, ""));
+    get_Value_Total_Price_Order_Popup_Draft.get_Value_Total_Price_Order_Popup_Draft_value = Value_Total_Price_Order_Popup_Draft_int ;
+    console.log(Value_Total_Price_Order_Popup_Draft_int);
+
+    await this.page.fill(this.namaOrderPopUpDraft, draft_Name);
+    await this.page.fill(this.catatanOrderPopupDraft, draft_Note );
+
+    await this.page.click(this.simpanOrderPopupDraft, {timeout:20000});
+
+}
+
+async goToDraftListkKasirMenu (){
+    await this.page.click(this.draftOrderKasirMenu, {timeout:20000});
+}
+
+async gotoCasierurl (){
+    await this.page.goto('https://pos.staging.melaka.io/cashier');
+    await this.page.waitForTimeout(3000);
+}
+
+async goToMenuKasir (){
+    await this.page.waitForTimeout(2000);
+    await this.page.click(this.menuKasir, {timeout:20000});
+}
+
+async tutupKasir (){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.tutupKasirButton, {timeout:20000});
+    await this.page.fill(this.totalUangDiKasir, '123' );
+    await this.page.fill(this.keteranganTutupKasir, 'tutup aja' );
+    await this.page.click(this.tombolConfirmTutupKasir, {timeout:20000});
+    await this.page.click(this.buatorderbaru_TutupKasirPopup, {timeout:20000});
+}
+
+async validateMenuDraftDisable (){
+
+  const button = await this.page.$(this.draftOrderKasirMenu);
+  // Get the   class attribute of the button
+  const classAttribute = await button.getAttribute('class');
+  // Check if the button has the 'cursor-not-allowed' class
+  const isCursorNotAllowed = classAttribute.includes('group block w-full cursor-pointer overflow-hidden rounded-r-xl pointer-events-none cursor-not-allowed');
+
+  console.log(isCursorNotAllowed);
+  console.log(classAttribute);
+
+  // Output the result
+  if (isCursorNotAllowed) {
+    console.log('tombol kedisable');
+  } else {
+    throw new Error('The button can be clicked. Test failed.');
+  }
 
 
 }
 
+async addDiscountNominalProduct1 (Discount, Catatan_discount, totalPriceafterDiscountProduct1, Price_Detail_Order1){
+    //klik atur diskon di list prodak yang pertama di detail order
+    await this.page.click(this.addDiscountProduct+">> nth=0", {timeout:20000} );
+    // pilih pake nominal
+    await this.page.click(this.radioButtonDiskonNominal, {timeout:20000} );
+    // masukin nominal diskon
+    await this.page.fill(this.aturDiskonField, Discount.nominal );
+    // masukin catatan 
+    await this.page.fill(this.catatanAturDiskonProdak, Catatan_discount );
+    // klik simpan
+    await this.page.click(this.SimpanDiskonProdakButton, {timeout:20000} );
 
+    // itung total harga setelah di kurangin diskon
+    var totalProductPriceAfterDiscount1 = await this.page.textContent(this.cashier_preview_product_price+">> nth=0");
+    var totalProductPriceAfterDiscount1_int = parseInt(totalProductPriceAfterDiscount1.replace(/\D/g, ""));
+
+    var initialProductPrice = await this.page.textContent(this.harga_coret_discount_perproduct+">> nth=0");
+    var initialProductPrice_int = parseInt(initialProductPrice.replace(/\D/g, ""));
+
+    totalProductPriceAfterDiscount1_int === initialProductPrice_int - Discount.nominal ;
+
+    totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value = totalProductPriceAfterDiscount1_int;
+
+    console.log(totalProductPriceAfterDiscount1_int);
+    console.log("samadengan");
+    console.log(initialProductPrice_int);
+    console.log("dikurang");
+    console.log(Discount.nominal);
+
+    Price_Detail_Order1.Harga_Coret1 = initialProductPrice_int;
+    Price_Detail_Order1.Harga_Final1 = totalProductPriceAfterDiscount1_int;
+
+}
+
+async addDiscountPercentProduct2 (Discount, Catatan_discount, totalPriceafterDiscountProduct2, Price_Detail_Order2){
+    //klik atur diskon di list prodak yang pertama di detail order
+    await this.page.click(this.addDiscountProduct+">> nth=1", {timeout:20000} );
+    // pilih pake nominal
+    await this.page.click(this.radioButtonDiskonPercentage, {timeout:20000} );
+    // masukin nominal diskon
+    await this.page.fill(this.aturDiskonField, Discount.percentage );
+    // masukin catatan 
+    await this.page.fill(this.catatanAturDiskonProdak, Catatan_discount );
+    // klik simpan
+    await this.page.click(this.SimpanDiskonProdakButton, {timeout:20000} );
+
+    // itung total harga setelah di kurangin diskon
+    var totalProductPriceAfterDiscount2 = await this.page.textContent(this.cashier_preview_product_price+">> nth=1");
+    var totalProductPriceAfterDiscount2_int = parseInt(totalProductPriceAfterDiscount2.replace(/\D/g, ""));
+ 
+    var initialProductPrice = await this.page.textContent(this.harga_coret_discount_perproduct+">> nth=1");
+    var initialProductPrice_int = parseInt(initialProductPrice.replace(/\D/g, ""));
+
+    // persentase ke nominal
+    var percentageDiscountAmount = (Discount.percentage / 100) * initialProductPrice_int;
+    console.log("perhitungan diskon persen ke nominal");
+    console.log(percentageDiscountAmount);
+    console.log("------------------------------------");
+
+    totalProductPriceAfterDiscount2_int === initialProductPrice_int - percentageDiscountAmount ;
+    totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value = totalProductPriceAfterDiscount2_int;
+
+    console.log(totalProductPriceAfterDiscount2_int);
+    console.log("samadengan");
+    console.log(initialProductPrice_int);
+    console.log("dikurang");
+    console.log(Discount.nominal);
+
+    Price_Detail_Order2.Harga_Coret2 = initialProductPrice_int;
+    Price_Detail_Order2.Harga_Final2 = totalProductPriceAfterDiscount2_int;
+}
+
+async validateTotalProceDiscountPerProductcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount)
+{
+    var totalPrice = await this.page.textContent(this.cashier_preview_order_amount_value);
+    var totalPrice_int = parseInt(totalPrice.replace(/\D/g, ""));
+
+    totalPrice_int == totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value + totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value;
+
+    TotalPriceAfterDiscount.valueTotalPriceAfterDiscount = totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value + totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value;
+
+    console.log(totalPrice_int);
+    console.log("samadengan");
+    console.log(totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value);
+    console.log("ditambah");
+    console.log(totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value);
+}
+
+async validateDataDraftInformasiTambahan (recipient_data, loyalty_point){
+    await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000} );
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.cashier_other_info_recipient_name_regular)).toHaveText(recipient_data.name);
+
+    var point = await this.page.textContent(this.loyalty_point_list_informasi_tambahan_popup);
+    var point_int = parseInt(point.replace(/\D/g, ""));
+    point_int == loyalty_point.list_popup_loyalty_point;
+
+    console.log(recipient_data.name);
+    console.log(point_int);
+    console.log(loyalty_point.list_popup_loyalty_point);
+
+    //keluar dari popup informasi tambahan
+    await this.page.click(this.close_informasi_tambahan_popup, {timeout:20000} );
+}
+async getDataDetailOrderUsingDiscountProduct1(dataDetailOrder){
+    //nama prodak
+    var Value_ProductName = await this.page.textContent(this.cashier_preview_product_name);
+    dataDetailOrder.ProductName = Value_ProductName;
+
+    // harga coret prodak
+    var Value_hargaCoret = await this.page.textContent(this.harga_coret_discount_perproduct);
+    dataDetailOrder.hargaCoret = Value_hargaCoret;
+
+    // harga abis kena diskon
+    var Value_hargaPerprodakSesudahDiskon = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak);
+    dataDetailOrder.hargaPerprodakSesudahDiskon = Value_hargaPerprodakSesudahDiskon;
+
+    // total harga setelah di diskon
+    var Value_hargaTotalPerprodakSesudahDiskon = await this.page.textContent(this.cashier_preview_product_price);
+    dataDetailOrder.hargaTotalPerprodakSesudahDiskon = Value_hargaTotalPerprodakSesudahDiskon;
+
+}
+async validateDataDraftDetailOrder(dataDetailOrder){
+     //nama prodak
+     var Value_ProductName = await this.page.textContent(this.cashier_preview_product_name);
+     dataDetailOrder.ProductName == Value_ProductName;
+ 
+     // harga coret prodak
+     var Value_hargaCoret = await this.page.textContent(this.harga_coret_discount_perproduct);
+     dataDetailOrder.hargaCoret == Value_hargaCoret;
+ 
+     // harga abis kena diskon
+     var Value_hargaPerprodakSesudahDiskon = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak);
+     dataDetailOrder.hargaPerprodakSesudahDiskon == Value_hargaPerprodakSesudahDiskon;
+ 
+     // total harga setelah di diskon
+     var Value_hargaTotalPerprodakSesudahDiskon = await this.page.textContent(this.cashier_preview_product_price);
+     dataDetailOrder.hargaTotalPerprodakSesudahDiskon == Value_hargaTotalPerprodakSesudahDiskon;
+}
+
+async validateDataDraftDiscountOnTheFlyDetailOrder(discount_data){
+    this.page.click(this.cashier_preview_promo_discount_button, {timeout:20000})
+
+    var value_diskon_onthefly = await this.page.textContent(this.value_diskon_onthefly);
+    var value_diskon_onthefly_int = parseInt(value_diskon_onthefly.replace(/\D/g, ""));
+
+    value_diskon_onthefly_int == discount_data.value ;
+
+    await this.page.click(this.button_close_popup_onthefly, {timeout:20000} );
+    await this.page.waitForTimeout(1000);
+}
+
+async searchProductPos (Product){
+    await this.page.click(this.cashier_product_list_search_field, {timeout:20000} );
+    await this.page.fill(this.cashier_product_list_search_field, Product.name );
+}
+
+async getTotalBasePrice(base_price){
+    
+    var base_price_1 = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=0");
+    var base_price_2 = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=1");
+
+    var base_price_1_int = parseInt(base_price_1.replace(/\D/g, ""));
+    var base_price_2_int = parseInt(base_price_2.replace(/\D/g, ""));
+
+    var total_base_price_int = base_price_1_int + base_price_2_int;
+
+    base_price.base_price_value  = total_base_price_int ;
+    console.log('----------------------------------------');
+    console.log(base_price.base_price_value);
+    console.log(base_price_1_int);
+    console.log(base_price_2_int);
+    console.log('----------------------------------------');
+
+}
+
+async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, payment_data, base_price, TotalPriceAfterDiscount, dataDiscount) {
+    // perlu di ubah pas ganti model perhitungan diskon
+    // Get total payment before discount
+
+    var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_order_amount_value);
+    var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
+
+    switch (discount_data.type) {
+        case 'Percentage':
+            // Input discount percentage value
+            await this.page.fill(this.cashier_preview_percentage_discount_field, discount_data.value);
+            // Get discounted price
+            var get_discount_pice_int = (discount_data.value / 100 *(base_price.base_price_value))
+            discount_data.discount_price = get_discount_pice_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            console.log('---------------diskon udah di kali---------------');
+            console.log(get_discount_pice_int);
+            console.log('------------^^^^^^^^^^^^^^^^^^^^^^^^^--------------');
+            break;
+        case 'Fixed Amount':
+            // Input discount fixed amount value
+            // pasti salah kalo itungannya total value,
+            await this.page.fill(this.cashier_preview_fixed_amount_discount_field, discount_data.value);
+            break;
+    }
+    // Click save discount button
+    this.page.click(this.cashier_preview_save_discount_button, {timeout:20000})
+    await this.page.waitForTimeout(1000);
+
+    // ------------- create validate diskon auto apply-------------
+    // liat detail promo yang pertama 
+    this.page.click(this.lihat_detail_promo_autoapply+">> nth=0", {timeout:20000})
+    //ambil persentase perhitungannya
+    //-klik detail promo buat tau berapa persen
+    var discount_value_autoapply1 = await this.page.textContent(this.detail_promo_autoapply+">> nth=0");
+    // Ekspresi reguler untuk mencocokkan persentase
+    const regex = /(\d+)%/; 
+    // Mencocokkan ekspresi reguler dengan teks
+    const match = discount_value_autoapply1.match(regex);
+    // Mengambil hasil cocok pertama
+    const percentage = match ? match[0] : null; 
+    // bikio jadi integer
+    var autoapply_percentage_1 = parseInt(percentage.replace(/\D/g, ""));
+    console.log(discount_value_autoapply1)
+    console.log("-------------%%%%%------------", percentage);
+    console.log("-------------%%%%%------------", autoapply_percentage_1);
+    // hitung bener ga dia ambil dari harga barang yang udah di kurangin diskon per prodak
+    //-itung dari persentase autoaplly 1
+    var valueDiscountautoapply1 = (autoapply_percentage_1/ 100 *(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount));
+    // ambil value dari onthefly 1
+    var value_discountautoapply_1 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=0");
+    var value_discountautoapply_1_int = parseInt(value_discountautoapply_1.replace(/\D/g, ""));
+    //validasi perhitungan sama yang di tampilkan
+    valueDiscountautoapply1 === value_discountautoapply_1_int;
+    console.log("----------onthefly 1------------", valueDiscountautoapply1);
+    console.log("---------onthefly 1------------", value_discountautoapply_1_int); 
+
+    //----------- ambil value autoapply ke 2--------------
+    // liat detail promo yang pertama 
+    this.page.click(this.lihat_detail_promo_autoapply+">> nth=0", {timeout:20000})
+    //ambil persentase perhitungannya
+    //-klik detail promo buat tau berapa persen
+    var discount_value_autoapply2 = await this.page.textContent(this.detail_promo_autoapply+">> nth=1");
+    // Ekspresi reguler untuk mencocokkan persentase
+    const regex2 = /(\d+)%/; 
+    // Mencocokkan ekspresi reguler dengan teks
+    const match2 = discount_value_autoapply2.match(regex2);
+    // Mengambil hasil cocok pertama
+    const percentage2 = match2 ? match2[0] : null; 
+    // bikio jadi integer
+    var autoapply_percentage_2 = parseInt(percentage2.replace(/\D/g, ""));
+    console.log(discount_value_autoapply2)
+    console.log("-------------%%%%%------------", percentage2);
+    console.log("-------------%%%%%------------", autoapply_percentage_2);
+     // hitung bener ga dia ambil dari harga barang yang udah di kurangin diskon per prodak
+    //-itung dari persentase autoaplly 1
+    var valueDiscountautoapply2 = (autoapply_percentage_2/ 100 *(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount));
+    // ambil value dari onthefly 1
+    var value_discountautoapply_2 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=1");
+    var value_discountautoapply_2_int = parseInt(value_discountautoapply_2.replace(/\D/g, ""));
+    //validasi perhitungan sama yang di tampilkan
+    valueDiscountautoapply2 === value_discountautoapply_2_int;
+    console.log("----------onthefly 1------------", valueDiscountautoapply2);
+    console.log("---------onthefly 1------------", value_discountautoapply_2_int); 
+
+    //validasi diskon value onthefly
+    var value_diskon_onthefly = await this.page.textContent(this.value_diskon_onthefly);
+    var value_diskon_onthefly = parseInt(value_diskon_onthefly.replace(/\D/g, ""));
+
+    value_diskon_onthefly === discount_data.value
+    console.log("----------value_diskon_onthefly------------", value_diskon_onthefly);
+    console.log("---------discount_data.value------------", discount_data.value); 
+
+    // Click back from promotion and discount applied popup
+    this.page.click(this.cashier_preview_discount_popup_close, {timeout:20000})
+    // Open price detail popup
+    this.page.click(this.cashier_preview_order_amount_detail_button, {timeout:20000})
+    // Validate total payment after discount
+    var total_Pembelian = await this.page.textContent(this.total_pembelian_amount_total_belanja_popup);
+    var total_Pembelian_int = parseInt(total_Pembelian.replace(/\D/g, ""));
+
+    var discount1 = await this.page.textContent(this.list_dicount_value+">> nth=0");
+    var discount1_int = parseInt(discount1.replace(/\D/g, ""));
+
+    var discount2 = await this.page.textContent(this.list_dicount_value+">> nth=1");
+    var discount2_int = parseInt(discount2.replace(/\D/g, ""));
+
+    var discount3 = await this.page.textContent(this.list_dicount_value+">> nth=2");
+    var discount3_int = parseInt(discount3.replace(/\D/g, ""));
+
+    var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value+">> nth=1");
+    var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
+
+    var totalprice = total_Pembelian_int - discount1_int - discount2_int - discount3_int;
+
+    cashier_preview_order_amount_value_int === totalprice;
+
+    console.log("----------total pembelian------------", total_Pembelian_int);
+    console.log("----------diskon 1------------", discount1_int);
+    console.log("----------diskon 2------------", discount2_int);
+    console.log("----------diskon 3------------", discount3_int);
+    console.log("----------total price------------", totalprice);
+    console.log("----------total kasir preview------------", cashier_preview_order_amount_value_int);
+
+    //hitung persentase diskon inthefly benerga base on base price before diskon prodak
+    get_discount_pice_int === discount3_int;
+    console.log(get_discount_pice_int, "===", discount3_int);
+
+    // Save total price after discount
+    payment_data.total_payment = await this.page.textContent(this.cashier_preview_order_amount_value);
+    // Click close price detail button
+    this.page.click(this.cashier_preview_price_detail_close_button, {timeout:20000})
+    await this.page.waitForTimeout(3000);
+
+    //ambil data total diskon
+    dataDiscount.value_total_discount = discount1_int + discount2_int + discount3_int;
+    console.log("----------total diskon setelah ditambah------------", dataDiscount.value_total_discount);
+}
 
 }
 

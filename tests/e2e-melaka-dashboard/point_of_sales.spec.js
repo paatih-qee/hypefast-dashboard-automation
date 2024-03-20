@@ -48,7 +48,7 @@ test('Validate default product list if there are product available ( tags: @poin
     await pointOfSalesProductListpage.validateDefaultProductList();
 });
 
-test('Validate total order price after user select product and add quantity ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate total order price after user select product and add quantity ( tags: @mobilefail1 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -160,7 +160,7 @@ test('Validate preview popup cart order ( tags: @point-of-sales  @smoke-point-of
     await pointOfSalesProductListpage.validatePreviewPopup(payment_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4, product_variant_5, product_variant_6);
 });
 
-test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate system will be redirected to the product list when user remove all product list using single delete from preview popup ( tags: @failmobile6 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -406,7 +406,7 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     await pointOfSalesProductListpage.validateMaximumCharacterNotes();
 });
 
-test('Validate user can change payment method ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate user can change payment method ( tags: @phone1 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     //ubah payment metode, ada bug pas pilih cash, trus pilih invoice, yang kecetak malah cash
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -977,7 +977,7 @@ test('Validate receipt order using tunai payment order and user input value of a
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
 });
 
-test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     // buka bukti bayar dari link wasap, ambil url wasapnya dari API
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -985,7 +985,7 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'-', initial_name:'S*** R***** i****'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', no_order_numeric:''}
-    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const seller_data = {shop_name:'ego !', seller_phone_number:''}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1068,12 +1068,12 @@ test('Validate notes value on receipt page when user order pos without notes ( t
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate notes value on receipt page when user order pos with notes ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate notes value on receipt page when user order pos with notes ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'e46a89a9-00d8-4fff-99c0-cbf23818dd98', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const seller_data = {shop_name:'ego !', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
 
     // Open buyer receipt url
@@ -1084,12 +1084,12 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate payment method value when user order using other payment method on receipt page ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate payment method value when user order using other payment method on receipt page ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'bfcfc1ac-8257-49b9-a2bc-047f8f9a86d9', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const seller_data = {shop_name:'ego !', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
 
     // Open buyer receipt url
@@ -2223,7 +2223,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @failmobile4 @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -2849,7 +2849,7 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -2859,7 +2859,7 @@ test('Validate user can send receipt from order detail when the order already ha
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const existing_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const seller_data = {shop_name:'Point of Sales 1 Account', seller_phone_number:''}
+    const seller_data = {shop_name:'ego !', seller_phone_number:''}
 
     test.slow();
     // Go to login page
@@ -3234,7 +3234,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     await myOrderPage.validateMinAndMaxZipCodeFieldOnOrderDetail(recipient_data);
 });
 
-test('Create order using cash payment method with discount percentage on desktop and not eligible get point ( tags: @123 @dekstop-e2e-pos-smoke-parallel @dekstop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Create order using cash payment method with discount percentage on desktop and not eligible get point ( tags: @12345 @dekstop-e2e-pos-smoke-parallel @dekstop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -3243,7 +3243,7 @@ test('Create order using cash payment method with discount percentage on desktop
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Toko Point of Sales 1 Account'
+    const channel = 'Toko ego !'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
     const loyalty_point = {list_popup_loyalty_point:'',}
 
@@ -3286,11 +3286,11 @@ test('Create order using cash payment method with discount percentage on desktop
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
     await myOrderPage.closeDetailPopuptransaction();
     await myOrderPage.goToKasirMenu();
-    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    //await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     await pointOfSalesProductListpage.validatePointInPilihPelanggan(loyalty_point, recipient_data );
 });
 
-test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Validate successfully created order using other payment method and existing regular customer with notes on desktop ( tags: @testlagi @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3298,7 +3298,7 @@ test('Validate successfully created order using other payment method and existin
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Toko Point of Sales 1 Account'
+    const channel = 'Toko ego !'
     const discount_data = {type:'', value:'', discount_price:''}
 
     // Go to login page
@@ -3334,7 +3334,7 @@ test('Validate successfully created order using other payment method and existin
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using invoice payment method with discount fixed amount on desktop ( tags: @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Create order using invoice payment method with discount fixed amount on desktop ( tags: @testlagi1 @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3342,7 +3342,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Toko Point of Sales 1 Account'
+    const channel = 'Toko ego !'
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
 
     // Go to login page
@@ -3385,7 +3385,7 @@ test('Create order using invoice payment method with discount fixed amount on de
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment using cash payment method on desktop ( tags: @111 @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
+test('Validate successfully created order using invoice payment method and add new regular customer with notes and confirm the payment invoice on desktop and new user get point ( tags: @121 @dekstop-e2e-pos-smoke-parallel @desktop-point-of-sales @smoke-point-of-sales-parallel-desktop @nightly-point-of-sales-desktop )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -3393,7 +3393,7 @@ test('Validate successfully created order using invoice payment method and add n
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:await randomizer.RandomPhoneNumber(), email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'Kabupaten Bekasi', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
-    const channel = 'Toko Point of Sales 1 Account'
+    const channel = 'Toko ego !'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
     const get_loyalty_point = {get_loyalty_point_value:''}
@@ -3547,7 +3547,7 @@ test('Validate user pos will failed to add new customer phone number with any fo
     await pointOfSalesProductListpage.validateCustomerPhoneNumberAlreadyExist(recipient_data, recipient_data.phone_number_1, recipient_data.phone_number_2, recipient_data.phone_number_3);
 });
 
-test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @dekstop-e2e-pos-smoke-parallel )', async ({page})=>
+test('Validate successfully created order using cash payment and using ALL point method and existing regular customer without notes ( tags: @testurl @dekstop-e2e-pos-smoke-parallel )', async ({page})=>
 {
     /*
     bikin transaksi pake data customer yang udah di simpan dan 
@@ -3570,7 +3570,6 @@ test('Validate successfully created order using cash payment and using ALL point
    await loginPage.loginWithValidEmailToPos(account.email, account.password);
    // Open cashier menu
    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
-    // Open cashier menu
     // Validate total order price after user select product and add quantity
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1);
     // chooce new regular customer yang ada loyalty pointnya
@@ -3590,14 +3589,14 @@ test('Validate successfully created order using cash payment and using ALL point
     //validate point yang di gunakan di sucess popu
     await pointOfSalesProductListpage.CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja);
     // Validate pos order on my order
-    //await myOrderPage.directlyGoToPosMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
-    //await homePage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
     await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
     await myOrderPage.goToKasirMenu();
-    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    //await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     await pointOfSalesProductListpage.checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_use_total_belanja);
 
     //await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);

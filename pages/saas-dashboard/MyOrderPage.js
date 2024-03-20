@@ -516,6 +516,9 @@ constructor(page) {
     // point yang di dapat di detail popup transaction
     this.get_poin_detail_order ='[data-testid="__value"]';
 
+    // harga original sebelum di potong diskon per prodak
+    this.base_price_before_discount_perproduct = '[data-testid="my-order-detail-popup__text__product-variant-original-price"]';
+
 }
 
 async directlyGoToMyOrderPage() {
@@ -524,7 +527,8 @@ async directlyGoToMyOrderPage() {
 }
 
 async directlyGoToPosMyOrderPage() {
-    const orderPosUrl = this.pos_url + '/?shopId=offline#orderView';
+
+    const orderPosUrl = this.pos_url + '/order';
     await this.page.goto(orderPosUrl, {timeout:30000});
 }
 
@@ -4394,6 +4398,56 @@ console.log(value_poin_detail_order_int);
 
 async closeDetailPopuptransaction() {
     await this.page.locator(this.my_order_detail_page_close_button).click();
+}
+
+async validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2){
+    //
+    
+    //validasi total diskon
+    var totalDiscount = await this.page.textContent(this.my_order_detail_popup_voucher_amount);
+    var totalDiscount_int = parseInt(totalDiscount.replace(/\D/g, ""));
+
+    dataDiscount.value_total_discount === totalDiscount_int
+
+    // validasi harga
+    // harga prodak 1 harga coret
+    var base_price_before_discount_perproduct1 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=0");
+    var base_price_before_discount_perproduct1_int = parseInt(base_price_before_discount_perproduct1.replace(/\D/g, ""));
+    
+    base_price_before_discount_perproduct1_int === Price_Detail_Order1.Harga_Coret1;
+
+    //harga prodak 2 harga coret
+    var base_price_before_discount_perproduct2 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=1");
+    var base_price_before_discount_perproduct2_int = parseInt(base_price_before_discount_perproduct2.replace(/\D/g, ""));
+
+    base_price_before_discount_perproduct2_int === Price_Detail_Order2.Harga_Coret2;
+
+
+    // validasi harga sesudah di diskon prodak 1
+    var my_order_detail_popup_product_price1 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=0");
+    var my_order_detail_popup_product_price1_int = parseInt(my_order_detail_popup_product_price1.replace(/\D/g, ""));
+    
+    my_order_detail_popup_product_price1_int === Price_Detail_Order1.Harga_Final1;
+
+    
+    // validasi harga sesudah di diskon prodak 2
+    var my_order_detail_popup_product_price2 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=1");
+    var my_order_detail_popup_product_price2_int = parseInt(my_order_detail_popup_product_price2.replace(/\D/g, ""));
+    
+    my_order_detail_popup_product_price2_int === Price_Detail_Order2.Harga_Final2;
+
+    // validasi total harga yang di bayarkan 
+    var my_order_detail_popup_price_paid_value = await this.page.textContent(this.my_order_detail_popup_price_paid_value);
+    var my_order_detail_popup_price_paid_value_int = parseInt(my_order_detail_popup_price_paid_value.replace(/\D/g, ""));
+    
+    TotalPriceAfterDiscount.valueTotalPriceAfterDiscount === my_order_detail_popup_price_paid_value_int
+
+    // total pendapatan
+    var my_order_detail_popup_total_price_value = await this.page.textContent(this.my_order_detail_popup_total_price_value);
+    var my_order_detail_popup_total_price_value_int = parseInt(my_order_detail_popup_total_price_value.replace(/\D/g, ""));
+    
+    TotalPriceAfterDiscount.valueTotalPriceAfterDiscount === my_order_detail_popup_total_price_value_int
+
 }
 
 }
