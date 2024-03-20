@@ -281,8 +281,13 @@ test('User save pos transaction as a draft and create transaction with add one m
     const dataDetailOrder = {ProductName:'', hargaCoret:'', hargaPerprodakSesudahDiskon:'', hargaTotalPerprodakSesudahDiskon:''}
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
-
-    
+    const Product = {name:'zuper'}
+    const dataProduct = {productNameValue:'', productPriceValue:''}
+    const totalPriceafterDiscountProduct2 = {totalPriceafterDiscountProduct2_value:''}
+    const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
+    const base_price = {base_price_value:''}
+    const dataDiscount = {value_total_discount:''}
+    const TotalPriceAfterDiscount = {valueTotalPriceAfterDiscount:''}
 
    // Go to login page
    await loginPage.goToPosLoginPage();
@@ -327,29 +332,39 @@ test('User save pos transaction as a draft and create transaction with add one m
     // validasi diskon on the fly
     await pointOfSalesProductListpage.validateDataDraftDiscountOnTheFlyDetailOrder(discount_data);
     // add prodak lagi
-    
+    await pointOfSalesProductListpage.searchProductPos(Product);
+    //masukin prodak ke 2
+    await pointOfSalesProductListpage.chooseProduct(dataProduct);
+    // nambah diskon prodak ke 2
+    await pointOfSalesProductListpage.addDiscountPercentProduct2(Discount, Catatan_discount, totalPriceafterDiscountProduct2, Price_Detail_Order2);
+    // cek perhitungan auto aply diskon, onthefly diskon, diskon per prodak
+    await pointOfSalesProductListpage.validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_data)
+     // ngecek untuk apply loyalty point dan includ cek harganya, jadi  jadi 0
+     await pointOfSalesProductListpage.selectToglePaymentUsingallLoyaltyPoint(loyalty_point);
     // Choose payment method
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
     // ngecek untuk apply loyalty point dan includ cek harganya, jadi  jadi 0
     //await pointOfSalesProductListpage.selectToglePaymentUsingallLoyaltyPoint(loyalty_point);
     // bikin validasi ngecek harga popupnya
-    //await pointOfSalesProductListpage.totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
+    await pointOfSalesProductListpage.totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
     // click bayar langsung
-    //await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // validasi popup bayar
-    //await pointOfSalesProductListpage.validatePopupBayar(total_belanja_using_all_point);
+    await pointOfSalesProductListpage.validatePopupBayar(total_belanja_using_all_point);
     //Validate success transaction popup content
     //await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
     //validate point yang di gunakan di sucess popu
-    //await pointOfSalesProductListpage.CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja);
+    await pointOfSalesProductListpage.CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja);
+    //pastiin menu kasir kesidable karena draftnya ilang
+    await pointOfSalesProductListpage.validateMenuDraftDisable();
     // Validate pos order on my order
-    //await myOrderPage.directlyGoToPosMyOrderPage();
+    await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
-    //await homePage.checkNotificationReminder();
+    await homePage.checkNotificationReminder();
     // Validate pos order on oms page
-    //await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    //await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
-    //await myOrderPage.goToKasirMenu();
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
+    await myOrderPage.goToKasirMenu();
     //await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     //await pointOfSalesProductListpage.checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_use_total_belanja);
 

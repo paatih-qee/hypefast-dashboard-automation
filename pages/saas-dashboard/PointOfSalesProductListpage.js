@@ -320,6 +320,11 @@ constructor(page) {
     // popup total belanja terkait diskon onthefly dan auto apply
     this.list_dicount_value =  '[data-testid="order-cashier-pricing__text__preview-promo-amount"]';
 
+    // klik prodak after search
+    this.choose_product = '[data-testid="order-cashier__button__list_product"]';
+
+    //klik button close popup total belanja 
+    this.close_x_total_belanja_popup = '//*[@id="headlessui-dialog-:r5j:"]/div/div[2]/div[1]/button/svg';
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -1800,6 +1805,7 @@ async openDiscountOnTheFlyPopup() {
 async chooseDiscountType(discount_type) {
     switch (discount_type) {
         case 'Fixed Amount':
+            await this.page.waitForTimeout(1000);
             await this.page.locator(this.cashier_preview_discount_fix_amount_radio_button, {timeout:20000}).click();
             await expect(this.page.locator(this.cashier_preview_discount_fix_amount_radio_button)).toBeChecked();
             const get_fixed_amount_default_value = await this.page.inputValue(this.cashier_preview_fixed_amount_discount_field);
@@ -2833,6 +2839,43 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     console.log("----------total diskon setelah ditambah------------", dataDiscount.value_total_discount);
 }
 
+async chooseProduct (dataProduct){
+    await this.page.waitForTimeout(1000);
+
+    var productName = await this.page.textContent(this.cashier_product_list_product_name);
+    dataProduct.productNameValue = productName;
+
+    var productPrice = await this.page.textContent(this.cashier_product_list_product_price);
+    dataProduct.productPriceValue = productPrice;
+    
+    await this.page.click(this.choose_product, {timeout:20000} );
 }
+
+async validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_data){
+    await this.page.waitForTimeout(1000);
+    this.page.click(this.cashier_preview_order_amount_value, {timeout:20000})
+
+    var total_pembelian_amount_total_belanja_popup = await this.page.textContent(this.total_pembelian_amount_total_belanja_popup);
+    var total_pembelian_amount_total_belanja_popup_int = parseInt(total_pembelian_amount_total_belanja_popup.replace(/\D/g, ""));
+    
+    total_pembelian_amount_total_belanja_popup_int === Price_Detail_Order1.Harga_Final1 + Price_Detail_Order2.Harga_Final2
+    
+    var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value);
+    var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
+    
+    cashier_preview_order_amount_value_int === total_pembelian_amount_total_belanja_popup_int - discount_data.value; 
+
+    console.log("----------total harga setelah diskon 1------------", Price_Detail_Order1.Harga_Final1);
+    console.log("----------total harga setelah diskon 2------------", Price_Detail_Order2.Harga_Final2);
+    console.log("----------total harga sebelum potong diskon onthefly ------------", total_pembelian_amount_total_belanja_popup_int);
+    console.log("----------final price ------------", cashier_preview_order_amount_value_int);
+
+    this.page.click(this.cashier_preview_price_detail_close_button, {timeout:20000})
+    await this.page.waitForTimeout(3000);
+}
+
+    
+}
+
 
 module.exports = { PointOfSalesProductListPage };

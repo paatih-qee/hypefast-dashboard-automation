@@ -60,8 +60,8 @@ async validateDraftOrderData(draft_Name, draft_Note, get_Value_Product_Popup_Dra
 
 async continueDraftOrder(){
     // may need index checking
-    await this.page.waitForSelector(this.draft_continue_button);
-    await this.page.locator(this.draft_continue_button).click();
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.draft_continue_button, {timeout:20000});
 }
 
 }
