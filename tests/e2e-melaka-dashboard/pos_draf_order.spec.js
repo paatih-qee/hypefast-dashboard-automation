@@ -190,7 +190,7 @@ test('Validate cashier save draft order and close cashier ( tags: @pos-draft)', 
     // TODO
 });
 
-test('validate draft deleted after close cashier (tag : @draftkasirclose @dekstop-e2e-pos-draft-smoke-parallel )', async ({page})=>
+test('validate draft deleted after close cashier (tag :  @draftkasirclose @dekstop-e2e-pos-draft-smoke-parallel )', async ({page})=>
 {
 /*
     bikin transaksi pake data customer yang udah di simpan dan 

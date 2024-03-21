@@ -241,16 +241,16 @@ test('Validate create order with ref number and edit ref number ( tags: @pos-dra
     // TODO
 });
 
-test('create discount product pay with all point ( tags: @alldiskonpos @pos-draft)', async ({page})=>
+test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos-draftxx)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'test redem point', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-'}
-    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Toko Point of Sales 1 Account'
+    const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'testing'}
+    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Toko ego !'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
     const loyalty_point = {list_popup_loyalty_point:'',}
     const Discount = {nominal:'1000', percentage:'10'}
@@ -263,6 +263,9 @@ test('create discount product pay with all point ( tags: @alldiskonpos @pos-draf
     const dataDiscount = {value_total_discount:''}
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
     const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
+    const total_belanja_using_all_point = {total_harga:''}
+    const loyalty_point_use_total_belanja = {total_loyalty_point_use_total_belanja:''}
+    const voucher = {using:'no'}
     
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -280,12 +283,38 @@ test('create discount product pay with all point ( tags: @alldiskonpos @pos-draf
     await pointOfSalesProductListpage.addDiscountPercentProduct2(Discount, Catatan_discount, totalPriceafterDiscountProduct2, Price_Detail_Order2);
     // validasi total price diskon prodak 
     await pointOfSalesProductListpage.validateTotalProceDiscountPerProductcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount);
+    //-----------------------//
+    // Add new regular customer
+    await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktop(recipient_data);
+
+    await pointOfSalesProductListpage.selectToglePaymentUsingallLoyaltyPoint(loyalty_point);
+
+    await pointOfSalesProductListpage.totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
 
 
+    // Add notes for pos order
+    await pointOfSalesProductListpage.inputNotesOnDesktop(recipient_data.notes);
+    // Choose payment method
+    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Click continue button from preview button
+    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
 
+    // Validate success transaction popup content
+    await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
+    // Validate pos order on my order
+    await myOrderPage.directlyGoToPosMyOrderPage();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    // Validate pos order on oms page
+    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
+    await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
+    await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
+    await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(voucher, dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2);
+    await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('create discount product mix with discount auto apply and mix with onthefly not using point (tags : @posdiskonprodak)', async ({page})=>
+test('create discount product mix with discount auto apply and mix with onthefly not using point (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @posdiskonprodak)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL_A'], password:process.env[env+'_SAAS_POS_1_PASSWORD_A']}
@@ -307,6 +336,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     const dataDiscount = {value_total_discount:''}
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
     const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
+    const voucher = {using:'yes'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -353,7 +383,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     //await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
-    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(voucher, dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
     // expected hanya sampai transaksi selesai dengan benar
     await myOrderPage.closeDetailPopuptransaction();

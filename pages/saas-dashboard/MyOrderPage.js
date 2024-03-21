@@ -4400,14 +4400,19 @@ async closeDetailPopuptransaction() {
     await this.page.locator(this.my_order_detail_page_close_button).click();
 }
 
-async validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2){
+async validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(voucher, dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2){
     //
     
-    //validasi total diskon
-    var totalDiscount = await this.page.textContent(this.my_order_detail_popup_voucher_amount);
-    var totalDiscount_int = parseInt(totalDiscount.replace(/\D/g, ""));
+    switch (voucher.using){
+        case 'yes':
+        //validasi total diskon
+        var totalDiscount = await this.page.textContent(this.my_order_detail_popup_voucher_amount);
+        var totalDiscount_int = parseInt(totalDiscount.replace(/\D/g, ""));
 
-    dataDiscount.value_total_discount === totalDiscount_int
+        dataDiscount.value_total_discount === totalDiscount_int
+    }
+
+  
 
     // validasi harga
     // harga prodak 1 harga coret
