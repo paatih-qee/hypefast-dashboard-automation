@@ -241,7 +241,7 @@ test('Validate create order with ref number and edit ref number ( tags: @pos-dra
     // TODO
 });
 
-test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos-draftxx)', async ({page})=>
+test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}

@@ -325,6 +325,10 @@ constructor(page) {
 
     //klik button close popup total belanja 
     this.close_x_total_belanja_popup = '//*[@id="headlessui-dialog-:r5j:"]/div/div[2]/div[1]/button/svg';
+
+    // qqt prodak di detail order
+    this.qty_product_detail_order ='[data-testid="order-cashier__text__preview-cart-quantity-counter"]';
+
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -2463,16 +2467,16 @@ async inputDraftPopup (draft_Name, draft_Note, get_Value_Product_Popup_Draft, ge
 
     var Value_Product_Popup_Draft = await this.page.textContent(this.totalProductOrderPopupDraft);
     get_Value_Product_Popup_Draft.get_Value_Product_Popup_Draft_value = Value_Product_Popup_Draft;
-    console.log(Value_Product_Popup_Draft);
+    console.log("----------total prodak ------------", Value_Product_Popup_Draft);
 
     var Value_Barang_Popup_Draft = await this.page.textContent(this.totalBarangOrderPopupDraft);
     get_Value_Barang_Popup_Draft.get_Value_Barang_Popup_Draft_value = Value_Barang_Popup_Draft;
-    console.log(Value_Barang_Popup_Draft);
+    console.log("----------total barang ------------", Value_Barang_Popup_Draft);
 
     var Value_Total_Price_Order_Popup_Draft = await this.page.textContent(this.totalPriceOrderPopupDraft);
     var Value_Total_Price_Order_Popup_Draft_int = parseInt(Value_Total_Price_Order_Popup_Draft.replace(/\D/g, ""));
     get_Value_Total_Price_Order_Popup_Draft.get_Value_Total_Price_Order_Popup_Draft_value = Value_Total_Price_Order_Popup_Draft_int ;
-    console.log(Value_Total_Price_Order_Popup_Draft_int);
+    console.log("---------- total harga ------------",Value_Total_Price_Order_Popup_Draft_int);
 
     await this.page.fill(this.namaOrderPopUpDraft, draft_Name);
     await this.page.fill(this.catatanOrderPopupDraft, draft_Note );
@@ -2647,22 +2651,37 @@ async getDataDetailOrderUsingDiscountProduct1(dataDetailOrder){
     dataDetailOrder.hargaTotalPerprodakSesudahDiskon = Value_hargaTotalPerprodakSesudahDiskon;
 
 }
-async validateDataDraftDetailOrder(dataDetailOrder){
+async validateDataDraftDetailOrder(dataDetailOrder, product_variant_1){
      //nama prodak
      var Value_ProductName = await this.page.textContent(this.cashier_preview_product_name);
-     dataDetailOrder.ProductName == Value_ProductName;
- 
+     expect(Value_ProductName).toEqual(dataDetailOrder.ProductName);  
+     console.log("---------- nama prodak input ------------", dataDetailOrder.ProductName);
+     console.log("---------- nama prodak ------------", Value_ProductName);
+
      // harga coret prodak
      var Value_hargaCoret = await this.page.textContent(this.harga_coret_discount_perproduct);
-     dataDetailOrder.hargaCoret == Value_hargaCoret;
+     expect(Value_hargaCoret).toEqual(dataDetailOrder.hargaCoret);  
+     console.log("---------- harga coret input ------------", dataDetailOrder.hargaCoret);
+     console.log("---------- harga coret ------------", Value_hargaCoret);
  
      // harga abis kena diskon
      var Value_hargaPerprodakSesudahDiskon = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak);
-     dataDetailOrder.hargaPerprodakSesudahDiskon == Value_hargaPerprodakSesudahDiskon;
- 
+     expect(Value_hargaPerprodakSesudahDiskon).toEqual(dataDetailOrder.hargaPerprodakSesudahDiskon);  
+     console.log("---------- harga abis diskon input ------------", dataDetailOrder.hargaPerprodakSesudahDiskon);
+     console.log("---------- harga abis diskon------------", Value_hargaPerprodakSesudahDiskon);
+
      // total harga setelah di diskon
      var Value_hargaTotalPerprodakSesudahDiskon = await this.page.textContent(this.cashier_preview_product_price);
-     dataDetailOrder.hargaTotalPerprodakSesudahDiskon == Value_hargaTotalPerprodakSesudahDiskon;
+    expect(Value_hargaTotalPerprodakSesudahDiskon).toEqual(dataDetailOrder.hargaTotalPerprodakSesudahDiskon);  
+     console.log("---------- harga total abis diskon input ------------", dataDetailOrder.hargaTotalPerprodakSesudahDiskon);
+     console.log("---------- harga total abis diskon------------", Value_hargaTotalPerprodakSesudahDiskon);
+ 
+
+     //bandingin qtt yang udah di ambil
+     var qty_product_detail_order1 = await this.page.textContent(this.qty_product_detail_order);
+    expect(qty_product_detail_order1).toEqual(product_variant_1.quantity);  
+     console.log("---------- qqt------------", qty_product_detail_order1);
+     console.log("---------- qqt input ------------", product_variant_1.quantity);
 }
 
 async validateDataDraftDiscountOnTheFlyDetailOrder(discount_data){
@@ -2815,7 +2834,8 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
 
     var totalprice = total_Pembelian_int - discount1_int - discount2_int - discount3_int;
 
-    cashier_preview_order_amount_value_int === totalprice;
+    expect(cashier_preview_order_amount_value_int).toEqual(totalprice);  
+
 
     console.log("----------total pembelian------------", total_Pembelian_int);
     console.log("----------diskon 1------------", discount1_int);
@@ -2872,6 +2892,12 @@ async validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_da
 
     this.page.click(this.cashier_preview_price_detail_close_button, {timeout:20000})
     await this.page.waitForTimeout(3000);
+}
+
+async getDataDraft (draftdata,product_variant_1){
+    
+    draftdata.Product
+    product_variant_1.quantity
 }
 
     

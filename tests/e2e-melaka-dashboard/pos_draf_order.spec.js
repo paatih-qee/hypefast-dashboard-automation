@@ -215,6 +215,9 @@ test('validate draft deleted after close cashier (tag :  @draftkasirclose @dekst
     const Catatan_discount = 'test diskon '
     const totalPriceafterDiscountProduct1 = {totalPriceafterDiscountProduct1_value:''}
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
+    const draftdata = {Product:'1'}
+    const dataDetailOrder = {ProductName:'', hargaCoret:'', hargaPerprodakSesudahDiskon:'', hargaTotalPerprodakSesudahDiskon:''}
+
 
    // Go to login page
    await loginPage.goToPosLoginPage();
@@ -229,10 +232,10 @@ test('validate draft deleted after close cashier (tag :  @draftkasirclose @dekst
     await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1);
     // kasih diskon prodak
     await pointOfSalesProductListpage.addDiscountNominalProduct1(Discount, Catatan_discount, totalPriceafterDiscountProduct1, Price_Detail_Order1);
+    
+    await pointOfSalesProductListpage.getDataDetailOrderUsingDiscountProduct1(dataDetailOrder);
 
-    // chooce new regular customer yang ada loyalty pointnya
-    //await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
-    //click draft button
+
     await pointOfSalesProductListpage.clickSimpanDraftButton();
     //isi data draft popup 
     await pointOfSalesProductListpage.inputDraftPopup(draft_Name, draft_Note, get_Value_Product_Popup_Draft, get_Value_Barang_Popup_Draft, get_Value_Total_Price_Order_Popup_Draft)
@@ -243,6 +246,11 @@ test('validate draft deleted after close cashier (tag :  @draftkasirclose @dekst
     await pointOfSalesDraftOrderListpage.searchDraftOrder(draft_Name);
     // validasi data order
     await pointOfSalesDraftOrderListpage.validateDraftOrderData(draft_Name, draft_Note, get_Value_Product_Popup_Draft, get_Value_Barang_Popup_Draft, get_Value_Total_Price_Order_Popup_Draft)
+    
+    await pointOfSalesDraftOrderListpage.continueDraftOrder();
+
+    await pointOfSalesProductListpage.validateDataDraftDetailOrder(dataDetailOrder, product_variant_1);
+    
     // balik ke menu kasir dan close kasir
     await pointOfSalesProductListpage.goToMenuKasir();
     // close kasir
@@ -257,6 +265,7 @@ test('validate draft deleted after close cashier (tag :  @draftkasirclose @dekst
 
 test('User save pos transaction as a draft and create transaction with add one more product and using point ( tags: @posdraft2 @dekstop-e2e-pos-draft-smoke-parallel )', async ({page})=>
 {
+    // have anomali di transaksi : 496244E8-FC75-4BE8-9047-276D033D56F1
     /*
     bikin transaksi pake data customer yang udah di simpan dan 
     ada pointnya unlimit dan transaksinya jadi Rp.0 pake bayar cash
@@ -304,14 +313,14 @@ test('User save pos transaction as a draft and create transaction with add one m
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
     // add diskon prodak 1
     await pointOfSalesProductListpage.addDiscountNominalProduct1(Discount, Catatan_discount, totalPriceafterDiscountProduct1, Price_Detail_Order1);
-     //ambil data prodak untuk di cek kembali abis dari draft
-     await pointOfSalesProductListpage.getDataDetailOrderUsingDiscountProduct1(dataDetailOrder);
-     //masukin diskon on the fly
-     await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
-     // Validate user can change discount type from fixed amount to percentage
-     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
-     // Input discount and validate total payment
-     await pointOfSalesProductListpage.inputDiscountAndValidateTotalPayment(discount_data, payment_data);
+    //ambil data prodak untuk di cek kembali abis dari draft
+    await pointOfSalesProductListpage.getDataDetailOrderUsingDiscountProduct1(dataDetailOrder);
+    //masukin diskon on the fly
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
+    // Validate user can change discount type from fixed amount to percentage
+    await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
+    // Input discount and validate total payment
+    await pointOfSalesProductListpage.inputDiscountAndValidateTotalPayment(discount_data, payment_data);
     //click draft button
     await pointOfSalesProductListpage.clickSimpanDraftButton();
     //isi data draft popup 
@@ -328,7 +337,7 @@ test('User save pos transaction as a draft and create transaction with add one m
     // validasi data yang di ambil (nama seller, dan loyalty point) tadi di simpen ke draft
     await pointOfSalesProductListpage.validateDataDraftInformasiTambahan(recipient_data, loyalty_point);
     // validasi data yang di ambil (diskon per prodak dan harga di list)
-    await pointOfSalesProductListpage.validateDataDraftDetailOrder(dataDetailOrder);
+    await pointOfSalesProductListpage.validateDataDraftDetailOrder(dataDetailOrder,product_variant_1);
     // validasi diskon on the fly
     await pointOfSalesProductListpage.validateDataDraftDiscountOnTheFlyDetailOrder(discount_data);
     // add prodak lagi
