@@ -2580,9 +2580,9 @@ pipelines:
         - step: *serial_e2e_reporting_tools_staging_dekstop
         - step: *e2e-conn
         - step: *e2e-customer-analysis
-        - step: *end-check
         - step: *e2e-pos-discount_prroduct-smoke-parallel
         - step: *dekstop-e2e-pos-draft-smoke-parallel
+        - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
       - variables:
