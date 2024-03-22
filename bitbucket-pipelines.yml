@@ -299,6 +299,30 @@ steps:
         - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
 # e2e smoke test
+#@dekstop-e2e-pos-discount_prroduct-smoke-parallel
+  - step: &e2e-pos-discount_prroduct-smoke-parallel
+      name: 'e2e pos discount prroduct smoke parallel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @dekstop-e2e-pos-discount_prroduct-smoke-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#@dekstop-e2e-pos-draft-smoke-parallel
+  - step: &dekstop-e2e-pos-draft-smoke-parallel
+      name: ' dekstop e2e pos draft smoke parallel'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @dekstop-e2e-pos-draft-smoke-parallel --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #*e2e-customer-analysis
   - step: &e2e-customer-analysis
       name: 'e2e-customer-analysis'
@@ -2557,6 +2581,8 @@ pipelines:
         - step: *e2e-conn
         - step: *e2e-customer-analysis
         - step: *end-check
+        - step: *e2e-pos-discount_prroduct-smoke-parallel
+        - step: *dekstop-e2e-pos-draft-smoke-parallel
       #--------------------------------
     for-deployment-melaka-smoke-test:
       - variables:
