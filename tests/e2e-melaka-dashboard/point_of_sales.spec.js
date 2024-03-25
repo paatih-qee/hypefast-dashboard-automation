@@ -977,7 +977,7 @@ test('Validate receipt order using tunai payment order and user input value of a
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
 });
 
-test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate buyer will redirected to the receipt form after buyer click from receipt url and open receipt page ( tags: @failmobile3 @failmobile4 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     // buka bukti bayar dari link wasap, ambil url wasapnya dari API
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -985,7 +985,7 @@ test('Validate buyer will redirected to the receipt form after buyer click from 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'-', initial_name:'S*** R***** i****'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', no_order_numeric:''}
-    const seller_data = {shop_name:'ego !', seller_phone_number:''}
+    const seller_data = {shop_name:'ego ! shop', seller_phone_number:''}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1073,7 +1073,7 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'e46a89a9-00d8-4fff-99c0-cbf23818dd98', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const seller_data = {shop_name:'ego !', seller_phone_number:''}
+    const seller_data = {shop_name:'ego ! shop', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
 
     // Open buyer receipt url
@@ -1089,7 +1089,7 @@ test('Validate payment method value when user order using other payment method o
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'bfcfc1ac-8257-49b9-a2bc-047f8f9a86d9', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const seller_data = {shop_name:'ego !', seller_phone_number:''}
+    const seller_data = {shop_name:'ego ! shop', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
 
     // Open buyer receipt url
@@ -1100,12 +1100,12 @@ test('Validate payment method value when user order using other payment method o
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate seller phone number if the seller has a phone number on receipt page ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate seller phone number if the seller has a phone number on receipt page ( @failmobile3 tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'131001 test product - 131001 test product', product_price:'Rp 100.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:' ', zip_code:'127837', notes:'-', initial_name:'M******'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 100.000', no_order:'977c503c-381a-457f-8349-d0185ec712a2', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const seller_data = {shop_name:'multia akun', seller_phone_number:'+628817572330'}
+    const seller_data = {shop_name:'multia akun shop', seller_phone_number:'+628817572330'}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ic'}
 
     // Open buyer receipt url
@@ -2223,7 +2223,7 @@ test('Create order using invoice payment method with discount fixed amount ( tag
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @failmobile4 @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate successfully created order and add new regular customer from thank you page on mobile ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -2849,7 +2849,7 @@ test('Validate user can send receipt from order detail when the order already ha
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate user can send receipt from order detail when the order already has no receipient data and the status order is completed ( tags: @failmobile3 @failmobile4 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -2859,7 +2859,7 @@ test('Validate user can send receipt from order detail when the order already ha
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
     const existing_recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const seller_data = {shop_name:'ego !', seller_phone_number:''}
+    const seller_data = {shop_name:'ego ! shop', seller_phone_number:''}
 
     test.slow();
     // Go to login page

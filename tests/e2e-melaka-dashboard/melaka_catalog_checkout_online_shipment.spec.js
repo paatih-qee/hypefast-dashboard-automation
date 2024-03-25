@@ -1042,19 +1042,19 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     await xenditPage.validateXenditPageLoaded();
 });
 
-test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @katfail @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
 {
     console.log("kalo ada update transaksi fee, ini mesti di update stepnya");
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
+    const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
     const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
     const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
     const product_3 = {product_name:'Produk Catalog X', product_variant:'Hijau', product_sku:'PRO-H-44468', product_price:'Rp 5.000', quantity:'2'};
     const parent_product = {product_name:'Produk Catalog X', product_variant:'-', product_sku:'-', product_price:'range-price',min_product_price:'5000', max_product_price:'5000', quantity:'5', variants:[product_1, product_2, product_3]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'JNE Express CTCYES';
+    const shipping_option = 'JNE Express YES';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     // Open catalog buyer page
@@ -1198,12 +1198,12 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
 });
 
-test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @katfail @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
 {
     console.log("ini pas payment akan berubah karena ada tambahan page pilih payment yang nambah service fee")
     test.slow();
     const catalog_url = 'https://c.market.staging.melaka.io/5277-pickup-catalog'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Pickup Catalog', total_sku:'4', total_product:'1'}
+    const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Pickup Catalog', total_sku:'4', total_product:'1'}
     const product_1 = {product_name:'Sticker Warna', product_variant:'Merah', product_sku:'STI-M-31480', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Sticker Warna', product_variant:'Kuning', product_sku:'STI-K-00507', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Sticker Warna', product_variant:'Hijau', product_sku:'STI-H-01275', product_price:'Rp 1.000', quantity:'1'};
@@ -1211,7 +1211,7 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     const parent_product = {product_name:'Sticker Warna', product_variant:'-', product_sku:'-', product_price:'Rp 1.000', quantity:'4', variants:[product_1, product_2, product_3,product_4]};
     const address_info = {address:'Jl Garuda 1', province:'JAWA BARAT', city:'KOTA BEKASI', zipcode:'17111'}
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
-    const shipping_option = 'JNE Express CTCYES';
+    const shipping_option = 'JNE Express YES';
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
     const shipping_fee = 18000

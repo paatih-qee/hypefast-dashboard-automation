@@ -823,7 +823,7 @@ test('Validate all manual payment available ( tags: @melaka-catalog-ds-multi-nig
 test('[E2E] Validate buyer select no shipment and cash payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
+    const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
@@ -967,7 +967,7 @@ test('[E2E] Validate buyer select no shipment and bank transfer payment when che
 test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when checkout catalog ( tags: @fail1234 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
+    const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
@@ -1123,7 +1123,7 @@ test('[E2E] Validate buyer select manual shipment and cash payment when checkout
 test('[E2E] Validate buyer select manual shipment and bank transfer payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
-    const shop_info = {store_name:'TOKO CATALOG X',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
+    const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
     const product_1 = {product_name:'Automation Product', product_variant:'merah', product_sku:'AUT-M-54712', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Automation Product', product_variant:'kuning', product_sku:'AUT-K-76863', product_price:'Rp 1.000', quantity:'1'};
     const product_3 = {product_name:'Automation Product', product_variant:'hijau', product_sku:'AUT-H-99923', product_price:'Rp 1.000', quantity:'1'};
@@ -1134,7 +1134,7 @@ test('[E2E] Validate buyer select manual shipment and bank transfer payment when
     const recepient_data = {name: 'Catalog Buyer Auto', email:'catalog_buyer@sdet.com', phone: '081281337228', address:address_info}
     const discount = 'Rp 0'
     let total_payment = 'Rp 0'
-    const seller_phone = '+628567676767'
+    const seller_phone = '+6281281337228'
     const seller_bank_account = {bank:'Bank Rakyat Indonesia (BRI)',account_number:'8578757857',holder_name:'Testing Account'}
     // seller
     const account = {email:process.env[env+'_CATALOG_3_USERNAME'], password:process.env[env+'_CATALOG_3_PASSWORD']}

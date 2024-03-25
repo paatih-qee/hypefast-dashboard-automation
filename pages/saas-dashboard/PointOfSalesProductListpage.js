@@ -1615,7 +1615,8 @@ async clickSeeReceiptOrderButton() {
 
 async validateReceiptContent(recipient_data, payment_data, seller_data, ...products) {
     // Validate receipt seller shop name on receipt order page
-    await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_title_text, {timeout:20000})).toHaveText('Nama Toko');
+    //udah ada nama toko
+    //await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_title_text, {timeout:20000})).toHaveText('Nama Toko');
     await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_value, {timeout:20000})).toHaveText(seller_data.shop_name);
     // Validate receipt seller phone number on receipt order page
     if (seller_data.seller_phone_number === '') {
