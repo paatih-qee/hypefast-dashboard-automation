@@ -413,7 +413,7 @@ test('Validate user can change payment method ( tags: @phone1 @e2e-pos-smoke-par
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const payment_data_1 = {method:'Tunai', spesific_payment:'No Spesific'}
-    const payment_data_2 = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris'}
+    const payment_data_2 = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Qris'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -586,7 +586,7 @@ test('Validate successfully created order using other payment method and add new
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08111111111', email:'sdet@hypefast.id', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
 
@@ -630,7 +630,7 @@ test('Validate successfully created order using other payment method and existin
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
 
@@ -676,7 +676,7 @@ test('Validate successfully created order using other payment method and general
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'General', notes:'-'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Dana', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Dana', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
 
@@ -784,7 +784,7 @@ test('Validate user will be redirected to product list after user click create n
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -881,7 +881,7 @@ test('[Deprecated] Validate user successfully create order using other payment m
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:await randomizer.RandomName(), phone_number:'08817572174', email:'sdet@hypefast.com', address:'Jl Garuda 1', city:'Kabupaten Bekasi', zip_code:'17510', notes:'-'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'1500', discount_price:''}
 
@@ -925,7 +925,7 @@ test('Validate tunai payment method still selected after user change payment fro
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Qris', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1084,11 +1084,11 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate payment method value when user order using other payment method on receipt page ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate payment method value when user order using other payment method on receipt page ( tags: @failmobile31 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'bfcfc1ac-8257-49b9-a2bc-047f8f9a86d9', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Qris', total_payment:'Rp 5.000', no_order:'bfcfc1ac-8257-49b9-a2bc-047f8f9a86d9', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'ego ! shop', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2f1'}
 
@@ -1248,7 +1248,7 @@ test('Create order using other payment method with discount percentage ( tags: @
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'5', discount_price:''}
 
@@ -1352,7 +1352,7 @@ test('Create order using other payment method with discount fixed amount ( tags:
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Fixed Amount', value:'1500', discount_price:''}
 
@@ -1404,7 +1404,7 @@ test('Validate field discount will be reset after user click remove icon on mobi
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'3'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'2'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const discount_data = {type:'Percentage', value:'5', discount_price:''}
 
     // Go to login page
@@ -1540,7 +1540,7 @@ test('Validate successfully order from pos when the total product price is zero 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'Percentage', value:'100', discount_price:''}
 
@@ -1591,7 +1591,7 @@ test('Validate search result suggestion will shown when user input minimum three
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1616,7 +1616,7 @@ test('Validate minimum and maximum character of name field on add recipient form
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1641,7 +1641,7 @@ test('Validate minimum and maximum character of phone number field on add recipi
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1666,7 +1666,7 @@ test('Validate minimum and maximum character of email field on add recipient for
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1691,7 +1691,7 @@ test('Validate minimum and maximum character of address field on add recipient f
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1717,7 +1717,7 @@ test('Validate save button will enable if user input blank city value on mobile 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1742,7 +1742,7 @@ test('Validate minimum and maximum character of zip code field on add recipient 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jln Garuda 2', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -1981,7 +1981,7 @@ test('Validate successfully created order using invoice payment method and exist
     const payment_data = {method:'Invoice/Kasbon', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', new_status_order:'Order Selesai', payment_changes:'Rp 0', due_date:''}
     const channel = 'Point of Sales 1 Account'
     const discount_data = {type:'', value:'', discount_price:''}
-    const confirm_payment_method = 'E-Wallet, Kartu / Bank Transfer & Lainnya'
+    const confirm_payment_method = 'Debit / Kartu Kredit, QRIS & Lainnya'
 
     test.slow();
     // Go to login page
@@ -2350,7 +2350,7 @@ test('Validate successfully created order and regular customer is selected then 
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -3297,7 +3297,7 @@ test('Validate successfully created order using other payment method and existin
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'SDET Random ijdkb', phone_number:'08817572174', email:'sdet@hypefast.id', address:'Jl Garuda 2', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'Tolong dikirim secepatnya'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Toko ego !'
     const discount_data = {type:'', value:'', discount_price:''}
 

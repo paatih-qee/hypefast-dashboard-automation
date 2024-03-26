@@ -249,7 +249,7 @@ test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discou
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Amrin Siagian', phone_number:'08111111111', email:'adi@hypefast.id', address:'', city:'Kota Jakarta Pusat', zip_code:'17222', notes:'testing'}
-    const payment_data = {method:'E-Wallet, Kartu / Bank Transfer & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'Gopay', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Toko ego !'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
     const loyalty_point = {list_popup_loyalty_point:'',}
@@ -323,7 +323,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Adi', phone_number:'6281281337228', email:'adi@hypefast.id', address:', Tambun Selatan, Kab. Bekasi, Jawa Barat, 17510', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Toko Toko Akun A'
+    const channel = 'Toko Toko Akun B'
     const discount_data = {type:'Percentage', value:'10', discount_price:''}
     const loyalty_point = {list_popup_loyalty_point:'',}
     const Discount = {nominal:'1000', percentage:'10'}

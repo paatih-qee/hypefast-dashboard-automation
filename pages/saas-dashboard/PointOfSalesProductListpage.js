@@ -1221,7 +1221,7 @@ async choosePaymentMethod(payment_method) {
         case 'Tunai':
             await this.page.click(this.cashier_choose_payment_popup_cash, {timeout:20000});
             break;
-        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+        case 'Debit / Kartu Kredit, QRIS & Lainnya': //E-Wallet, Kartu / Bank Transfer & Lainnya change to Debit / Kartu Kredit, QRIS & Lainnya
             await this.page.click(this.cashier_choose_payment_popup_e_wallet, {timeout:20000});
             switch (payment_method.spesific_payment) {
                 case 'Qris':
@@ -1280,7 +1280,7 @@ async choosePaymentMethod(payment_method) {
         case 'Tunai':
             await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
             break;
-        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+        case 'Debit / Kartu Kredit, QRIS & Lainnya':
             await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText(payment_method.method);
             break;
         case 'Invoice/Kasbon':
@@ -1389,7 +1389,7 @@ async validateSuccessTransactionTitle(payment_data) {
         case 'Tunai':
             await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:100000})).toHaveText('Transaksi Sukses');
             break;
-        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+        case 'Debit / Kartu Kredit, QRIS & Lainnya':
             await expect(this.page.locator(this.cashier_transaction_sucess_popup_title, {timeout:100000})).toHaveText('Transaksi Sukses');
             break;
         case 'Invoice/Kasbon':
@@ -1405,7 +1405,7 @@ async validateTotalProductOrdered(payment_data, ...products) {
         case 'Tunai':
             await expect(this.page.locator(this.cashier_transaction_sucess_total_product_ordered, {timeout:20000})).toHaveText(total_product_ordered+' Produk Berhasil Dibayar');
             break;
-        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+        case 'Debit / Kartu Kredit, QRIS & Lainnya':
             await expect(this.page.locator(this.cashier_transaction_sucess_total_product_ordered, {timeout:20000})).toHaveText(total_product_ordered+' Produk Berhasil Dibayar');
             break;
         case 'Invoice/Kasbon':
@@ -1428,7 +1428,7 @@ async validateStatusPayment(payment_data) {
         case 'Tunai':
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
             break;
-        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+        case 'Debit / Kartu Kredit, QRIS & Lainnya':
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);
             break;
         case 'Invoice/Kasbon':
@@ -1447,7 +1447,7 @@ async validateReturnPayment(payment_data) {
             await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_label, {timeout:20000})).toHaveText('Sisa Kembalian');
             await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_value, {timeout:20000})).toHaveText(payment_data.payment_changes);
             break;
-        case 'E-Wallet, Kartu / Bank Transfer & Lainnya':
+        case 'Debit / Kartu Kredit, QRIS & Lainnya':
             await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_label, {timeout:20000})).toHaveText('Sisa Kembalian');
             await expect(this.page.locator(this.cashier_transaction_sucess_return_payment_value, {timeout:20000})).toHaveText(payment_data.payment_changes);
             break;
