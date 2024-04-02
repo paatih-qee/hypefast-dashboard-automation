@@ -3247,6 +3247,16 @@ async validateNotifFinishSyncOnInbox() {
     await expect(this.page.locator(this.notification_message_time).nth(0)).toBeVisible();
 }
 
+async validateOrderListPointOfSalesWithRound(payment_data){
+    console.log("----------  NEED TO FIX AND VALIDATE PRICE RELATED ROUND ------------");
+    console.log("----------  RELATED DEFECT : SANS-1336 & SANS-1335 ------------");
+}
+
+async validateRoundDetailOrder(){
+    console.log("----------  NEED TO FIX AND VALIDATE PRICE RELATED ROUND ------------");
+    console.log("----------  RELATED DEFECT : SANS-1336 & SANS-1335 ------------");
+}
+
 async validateOrderListPointOfSales(payment_data) {
     // Validate status order
     await expect(this.page.locator(this.order_list_status)).toHaveText(payment_data.status_order);
@@ -4409,7 +4419,7 @@ async validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(voucher, da
         var totalDiscount = await this.page.textContent(this.my_order_detail_popup_voucher_amount);
         var totalDiscount_int = parseInt(totalDiscount.replace(/\D/g, ""));
 
-        dataDiscount.value_total_discount === totalDiscount_int
+        expect(dataDiscount.value_total_discount).toEqual(totalDiscount_int);  
     }
 
   

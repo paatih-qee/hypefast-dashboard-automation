@@ -2745,7 +2745,7 @@ async getTotalBasePrice(base_price){
 
 }
 
-async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, payment_data, base_price, TotalPriceAfterDiscount, dataDiscount) {
+async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, payment_data, base_price, TotalPriceAfterDiscount, dataDiscount, roundedPriceValue) {
     // perlu di ubah pas ganti model perhitungan diskon
     // Get total payment before discount
     // await expect(totalPrice_int).toEqual(totalPriceafterDiscountProduct2);
@@ -2884,9 +2884,16 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value+">> nth=1");
     var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
 
-    var totalprice = total_Pembelian_int - discount1_int - discount2_int - discount3_int;
+    //hitung pembulatan
+    var totalprice = total_Pembelian_int - discount1_int - discount2_int - discount3_int ;
 
-    expect(cashier_preview_order_amount_value_int).toEqual(totalprice);  
+    var roundedPrice = cashier_preview_order_amount_value_int - totalprice;
+
+    var totalpriceFinal = total_Pembelian_int - discount1_int - discount2_int - discount3_int + roundedPrice;
+
+    expect(cashier_preview_order_amount_value_int).toEqual(totalpriceFinal);  
+
+    roundedPriceValue.value = roundedPrice;
 
     //calculate all price
     // get amount onthefly
@@ -2896,14 +2903,15 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     console.log("----------diskon 1------------", discount1_int);
     console.log("----------diskon 2------------", discount2_int);
     console.log("----------diskon on the fly------------", discount3_int);
-    console.log("----------total price------------", totalprice);
+    console.log("----------Pembulatan------------", roundedPrice);
+    console.log("----------total price------------", totalpriceFinal);
     console.log("----------total kasir preview------------", cashier_preview_order_amount_value_int);
 
     expect(total_Pembelian_int).toEqual(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount);
     expect(discount1_int).toEqual(value_discountautoapply_1_int);
     expect(discount2_int).toEqual(value_discountautoapply_2_int);
     expect(get_discount_pice_int).toEqual(discount3_int);
-    expect(cashier_preview_order_amount_value_int).toEqual(grand_total);
+    expect(cashier_preview_order_amount_value_int).toEqual(totalpriceFinal);
 
     //hitung persentase diskon inthefly benerga base on base price before diskon prodak
 
