@@ -647,7 +647,7 @@ async getProductNameEachProductInList(){
 
 async validateFooterPreviewPopup() {
     // Validate footer preview order cart popup
-    await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('Tunai');
+    await expect(this.page.locator(this.cashier_preview_payment_method_label+">> nth=1")).toHaveText('Debit / Kartu Kredit, QRIS & Lainnya');
     await expect(this.page.locator(this.cashier_preview_bulk_delete_button)).toHaveText('Hapus');
     await expect(this.page.locator(this.cashier_preview_additional_info)).toHaveText('Informasi Tambahan');
     await expect(this.page.locator(this.cashier_preview_additional_info_button)).toBeEnabled();
@@ -2553,10 +2553,11 @@ async addDiscountNominalProduct1 (Discount, Catatan_discount, totalPriceafterDis
 
     totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value = totalProductPriceAfterDiscount1_int;
 
+    console.log("harga prodak 1 abis kena diskon : ");
     console.log(totalProductPriceAfterDiscount1_int);
-    console.log("samadengan");
+    console.log("samadengan harga 1 sebelum diskon");
     console.log(initialProductPrice_int);
-    console.log("dikurang");
+    console.log("dikurangin diskon nominal 1");
     console.log(Discount.nominal);
 
     Price_Detail_Order1.Harga_Coret1 = initialProductPrice_int;
@@ -2585,36 +2586,56 @@ async addDiscountPercentProduct2 (Discount, Catatan_discount, totalPriceafterDis
 
     // persentase ke nominal
     var percentageDiscountAmount = (Discount.percentage / 100) * initialProductPrice_int;
-    console.log("perhitungan diskon persen ke nominal");
-    console.log(percentageDiscountAmount);
     console.log("------------------------------------");
+    console.log("diskon per prodak 2 persen :  ");
+    console.log(Discount.percentage);
+    console.log("perhitungan diskon persen ke nominal setelah di kali harga prodak 2");
+    console.log(percentageDiscountAmount);
 
     totalProductPriceAfterDiscount2_int === initialProductPrice_int - percentageDiscountAmount ;
     totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value = totalProductPriceAfterDiscount2_int;
 
+    console.log("harga prodak 2 abis kena diskon : ");
     console.log(totalProductPriceAfterDiscount2_int);
-    console.log("samadengan");
+    console.log("samadengan harga basenya 2 : ");
     console.log(initialProductPrice_int);
-    console.log("dikurang");
-    console.log(Discount.nominal);
+    console.log("dikurangin diskon persen 2 yang udah di konvert ke nominal:");
+    console.log(percentageDiscountAmount);
 
     Price_Detail_Order2.Harga_Coret2 = initialProductPrice_int;
     Price_Detail_Order2.Harga_Final2 = totalProductPriceAfterDiscount2_int;
 }
 
+async validateTotalProceDiscountPerProductallcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount)
+{
+    await this.page.waitForTimeout(2000);
+    
+    TotalPriceAfterDiscount.valueTotalPriceAfterDiscount = totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value + totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value;
+
+    console.log("total harga abis di diskon prodak : ");
+    console.log(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount);
+    console.log("samadengan prodak1");
+    console.log(totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value);
+    console.log("ditambah prodak 2");
+    console.log(totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value);
+}
+
 async validateTotalProceDiscountPerProductcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount)
 {
+    await this.page.waitForTimeout(2000);
     var totalPrice = await this.page.textContent(this.cashier_preview_order_amount_value);
     var totalPrice_int = parseInt(totalPrice.replace(/\D/g, ""));
 
-    totalPrice_int == totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value + totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value;
+    
+    await expect(totalPrice_int).toEqual(totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value + totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value);
 
     TotalPriceAfterDiscount.valueTotalPriceAfterDiscount = totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value + totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value;
 
+    console.log("total harga abis di diskon prodak : ");
     console.log(totalPrice_int);
-    console.log("samadengan");
+    console.log("samadengan prodak1");
     console.log(totalPriceafterDiscountProduct1.totalPriceafterDiscountProduct1_value);
-    console.log("ditambah");
+    console.log("ditambah prodak 2");
     console.log(totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value);
 }
 
@@ -2714,8 +2735,11 @@ async getTotalBasePrice(base_price){
 
     base_price.base_price_value  = total_base_price_int ;
     console.log('----------------------------------------');
+    console.log(' total harga sebelum diskon : ');
     console.log(base_price.base_price_value);
+    console.log('sama dengan  total harga sebelum diskon prodak 1 : ');
     console.log(base_price_1_int);
+    console.log(' di tambah total harga sebelum diskon prodak 2 : ');
     console.log(base_price_2_int);
     console.log('----------------------------------------');
 
@@ -2724,7 +2748,7 @@ async getTotalBasePrice(base_price){
 async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, payment_data, base_price, TotalPriceAfterDiscount, dataDiscount) {
     // perlu di ubah pas ganti model perhitungan diskon
     // Get total payment before discount
-
+    // await expect(totalPrice_int).toEqual(totalPriceafterDiscountProduct2);
     var get_total_payment_before_discount_str = await this.page.textContent(this.cashier_preview_order_amount_value);
     var get_total_payment_before_discount_int = get_total_payment_before_discount_str.replace(/\D/g, "");
 
@@ -2733,22 +2757,46 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
             // Input discount percentage value
             await this.page.fill(this.cashier_preview_percentage_discount_field, discount_data.value);
             // Get discounted price
-            var get_discount_pice_int = (discount_data.value / 100 *(base_price.base_price_value))
+            // base procenya ini yang salah harusnya ngambil dari yang udah di kurang auto apply
+             // Click save discount button
+            this.page.click(this.cashier_preview_save_discount_button, {timeout:20000})
+            await this.page.waitForTimeout(1000);
+
+            // masukin perhitungan pengurangan
+            //auto apply 1
+            var value_discountautoapply_1 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=0");
+            var value_discountautoapply_1_int = parseInt(value_discountautoapply_1.replace(/\D/g, ""));
+            console.log('---xx-----diskon auto apply 1------xx-----');
+            console.log(value_discountautoapply_1_int);
+
+            //auto appy 2
+            var value_discountautoapply_2 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=1");
+            var value_discountautoapply_2_int = parseInt(value_discountautoapply_2.replace(/\D/g, ""));
+            console.log('-----xx------diskon auto apply 2-----xx-----');
+            console.log(value_discountautoapply_2_int);
+
+            console.log('-----xx------harga total setelah kena diskon per prodak-----xx-----');
+            console.log(TotalPriceAfterDiscount);
+
+            // itung diskon onthefly
+            // TotalPriceAfterDiscount.valueTotalPriceAfterDiscount = total proce prodak yang udah di kurangin harga diskon perprodak
+            var get_discount_pice_int = (discount_data.value / 100 *(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount-value_discountautoapply_1_int-value_discountautoapply_2_int))
             discount_data.discount_price = get_discount_pice_int.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             console.log('---------------diskon udah di kali---------------');
-            console.log(get_discount_pice_int);
+            console.log(get_discount_pice_int)
+            console.log(discount_data.discount_price);
             console.log('------------^^^^^^^^^^^^^^^^^^^^^^^^^--------------');
             break;
         case 'Fixed Amount':
             // Input discount fixed amount value
             // pasti salah kalo itungannya total value,
             await this.page.fill(this.cashier_preview_fixed_amount_discount_field, discount_data.value);
+             // Click save discount button
+            this.page.click(this.cashier_preview_save_discount_button, {timeout:20000})
+            await this.page.waitForTimeout(1000);
             break;
     }
-    // Click save discount button
-    this.page.click(this.cashier_preview_save_discount_button, {timeout:20000})
-    await this.page.waitForTimeout(1000);
-
+   
     // ------------- create validate diskon auto apply-------------
     // liat detail promo yang pertama 
     this.page.click(this.lihat_detail_promo_autoapply+">> nth=0", {timeout:20000})
@@ -2764,8 +2812,8 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     // bikio jadi integer
     var autoapply_percentage_1 = parseInt(percentage.replace(/\D/g, ""));
     console.log(discount_value_autoapply1)
-    console.log("-------------%%%%%------------", percentage);
-    console.log("-------------%%%%%------------", autoapply_percentage_1);
+    console.log("-------------% auto apply 1------------", percentage);
+    console.log("-------------% auto apply 1------------", autoapply_percentage_1);
     // hitung bener ga dia ambil dari harga barang yang udah di kurangin diskon per prodak
     //-itung dari persentase autoaplly 1
     var valueDiscountautoapply1 = (autoapply_percentage_1/ 100 *(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount));
@@ -2773,9 +2821,10 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     var value_discountautoapply_1 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=0");
     var value_discountautoapply_1_int = parseInt(value_discountautoapply_1.replace(/\D/g, ""));
     //validasi perhitungan sama yang di tampilkan
-    valueDiscountautoapply1 === value_discountautoapply_1_int;
-    console.log("----------onthefly 1------------", valueDiscountautoapply1);
-    console.log("---------onthefly 1------------", value_discountautoapply_1_int); 
+
+    await expect(valueDiscountautoapply1).toEqual(value_discountautoapply_1_int);
+    console.log("---------- nominal auto apply 1------------", valueDiscountautoapply1);
+    console.log("--------- nominal auto apply 1------------", value_discountautoapply_1_int); 
 
     //----------- ambil value autoapply ke 2--------------
     // liat detail promo yang pertama 
@@ -2801,17 +2850,18 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     var value_discountautoapply_2 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=1");
     var value_discountautoapply_2_int = parseInt(value_discountautoapply_2.replace(/\D/g, ""));
     //validasi perhitungan sama yang di tampilkan
-    valueDiscountautoapply2 === value_discountautoapply_2_int;
-    console.log("----------onthefly 1------------", valueDiscountautoapply2);
-    console.log("---------onthefly 1------------", value_discountautoapply_2_int); 
+    await expect(valueDiscountautoapply2).toEqual(value_discountautoapply_2_int);
+    console.log("----------auto apply 2------------", valueDiscountautoapply2);
+    console.log("---------auto apply  2------------", value_discountautoapply_2_int); 
 
     //validasi diskon value onthefly
     var value_diskon_onthefly = await this.page.textContent(this.value_diskon_onthefly);
     var value_diskon_onthefly = parseInt(value_diskon_onthefly.replace(/\D/g, ""));
+    var discount_data_value_int = parseInt(discount_data.value.replace(/\D/g, ""));
 
-    value_diskon_onthefly === discount_data.value
+    await expect(value_diskon_onthefly).toEqual(discount_data_value_int);
+    console.log("----------value_diskon_onthefly xx------------", discount_data_value_int);
     console.log("----------value_diskon_onthefly------------", value_diskon_onthefly);
-    console.log("---------discount_data.value------------", discount_data.value); 
 
     // Click back from promotion and discount applied popup
     this.page.click(this.cashier_preview_discount_popup_close, {timeout:20000})
@@ -2829,6 +2879,7 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
 
     var discount3 = await this.page.textContent(this.list_dicount_value+">> nth=2");
     var discount3_int = parseInt(discount3.replace(/\D/g, ""));
+    await expect(get_discount_pice_int).toEqual(discount3_int);
 
     var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value+">> nth=1");
     var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
@@ -2837,17 +2888,24 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
 
     expect(cashier_preview_order_amount_value_int).toEqual(totalprice);  
 
-
+    //calculate all price
+    // get amount onthefly
+    var grand_total = total_Pembelian_int - discount1_int - discount2_int - get_discount_pice_int;
+    console.log("---------- Grand total pembelian------------", grand_total);
     console.log("----------total pembelian------------", total_Pembelian_int);
     console.log("----------diskon 1------------", discount1_int);
     console.log("----------diskon 2------------", discount2_int);
-    console.log("----------diskon 3------------", discount3_int);
+    console.log("----------diskon on the fly------------", discount3_int);
     console.log("----------total price------------", totalprice);
     console.log("----------total kasir preview------------", cashier_preview_order_amount_value_int);
 
+    expect(total_Pembelian_int).toEqual(TotalPriceAfterDiscount.valueTotalPriceAfterDiscount);
+    expect(discount1_int).toEqual(value_discountautoapply_1_int);
+    expect(discount2_int).toEqual(value_discountautoapply_2_int);
+    expect(get_discount_pice_int).toEqual(discount3_int);
+    expect(cashier_preview_order_amount_value_int).toEqual(grand_total);
+
     //hitung persentase diskon inthefly benerga base on base price before diskon prodak
-    get_discount_pice_int === discount3_int;
-    console.log(get_discount_pice_int, "===", discount3_int);
 
     // Save total price after discount
     payment_data.total_payment = await this.page.textContent(this.cashier_preview_order_amount_value);
@@ -2896,13 +2954,22 @@ async validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_da
 }
 
 async getDataDraft (draftdata,product_variant_1){
-    
     draftdata.Product
     product_variant_1.quantity
 }
 
-    
+async searchBundlingProductInPos(name_bundle_create){
+    await this.page.click(this.cashier_product_list_search_field, {timeout:20000} );
+    await this.page.fill(this.cashier_product_list_search_field, name_bundle_create.names );
+    await this.page.waitForTimeout(3000);
+
+    var cashier_product_list_product_name_value = await this.page.textContent(this.cashier_product_list_product_name);
+    const parts = cashier_product_list_product_name_value.split("-");
+    cashier_product_list_product_name_value = parts[0].trim();
+
+    await expect(name_bundle_create.names).toEqual(cashier_product_list_product_name_value);
 }
 
+}
 
 module.exports = { PointOfSalesProductListPage };

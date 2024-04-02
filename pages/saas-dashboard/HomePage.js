@@ -243,7 +243,9 @@ class HomePage {
     this.kasir_menu_dahboard = '[data-id="home__menu__order-cashier"]';
     this.order_menu_dashboard = '[data-testid="home__menu__store"]';
 
- 
+    // virtual bundling sub menu
+    this.virtual_bundling_menu_dashboard = '[data-testid="home__submenu__inventory_virtual_bundling"]';
+
   }
 
   async clickEditProfileMenu() {
@@ -2001,6 +2003,11 @@ class HomePage {
   async goToTimSalesURL() {
     const pageUrl = this.url + '/salesperson';
     await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+  }
+
+  async goToVirtualBundlingMenu() {
+    await this.page.click(this.manajemen_inventory_menu, { timeout: 10000 });
+    await this.page.click(this.virtual_bundling_menu_dashboard, { timeout: 10000 });
   }
 }
 

@@ -241,7 +241,7 @@ test('Validate create order with ref number and edit ref number ( tags: @pos-dra
     // TODO
 });
 
-test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel)', async ({page})=>
+test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel @test321)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -314,7 +314,7 @@ test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discou
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('create discount product mix with discount auto apply and mix with onthefly not using point (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @posdiskonprodak)', async ({page})=>
+test('create discount product mix with discount auto apply and mix with onthefly not using point (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @posdiskonprodak22)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL_A'], password:process.env[env+'_SAAS_POS_1_PASSWORD_A']}
@@ -355,7 +355,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     //add diskon prodak 2 dan validasi price
     await pointOfSalesProductListpage.addDiscountPercentProduct2(Discount, Catatan_discount, totalPriceafterDiscountProduct2, Price_Detail_Order2);
     // validasi total price diskon prodak 
-    await pointOfSalesProductListpage.validateTotalProceDiscountPerProductcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount);
+     await pointOfSalesProductListpage.validateTotalProceDiscountPerProductallcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount);
     // Add new regular customer
     await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
     // Choose payment method

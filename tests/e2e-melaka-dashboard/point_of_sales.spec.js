@@ -222,7 +222,7 @@ test('Validate system will be redirected to the product list when user refresh p
     await pointOfSalesProductListpage.validateUserRefreshPreviewPopup();
 });
 
-test('Validate after user remove product total price order value decrease following changes of product list ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate after user remove product total price order value decrease following changes of product list ( tags: @e2e-pos-smoke-parallel @point-of-sales21  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -1084,7 +1084,7 @@ test('Validate notes value on receipt page when user order pos with notes ( tags
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate payment method value when user order using other payment method on receipt page ( tags: @failmobile31 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('(expected fail because old trassaction) Validate payment method value when user order using other payment method on receipt page ( tags: @failmobile31 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}

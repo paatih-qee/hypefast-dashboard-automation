@@ -88,9 +88,14 @@ const { BusinessInformationPage } = require('./BusinessInformationPage');
 
 const { PointOfSalesDraftOrderListpage } = require('./PointOfSalesDraftOrderListpage');
 
+const {VirtualBundlingPage} = require('./VirtualBundlingPage');
+const {VirtualBundling_CreatePage} = require('./VirtualBundling_CreatePage');
+
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
+    this.virtualBundling_CreatePage = new VirtualBundling_CreatePage(this.page);
+    this.virtualBundlingPage = new VirtualBundlingPage(this.page);
     this.pointOfSalesDraftOrderListpage = new PointOfSalesDraftOrderListpage(this.page);
     this.landingPage = new LandingPage(this.page);
     this.registerPage = new RegisterPage(this.page);
@@ -180,6 +185,14 @@ class SaaSDashboard {
     this.melakaLoyaltyPointCreatePage = new MelakaLoyaltyPointCreatePage(this.page);
     this.accountActivationPage = new AccountActivationPage(this.page);
     this.businessInformationPage = new BusinessInformationPage(this.page);
+  }
+
+  getVirtualBundling_CreatePage(){
+    return this.virtualBundling_CreatePage;
+  }
+
+  getVirtualBundlingPage(){
+    return this.virtualBundlingPage;
   }
 
   getPointOfSalesDraftOrderListpage(){
