@@ -311,6 +311,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#@virtual_bundling_dekstop_smoke
+  - step: &virtual_bundling_dekstop_smoke
+      name: 'virtual bundling dekstop smoke'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @virtual_bundling_dekstop_smoke --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #@dekstop-e2e-pos-draft-smoke-parallel
   - step: &dekstop-e2e-pos-draft-smoke-parallel
       name: ' dekstop e2e pos draft smoke parallel'
@@ -2582,6 +2594,7 @@ pipelines:
         - step: *e2e-customer-analysis
         - step: *e2e-pos-discount_prroduct-smoke-parallel
         - step: *dekstop-e2e-pos-draft-smoke-parallel
+        - step: *virtual_bundling_dekstop_smoke
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
