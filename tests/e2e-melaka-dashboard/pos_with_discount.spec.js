@@ -291,7 +291,6 @@ test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discou
 
     await pointOfSalesProductListpage.totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
 
-
     // Add notes for pos order
     await pointOfSalesProductListpage.inputNotesOnDesktop(recipient_data.notes);
     // Choose payment method
@@ -310,11 +309,11 @@ test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discou
     await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
     await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
-    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(voucher, dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2);
+    await myOrderPage.validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscountAndPoint(voucher, dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2,loyalty_point_use_total_belanja);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('create discount product mix with discount auto apply and mix with onthefly not using point (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @posdiskonprodak22)', async ({page})=>
+test('create discount product mix with discount auto apply and mix with onthefly not using point + pembulatan (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @posdiskonprodak22)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL_A'], password:process.env[env+'_SAAS_POS_1_PASSWORD_A']}
@@ -337,7 +336,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
     const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
     const voucher = {using:'yes'}
-    const roundedPriceValue = {value:''}
+    const roundedPriceValue = {value:'', totalPriceincludeRoundValue:''}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -380,13 +379,12 @@ test('create discount product mix with discount auto apply and mix with onthefly
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListPointOfSalesWithRound(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderListPointOfSalesWithRound(roundedPriceValue);
     //await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
     await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
-    await myOrderPage.validateRoundDetailOrder();
+    await myOrderPage.validateRoundDetailOrder(roundedPriceValue);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscount(voucher, dataDiscount, TotalPriceAfterDiscount, Price_Detail_Order1, Price_Detail_Order2);
-    
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
     // expected hanya sampai transaksi selesai dengan benar
     await myOrderPage.closeDetailPopuptransaction();
@@ -394,7 +392,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     await pointOfSalesProductListpage.validatePointInPilihPelanggan(loyalty_point, recipient_data );
 });
 
-test('create discount product + bundle mix with discount auto apply and mix with onthefly not using point (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @bundling1', async ({page})=>
+test('create discount product + bundle mix with discount auto apply and mix with onthefly not using point + pembulatan (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @bundling1', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL_A'], password:process.env[env+'_SAAS_POS_1_PASSWORD_A']}
@@ -417,7 +415,7 @@ test('create discount product + bundle mix with discount auto apply and mix with
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
     const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
     const voucher = {using:'yes'}
-    const roundedPriceValue = {value:''}
+    const roundedPriceValue = {value:'', totalPriceincludeRoundValue:''}
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -460,7 +458,7 @@ test('create discount product + bundle mix with discount auto apply and mix with
     await homePage.checkNotificationReminder();
     // Validate pos order on oms page
     await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListPointOfSalesWithRound(payment_data, product_variant_1, product_variant_2);
+    await myOrderPage.validateOrderListPointOfSalesWithRound(roundedPriceValue);
     //await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
     await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);

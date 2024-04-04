@@ -329,6 +329,9 @@ constructor(page) {
     // qqt prodak di detail order
     this.qty_product_detail_order ='[data-testid="order-cashier__text__preview-cart-quantity-counter"]';
 
+    // rounding up value in detail total belanja
+    this.rounding_up_value = '[data-testid="order-cashier-pricing__text__preview-rounding-up-amount"]';
+
 }
 
 async validateOpenCashierDefaultPopup() {
@@ -1618,6 +1621,12 @@ async validateReceiptContent(recipient_data, payment_data, seller_data, ...produ
     //udah ada nama toko
     //await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_title_text, {timeout:20000})).toHaveText('Nama Toko');
     await expect(this.page.locator(this.cashier_transaction_order_receipt_content_shop_name_value, {timeout:20000})).toHaveText(seller_data.shop_name);
+    var shopename = await this.page.textContent(this.cashier_transaction_order_receipt_content_shop_name_value);
+
+    console.log("----------  shope name data ------------" + shopename);
+    console.log("------ shope name data in recipient------" + seller_data.shop_name);
+
+
     // Validate receipt seller phone number on receipt order page
     if (seller_data.seller_phone_number === '') {
         await expect(this.page.locator(this.cashier_transaction_order_receipt_content_seller_phone_number)).not.toBeVisible();
@@ -2581,28 +2590,28 @@ async addDiscountPercentProduct2 (Discount, Catatan_discount, totalPriceafterDis
     var totalProductPriceAfterDiscount2 = await this.page.textContent(this.cashier_preview_product_price+">> nth=1");
     var totalProductPriceAfterDiscount2_int = parseInt(totalProductPriceAfterDiscount2.replace(/\D/g, ""));
  
-    var initialProductPrice = await this.page.textContent(this.harga_coret_discount_perproduct+">> nth=1");
-    var initialProductPrice_int = parseInt(initialProductPrice.replace(/\D/g, ""));
+    var initialProductPrice2 = await this.page.textContent(this.harga_coret_discount_perproduct+">> nth=2");
+    var initialProductPrice2_int = parseInt(initialProductPrice2.replace(/\D/g, ""));
 
     // persentase ke nominal
-    var percentageDiscountAmount = (Discount.percentage / 100) * initialProductPrice_int;
+    var percentageDiscountAmount = (Discount.percentage / 100) * initialProductPrice2_int;
     console.log("------------------------------------");
     console.log("diskon per prodak 2 persen :  ");
     console.log(Discount.percentage);
     console.log("perhitungan diskon persen ke nominal setelah di kali harga prodak 2");
     console.log(percentageDiscountAmount);
 
-    totalProductPriceAfterDiscount2_int === initialProductPrice_int - percentageDiscountAmount ;
+    totalProductPriceAfterDiscount2_int === initialProductPrice2_int - percentageDiscountAmount ;
     totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value = totalProductPriceAfterDiscount2_int;
 
     console.log("harga prodak 2 abis kena diskon : ");
     console.log(totalProductPriceAfterDiscount2_int);
     console.log("samadengan harga basenya 2 : ");
-    console.log(initialProductPrice_int);
+    console.log(initialProductPrice2_int);
     console.log("dikurangin diskon persen 2 yang udah di konvert ke nominal:");
     console.log(percentageDiscountAmount);
 
-    Price_Detail_Order2.Harga_Coret2 = initialProductPrice_int;
+    Price_Detail_Order2.Harga_Coret2 = initialProductPrice2_int;
     Price_Detail_Order2.Harga_Final2 = totalProductPriceAfterDiscount2_int;
 }
 
@@ -2893,7 +2902,15 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
 
     expect(cashier_preview_order_amount_value_int).toEqual(totalpriceFinal);  
 
+    //validate round dengan perhitungan
+    var rounding_up_value = await this.page.textContent(this.rounding_up_value);
+    var rounding_up_value_int = parseInt(rounding_up_value.replace(/\D/g, ""));
+    console.log("---------- pembulatan 1 ------------", rounding_up_value_int);
+    console.log("---------- pembulatan 1 ------------", roundedPrice);
+    expect(rounding_up_value_int).toEqual(roundedPrice);  
+
     roundedPriceValue.value = roundedPrice;
+    roundedPriceValue.totalPriceincludeRoundValue = cashier_preview_order_amount_value_int;
 
     //calculate all price
     // get amount onthefly
@@ -2914,7 +2931,6 @@ async inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, pa
     expect(cashier_preview_order_amount_value_int).toEqual(totalpriceFinal);
 
     //hitung persentase diskon inthefly benerga base on base price before diskon prodak
-
     // Save total price after discount
     payment_data.total_payment = await this.page.textContent(this.cashier_preview_order_amount_value);
     // Click close price detail button
