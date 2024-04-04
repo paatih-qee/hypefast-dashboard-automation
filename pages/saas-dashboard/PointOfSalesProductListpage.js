@@ -2601,7 +2601,8 @@ async addDiscountPercentProduct2 (Discount, Catatan_discount, totalPriceafterDis
     console.log("perhitungan diskon persen ke nominal setelah di kali harga prodak 2");
     console.log(percentageDiscountAmount);
 
-    totalProductPriceAfterDiscount2_int === initialProductPrice2_int - percentageDiscountAmount ;
+    expect(totalProductPriceAfterDiscount2_int).toEqual(initialProductPrice2_int - percentageDiscountAmount);  
+
     totalPriceafterDiscountProduct2.totalPriceafterDiscountProduct2_value = totalProductPriceAfterDiscount2_int;
 
     console.log("harga prodak 2 abis kena diskon : ");
@@ -2961,12 +2962,12 @@ async validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_da
     var total_pembelian_amount_total_belanja_popup = await this.page.textContent(this.total_pembelian_amount_total_belanja_popup);
     var total_pembelian_amount_total_belanja_popup_int = parseInt(total_pembelian_amount_total_belanja_popup.replace(/\D/g, ""));
     
-    total_pembelian_amount_total_belanja_popup_int === Price_Detail_Order1.Harga_Final1 + Price_Detail_Order2.Harga_Final2
-    
+    expect(total_pembelian_amount_total_belanja_popup_int).toEqual(Price_Detail_Order1.Harga_Final1 + Price_Detail_Order2.Harga_Final2);  
+
     var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value);
     var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
     
-    cashier_preview_order_amount_value_int === total_pembelian_amount_total_belanja_popup_int - discount_data.value; 
+    expect(cashier_preview_order_amount_value_int).toEqual(total_pembelian_amount_total_belanja_popup_int - discount_data.value);  
 
     console.log("----------total harga setelah diskon 1------------", Price_Detail_Order1.Harga_Final1);
     console.log("----------total harga setelah diskon 2------------", Price_Detail_Order2.Harga_Final2);
