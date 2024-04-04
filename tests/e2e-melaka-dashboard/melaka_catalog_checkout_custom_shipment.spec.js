@@ -1389,7 +1389,7 @@ test('[Defect SANS-677] Salesperson see checkout page with change product price 
 })
 
 
-test('Salesperson make an order catalog with discount price and original price with notes on Manual Payment ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
+test('Salesperson make an order catalog with discount price and original price with notes on Manual Payment ( tags: @cos1 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
 {
     test.slow();
     const catalog_url = {url: 'https://c.market.staging.melaka.io/6148-automation-catalog-manual-payment'}

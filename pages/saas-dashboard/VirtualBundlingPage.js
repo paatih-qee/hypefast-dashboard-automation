@@ -21,6 +21,7 @@ class VirtualBundlingPage{
     }
 
     async checkBundlingCreate(name_bundle_create){
+        await this.page.waitForTimeout(1000);
         var name_bundling = await this.page.textContent(this.bundling_list+">> nth=0");
         await expect(name_bundling).toEqual(name_bundle_create.names);
         console.log(name_bundling);

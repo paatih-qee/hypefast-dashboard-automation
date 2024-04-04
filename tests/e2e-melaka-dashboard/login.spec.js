@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     await loginPage.goToLoginPage();
 });
 
-test('Valid Login as verified user SAAS Dashboard (tags: @e2e-mobile @e2e-login @e2e-parallel @e2e-smoketest)', async ({page})=>
+test('Valid Login as verified user SAAS Dashboard (tags: @login1 @e2e-mobile @e2e-login @e2e-parallel @e2e-smoketest)', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
@@ -30,7 +30,7 @@ test('Valid Login as a unverified user SAAS Dashboard (tags: @e2e-mobile @e2e-lo
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
 });
 
-test('Relogin with different account SAAS Dashboard (tags: @e2e-mobile @e2e-login @e2e-parallel @e2e-smoketest)', async ({page})=>
+test('Relogin with different account SAAS Dashboard (tags: @login1 @e2e-mobile @e2e-login @e2e-parallel @e2e-smoketest)', async ({page})=>
 {
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);

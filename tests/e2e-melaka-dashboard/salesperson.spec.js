@@ -290,7 +290,7 @@ test('[DEFECT SAAS-13008] Validate export salesperson performance report (tags: 
     await salespersonPage.validateExportReportButtonDisabled();
 });
 
-test('add salesperson with valid data on tim sales page then subaccount accept the invitation (tags: @e2e-create-sels-person-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+test('add salesperson with valid data on tim sales page then subaccount accept the invitation (tags: @ss1 @e2e-create-sels-person-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
 
     const ParentAccount = {email:process.env[env+'_SHOPMONITORING_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD'], name: 'Shop Monitoring Dummy'}
     let phoneNumber = await randomizer.RandomPhoneNumber()
@@ -445,7 +445,7 @@ test('Parent Account resend email for sub account with status Undangan Kedaluwar
 
 });
 
-test('Parent account add new salesperson when sub account already reach the limit ( tags: @e2e-create-sels-person-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page}) => {
+test('Parent account add new salesperson when sub account already reach the limit ( tags: @ss2 @e2e-create-sels-person-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page}) => {
 // ini udah capai limit jumlah akun sels sebanyak 5, apus salah satu trus add 1 lagi akun yang sama
     const ParentAccount = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_1_PASSWORD'], name: 'Shop Monitoring Dummy 2'}
     const salesperson = {name: 'Akun Reach Limit', phone:'9999999997', email: 'reach@sdet.com', lastupdate:'-', status: '-', password:process.env[env+'_SHOPMONITORING_PASSWORD']}

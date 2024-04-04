@@ -312,6 +312,7 @@ class HomePage {
     const initials = fullName.shift().charAt(0).toUpperCase() + fullName.pop().charAt(0).toUpperCase();
     const avatar = await this.page.locator(this.avatar).first().textContent();
     await expect(avatar).toEqual(initials);
+    
   }
 
   async goToMyPromotionMenu(newTab = 'No New Tab') {

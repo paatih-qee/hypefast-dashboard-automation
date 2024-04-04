@@ -1100,12 +1100,12 @@ test('(expected fail because old trassaction) Validate payment method value when
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate seller phone number if the seller has a phone number on receipt page ( @failmobile3 tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate seller phone number if the seller has a phone number on receipt page (tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'131001 test product - 131001 test product', product_price:'Rp 100.000', quantity:'1'}
     const recipient_data = {type:'Regular', name:'Michael', phone_number:'08817572162', email:'bayu@mail.com', address:'Jln Gembira', city:' ', zip_code:'127837', notes:'-', initial_name:'M******'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 100.000', no_order:'977c503c-381a-457f-8349-d0185ec712a2', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const seller_data = {shop_name:'multia akun shop', seller_phone_number:'+628817572330'}
+    const seller_data = {shop_name:'multia akun', seller_phone_number:'+628817572330'}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2ic'}
 
     // Open buyer receipt url
@@ -1241,7 +1241,7 @@ test('Create order using cash payment method with discount percentage ( tags: @e
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using other payment method with discount percentage ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Create order using other payment method with discount percentage (tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -1709,7 +1709,7 @@ test('Validate minimum and maximum character of address field on add recipient f
     await pointOfSalesProductListpage.validateMinAndMaxAddressFieldOnOtherInfo(recipient_data);
 });
 
-test('Validate save button will enable if user input blank city value on mobile ( tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate save button will enable if user input blank city value on mobile (tags: @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     // city ini bukan mandatori, dulu ada defect kalo blank save buttonnya disable
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
