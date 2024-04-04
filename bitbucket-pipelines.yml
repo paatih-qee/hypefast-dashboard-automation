@@ -301,25 +301,25 @@ steps:
 # e2e smoke test
 #@dekstop-e2e-pos-discount_prroduct-smoke-parallel
   - step: &e2e-pos-discount_prroduct-smoke-parallel
-      name: 'e2e pos discount prroduct smoke parallel'
+      name: 'e2e pos discount prroduct smoke serial'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @dekstop-e2e-pos-discount_prroduct-smoke-parallel --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @dekstop-e2e-pos-discount_prroduct-smoke-parallel --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
 #@virtual_bundling_dekstop_smoke
   - step: &virtual_bundling_dekstop_smoke
-      name: 'virtual bundling dekstop smoke'
+      name: 'virtual bundling dekstop smoke serial'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
       caches:
         - playwright
         - node
       script:
-        - npx playwright test --grep @virtual_bundling_dekstop_smoke --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @virtual_bundling_dekstop_smoke --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
