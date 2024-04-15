@@ -106,6 +106,10 @@ test('create prodcut bundling (tags: @virtual_bundling_dekstop_smoke @pb1 )', as
     await loginPage.goToPosLoginPage();
     await pointOfSalesProductListpage.openCashier(open_cashier_balance);
     await pointOfSalesProductListpage.searchBundlingProductInPos(name_bundle_create);
+    await virtualBundlingPage.goToBundlingPage();
+    await virtualBundlingPage.deleteBundle(name_bundle_create);
+    await loginPage.goToPosLoginPage();
+    await pointOfSalesProductListpage.searchBundlingProductInPosDelete(name_bundle_create);
 
 });
 

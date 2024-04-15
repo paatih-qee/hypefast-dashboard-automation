@@ -2995,6 +2995,16 @@ async searchBundlingProductInPos(name_bundle_create){
     await expect(name_bundle_create.names).toEqual(cashier_product_list_product_name_value);
 }
 
+
+async searchBundlingProductInPosDelete(name_bundle_create){
+    await this.page.click(this.cashier_product_list_search_field, {timeout:20000} );
+    await this.page.fill(this.cashier_product_list_search_field, name_bundle_create.names );
+    await this.page.waitForTimeout(3000);
+
+    var empty_state = await this.page.textContent(this.cashier_product_list_no_product_found_empty_state_title);
+    await expect(empty_state).toEqual('Maaf, tidak ada hasil sesuai pencarian.');
+}
+
 }
 
 module.exports = { PointOfSalesProductListPage };
