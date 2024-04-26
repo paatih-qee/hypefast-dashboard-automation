@@ -17,8 +17,14 @@ class VirtualBundlingPage{
         // list virtual bundling
         this.bundling_list = '[data-testid="product-bundle-list__text__bundle-title"]';
 
-        // delete bundle
-        this.delete_list_bundle = '[data-testid="product-bundle-list__button__bundle-delete"]';
+        // search 
+        this.search_bundling_page = '[data-testid="product-bundle-list__field__search"]';
+
+        // delete and edit bundle
+        this.pilih_action_bundle_list = '[data-testid="product-bundle-list__button__select-action"]';
+        this.ubah_bundle_list = '[data-testid="product-bundle-list__button__update-bundle"]';
+        this.delete_list_bundle = '[data-testid="product-bundle-list__button__delete-action"]';
+        
         //delete bundle popup
         this.popup_delete_bundle_batalkan_button = '[data-testid="product-bundle-list__button__secondary"]';
         this.popup_delete_bundle_confirm_delete_button = '[data-testid="product-bundle-list__button__negative"]';
@@ -49,10 +55,33 @@ class VirtualBundlingPage{
         var name_bundling = await this.page.textContent(this.bundling_list+">> nth=0");
         await expect(name_bundling).toEqual(name_bundle_create.names);
 
-        await this.page.click(this.delete_list_bundle+">> nth=0", { timeout: 10000 });
+        await this.page.click(this.pilih_action_bundle_list+">> nth=0", { timeout: 10000 });
+        await this.page.click(this.delete_list_bundle, { timeout: 10000 });
         await this.page.click(this.popup_delete_bundle_confirm_delete_button, { timeout: 10000 });
+    }
 
-        
+    async goToEditPage (){
+        //var name_bundling = await this.page.textContent(this.bundling_list);
+        //await expect(name_bundling).toEqual(bundle_data.name);
+
+        await this.page.click(this.pilih_action_bundle_list, { timeout: 10000 });
+        await this.page.click(this.ubah_bundle_list, { timeout: 10000 });
+        await this.page.waitForTimeout(1000); 
+    }
+
+    async searchBundling(bundle_data){
+        await this.page.fill(this.search_bundling_page, bundle_data.name);
+        await this.page.waitForTimeout(1000); 
+    }
+
+    async searchEditBundling(bundle_data_edit){
+        await this.page.fill(this.search_bundling_page, bundle_data_edit.name);
+        await this.page.waitForTimeout(1000); 
+    }
+
+    async validateSearch(bundle_data){
+        await expect(this.page.locator(this.bundling_list)).toHaveText(bundle_data.name);
+
     }
 
 }

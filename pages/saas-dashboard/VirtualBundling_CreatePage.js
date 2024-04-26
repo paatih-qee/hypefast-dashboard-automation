@@ -150,7 +150,7 @@ class VirtualBundling_CreatePage{
         await this.page.waitForTimeout(2000);
         await this.page.click(this.checkbox_product_popup_add_product_bundle, { timeout: 1000});
         //validate
-        //get data product 1
+        //get data product 2
         var name_product_popup_add_product_bundle2 = await this.page.textContent(this.name_product_popup_add_product_bundle);
         var sku_product_popup_add_product_bundle2 = await this.page.textContent(this.sku_product_popup_add_product_bundle);
         var stock_product_popup_add_product_bundle2 = await this.page.textContent(this.stock_product_popup_add_product_bundle);

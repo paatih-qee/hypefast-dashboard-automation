@@ -112,9 +112,11 @@ constructor(page) {
     this.cashier_choose_payment_popup_payment_reference_field = '[data-testid="order-cashier__payment-select__input__payment-reference"]';
     this.cashier_choose_payment_popup_payment_reference_warning_info_hint = '[data-testid="order-cashier__payment-select__text__reference-input-hint"]';
     this.cashier_choose_payment_popup_save_button = '[data-testid="order-cashier__payment-select__button__submit"]';
-    this.cashier_choose_payment_popup_cash = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(1)';
-    this.cashier_choose_payment_popup_e_wallet = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(2)';
+
+    this.cashier_choose_payment_popup_cash = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(2)';
+    this.cashier_choose_payment_popup_e_wallet = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(1)';
     this.cashier_choose_payment_popup_invoice = '[data-testid="order-cashier__payment-select__option__payment-method"]:nth-child(3)';
+
     this.cashier_choose_payment_other_payment_qris = '[data-testid="order-cashier__button__other-payment-method-qris-qris"]';
     this.cashier_choose_payment_other_payment_ewallet_ovo = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_ovo"]';
     this.cashier_choose_payment_other_payment_ewallet_dana = '[data-testid="order-cashier__button__other-payment-method-ewallet-ewallet_dana"]';
@@ -1215,11 +1217,12 @@ async choosePaymentMethod(payment_method) {
     //await this.page.click(this.cashier_preview_payment_method_label, {timeout:20000});
     await this.page.click(this.cashier_preview_change_payment_method_button, {timeout:20000});
     // Validate header payment popup
-    await expect(this.page.locator(this.cashier_choose_payment_popup_title, {timeout:20000})).toHaveText('Status Pembayaran');
-    await expect(this.page.locator(this.cashier_choose_payment_popup_choose_payment_title, {timeout:20000})).toHaveText('Pilih Status Pembayaran');
+    await expect(this.page.locator(this.cashier_choose_payment_popup_title, {timeout:20000})).toHaveText('Pilih Pembayaran');
+    await expect(this.page.locator(this.cashier_choose_payment_popup_choose_payment_title, {timeout:20000})).toHaveText('Pilih Metode Pembayaran');
     // Click dropdown payment method
     await this.page.click(this.cashier_choose_payment_popup_choose_payment_dropdown, {timeout:20000});
     // Choose available payment method
+    await this.page.waitForTimeout(2000);
     switch (payment_method.method) {
         case 'Tunai':
             await this.page.click(this.cashier_choose_payment_popup_cash, {timeout:20000});
@@ -1426,7 +1429,7 @@ async validateNoOrder(payment_data) {
 
 async validateStatusPayment(payment_data) {
     // Validate status payment
-    await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_label, {timeout:20000})).toHaveText('Status Pembayaran');
+    await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_label, {timeout:20000})).toHaveText('Metode Pembayaran');
     switch (payment_data.method) {
         case 'Tunai':
             await expect(this.page.locator(this.cashier_transaction_sucess_payment_status_value, {timeout:20000})).toHaveText(payment_data.method);

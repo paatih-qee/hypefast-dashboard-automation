@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, landingPage, homePage, loginPage,virtualBundlingPage,virtualBundling_CreatePage, pointOfSalesProductListpage, env
+let saaSDashboard, landingPage, homePage, loginPage,virtualBundlingPage,virtualBundling_CreatePage, virtualBundling_EditPage, pointOfSalesProductListpage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -19,6 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
     virtualBundlingPage = saaSDashboard.getVirtualBundlingPage();
     virtualBundling_CreatePage = saaSDashboard.getVirtualBundling_CreatePage();
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage();
+    virtualBundling_EditPage = saaSDashboard.getVirtualBundling_EditPage();
 
 
     env = process.env.ENV;
@@ -83,9 +84,9 @@ test('create prodcut bundling (tags: @virtual_bundling_dekstop_smoke @pb1 )', as
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const bundle_data = {name:await randomizer.RandomVirtualProductBundlingname(), description: 'testing bundling create random sucess !!', SKU: await randomizer.RandomSku(), harga:'25000'};
     const bundle_product = {product1:'Kompor Minyak', product2:'roller 12gr'};
-    const create_data ={productname1:'', productsku1:'', productqtt1:'', productname2:'', productsku2:'', productqtt2:''}
-    const name_bundle_create = {names:''}
-    const open_cashier_balance = '1000'
+    const create_data ={productname1:'', productsku1:'', productqtt1:'', productname2:'', productsku2:'', productqtt2:''};
+    const name_bundle_create = {names:''};
+    const open_cashier_balance = '1000';
 
 
     // Go to login page
@@ -113,5 +114,36 @@ test('create prodcut bundling (tags: @virtual_bundling_dekstop_smoke @pb1 )', as
 
 });
 
+test('validate create bundling page (tags: @virtual_bundling_dekstop_smoke @editbundling)', async ({page})=> {
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const bundle_data = {name:'zz bundle edit', description: 'testing bundling yang akan diedit', SKU: 'edit-1', harga:'500', Product1: 'Kompor Minyak - Kompor Minyak', Product2: 'Pisau Dapur - Pisau Dapur'};
+    const bundle_data_edit = {name:'zzh bundle edit satu', description: 'testing bundling yang akan diedit udah di edit', SKU: 'edit-1', harga:'1000', Product1: 'Pulpen Pilot'};
+    const create_data ={productname1:'', productsku1:'', productqtt1:'', productname2:'', productsku2:'', productqtt2:''};
 
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
 
+    await homePage.goToVirtualBundlingMenu();
+
+    await virtualBundlingPage.searchBundling(bundle_data);
+    await virtualBundlingPage.goToEditPage();
+
+    await virtualBundling_EditPage.validateVirtualBundlingEditPageWithExistingData(bundle_data);
+    await virtualBundling_EditPage.editNameBundling(bundle_data_edit);
+    await virtualBundling_EditPage.editDescriptionBundling(bundle_data_edit);
+    await virtualBundling_EditPage.editPriceBundling(bundle_data_edit);
+    await virtualBundling_EditPage.deleteProductBundling(bundle_data);
+    await virtualBundling_EditPage.addNewEditBundlingProduct(bundle_data_edit, create_data);
+    await virtualBundling_EditPage.clickSimpan();
+
+    await virtualBundlingPage.searchEditBundling(bundle_data_edit);  
+    await virtualBundlingPage.goToEditPage();
+
+    await virtualBundling_EditPage.validateVirtualBundlingEditPageWithEditedData(bundle_data_edit,bundle_data);
+    await virtualBundling_EditPage.resetDataEdit(bundle_data);
+    await virtualBundling_EditPage.clickSimpan();
+
+    await virtualBundlingPage.searchBundling(bundle_data);
+    await virtualBundlingPage.validateSearch(bundle_data);
+})

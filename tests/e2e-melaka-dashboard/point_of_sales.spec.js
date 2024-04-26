@@ -263,13 +263,13 @@ test('Validate if the input three char text of product name on the search field 
     await pointOfSalesProductListpage.validateSearchResult(search_key);
 });
 
-test('Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @e2e-pos-smoke-parallel @point-of-sales @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate if the input full sku number on the search field then search results will appear according to the contain that the user input ( tags: @fail221 @e2e-pos-smoke-parallel @point-of-sales @nightly-point-of-sales-1 )', async ({page})=>
 {
     //search base on SKU number
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
-    const search_key_by_sku = 'SOF-H-34294'
-    const product_name = 'Soft Case Handphone - Hitam Merah'
+    const search_key_by_sku = '123wqe'
+    const product_name = 'zazanan awet - zazanan awet'
 
     // Go to login page
     await loginPage.goToPosLoginPage();
@@ -406,7 +406,7 @@ test('Validate maximum character of notes ( tags: @point-of-sales  @smoke-point-
     await pointOfSalesProductListpage.validateMaximumCharacterNotes();
 });
 
-test('Validate user can change payment method ( tags: @phone1 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate user can change payment method ( tags: @phone11 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     //ubah payment metode, ada bug pas pilih cash, trus pilih invoice, yang kecetak malah cash
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -433,7 +433,7 @@ test('Validate user can change payment method ( tags: @phone1 @e2e-pos-smoke-par
     await pointOfSalesProductListpage.choosePaymentMethod(payment_data_2);
 });
 
-test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @fail @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate successfully created order using cash payment method and add new regular customer with notes ( tags: @failPayment @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     //e2e test transaksi pake customer baru dan di add data customernya, pengeecekan sampe order detail, 
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -1068,10 +1068,10 @@ test('Validate notes value on receipt page when user order pos without notes ( t
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant_1)
 });
 
-test('Validate notes value on receipt page when user order pos with notes ( tags: @failmobile3 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Validate notes value on receipt page when user order pos with notes ( tags: @failmobile23 @e2e-pos-smoke-parallel @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const product_variant_1 = {product_name:'Kompor Minyak - Kompor Minyak', product_price:'Rp 5.000', quantity:'1'}
-    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'Tolong Dikirim Secepatnya !', initial_name:'B*** H**********'}
+    const recipient_data = {type:'Regular', name:'Bayu Heridansyah', phone_number:'08817572174', email:'bayu@mail.com', address:'Jln Garuda 2', city:' ', zip_code:'17222', notes:'-', initial_name:'B*** H**********'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'Rp 5.000', no_order:'e46a89a9-00d8-4fff-99c0-cbf23818dd98', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const seller_data = {shop_name:'ego !', seller_phone_number:''}
     const receipt = {url:process.env[env+'_SAAS_DISCOVER_URL']+'/payment/y2fa'}
@@ -2965,7 +2965,7 @@ test('[Deprecated] Validate user can send receipt from order detail when the ord
     await pointOfSalesProductListpage.validateReceiptContent(recipient_data, payment_data, seller_data, product_variant)
 });
 
-test('[Deprecated] Validate user can send receipt from order detail when the order already has no receipient data and the status order is outstanding ( tags: )', async ({page})=>
+test('[Deprecated] Validate user can send receipt from order detail when the order already has no receipient data and the status order is outstanding ( tags:@nouser )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'

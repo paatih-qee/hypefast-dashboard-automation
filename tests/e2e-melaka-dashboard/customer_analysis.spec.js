@@ -396,7 +396,7 @@ test('Customer Segmentation - Verify customer segmentations when has connection 
     await customerSegmentationPage.validateNoCustomerData();
 });
 
-test('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @e2e-customer-analysis-dekstop-parallel @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
+test('Customer Segmentation - Verify customer segmentations when customer segmentation data already generated( tags: @ca1 @e2e-customer-analysis-dekstop-parallel @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
 {
     // Test data
     // Need to fill the data

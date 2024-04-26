@@ -90,10 +90,14 @@ const { PointOfSalesDraftOrderListpage } = require('./PointOfSalesDraftOrderList
 
 const {VirtualBundlingPage} = require('./VirtualBundlingPage');
 const {VirtualBundling_CreatePage} = require('./VirtualBundling_CreatePage');
+const {VirtualBundling_EditPage} = require('./VirtualBundling_EditPage');
+
 
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
+    
+    this.virtualBundling_EditPage = new VirtualBundling_EditPage(this.page);
     this.virtualBundling_CreatePage = new VirtualBundling_CreatePage(this.page);
     this.virtualBundlingPage = new VirtualBundlingPage(this.page);
     this.pointOfSalesDraftOrderListpage = new PointOfSalesDraftOrderListpage(this.page);
@@ -189,6 +193,10 @@ class SaaSDashboard {
 
   getVirtualBundling_CreatePage(){
     return this.virtualBundling_CreatePage;
+  }
+
+  getVirtualBundling_EditPage(){
+    return this.virtualBundling_EditPage;
   }
 
   getVirtualBundlingPage(){
