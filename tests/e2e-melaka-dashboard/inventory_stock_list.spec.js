@@ -369,7 +369,7 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
     await inventoryStockPage.validateStokMarketplaceTokopedia('hypetest50');
 });
 
-test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @e2e_inventory_stock_list_dekstop_staging_smoke_serial @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
+test('Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A ( tags: @isl12 @e2e_inventory_stock_list_dekstop_staging_smoke_serial @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate show same nama produk, variasi, stok master and stok marketplace from Shopee A and B if user already connect to Shopee A and do connection to Shopee B with its product have same sku with Shopee A.txt

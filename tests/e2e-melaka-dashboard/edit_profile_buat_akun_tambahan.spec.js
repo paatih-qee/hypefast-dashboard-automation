@@ -300,7 +300,7 @@ test('Parent account - User successfully submit sub account, validate sub accoun
     await editProfilePage.clickHapusAkunButton();
 });
 
-test('[flaky] Sub Account - User add sub account until setup password page validate sub account success login and then user delete sub account ( tags: @ep1 @e2e-edit-profile-add-subaccount-staging-dekstop-paralel @multiple-users-add-account @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('[flaky] Sub Account - User add sub account until setup password page validate sub account success login and then user delete sub account ( tags: @epo1 @e2e-edit-profile-add-subaccount-staging-dekstop-paralel @multiple-users-add-account @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
     
     /* Test Cases Link:
         - testcase/melaka/multiple-accounts/SAAS-11316/Validate parent account successfully submit, and sub account get invitation email and status will be 'Menunggu Konfirmasi'.txt

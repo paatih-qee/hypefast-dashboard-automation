@@ -46,7 +46,7 @@ test('Failed login to SAAS Dashboard (tags: @e2e-mobile @e2e-login @e2e-parallel
     await loginPage.failedLoginWithInvalidPassword();
 });
 
-test('Go to Register page from Login page ( tags: @e2e-mobile @e2e-login @e2e-parallel @e2e-smoketest )', async ({page})=>
+test('Go to Register page from Login page ( tags: @e2e-mobile @e2e-parallel @e2e-smoketest )', async ({page})=>
 {
     await loginPage.goToRegisterFromLoginPage();
 });

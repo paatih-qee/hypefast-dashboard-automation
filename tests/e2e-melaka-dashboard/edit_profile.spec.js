@@ -262,9 +262,10 @@ test('Edit Profile - User edit email using invalid email ( tags: @melaka-edit-pr
     await editProfileChangeEmailPage.inputInvalidEmail();
 });
 
-test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @e2e-edit-profile-dekstop-serial @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
+test('Edit Profile - User edit email using new email and register using old email and new email ( tags: @melaka-edit-profile @melaka-parallel @melaka-regression-edit-profile-parallel)', async ({page})=>
 {
     // Test data
+    // delete from smoke because its using register entry point from login, and we delete the entry point 
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var new_user2 = {name:randomizer.RandomName(), email: new_user1.email, phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_email_data = {email:randomizer.RandomEmail()}
