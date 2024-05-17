@@ -118,6 +118,19 @@ constructor(page) {
     this.save_confirmation_description = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
     this.save_confirmation_ok = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
     this.save_confirmation_cancel = '[data-testid="create-catalog-melaka-promotion__settings__toggle__show-sku__label"]'
+
+    // collection katalok di popup pilih prodak ketika create
+    this.collection_name_popup_add_product = '[data-testid="create-catalog-melaka-promotion__text__collection-name"]'
+    this.add_product_button_create_catalog = '[data-testid="create-catalog-melaka-promotion__button__add-product"]'
+    this.back_button_popup_add_product = '[data-testid="create-catalog-melaka-promotion__button__choose-sku-popup-back"]'
+}
+
+async checkCollectionCreateInAddProductPopup(collection_edit){
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.add_product_button_create_catalog);
+    await this.page.waitForTimeout(1000); 
+    await expect(this.page.locator(this.collection_name_popup_add_product).nth(0)).toHaveText(collection_edit.names);
+    await this.page.click(this.back_button_popup_add_product);
 }
 
 async validateDefaultCatalogCreatePage() {

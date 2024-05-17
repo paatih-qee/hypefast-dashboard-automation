@@ -246,6 +246,8 @@ class HomePage {
     // virtual bundling sub menu
     this.virtual_bundling_menu_dashboard = '[data-testid="home__submenu__inventory_virtual_bundling"]';
 
+    // product collection  sub menu menu
+    this.product_collection_menu = '[data-testid="home__submenu__inventory_product_collections"]';
   }
 
   async clickEditProfileMenu() {
@@ -2009,6 +2011,14 @@ class HomePage {
   async goToVirtualBundlingMenu() {
     await this.page.click(this.manajemen_inventory_menu, { timeout: 10000 });
     await this.page.click(this.virtual_bundling_menu_dashboard, { timeout: 10000 });
+  }
+
+  async goToProductCollection() {
+    await this.page.reload();
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.manajemen_inventory_menu, { timeout: 10000 });
+    await this.page.waitForTimeout(500); 
+    await this.page.click(this.product_collection_menu, { timeout: 10000 });
   }
 }
 

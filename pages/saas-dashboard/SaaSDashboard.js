@@ -92,11 +92,17 @@ const {VirtualBundlingPage} = require('./VirtualBundlingPage');
 const {VirtualBundling_CreatePage} = require('./VirtualBundling_CreatePage');
 const {VirtualBundling_EditPage} = require('./VirtualBundling_EditPage');
 
+const {ProductCollectionPage} = require('./ProductCollectionPage');
+const {ProductCollection_CreatePage} = require('./ProductCollection_CreatePage');
+const {ProductCollection_EditPage} = require('./ProductCollection_EditPage');
+
 
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
-    
+    this.productCollection_EditPage = new ProductCollection_EditPage(this.page);
+    this.productCollection_CreatePage = new ProductCollection_CreatePage(this.page);
+    this.productCollectionPage = new ProductCollectionPage(this.page);
     this.virtualBundling_EditPage = new VirtualBundling_EditPage(this.page);
     this.virtualBundling_CreatePage = new VirtualBundling_CreatePage(this.page);
     this.virtualBundlingPage = new VirtualBundlingPage(this.page);
@@ -189,6 +195,18 @@ class SaaSDashboard {
     this.melakaLoyaltyPointCreatePage = new MelakaLoyaltyPointCreatePage(this.page);
     this.accountActivationPage = new AccountActivationPage(this.page);
     this.businessInformationPage = new BusinessInformationPage(this.page);
+  }
+
+  getProductCollection_EditPage(){
+    return this.productCollection_EditPage;
+  }
+
+  getProductCollection_CreatePage(){
+    return this.productCollection_CreatePage;
+  }
+
+  getProductCollectionPage(){
+    return this.productCollectionPage;
   }
 
   getVirtualBundling_CreatePage(){
