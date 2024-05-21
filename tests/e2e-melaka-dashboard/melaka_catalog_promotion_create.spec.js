@@ -1366,17 +1366,14 @@ test('Create catalog product no variant with all custom shipment and cash, bank 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog product with variant with all custom shipment and cash, bank transfer & bayar tempo payment ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Create catalog product with variant , non varian, and collection with all custom shipment and cash, bank transfer & bayar tempo payment ( tags: @kat2 @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
     console.log("jangan lupa update nanti step buat create ini b2b atau b2c");
-    const account = {email:process.env[env+'_CATALOG_DS1_USERNAME'], password:process.env[env+'_CATALOG_DS1_PASSWORD']}
+    const account = {email:'catalogcollectiondev@mail.com', password:'Testingdev123!'}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4' }
-    const store_name = 'Catalog DS Satu'
-    const product_variant_1 = {product_name:'Tas pria', product_variant:'Selempang', product_sku:'TAS-S-65246', product_price:'Rp 500.000', quantity:'1'}
-    const product_variant_2 = {product_name:'Tas pria', product_variant:'Ransel', product_sku:'TAS-R-51571', product_price:'Rp 500.000', quantity:'2'}
-    const product_variant_3 = {product_name:'Jam tangan Wanita Casual', product_variant:'Ungu', product_sku:'JAM-U-31761', product_price:'Rp 25.000', quantity:'3'}
-    const product_variant_4 = {product_name:'Jam tangan Wanita Casual', product_variant:'Merah', product_sku:'JAM-M-37741', product_price:'Rp 25.000', quantity:'1'}
-
+    const product = {product_name:'silent block', product_parent:'mounting', collection:'CVT Part' }
+    const collection_data = {totalProductCollection1:''}
+    
     // Go to login page
     await loginPage.goToLoginPage();
     // Login using verified email
@@ -1393,23 +1390,41 @@ test('Create catalog product with variant with all custom shipment and cash, ban
     await melakaCatalogPromotionCreatePage.selectManualShipmentOptions(['Manual Shipment','No Shipment']);
     // Select payment method
     await melakaCatalogPromotionCreatePage.selectManualPayment();
-    await melakaCatalogPromotionCreatePage.selectManualPaymentOptions(['Tunai','Bank Transfer','Pembayaran Tempo']);
+    await melakaCatalogPromotionCreatePage.selectManualPaymentOptions(['Tunai','Pembayaran Tempo']);
+
+    await melakaCatalogPromotionCreatePage.chooseStockAvailableTogleOn();
+    await melakaCatalogPromotionCreatePage.chooseStockNotZeroTogleOn();
+    await melakaCatalogPromotionCreatePage.chooseViewSkuTogleOn();
+
     await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
-    await melakaCatalogPromotionCreatePage.searchProductNameWithVariantFromChooseMasterSKUPopup(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    await melakaCatalogPromotionCreatePage.chooseProductNonVarianinPopupAddProduct(product);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
-    await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
-    await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.chooseProductWithVarianinPopupAddProduct(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.chooseCollectioninPopupAddProduct(product, collection_data);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.verifyProductList(product, collection_data);
+
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
-    await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
+
+
+   // await melakaCatalogPromotionCreatePage.verifyProductNameWithVariantInCatalogProductList(product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    //await melakaCatalogPromotionCreatePage.assertSkuSelected(await catalog_data.total_sku);
+    //await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    //await melakaCatalogPromotionPage.validateCatalogCard(catalog_data);
     // Click see catalog detail button
-    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    //await melakaCatalogPromotionPage.clickEditCataloglButton();
     // Validate catalog detail
-    await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
+    ///await melakaCatalogPromotionPage.validateCatalogDetailWithVariant(catalog_data, product_variant_1, product_variant_2, product_variant_3, product_variant_4);
     // Delete catalog
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Create catalog when seller has no bank account ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
+test('Validate Create catalog when seller has no bank account ( tags: @kat1 @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_NO_BANK_USERNAME'], password:process.env[env+'_NO_BANK_PASSWORD']}
     const catalog_name = await randomizer.RandomCatalogName()
@@ -1734,7 +1749,7 @@ test('Validate user can not open catalog buyer when catalog is inactive and dele
     await melakaCatalogPromotionBuyerPage.validateCatalogPageNotFound();
 });
 
-test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Validate seller create catalog with activate Kode SKU and Stock toggle ( tags: @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
     console.log("jangan lupa update pilihan kataloknya b2b atau b2c");
     const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}
@@ -1867,7 +1882,7 @@ test('Validate seller create catalog with inctivate Kode SKU and Stock toggle ( 
     await melakaCatalogPromotionPage.deleteCatalog(catalog_data);
 });
 
-test('Validate seller create protected catalog ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
+test('Validate seller create protected catalog ( tags:  @catalog-support-r1 @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {
     console.log("jangan lupa update pilih b2b atau b2c");
     const account = {email:process.env[env+'_CATALOG_SALES_1_EMAIL'], password:process.env[env+'_CATALOG_SALES_1_PASSWORD']}

@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Create Collection -  edit - delete (tags: @collectionpage)', async ({page})=> {
+test('Create Collection -  edit - delete (tags: @collectionpage @e2e-catalog-promotion-create-dekstop-staging-serial )', async ({page})=> {
     // not valid, because user create catalog with same name
     const account = {email:'catalogcollectiondev@mail.com', password:'Testingdev123!'};
     const collectionData = {name:await randomizer.RandomVirtualProductBundlingname(), product:'kampas rem 125'};

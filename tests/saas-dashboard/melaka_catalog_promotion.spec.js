@@ -698,7 +698,7 @@ test('Parent Account login into the catalog buyer page (tags: @catalog-support-r
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('hidden')
 })
 
-test('Seller can edit existing catalog on melaka catalog page ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r3-passed)', async ({page})=>
+test('Seller can edit existing catalog on melaka catalog page ( tags: @catalog-support-r3-passed)', async ({page})=>
 {
 
     const account = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD']}
@@ -735,7 +735,7 @@ test('Seller can edit existing catalog on melaka catalog page ( tags: @e2e-catal
     await melakaCatalogPromotionPage.validateOnMelakaCatalogPromotionPage();
 });
 
-test('Seller can duplicate existing catalog on melaka catalog page ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @catalog-support-r3-passed)', async ({page})=>
+test('Seller can duplicate existing catalog on melaka catalog page ( tags: @catalog-support-r3-passed)', async ({page})=>
 {
     // unfinish develop on duplicate feature
     test.slow()

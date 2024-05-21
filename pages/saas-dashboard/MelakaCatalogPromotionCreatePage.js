@@ -11,9 +11,9 @@ constructor(page) {
     this.promotion_melaka_discount_setting_toggle= '[data-testid="create-catalog-melaka-promotion__toggle__discount-setting"]';
     this.promotion_melaka_catalog_save_catalog_button= '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-save-catalog"]';
     this.promotion_melaka_catalog_back_button= '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-back"]';
-    this.promotion_melaka_catalog_choose_product_sku_button= '[data-testid="create-catalog-melaka-promotion__button__add-catalog-items"]';
-    this.promotion_melaka_catalog_choose_sku_popup_title= '[data-testid="create-catalog-melaka-promotion__text__choose-sku-popup-title"]';
-    this.promotion_melaka_catalog_choose_sku_popup_search_field= '[data-testid="create-catalog-melaka-promotion__field__choose-sku-popup-search"]';
+    this.promotion_melaka_catalog_choose_product_sku_button= '[data-testid="create-catalog-melaka-promotion__button__add-product"]';
+    this.promotion_melaka_catalog_choose_sku_popup_title= '[data-testid="__title"]';
+    this.promotion_melaka_catalog_choose_sku_popup_search_field= '[data-testid="create-catalog-melaka-promotion__input__search"]';
     this.promotion_melaka_catalog_choose_sku_popup_all_checkbox= '[data-testid="create-catalog-melaka-promotion__checkbox__choose-sku-popup-choose-all"]';
     this.promotion_melaka_catalog_choose_sku_popup_product_checkbox= '[data-testid="create-catalog-melaka-promotion__checkbox__choose-sku-popup-product-checkbox"]';
     this.promotion_melaka_catalog_choose_sku_popup_variant_checkbox= '[data-testid="create-catalog-melaka-promotion__checkbox__choose-sku-popup-variant-checkbox"]';
@@ -33,7 +33,7 @@ constructor(page) {
     this.promotion_melaka_catalog_sku_product_list_counter = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-counter"]';
     this.promotion_melaka_catalog_sku_product_list_add_sku_product_button = '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-add-sku-product"]';
     this.promotion_melaka_catalog_sku_product_list_delete_sku_product_button = '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-delete-sku-product"]';
-    this.promotion_melaka_catalog_sku_product_list_variant_name_text = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-variant-name"]';
+    this.promotion_melaka_catalog_sku_product_list_variant_name_text = '[data-testid="create-catalog-melaka-promotion__text__collection-product-sku-value"]';
     this.promotion_melaka_catalog_sku_product_list_variant_sku_text = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-variant-sku"]';
     this.promotion_melaka_catalog_sku_product_list_variant_price_text = '[data-testid="create-catalog-melaka-promotion__text__sku-product-list-variant-price"]';
     this.promotion_melaka_catalog_sku_product_list_save_catalog_button = '[data-testid="create-catalog-melaka-promotion__button__sku-product-list-save-catalog"]';
@@ -123,11 +123,34 @@ constructor(page) {
     this.collection_name_popup_add_product = '[data-testid="create-catalog-melaka-promotion__text__collection-name"]'
     this.add_product_button_create_catalog = '[data-testid="create-catalog-melaka-promotion__button__add-product"]'
     this.back_button_popup_add_product = '[data-testid="create-catalog-melaka-promotion__button__choose-sku-popup-back"]'
+    this.checkbox_collection = '[data-testid="create-catalog-melaka-promotion__checkbox__choose-all-collections"]'
+    this.total_product_in_collection = '[data-testid="create-catalog-melaka-promotion__collection-text__total-variant"]'
+    
+    // product list after add from popup
+    this.lihat_detail_prodct = '[data-testid="create-catalog-melaka-promotion__collection-button__expand"]'
+    this.name_product_choose_varian = '[data-testid="create-catalog-melaka-promotion__text__collection-product-variant-name"]'
+    this.name_product_choose_non_varian = '[data-testid="create-catalog-melaka-promotion__text__collection-product-name"]'
+    
+    // togel munculin stok yang hanya >0
+    this.toggle_stock_not_zero = '[data-testid="create-catalog-melaka-promotion__settings__toggle__hide-empty-stock"]'
+
+}
+
+async chooseStockAvailableTogleOn(){
+    await this.page.click(this.stock_toggle);
+}
+async chooseStockNotZeroTogleOn(){
+    await this.page.click(this.toggle_stock_not_zero);
+}
+async chooseViewSkuTogleOn(){
+    await this.page.click(this.sku_toggle);
 }
 
 async checkCollectionCreateInAddProductPopup(collection_edit){
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.add_product_button_create_catalog);
+    await this.page.waitForTimeout(1000); 
+    await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, collection_edit.names)
     await this.page.waitForTimeout(1000); 
     await expect(this.page.locator(this.collection_name_popup_add_product).nth(0)).toHaveText(collection_edit.names);
     await this.page.click(this.back_button_popup_add_product);
@@ -254,7 +277,7 @@ async searchProductFromChooseMasterSKUPopup(...products) {
 async searchProductNameWithVariantFromChooseMasterSKUPopup(...products) {
     // Assert title popup
     await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
-    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih SKU Produk');
     // verify products
     for (let x = 0; x < products.length; x++)  {
         // search spesific product
@@ -319,9 +342,68 @@ async verifyProductNameWithVariantInCatalogProductList(...products) {
 async assertSkuSelected(total_sku) {
     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_counter)).toHaveText(total_sku);
 }
+async chooseProductNonVarianinPopupAddProduct(product){
+    await this.page.waitForTimeout(1000); 
+    await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, product.product_name)
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox);
+}
+async chooseProductWithVarianinPopupAddProduct(product){
+    await this.page.waitForTimeout(1000); 
+    await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, product.product_parent)
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox);
+}
+async chooseCollectioninPopupAddProduct(product, collection_data){
+    await this.page.waitForTimeout(1000); 
+    await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, product.collection)
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.checkbox_collection);
 
+    //get data total prodak dalam varian
+    var totalProductCollection = await this.page.textContent(this.total_product_in_collection+">> nth=1");
+    collection_data.totalProductCollection1 = totalProductCollection;
+    console.log(totalProductCollection);
+}
+async verifyProductList(product,collection_data){
+    await expect(this.page.locator(this.collection_name_popup_add_product).nth(0)).toHaveText(product.collection);
+    await expect(this.page.locator(this.collection_name_popup_add_product).nth(1)).toHaveText('Lainnya');
+
+    var totalProductCollectionList = await this.page.textContent(this.total_product_in_collection+">> nth=0");
+    console.log(totalProductCollectionList);
+    var totalProductlainnyaList = await this.page.textContent(this.total_product_in_collection+">> nth=1");
+    console.log(totalProductlainnyaList);
+
+    await expect(totalProductCollectionList).toEqual(collection_data.totalProductCollection1);
+    await expect(totalProductlainnyaList).toEqual('2 Variasi Produk');
+
+    await this.page.locator(this.lihat_detail_prodct).nth(1).click();
+    await this.page.waitForTimeout(500); 
+
+    var Name_product_choose_varian = await this.page.textContent(this.name_product_choose_varian);
+    console.log(Name_product_choose_varian);
+    let trimmedString = Name_product_choose_varian.trim();
+
+    var Name_product_choose_non_varian = await this.page.textContent(this.name_product_choose_non_varian);
+    console.log(Name_product_choose_non_varian);
+
+    await expect(trimmedString).toEqual(product.product_parent);
+    await expect(Name_product_choose_non_varian).toEqual(product.product_name+' - '+product.product_name);
+
+
+    await this.page.locator(this.lihat_detail_prodct).nth(0).click();
+    await this.page.waitForTimeout(500); 
+
+    await this.page.locator(this.lihat_detail_prodct).nth(2).click();
+    await this.page.waitForTimeout(500); 
+
+
+
+
+}
 async getProductNameInList() {
     let product_names_list = [];
+    await this.page.click(this.lihat_detail_prodct);
     await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).first().waitFor();
     let productNumbers = await this.page.locator(this.promotion_melaka_catalog_sku_product_list_variant_name_text).count();
     // get product name in list
