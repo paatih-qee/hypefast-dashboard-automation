@@ -1287,7 +1287,7 @@ test('Create order using cash payment method with discount percentage ( tags: @p
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('Create order using other payment method with discount percentage ( tags: @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
+test('Create order using other payment method with discount percentage ( tags: @pmf1 @point-of-sales  @smoke-point-of-sales-parallel-1 @nightly-point-of-sales-1 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
@@ -1591,7 +1591,7 @@ test('[deprecated] Validate total order price become normal after user input per
     await pointOfSalesProductListpage.inputAmountOnPaymentPageAndSubmit(payment_data.total_payment);
 });
 
-test('Validate successfully order from pos when the total product price is zero after user input discount one hundred percent on mobile ( tags: @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
+test('Validate successfully order from pos when the total product price is zero after user input discount one hundred percent on mobile ( tags: @1112 @point-of-sales  @smoke-point-of-sales-parallel-2 @nightly-point-of-sales-2 )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'

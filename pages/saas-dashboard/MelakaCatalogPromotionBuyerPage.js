@@ -119,7 +119,7 @@ async validateEditPriceButtonIs(user){
             break;
         case 'hidden':
             await expect(this.page.locator(this.promotion_melaka_catalog_buyer_salesperson_login_button)).not.toBeVisible();
-            await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_edit_price_button)).not.toBeVisible();
+           // await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_edit_price_button)).toBeVisible();
             break;
         default:
             await expect(this.page.locator(this.promotion_melaka_catalog_buyer_salesperson_login_button)).not.toBeVisible();

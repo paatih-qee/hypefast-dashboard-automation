@@ -536,7 +536,7 @@ test('Verified user validate add product shop - validate delete melaka market fo
     await inventoryProductAddProductPage.deleteShopChannelTab('melaka');
 });
 
-test('Verified user validate edit product shop - validate edit tokopedia form (tags: @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product shop - validate edit tokopedia form (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto tokped ended 01' , description:'', price:'', stock:'', weight:'', product_sku:'ATE01', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -1178,7 +1178,7 @@ test('Verified user validate hint product shop - validate hint and product link 
     await inventoryProductAddProductPage.validateProductLink(product_link);
 });
 
-test('Verified user validate hint product shop - validate hint and product link shopee (tags: @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate hint product shop - validate hint and product link shopee (tags: @invfail2 @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
 {
     const add_product = {name: 'Auto shopee ended 01' , description:'', price:'', stock:'', weight:'', product_sku:'ASE01', min_purchase:'1'}
     const shopee = 'Adii Shop';

@@ -637,9 +637,9 @@ test('Validate access proctected catalog with invalid access code ( tags: @catal
     await melakaCatalogPromotionBuyerPage.validateFailedToAccessCatalog();
 });
 
-test('Salesperson that not belong to their parent account, login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
-    const anotherSales = {email:'salesperson_shop1@sdet.com', password: 'Testingdev123!'}
+test('Salesperson that not belong to their parent account, login into the catalog buyer page (tags: @mcp1 @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
+    const catalog_url = 'https://c.market.staging.melaka.io/7451-sanity-fix-update'
+    const anotherSales = {email:'sj1@mail.com', password: 'Testingdev123!'}
     /// Open catalog buyer page
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')

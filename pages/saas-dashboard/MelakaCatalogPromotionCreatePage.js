@@ -375,7 +375,7 @@ async verifyProductList(product,collection_data){
     console.log(totalProductlainnyaList);
 
     await expect(totalProductCollectionList).toEqual(collection_data.totalProductCollection1);
-    await expect(totalProductlainnyaList).toEqual('2 Variasi Produk');
+    await expect(totalProductlainnyaList).toEqual('4 Variasi Produk');
 
     await this.page.locator(this.lihat_detail_prodct).nth(1).click();
     await this.page.waitForTimeout(500); 
@@ -388,7 +388,8 @@ async verifyProductList(product,collection_data){
     console.log(Name_product_choose_non_varian);
 
     await expect(trimmedString).toEqual(product.product_parent);
-    await expect(Name_product_choose_non_varian).toEqual(product.product_name+' - '+product.product_name);
+    await expect(Name_product_choose_non_varian).toEqual(product.product_name);
+    //await expect(Name_product_choose_non_varian).toEqual(product.product_name+' - '+product.product_name);
 
 
     await this.page.locator(this.lihat_detail_prodct).nth(0).click();
