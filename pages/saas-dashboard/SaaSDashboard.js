@@ -96,10 +96,15 @@ const {ProductCollectionPage} = require('./ProductCollectionPage');
 const {ProductCollection_CreatePage} = require('./ProductCollection_CreatePage');
 const {ProductCollection_EditPage} = require('./ProductCollection_EditPage');
 
+const {VoucherPage} = require('./VoucherPage');
+const {Voucher_CreatePage} = require('./Voucher_CreatePage');
+
 
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
+    this.voucher_CreatePage = new Voucher_CreatePage(this.page);
+    this.voucherPage = new VoucherPage(this.page);
     this.productCollection_EditPage = new ProductCollection_EditPage(this.page);
     this.productCollection_CreatePage = new ProductCollection_CreatePage(this.page);
     this.productCollectionPage = new ProductCollectionPage(this.page);
@@ -195,6 +200,14 @@ class SaaSDashboard {
     this.melakaLoyaltyPointCreatePage = new MelakaLoyaltyPointCreatePage(this.page);
     this.accountActivationPage = new AccountActivationPage(this.page);
     this.businessInformationPage = new BusinessInformationPage(this.page);
+  }
+
+  getVoucher_CreatePage(){
+    return this.voucher_CreatePage;
+  }
+  
+  getVoucherPage(){
+    return this.voucherPage;
   }
 
   getProductCollection_EditPage(){
