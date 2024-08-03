@@ -248,6 +248,19 @@ class HomePage {
 
     // product collection  sub menu menu
     this.product_collection_menu = '[data-testid="home__submenu__inventory_product_collections"]';
+
+    // voucher menu under promosi saya
+    this.voucher_menu = '[data-id="home__submenu__promotion-voucher"]';
+
+    // promosi melaka
+    this.promosi_melaka_menu = '[data-testid="home__menu__promotion-melaka"]';
+  }
+
+  async userGoToPromosiMelakaMenu(){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.promosi_saya_menu);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.promosi_melaka_menu);
   }
 
   async clickEditProfileMenu() {
@@ -2019,6 +2032,11 @@ class HomePage {
     await this.page.click(this.manajemen_inventory_menu, { timeout: 10000 });
     await this.page.waitForTimeout(500); 
     await this.page.click(this.product_collection_menu, { timeout: 10000 });
+  }
+
+  async goToVoucherMenu() {
+    await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
+    await this.page.click(this.voucher_menu, { timeout: 10000 });
   }
 }
 

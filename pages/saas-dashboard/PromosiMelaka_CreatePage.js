@@ -1,0 +1,201 @@
+const { expect } = require("@playwright/test");
+
+class PromosiMelaka_CreatePage{
+    constructor(page){
+        this.page = page;
+        this.env = process.env.ENV;
+
+        this.tambah_promosi_baru = '[data-testid="store-promo-page__button__create-promo"]';
+        this.nama_promosi_field = '[data-testid="melaka-promo__field__promotion-name"]';
+        this.lokasi_promosi_droplist = '[data-testid="melaka-promo__field__promotion-location"]';
+        this.search_field_in_promosi_droplist = '[data-testid="melaka-promo__field__promotion-location__input__search-field"]';  
+        this.kasir_in_lokasi_promosi_droplist = '[data-testid="melaka-promo__field__promotion-location__field__option__melaka-cashier"]';
+        this.start_date_durasi_promosi = '[data-testid="melaka-promo__field__duration__input-start-date__text-field"]';
+        this.end_date_durasi_promosi = '[data-testid="melaka-promo__field__duration__input-end-date__text-field"]';
+        this.semua_hari_checkbox = '[data-testid="melaka-promo__field__duration__input-days__all__checkbox"]';
+        this.senin_checkbox = '[data-testid="melaka-promo__field__duration__input-days__mon__checkbox"]';
+        this.selasa_checkbox = '[data-testid="melaka-promo__field__duration__input-days__tue__checkbox"]';
+        this.rabu_checkbox = '[data-testid="melaka-promo__field__duration__input-days__wed__checkbox"]';
+        this.kamis_checkbox = '[data-testid="melaka-promo__field__duration__input-days__thu__checkbox"]';
+        this.jumat_checkbox = '[data-testid="melaka-promo__field__duration__input-days__fri__checkbox"]';
+        this.sabtu_checkbox = '[data-testid="melaka-promo__field__duration__input-days__sat__checkbox"]';
+        this.minggu_checkbox = '[data-testid="melaka-promo__field__duration__input-days__sun__checkbox"]';
+        this.jam_mulai_text_field = '[data-testid="melaka-promo__field__duration__input-start-time__text-field"]';
+        this.jam_berakhir_text_field = '[data-testid="melaka-promo__field__duration__input-end-time__text-field"]';
+        this.aturan_promosi_droplist = '[data-testid="melaka-promo__field__promotion-rule"]';
+        this.promosi_perproduk = '[data-testid="melaka-promo__option__per-product-discount"]';
+        this.jumlah_pembelian_barang_minimum = '[data-testid="melaka-promo__option__minimum-order-quantity"]';
+        this.nominal_pembelian_minimum = '[data-testid="melaka-promo__option__minimum-order-sales-amount"]';
+        this.pembelian_prduk_khusus = '[data-testid="melaka-promo__option__minimum-product-order-quantity"]';
+        this.promo_pembayaran = '[data-testid="melaka-promo__option__payment-method"]';
+        this.pilih_product_button_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__button__select-product"]';
+        this.download_template_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__button__download-template"]';
+        this.import_product_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__button__import-product"]';
+        this.radio_button_aktivasi_promo_otomatis = '[data-testid="melaka-promo__radio__promotion-activation"]';
+        this.radio_button_aktivasi_promo_manual = '[data-testid="melaka-promo__radio__promotion-activation"]';
+
+        this.search_in_popup_pilih_sku_produk = '[data-testid="__input__search"]';
+        this.pilih_semua_produk_in_popup_pilih_sku_produk = '[data-testid="__checkbox__choose-sku-popup-choose-all"]';
+        this.jumlah_sku_terpilih_in_popup_pilih_sku_produk = '[data-testid="__text__choose-sku-popup-selected-sku-counter"]';
+        this.kembali_button_in_popup_pilih_sku_produk = '[data-testid="__button__choose-sku-popup-back"]';
+        this.pilih_dan_simpan_button_in_popup_pilih_sku_produk = '[data-testid="__button__choose-sku-popup-save"]';
+        this.checkbox_poduct_list_in_popup_pilih_sku_produk = '[data-testid="__checkbox__choose-sku-popup-product-checkbox"]';
+        
+
+        this.checkbox_product_list_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__column__checkbox"]';
+        this.sku_product_list_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__column__sku__text"]';
+        this.product_name_list_in_promosi_perproduct ='[data-testid="melaka-promo__fields__per-product__column__name__text"]';
+        this.harga_product_list_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__column__price__text"]';
+        this.diskon_persen_field_list_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__column__discount__text-field"]';
+        this.diskon_nominal_field_list_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__column__discount-price__text-field"]';
+
+        this.radio_button_aktifasi_auto = '[data-testid="melaka-promo__radio__promotion-activation-automatic"]';
+        this.radio_button_aktifasi_manual = '[data-testid="melaka-promo__radio__promotion-activation-manual"]';
+
+        this.delete_product_in_list_in_promosi_perproduct = '[data-testid="melaka-promo__fields__per-product__button__select-product"]';
+        this.kembali_button_delete_product_popup_in_list_in_promosi_perproduct = '[]';
+        this.confirm_delete_button_delete_product_popup_in_list_in_promosi_perproduct = '[]';
+        
+        this.kembali_button = '[data-testid="melaka-promo__button__back-action"]';
+        this.simpan_button = '[data-testid="melaka-promo__button__save-action"]';
+        this.produc_name_in_list_popup_add_produt = '[data-testid="__text__choose-sku-popup-product-name"]';
+        this.harga_product_in_list_popup_add_produt = '[data-testid="__text__choose-sku-popup-product-price"]';
+        this.sku_product_in_list_popup_add_produt = '[data-testid="__text__choose-sku-popup-product-sku"]';
+        this.stock_product_in_list_popup_add_produt = '[data-testid="__text__choose-sku-popup-product-total-stock"]';
+
+
+
+    }
+    async setPromoProduct1UsingPercent(promotion_data){
+        await this.page.click(this.diskon_persen_field_list_in_promosi_perproduct+'>> nth=0', { timeout: 10000 });        
+        await this.page.fill(this.diskon_persen_field_list_in_promosi_perproduct+'>> nth=0', promotion_data.percent);
+    }
+    async setPromoProduct2UsingNominal(promotion_data){
+        await this.page.click(this.diskon_nominal_field_list_in_promosi_perproduct+'>> nth=1', { timeout: 10000 });        
+        await this.page.fill(this.diskon_nominal_field_list_in_promosi_perproduct+'>> nth=1', promotion_data.nominal);
+    }
+    async clickAktifasiManualRadioButton(){
+        await this.page.click(this.radio_button_aktifasi_manual, { timeout: 10000 });        
+    }
+    async clickSimpanButton(){
+        await this.page.click(this.simpan_button, { timeout: 10000 });
+    }
+
+    async inputPromotionname(promotion_data, promotion_create_data){
+        await this.page.fill(this.nama_promosi_field, promotion_data.name);
+        console.log(promotion_data.name);
+        promotion_create_data.name = promotion_data.name;
+        
+    }
+
+    async pilihChannelPromotionDroplist(){
+        await this.page.click(this.lokasi_promosi_droplist, { timeout: 10000 });
+    }
+
+    async searchChannelInDroplistChannel(promotion_data){
+        await this.page.fill(this.search_field_in_promosi_droplist, promotion_data.channel);
+    }
+
+    async selectMelakaKasirInDroplist(){
+        await this.page.click(this.kasir_in_lokasi_promosi_droplist, { timeout: 10000 });
+        await this.page.click(this.lokasi_promosi_droplist, { timeout: 10000 });
+    }
+
+    async getStartDate(promotion_create_data){
+        var createDate = await this.page.inputValue(this.start_date_durasi_promosi);
+        console.log(createDate);
+        promotion_create_data.start_date = createDate
+        console.log(promotion_create_data.start_date);
+    }
+    async getEndDate(promotion_create_data){
+        var endDate = await this.page.inputValue(this.end_date_durasi_promosi);
+        console.log(endDate);
+        promotion_create_data.end_date = endDate
+        console.log(promotion_create_data.end_date);
+    }
+    async selectPilihSemuaHariCheckbox(){
+        await this.page.click(this.semua_hari_checkbox, { timeout: 10000 });
+    }
+    async getStartTime(promotion_create_data){
+        var start_time = await this.page.inputValue(this.jam_mulai_text_field);
+        console.log(start_time);
+        promotion_create_data.start_time = start_time
+        console.log(promotion_create_data.start_time);
+    }
+    async getEndTime(promotion_create_data){
+        var end_time = await this.page.inputValue(this.jam_berakhir_text_field);
+        console.log(end_time);
+        promotion_create_data.end_time = end_time
+        console.log(promotion_create_data.end_time);
+    }
+    async selectPromosiPerprodak(promotion_create_data){
+        await this.page.click(this.aturan_promosi_droplist, { timeout: 10000 });
+        await this.page.click(this.promosi_perproduk, { timeout: 10000 });
+
+        await this.page.waitForTimeout(1000);
+        promotion_create_data.promotion_rules = 'Promosi Per Produk';
+        console.log(promotion_create_data.promotion_rules)
+    }
+    async ClickPilihProductButton(){
+        await this.page.click(this.pilih_product_button_in_promosi_perproduct, { timeout: 10000 });
+    }
+
+    async searchProduct1InPopupProduct(promotion_data){
+        await this.page.waitForTimeout(500);
+        await this.page.fill(this.nama_promosi_field, promotion_data.product1);
+        await this.page.waitForTimeout(1000);
+        var ProductName =  await this.page.textContent(this.produc_name_in_list_popup_add_produt);
+        console.log(ProductName);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page.locator(this.produc_name_in_list_popup_add_produt)).toHaveText(promotion_data.product1, { timeout: 5000 });
+    }
+
+    async searchProduct2InPopupProduct(promotion_data){
+        await this.page.waitForTimeout(500);
+
+        const currentValue = await this.page.inputValue(this.nama_promosi_field);
+
+        // Clear the text field using backspace key presses
+        for (let i = 0; i < currentValue.length; i++) 
+        {
+        await this.page.keyboard.press('Backspace');
+        }
+
+        await this.page.fill(this.nama_promosi_field, promotion_data.product2);
+        await this.page.waitForTimeout(1000);
+        await expect(this.page.locator(this.produc_name_in_list_popup_add_produt)).toHaveText(promotion_data.product2, { timeout: 5000 });
+    }
+
+    async getInfoProduct1(create_data){
+        await this.page.waitForTimeout(500);
+        var harga_product_1 = await this.page.textContent(this.harga_product_in_list_popup_add_produt);
+        var sku_product_1 = await this.page.textContent(this.sku_product_in_list_popup_add_produt);
+        var stock_product_1 = await this.page.textContent(this.stock_product_in_list_popup_add_produt);
+
+        create_data.harga_product_1 = harga_product_1
+        create_data.sku_product_1 = sku_product_1
+        create_data.stock_product_1 = stock_product_1
+    }
+    async getInfoProduct2(create_data){
+        await this.page.waitForTimeout(500);
+        var harga_product_2 = await this.page.textContent(this.harga_product_in_list_popup_add_produt);
+        var sku_product_2 = await this.page.textContent(this.sku_product_in_list_popup_add_produt);
+        var stock_product_2 = await this.page.textContent(this.stock_product_in_list_popup_add_produt);
+
+        create_data.harga_product_2 = harga_product_2
+        create_data.sku_product_2 = sku_product_2
+        create_data.stock_product_2 = stock_product_2
+    }
+
+    async selectProduct(){
+        await this.page.waitForTimeout(500);
+        await this.page.click(this.checkbox_poduct_list_in_popup_pilih_sku_produk, { timeout: 10000 });
+    }
+    async clickPilihDanSimpanInPopupAddProduct(){
+        await this.page.waitForTimeout(500);
+        await this.page.click(this.pilih_dan_simpan_button_in_popup_pilih_sku_produk, { timeout: 10000 });
+    }
+
+
+}
+module.exports = {PromosiMelaka_CreatePage};

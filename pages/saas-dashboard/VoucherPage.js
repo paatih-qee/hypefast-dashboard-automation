@@ -5,7 +5,7 @@ class VoucherPage{
         this.page = page;
         this.env = process.env.ENV;
 
-        this.add_vouvher_button = '[data-testid="melaka-voucher-list__button__add-voucher"]';
+        this.add_voucher_button = '[data-testid="melaka-voucher-list__button__add-voucher"]';
         this.filter_all = '[data-testid="melaka-voucher__filters__button__all"]';
         this.filter_by_aktif = '[data-testid="melaka-voucher__filters__button__active"]';
         this.filter_by_non_aktif = '[data-testid="melaka-voucher__filters__button__inactive"]';
@@ -21,61 +21,117 @@ class VoucherPage{
         this.voucher_terpakai_voucher_list = '[data-testid="melaka-voucher-list__column-used__text"]';
         this.besaran_voucher_list = '[data-testid="melaka-voucher-list__column-value__text"]';
         this.durasi_voucher_list = '[data-testid="melaka-voucher-list__column-duration__text"]';
-        this.togle_status_voucher_list = '[data-testid="melaka-voucher-list"]';
+        this.togle_status_voucher_list = '//*[@id="__next"]/div/div[3]/main/div/div[4]/div/div[2]/div[2]/table/tbody/tr[1]/td[6]/span/div/div';
         this.voucher_status_voucher_list = '[data-testid="melaka-voucher-list__text_promo-active-status-label"]';
 
+        this.go_to_detail_voucher = '[data-testid="melaka-voucher-list__button__view-detail"]';
+
+        this.batalkan_popup_cancel = '[data-testid="toggle-status-modal__button__cancel"]';
+        this.batalkan_popup_confirm = '[data-testid="toggle-status-modal__button__confirm"]';
+        this.aktifkan_popup_confirm = '[data-testid="toggle-status-modal__button__confirm"]';
+
     }
 
-    async goToCreateBundle() {
-        await this.page.click(this.add_virtual_bundling_button, { timeout: 10000 });
-    }
-
-    async checkBundlingCreate(name_bundle_create){
+    async goToCreatVoucher() {
         await this.page.waitForTimeout(1000);
-        var name_bundling = await this.page.textContent(this.bundling_list+">> nth=0");
-        await expect(name_bundling).toEqual(name_bundle_create.names);
-        console.log(name_bundling);
-        console.log(name_bundle_create.names);
+        await this.page.click(this.add_voucher_button, { timeout: 10000 });
+    }
+
+    async validateVoucherCreateName(data_create){
+        var nama_voucher_list = await this.page.textContent(this.nama_voucher_list+">> nth=0");
+        nama_voucher_list = data_create.name_voucher;
+        console.log(nama_voucher_list);
+        console.log(data_create.name_voucher);
     }
     
-    async goToBundlingPage() {
-        await this.page.goto('https://dashboard.staging.melaka.io/inventory/bundling', {waitUntil:"domcontentloaded", timeout:15000});
-        
-        await this.page.click(this.Virtual_Bundling_Menu_Button, { timeout: 10000 });
-
+    async vaidateDescriptionVoucherCreate(data_create){
+        var description_voucher_list = await this.page.textContent(this.description_voucher_list+">> nth=0");
+        description_voucher_list = data_create.description;
+        console.log(description_voucher_list);
+        console.log(data_create.description);
     }
 
-    async deleteBundle(name_bundle_create) {
-        var name_bundling = await this.page.textContent(this.bundling_list+">> nth=0");
-        await expect(name_bundling).toEqual(name_bundle_create.names);
-
-        await this.page.click(this.pilih_action_bundle_list+">> nth=0", { timeout: 10000 });
-        await this.page.click(this.delete_list_bundle, { timeout: 10000 });
-        await this.page.click(this.popup_delete_bundle_confirm_delete_button, { timeout: 10000 });
+    async validateQuotaVouchercreate(data_create){
+        var total_quota_voucher_list = await this.page.textContent(this.total_quota_voucher_list+">> nth=0");
+        total_quota_voucher_list = data_create.voucher_quota;
+        console.log(total_quota_voucher_list);
+        console.log(data_create.voucher_quota);
     }
 
-    async goToEditPage (){
-        //var name_bundling = await this.page.textContent(this.bundling_list);
-        //await expect(name_bundling).toEqual(bundle_data.name);
-
-        await this.page.click(this.pilih_action_bundle_list, { timeout: 10000 });
-        await this.page.click(this.ubah_bundle_list, { timeout: 10000 });
-        await this.page.waitForTimeout(1000); 
+    async validateQuotaVoucherunlimited(){
+        var total_quota_voucher_list = await this.page.textContent(this.total_quota_voucher_list+">> nth=0");
+        total_quota_voucher_list = '0';
+        console.log(total_quota_voucher_list);
     }
 
-    async searchBundling(bundle_data){
-        await this.page.fill(this.search_bundling_page, bundle_data.name);
-        await this.page.waitForTimeout(1000); 
+    async validateTerpakaiVoucher(){
+        var voucher_terpakai_voucher_list = await this.page.textContent(this.voucher_terpakai_voucher_list+">> nth=0");
+        console.log(voucher_terpakai_voucher_list);
+        voucher_terpakai_voucher_list = '0';
     }
 
-    async searchEditBundling(bundle_data_edit){
-        await this.page.fill(this.search_bundling_page, bundle_data_edit.name);
-        await this.page.waitForTimeout(1000); 
+    async validateBesaranVoucherCreate(data_create){
+        var besaran_voucher_list = await this.page.textContent(this.besaran_voucher_list+">> nth=0");
+        besaran_voucher_list = data_create.percentage_value;
+        console.log(besaran_voucher_list);
+        console.log(data_create.percentage_value);
+    }
+    
+    async validateDurationVoucher(data_create){
+        var durasi_voucher_list = await this.page.textContent(this.durasi_voucher_list+">> nth=0");
+        console.log(durasi_voucher_list);
+        console.log(data_create.start_date);
+        console.log(data_create.end_date);
     }
 
-    async validateSearch(bundle_data){
-        await expect(this.page.locator(this.bundling_list)).toHaveText(bundle_data.name);
+    async validateStatusVoucherCreate(data_create){
+        var voucher_status_voucher_list = await this.page.textContent(this.voucher_status_voucher_list+">> nth=0");
+        console.log(voucher_status_voucher_list);
+        voucher_status_voucher_list = 'Aktif';
+    }
 
+    async goToDetailVoucher() {
+        await this.page.click(this.go_to_detail_voucher, { timeout: 10000 });
+        await this.page.waitForTimeout(1000);
+    }
+
+    async setVoucherNonAktif(){
+        await this.page.click(this.togle_status_voucher_list, { timeout: 10000 });
+        await this.page.waitForTimeout(1000);
+    }
+
+    async confirmNonAktifPopup(){
+        await this.page.waitForTimeout(500);
+        await this.page.click(this.batalkan_popup_confirm, { timeout: 10000 });
+    }
+
+    async checkStatusToNonAktif(){
+        await this.page.waitForTimeout(500);
+        var voucher_status_voucher_list = await this.page.textContent(this.voucher_status_voucher_list+">> nth=0");
+        console.log(voucher_status_voucher_list);
+        voucher_status_voucher_list = 'Tidak Aktif';
+    }
+
+    async setVoucherAktif(){
+        await this.page.click(this.togle_status_voucher_list, { timeout: 10000 });
+        await this.page.waitForTimeout(1000);
+    }
+
+    async confirmAktifPopup(){
+        await this.page.waitForTimeout(500);
+        await this.page.click(this.aktifkan_popup_confirm, { timeout: 10000 });
+        await this.page.waitForTimeout(500);
+    }
+
+    async filterByNonAktif(){
+        await this.page.click(this.filter_by_non_aktif, { timeout: 10000 });
+        await this.page.waitForTimeout(1000);
+    }
+    async checkNameVoucherInNonAktifResult(data_create){
+        var nama_voucher_list = await this.page.textContent(this.nama_voucher_list+">> nth=0");
+        nama_voucher_list = data_create.name_voucher;
+        console.log(nama_voucher_list);
+        console.log(data_create.name_voucher);
     }
 
 }

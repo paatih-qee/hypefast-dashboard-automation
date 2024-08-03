@@ -323,6 +323,30 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#@voucher_e2e_dekstop
+  - step: &voucher_e2e_dekstop
+      name: 'voucher e2e dekstop serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @voucher_e2e_dekstop --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#@promosi-perprodak-e2e-dekstop-serial
+  - step: &promosi-perprodak-e2e-dekstop-serial
+      name: 'promosi-perprodak-e2e-dekstop-serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @promosi-perprodak-e2e-dekstop-serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #@dekstop-e2e-pos-draft-smoke-parallel
   - step: &dekstop-e2e-pos-draft-smoke-parallel
       name: ' dekstop e2e pos draft smoke parallel'
@@ -2595,6 +2619,8 @@ pipelines:
         - step: *e2e-pos-discount_prroduct-smoke-parallel
         - step: *dekstop-e2e-pos-draft-smoke-parallel
         - step: *virtual_bundling_dekstop_smoke
+        - step: *voucher_e2e_dekstop
+        - step: *promosi-perprodak-e2e-dekstop-serial
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:

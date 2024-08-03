@@ -135,6 +135,11 @@ const RandomCatalogName = async ()  => {
     return catalog_name;
 }
 
+const RandomVoucherName = async ()  => {
+    const voucher_name = "Voucher "+Math.random().toString(36).substring(3,9)+""
+    return voucher_name;
+}
+
 const RandomPromotionName = async ()  => {
     const catalog_name = "Promotion "+Math.random().toString(36).substring(3,9)+""
     return catalog_name;
@@ -166,4 +171,4 @@ const RandomNewPhoneNumber = async ()  => {
     return phone_number;
 }
 
-module.exports = {phonNumber, RandomVirtualProductBundlingname, RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat, RandomBusinessName, RandomNewPhoneNumber};
+module.exports = {phonNumber, RandomVoucherName, RandomVirtualProductBundlingname, RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat, RandomBusinessName, RandomNewPhoneNumber};

@@ -523,6 +523,107 @@ constructor(page) {
     this.round_up_value = '[data-testid="my-order-detail-popup__text__rounding-up__value"]';
 }
 
+async cashierValidateDetailMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
+    var initial_price_detail_product1 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=0");
+    var initial_price_detail_product2 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=1");
+    console.log('initial_price_detail_product1 :  ' + initial_price_detail_product1)
+    console.log('initial_price_detail_product2 :  ' + initial_price_detail_product2)
+
+
+    if (initial_price_detail_product1 !== price_after_atur_discount_perproduct.product1) {
+        throw new Error(`Expected ${initial_price_detail_product1} to equal ${price_after_atur_discount_perproduct.product1}`);
+    }
+    if (initial_price_detail_product2 !== price_after_atur_discount_perproduct.product2) {
+        throw new Error(`Expected ${initial_price_detail_product2} to equal ${price_after_atur_discount_perproduct.product2}`);
+    }
+
+    var my_order_detail_popup_product_price_price_product1 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=0");
+    var my_order_detail_popup_product_price_price_product2 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=1");
+    var my_order_detail_popup_product_price_price_product3 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=2");
+    var my_order_detail_popup_product_price_price_product4 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=3");
+    console.log('my_order_detail_popup_product_price_price_product1 :  ' + my_order_detail_popup_product_price_price_product1)
+    console.log('my_order_detail_popup_product_price_price_product2 :  ' + my_order_detail_popup_product_price_price_product2)
+    console.log('my_order_detail_popup_product_price_price_product3 :  ' + my_order_detail_popup_product_price_price_product3)
+    console.log('my_order_detail_popup_product_price_price_product4 :  ' + my_order_detail_popup_product_price_price_product4)
+
+    var my_order_detail_popup_total_price_value = await this.page.textContent(this.my_order_detail_popup_total_price_value);
+    my_order_detail_popup_total_price_value === total_base_price_data_product.cashier_preview_order_amount_value
+}
+
+
+async cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct){
+    await this.page.waitForTimeout(2000);
+
+    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
+    console.log('order_list_orderid :  ' + order_list_orderid)
+
+    var price_product1 = await this.page.textContent(this.order_list_product_variant_price+">> nth=0");
+    var price_product2 = await this.page.textContent(this.order_list_product_variant_price+">> nth=1");
+    var price_product3 = await this.page.textContent(this.order_list_product_variant_price+">> nth=2");
+    var price_product4 = await this.page.textContent(this.order_list_product_variant_price+">> nth=3");
+    
+    console.log('price_product1 :  ' + price_product1)
+    console.log('price_product2 :  ' + price_product2)
+    console.log('price_product3 :  ' + price_product3)
+    console.log('price_product4 :  ' + price_product4)
+
+    console.log('price_after_atur_discount_perproduct 1:  ' + price_after_atur_discount_perproduct.perproduct1)
+    console.log('price_after_atur_discount_perproduct 2:  ' + price_after_atur_discount_perproduct.perproduct2)
+    console.log('price_after_atur_discount_perproduct 3:  ' + price_after_atur_discount_perproduct.perproduct3)
+    console.log('price_after_atur_discount_perproduct 4:  ' + price_after_atur_discount_perproduct.perproduct4)
+
+    var total_price_oms_list = await this.page.textContent(this.order_list_product_order_price_value);
+    console.log('total_price_oms_list :  ' + total_price_oms_list)
+
+    console.log(`Type of myVariable: ${typeof price_product1}`);
+    console.log(`Type of myVariable: ${typeof price_after_atur_discount_perproduct.perproduct1}`);
+    
+    if (order_list_orderid !== transaction_data.no_order) {
+        throw new Error(`Expected ${order_list_orderid} to equal ${transaction_data.no_order}`);
+    }
+
+    price_product1 === price_after_atur_discount_perproduct.perproduct1
+    price_product2 === price_after_atur_discount_perproduct.perproduct2
+    price_product3 === price_after_atur_discount_perproduct.perproduct3
+    price_product4 === price_after_atur_discount_perproduct.perproduct4
+
+    total_price_oms_list === price_after_atur_discount_perproduct.total_belanja_after_add_qtt_and_discount_perproduct
+}
+
+async cahierValidateListTransaction(transaction_data, base_price_data_product){
+    await this.page.waitForTimeout(1000);
+
+    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
+    if (order_list_orderid !== transaction_data.no_order) {
+        throw new Error(`Expected ${order_list_orderid} to equal ${transaction_data.no_order}`);
+      }
+    console.log('order id in OMS: ' + order_list_orderid)
+    console.log('order id in popup success: ' + transaction_data.no_order)
+
+    var order_list_product_variant_price = await this.page.textContent(this.order_list_product_variant_price);
+    console.log('harga setelah diskon harga oleh kasir di list ATC : ' + base_price_data_product.base_price_product1)
+    console.log('harga setelah diskon harga oleh kasir di list oms : ' + order_list_product_variant_price)
+    
+    var order_list_product_variant_price_int = parseInt(order_list_product_variant_price.replace(/\D/g, ""));
+    var base_product_variant_price_int = parseInt(base_price_data_product.base_price_product1.replace(/\D/g, ""));
+
+    if (order_list_product_variant_price_int !== base_product_variant_price_int) {
+        throw new Error(`Expected ${order_list_product_variant_price_int} to equal ${base_product_variant_price_int}`);
+      }
+
+}
+
+async cashierGoToDetailTransaction(transaction_data){
+    await this.page.click(this.my_order_detail_order_button+">> nth=1", {timeout:20000}); 
+}
+
+async cashierSearchOrder(transaction_data){
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.search_order_field, transaction_data.no_order);
+    await this.page.waitForTimeout(1000);
+
+}
+
 async directlyGoToMyOrderPage() {
     const pageUrl = this.url + '/order';
     await this.page.goto(pageUrl, {timeout:30000});

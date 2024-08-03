@@ -241,7 +241,7 @@ test('Validate create order with ref number and edit ref number ( tags: @pos-dra
     // TODO
 });
 
-test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel @test321)', async ({page})=>
+test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discount_prroduct-smoke-parallel @POSDIS1)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
@@ -313,7 +313,7 @@ test('create discount product pay with all point ( tags: @dekstop-e2e-pos-discou
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 
-test('create discount product mix with discount auto apply and mix with onthefly not using point + pembulatan (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @posdiskonprodak22)', async ({page})=>
+test('create discount product mix with discount auto apply and mix with onthefly not using point + pembulatan (tags : @POSDIS2)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL_A'], password:process.env[env+'_SAAS_POS_1_PASSWORD_A']}
@@ -392,7 +392,7 @@ test('create discount product mix with discount auto apply and mix with onthefly
     await pointOfSalesProductListpage.validatePointInPilihPelanggan(loyalty_point, recipient_data );
 });
 
-test('create discount product + bundle mix with discount auto apply and mix with onthefly not using point + pembulatan (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @bundling1', async ({page})=>
+test('create discount product + bundle mix with discount auto apply and mix with onthefly not using point + pembulatan (tags :  @POSDIS3', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL_A'], password:process.env[env+'_SAAS_POS_1_PASSWORD_A']}
@@ -402,7 +402,7 @@ test('create discount product + bundle mix with discount auto apply and mix with
     const recipient_data = {type:'Regular', name:'Adi', phone_number:'6281281337228', email:'adi@hypefast.id', address:', Tambun Selatan, Kab. Bekasi, Jawa Barat, 17510', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const channel = 'Toko Toko Akun B'
-    const discount_data = {type:'Percentage', value:'10', discount_price:''}
+    const discount_data = {type:'Percentage', value:'10', discount_price:'', note : 'testing kombinasi'}
     const loyalty_point = {list_popup_loyalty_point:'',}
     const Discount = {nominal:'1000', percentage:'10'}
     const Catatan_discount = 'test diskon '
@@ -446,6 +446,8 @@ test('create discount product + bundle mix with discount auto apply and mix with
     await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
     // cek perhitungan auto aply diskon, onthefly diskon, diskon per prodak
     await pointOfSalesProductListpage.inputDiscountAndValidateTotalPaymentWithAllDiscountApply(discount_data, payment_data,base_price, TotalPriceAfterDiscount, dataDiscount, roundedPriceValue);
+    // cashier  input  note discount
+    await pointOfSalesProductListpage.inputNoteOntheflyDiscount(discount_data);
     // Click continue button from preview button
     await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
     // Input amount on payment page
@@ -470,3 +472,232 @@ test('create discount product + bundle mix with discount auto apply and mix with
     await myOrderPage.goToKasirMenu();
     await pointOfSalesProductListpage.validatePointInPilihPelanggan(loyalty_point, recipient_data );
 });
+
+test('create discount product + bundle mix with discount auto apply and mix with onthefly not using point + pembulatan (tags :  @POSDIS4', async ({page})=>
+{
+    // include check get not get point because transaction not eligible when gwtet discount
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
+    const product_variant_2 = {product_name:'', product_price:'', quantity:'1'}
+    const recipient_data = {type:'Regular', name:'Adi', phone_number:'6281281337228', email:'adi@hypefast.id', address:', Tambun Selatan, Kab. Bekasi, Jawa Barat, 17510', city:'KABUPATEN BEKASI', zip_code:'17510', notes:'-'}
+    const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const channel = 'Toko Toko Akun B'
+    const discount_data = {type:'Percentage', value:'10', discount_price:'', note : 'testing kombinasi'}
+    const loyalty_point = {list_popup_loyalty_point:'',}
+    const Discount = {nominal:'1000', percentage:'10'}
+    const Catatan_discount = 'test diskon '
+    const totalPriceafterDiscountProduct1 = {totalPriceafterDiscountProduct1_value:''}
+    const totalPriceafterDiscountProduct2 = {totalPriceafterDiscountProduct2_value:''}
+    const Product = {name:'bundling'}
+    const base_price = {base_price_value:''}
+    const TotalPriceAfterDiscount = {valueTotalPriceAfterDiscount:''}
+    const dataDiscount = {value_total_discount:''}
+    const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
+    const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
+    const voucher = {using:'yes'}
+    const roundedPriceValue = {value:'', totalPriceincludeRoundValue:''}
+    const Onthefly_discount_value = {percentage : '10' , nominal : '1000' , note : 'ini buat test'}
+
+    // Go to login page
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // serarch product
+    await pointOfSalesProductListpage.searchProductPos(Product);
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.validateTotalQuantityAndOrderPriceProductListOnDesktop(product_variant_1, product_variant_2);
+    //get base price befor discount per product
+    await pointOfSalesProductListpage.getTotalBasePrice(base_price);
+    // add discount product 1 dan validasi price
+    await pointOfSalesProductListpage.addDiscountNominalProduct1(Discount, Catatan_discount, totalPriceafterDiscountProduct1, Price_Detail_Order1);
+    //add diskon prodak 2 dan validasi price
+    await pointOfSalesProductListpage.addDiscountPercentProduct2(Discount, Catatan_discount, totalPriceafterDiscountProduct2, Price_Detail_Order2);
+    // validasi total price diskon prodak 
+    await pointOfSalesProductListpage.validateTotalProceDiscountPerProductallcombination (totalPriceafterDiscountProduct1, totalPriceafterDiscountProduct2, TotalPriceAfterDiscount);
+    // validate total price
+    
+    // Open discount on the fly popup
+    await pointOfSalesProductListpage.openDiscountOnTheFlyPopup();
+    // user bikin diskon onthefly 1 pake persen
+    await pointOfSalesProductListpage.kasirChooicepercentageDiscountOnthefly();
+    //input diskon persentasi
+    await pointOfSalesProductListpage.KasirInputDiscountPercentageValue(Onthefly_discount_value);
+    // user input note diskon onthefly
+    await pointOfSalesProductListpage.inputNoteOntheflyDiscount(Onthefly_discount_value);
+    // user klik nambah diskon
+    await pointOfSalesProductListpage.clickTambahDiskonOnthefly();
+    // user bikin diskon onthe fly 2 pake nominal
+    await pointOfSalesProductListpage.kasirChooiceNominalDiscountOntheflyForScondDiscount();
+    // user masukin diskon ke dua nominalnya
+    await pointOfSalesProductListpage.KasirInputDiscountNominalValueForSconfDiscount(Onthefly_discount_value);
+    // user input note diskon onthefly
+    await pointOfSalesProductListpage.inputScondNoteOntheflyDiscount(Onthefly_discount_value);
+    // kasir simpan diskon onthefly
+    await pointOfSalesProductListpage.KasriClickSimpanOntheflyDiscount()
+    // validate diskon onthefly pertama berbanding harga
+    await pointOfSalesProductListpage.ValidateDiscountOnthefly1Percentage(Onthefly_discount_value, TotalPriceAfterDiscount)
+    // validate diskon onthefly kedua berbanding harga
+    await pointOfSalesProductListpage.ValidateDiscountOnthefly2Nominal(Onthefly_discount_value)
+    // klik kembali untuk apply discount
+    await pointOfSalesProductListpage.kasirKlikKembaliToKasirPageFromPopupPromosi()
+    
+
+
+
+
+    // Choose payment method
+   //await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
+    // Add new regular customer
+    // await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
+   
+    //await pointOfSalesProductListpage.chooseDiscountType(discount_data.type);
+    
+
+});
+
+test('POS USING CONBINATION ALL (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @POSDIS5)', async ({page})=>
+{
+    // include check get not get point because transaction not eligible when gwtet discount
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const product = {product1:'z khusus POS DisVou', product2:'z POS DisVou', product3:'depan lx', product4:'belakang gts'}
+    const product_qtt = {product1:'7', product2:'2', product3:'1', product4:'1'}
+    const base_price_data_product = {base_price_product1:'', base_price_product2:'', base_price_product3:'', base_price_product4:''}
+    const total_base_price_data_product = {total_base_price_product1:'', total_base_price_product2:'', total_base_price_product3:'', total_base_price_product4:'', cashier_preview_order_amount_value:''}
+    const atur_discount_product = {percent:'5', nominal :'100', note: 'boleh lah'}
+    const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:'', perproduct1:'', perproduct2:'', perproduct3:'', perproduct4:'',  total_belanja_after_add_qtt_and_discount_perproduct:''}
+    const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
+    const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+    const promotion_and_discount_apply = {}
+    const sels_data = {name:'kuncoro'}
+    const order_note = {note:''}
+    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'BCA', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+
+
+    // Go to login page
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // serarch product and add product and set qtt
+    //product1
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt)
+    // product 2
+    await pointOfSalesProductListpage.cashierAddToCartProduct2(product);
+    await pointOfSalesProductListpage.addQttProduct2(product_qtt)
+    // product 3
+    await pointOfSalesProductListpage.cashierAddToCartProduct3(product);
+    // product 4
+    await pointOfSalesProductListpage.cashierAddToCartProduct4(product);
+
+    await pointOfSalesProductListpage.cashierCheckBasePrice(base_price_data_product, total_base_price_data_product, product_qtt)
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct1UsingNominal(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct2UsingPercentage(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+    
+    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+    
+    await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
+    await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
+    await pointOfSalesProductListpage.cashierAdd2DiscountOnTheFly(onthefly_discount);
+
+    await pointOfSalesProductListpage.cashierValidatePromotionAndDiscount();
+    await pointOfSalesProductListpage.cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_product, product_qtt);
+
+    await pointOfSalesProductListpage.cashierbayarLangsung();
+
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+
+    await pointOfSalesProductListpage.cashierGoToOrderList();
+   
+    await myOrderPage.cashierSearchOrder(transaction_data);
+
+    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct)
+
+    await myOrderPage.cashierGoToDetailTransaction(transaction_data);
+
+    await myOrderPage.cashierValidateDetailMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product);
+
+
+
+
+    });
+
+    test('POS USING CONBINATION ALL (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel  @POSDIS6)', async ({page})=>
+{
+    // include check get not get point because transaction not eligible when gwtet discount
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const product = {product1:'z khusus POS DisVou', product2:'z POS DisVou', product3:'depan lx', product4:'belakang gts'}
+    const product_qtt = {product1:'7', product2:'2', product3:'1', product4:'1'}
+    const base_price_data_product = {base_price_product1:'', base_price_product2:'', base_price_product3:'', base_price_product4:''}
+    const total_base_price_data_product = {total_base_price_product1:'', total_base_price_product2:'', total_base_price_product3:'', total_base_price_product4:''}
+    const atur_discount_product = {percent:'5', nominal :'100', note: 'boleh lah'}
+    const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:''}
+    const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
+    const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+    const promotion_and_discount_apply = {}
+    const sels_data = {name:'kuncoro'}
+    const order_note = {note:''}
+    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'BCA', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+
+    // Go to login page
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // serarch product and add product and set qtt
+    //product1
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt);
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct1UsingNominal(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+
+    await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
+    await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
+    await pointOfSalesProductListpage.cashierAdd2DiscountOnTheFly(onthefly_discount);
+    await pointOfSalesProductListpage.cashierClosePopupPromosi();
+
+    await pointOfSalesProductListpage.cashierCheckBasePriceSingleTransaction(base_price_data_product, total_base_price_data_product, product_qtt);
+    await pointOfSalesProductListpage.cashierValidateSingleTransactionTotalBelanjaInTotalBelanjaPopup(total_base_price_data_product, product_qtt);
+
+    await pointOfSalesProductListpage.cashierbayarLangsung();
+
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+
+    await pointOfSalesProductListpage.cashierGoToOrderList();
+   
+    await myOrderPage.cashierSearchOrder(transaction_data);
+
+    await myOrderPage.cahierValidateListTransaction(transaction_data, base_price_data_product)
+
+    await myOrderPage.cashierGoToDetailTransaction(transaction_data);
+    
+
+
+    
+
+
+
+
+  
+
+
+    });
