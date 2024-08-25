@@ -103,12 +103,14 @@ const {Voucher_DetailPage} = require('./Voucher_DetailPage');
 const {PromosiMelaka_Page} = require('./PromosiMelaka_Page');
 const {PromosiMelaka_CreatePage} = require('./PromosiMelaka_CreatePage');
 
-
-
+const {MelakaCatalogOrderConfirmationPage} = require('./MelakaCatalogOrderConfirmationPage');
+const {MelakaCatalogPromotionOrderSuccess} = require('./MelakaCatalogPromotionOrderSuccess');
 
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
+    this.melakaCatalogPromotionOrderSuccess = new MelakaCatalogPromotionOrderSuccess(this.page);
+    this.melakaCatalogOrderConfirmationPage = new MelakaCatalogOrderConfirmationPage(this.page);
     this.promosiMelaka_CreatePage = new PromosiMelaka_CreatePage(this.page);
     this.promosiMelaka_Page = new PromosiMelaka_Page(this.page);
     this.voucher_DetailPage = new Voucher_DetailPage(this.page);
@@ -211,6 +213,12 @@ class SaaSDashboard {
     this.businessInformationPage = new BusinessInformationPage(this.page);
   }
 
+  getMelakaCatalogPromotionOrderSuccess(){
+    return this.melakaCatalogPromotionOrderSuccess;
+  }
+  getMelakaCatalogOrderConfirmationPage(){
+    return this.melakaCatalogOrderConfirmationPage;
+  }
   
   getPromosiMelaka_CreatePage(){
     return this.promosiMelaka_CreatePage;

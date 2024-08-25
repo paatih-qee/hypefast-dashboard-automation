@@ -21,6 +21,136 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_payment_paynow_see_more_detail_link = '[data-testid="catalog-melaka-promotion_buyer_payment__link__paynow-see-more-detail"]';
     this.promotion_melaka_catalog_buyer_payment_paylater_info = '[data-testid="catalog-melaka-promotion_buyer_payment__text__paylater-info"]';
     this.promotion_melaka_catalog_buyer_payment_paylater_see_more_detail_link = '[data-testid="catalog-melaka-promotion_buyer_payment__link__paylater-see-more-detail"]';
+
+    //new
+    this.title_page = '[data-testid="__confirmation-stepper__step-2"]'
+
+    this.email_information = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[1]/p'
+    this.metode_pengiriman = '[data-testid="catalog-buyer-shipping-info__method"]'
+    this.checkbox_tnc = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[2]/div/input'
+
+    this.product_name_in_cart = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_name"]'
+    this.price_and_qtt_product_in_checkout = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_priceqty"]'
+    this.total_price_per_product_in_atc = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_item"]'
+    this.Subtotal_Harga_Produk = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
+    this.total_pembayaran = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
+    this.biaya_layanan = '[data-testid="catalog-melaka-promotion_buyer_checkout__service_fee"]'
+    this.ongkos_kirim = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_fee"]'
+    this.total_pembayaran_footer = '[data-testid="__text__total-price"]'
+
+    this.lanjutkan_button = '[data-testid="__button__checkout"]'
+
+    this.shiping_Information = 'xpath=//html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[3]/p'
+
+    this.payment_metode_tunai_radio_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__radio__cash"]'
+    this.payment_metode_transfer_radio_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__radio__bank_transfer"]'
+    this.payment_metode_tempo_radio_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__radio__term_of_payment"]'
+
+}
+
+async selsClickButtonKonfirmasiButton(){
+    await this.page.click(this.lanjutkan_button)
+}
+
+async selsValidateInformationShiping(CustomerData){
+    var title_page =  await this.page.textContent(this.title_page);
+    console.log('selamat anada ada di step selanjutnya : ' + title_page )
+    expect(title_page).toEqual('2Pembayaran'); 
+
+    var email_information = await this.page.textContent(this.email_information);
+    expect(email_information).toEqual(CustomerData.email); 
+
+    var shiping_Information = await this.page.textContent(this.shiping_Information);
+    expect(shiping_Information).toEqual('Diterima Di Tempat'); 
+}
+
+async selsChoosePaymentMetode(PaymentMetode){
+    if (PaymentMetode.type == 'Tunai'){
+        await this.page.click(this.payment_metode_tunai_radio_button)
+    }
+    if (PaymentMetode.type == 'Transfer'){
+        await this.page.click(this.payment_metode_transfer_radio_button)
+    }
+    if (PaymentMetode.type =='Tempo'){
+        await this.page.click(this.payment_metode_tempo_radio_button)
+    }
+}
+
+async selsClickLanjutkanButton(){
+    await this.page.click(this.lanjutkan_button)
+}
+
+async selsClickTnC(){
+    await this.page.click(this.checkbox_tnc)
+
+}
+
+async selsValidateCustomerData(CustomerData){
+    var title_page =  await this.page.textContent(this.title_page);
+    console.log('selamat anada ada di step selanjutnya : ' + title_page )
+    expect(title_page).toEqual('2Pembayaran');
+
+    var email_information = await this.page.textContent(this.email_information);
+    expect(email_information).toEqual(CustomerData.email); 
+
+    var metode_pengiriman = await this.page.textContent(this.metode_pengiriman);
+    expect(metode_pengiriman).toEqual('Diterima Di Tempat');
+}
+
+async selsValidatePrice(DiscountPrice,ProductData){
+    await this.page.waitForTimeout(1000); 
+
+    var product_name1 = await this.page.textContent(this.product_name_in_cart+">> nth=0");
+    var product_name2 = await this.page.textContent(this.product_name_in_cart+">> nth=1");
+    
+    var total_price_per_product_in_atc_product_1= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=0");
+    var total_price_per_product_in_atc_product_1_int = parseInt(total_price_per_product_in_atc_product_1.replace(/\D/g, ""));
+
+    var total_price_per_product_in_atc_product_2= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=1");
+    var total_price_per_product_in_atc_product_2_int = parseInt(total_price_per_product_in_atc_product_2.replace(/\D/g, ""));
+
+    var discount1_int = parseInt(DiscountPrice.discount1);
+    var discount2_int = parseInt(DiscountPrice.discount2);
+
+    var Subtotal_Harga_Produk = await this.page.textContent(this.Subtotal_Harga_Produk);
+    var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
+
+    var total_pembayaran = await this.page.textContent(this.total_pembayaran);
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+
+    var total_pembayaran_footer = await this.page.textContent(this.total_pembayaran_footer);
+    var total_pembayaran_footer_int = parseInt(total_pembayaran_footer.replace(/\D/g, ""));
+
+    var setup_price = (parseInt(DiscountPrice.discount1)+parseInt(DiscountPrice.discount2))
+    
+    var biaya_layanan =  await this.page.textContent(this.biaya_layanan);
+
+    var ongkos_kirim =  await this.page.textContent(this.ongkos_kirim);
+
+    expect(product_name2).toContain(ProductData.product_name1); 
+    expect(product_name1).toContain(ProductData.varian_product_name2); 
+
+    expect(ongkos_kirim).toEqual('Diterima Di Tempat'); 
+
+    expect(biaya_layanan).toEqual('Gratis!'); 
+
+    expect(total_price_per_product_in_atc_product_1_int).toEqual(discount2_int); 
+    expect(total_price_per_product_in_atc_product_2_int).toEqual(discount1_int); 
+
+    expect(Subtotal_Harga_Produk_int).toEqual(total_pembayaran_int);
+    expect(total_pembayaran_footer_int).toEqual(total_pembayaran_int);
+
+    expect(setup_price).toEqual(total_pembayaran_int);
+
+    console.log('Produk 1 : ' + product_name1 )
+    console.log('Produk 2 : ' + product_name2 )
+    console.log('Harga Produk 1 : ' + total_price_per_product_in_atc_product_1 )
+    console.log('Harga Produk 2 : ' + total_price_per_product_in_atc_product_2 )
+    console.log('total price asetup : ' + DiscountPrice.discount1 + ' dan ' + DiscountPrice.discount2)
+    console.log('Subtotal Harga Produk : ' + Subtotal_Harga_Produk )
+    console.log('ongkir : ' + ongkos_kirim )
+    console.log('biaya layanan : ' + biaya_layanan )
+
 }
 
 async validateTitlePaymentPage() {

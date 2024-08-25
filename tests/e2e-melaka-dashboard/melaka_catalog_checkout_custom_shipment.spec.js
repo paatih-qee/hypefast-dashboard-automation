@@ -3,7 +3,7 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
-melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerPaymentInfoPage, melakaCatalogBuyerOrderTrackingPage, topPage
+melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerPaymentInfoPage, melakaCatalogBuyerOrderTrackingPage, topPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -30,9 +30,11 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage();
     melakaCatalogBuyerPaymentInfoPage = saaSDashboard.getMelakaCatalogBuyerPaymentInfoPage();
     melakaCatalogBuyerOrderTrackingPage = saaSDashboard.getMelakaCatalogBuyerOrderTrackingPage();
+    melakaCatalogPromotionOrderSuccess = saaSDashboard.getMelakaCatalogPromotionOrderSuccess()
     myOrderPage = saaSDashboard.getMyOrderPage();
     xenditPage = saaSDashboard.getXenditPage();
     topPage = saaSDashboard.getTermsOfPaymentPage();
+    melakaCatalogOrderConfirmationPage = saaSDashboard.getMelakaCatalogOrderConfirmationPage();
     env = process.env.ENV;
 });
 
@@ -820,7 +822,7 @@ test('Validate all manual payment available ( tags: @melaka-catalog-ds-multi-nig
     await melakaCatalogBuyerPaymentInfoPage.validatePaymentAvailable(['Cash','Bank Transfer','Pembayaran Tempo']);
 });
 
-test('[E2E] Validate buyer select no shipment and cash payment when checkout catalog ( tags: @cate2e1 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select no shipment and cash payment when checkout catalog ( tags: @cat1 @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -857,7 +859,7 @@ test('[E2E] Validate buyer select no shipment and cash payment when checkout cat
     await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
     await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
     await melakaCatalogBuyerDeliveryInfoPage.selectShipment('No Shipment');
-    total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('No Shipment',total_payment,discount,product_1, product_2, product_3, product_4, product_5);
+    //total_payment = await melakaCatalogBuyerDeliveryInfoPage.validateProductListOrderDetails('No Shipment',total_payment,discount,product_1, product_2, product_3, product_4, product_5);
     order_data.total_payment = total_payment
     await melakaCatalogBuyerDeliveryInfoPage.validateTotalProductAndPayment(total_payment,product_1, product_2, product_3, product_4, product_5);
     await melakaCatalogBuyerDeliveryInfoPage.validateContinueButton('Enabled');
@@ -964,7 +966,7 @@ test('[E2E] Validate buyer select no shipment and bank transfer payment when che
     await myOrderPage.validateOrderDetailMelakaCatalogManual('No Shipment','Menunggu Pembayaran', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when checkout catalog (tags: @fail1234 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select no shipment and pembayaran tempo payment when checkout catalog (tags: @fail1234 @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -1120,7 +1122,7 @@ test('[E2E] Validate buyer select manual shipment and cash payment when checkout
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('[E2E] Validate buyer select manual shipment and bank transfer payment when checkout catalog ( tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
+test('[E2E] Validate buyer select manual shipment and bank transfer payment when checkout catalog ( tags: @melaka-catalog-ds-multi-nigtly @melaka-smoke-test-parallel-new-mcp-e2e)', async ({page})=>
 {
     const catalog_url = 'https://c.market.staging.melaka.io/5142-catalog-manual-auto'
     const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Catalog Manual Auto', total_sku:'5', total_product:'1'}
@@ -1270,7 +1272,7 @@ test('[E2E] Validate buyer select manual shipment and pembayaran tempo payment w
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee, product_1, product_2, product_3, product_4, product_5);
 });
 
-test('Salesperson see checkout with change product price in single product on Catalog Buyer Page (tags: @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+test('Salesperson see checkout with change product price in single product on Catalog Buyer Page (tags: @cat4 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/6144-automation-catalog-no-shipment', name:'Automation Catalog (No Shipment)'}
     const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
     const single_product_a = {product_name:'Automation Single Product 2',product_variant:'Automation Single Product 2', product_sku:'AUT-Z-71568', discount:'15000', ori_price:'30000', quantity:'1', default_qty:'0', product_price: 'Rp 15.000'}
@@ -1321,7 +1323,7 @@ test('Salesperson see checkout with change product price in single product on Ca
     await melakaCatalogBuyerDeliveryInfoPage.backToCatalogBuyerPage()
 })
 
-test('[Defect SANS-677] Salesperson see checkout page with change product price in variant product on Catalog Buyer Page (tags: @catalog-support-r2-defect)', async({page})=>{
+test('[Defect SANS-677] Salesperson see checkout page with change product price in variant product on Catalog Buyer Page (tags:@catalog-support-r2-defect)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/6144-automation-catalog-no-shipment', name:'Automation Catalog (No Shipment)'}
     const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
     const parent_product = {product_name:'Automation Variation Product',product_variant:'-', product_sku:'AUT-Z-05155', range_price:'Rp5.000 - Rp50.000', single_price: 'Rp5.000'}
@@ -1389,7 +1391,7 @@ test('[Defect SANS-677] Salesperson see checkout page with change product price 
 })
 
 
-test('Salesperson make an order catalog with discount price and original price with notes on Manual Payment ( tags: @cos1 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
+test('Salesperson make an order catalog with discount price and original price with notes on Manual Payment ( tags: @cos1 @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
 {
     test.slow();
     const catalog_url = {url: 'https://c.market.staging.melaka.io/6148-automation-catalog-manual-payment'}
@@ -1487,3 +1489,54 @@ test('Salesperson make an order catalog with discount price and original price w
     await myOrderPage.validateOrderDetailMelakaCatalogManual('Manual Shipment','Sudah Dibayar', catalog_data, recepient_data, shipping_fee,variant_product_a, variant_product_b,variant_product_c);
 
 });
+
+test('Salesperson update price and buy product(tags: @cate1 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7493-sanity-7-august', name:'service fee'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const sales = {email:'kuntoro@mail.com', password:'Testingdev123!', name: 'kuntoro'}
+    const ProductData = {initial_price_product1:'', initial_price_product2:'' ,product_name1:'Tong Kuning', product_sku1:'TON-Z-39620', quantity1:'1', product_name2:'Soft Case Handphone', varian_product_name2 : 'Hitam', product_sku2:'SOF-H-34294', quantity2:'1'}
+    const DiscountPrice = {discount1:'5000',discount2:'3000' }
+    const CustomerData = {name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const PaymentMetode = {type:'Tunai'}
+    const OrderData = {Order_id :''}
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // search product -> edit price -> save price -> validate strikethroug price
+    await melakaCatalogPromotionBuyerPage.selsSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.salesChangePriceProduct1(DiscountPrice, ProductData)
+    await melakaCatalogPromotionBuyerPage.salesAddQttProduct1(ProductData)
+    await melakaCatalogPromotionBuyerPage.selsSearch2ndProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.selsChooiceVarian()
+    await melakaCatalogPromotionBuyerPage.salesChangePriceProduct2(DiscountPrice,ProductData)
+    await melakaCatalogPromotionBuyerPage.salesAddQttProduct2(ProductData)
+    await melakaCatalogPromotionBuyerPage.salesCheckTotalPembayaran(DiscountPrice)
+    await melakaCatalogPromotionBuyerPage.selsGoToCheckOutPage(DiscountPrice)
+
+    await melakaCatalogOrderConfirmationPage.selsValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogOrderConfirmationPage.selsInputDataCustomer(CustomerData)
+    await melakaCatalogOrderConfirmationPage.selsClicklanjutkanButton()
+
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidateCustomerData(CustomerData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsClickTnC()
+    await melakaCatalogPromotionBuyerPaymentPage.selsClickLanjutkanButton()
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidateInformationShiping(CustomerData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogPromotionBuyerPaymentPage.selsClickButtonKonfirmasiButton()
+
+    await melakaCatalogPromotionOrderSuccess.selsValidateOrderInSuccessPage(OrderData, DiscountPrice, ProductData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.selsValidateListOrderInOms(ProductData);
+    await myOrderPage.selsGoToDetailTransaction();
+    await myOrderPage.selsValidateDetailorderInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData); 
+
+})

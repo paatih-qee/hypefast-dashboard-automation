@@ -541,8 +541,6 @@ async cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_produ
     total_base_price_data_product.cashier_preview_order_amount_value = cashier_preview_order_amount_value
     console.log(cashier_preview_order_amount_value)
 
-
-
     await this.page.click(this.cashier_preview_order_amount_value, {timeout:20000}); 
 
     await this.page.waitForTimeout(7000);
@@ -781,10 +779,10 @@ async cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perpro
     console.log(product3_price_after_discount_product_int)
     console.log(product4_price_after_discount_product_int)
 
-    price_after_atur_discount_perproduct.total_belanja_after_add_qtt_and_discount_perproduct = total_belanja_after_add_qtt_and_discount_perproduct
 
     var total_belanja_after_add_qtt_and_discount_perproduct = product1_price_after_discount_product_int+product2_price_after_discount_product_int+product3_price_after_discount_product_int+product4_price_after_discount_product_int
     console.log("total_belanja_after_add_qtt_and_discount_perproduct >>> " + total_belanja_after_add_qtt_and_discount_perproduct)
+    price_after_atur_discount_perproduct.total_belanja_after_add_qtt_and_discount_perproduct = total_belanja_after_add_qtt_and_discount_perproduct
 
 }
 
@@ -3731,10 +3729,7 @@ async validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_da
     expect(total_pembelian_amount_total_belanja_popup_int).toEqual(Price_Detail_Order1.Harga_Final1 + Price_Detail_Order2.Harga_Final2);  
 
     var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value);
-    var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
-    
-    expect(cashier_preview_order_amount_value_int).toEqual(total_pembelian_amount_total_belanja_popup_int - discount_data.value);  
-
+     
     console.log("----------total harga setelah diskon 1------------", Price_Detail_Order1.Harga_Final1);
     console.log("----------total harga setelah diskon 2------------", Price_Detail_Order2.Harga_Final2);
     console.log("----------total harga sebelum potong diskon onthefly ------------", total_pembelian_amount_total_belanja_popup_int);

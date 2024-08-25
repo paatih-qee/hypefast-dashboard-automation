@@ -544,10 +544,6 @@ test('create discount product + bundle mix with discount auto apply and mix with
     // klik kembali untuk apply discount
     await pointOfSalesProductListpage.kasirKlikKembaliToKasirPageFromPopupPromosi()
     
-
-
-
-
     // Choose payment method
    //await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
     // Add new regular customer
@@ -624,7 +620,7 @@ test('POS USING CONBINATION ALL (tags : @dekstop-e2e-pos-discount_prroduct-smoke
    
     await myOrderPage.cashierSearchOrder(transaction_data);
 
-    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct)
+    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
 
     await myOrderPage.cashierGoToDetailTransaction(transaction_data);
 

@@ -2608,7 +2608,6 @@ pipelines:
         - step: *e2e-multiple-account
         - step: *e2e-catalog-checkout-support-brand-dekstop-staging-paralel
         - step: *e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
-        - step: *e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial
         - step: *e2e-create-sels-person-dekstop-staging-paralel
         - step: *e2e-catalog-promotion-create-dekstop-staging-serial
         - step: *my_balance_dekstop_staging_paralel

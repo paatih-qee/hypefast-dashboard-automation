@@ -637,7 +637,7 @@ test('Validate access proctected catalog with invalid access code ( tags: @catal
     await melakaCatalogPromotionBuyerPage.validateFailedToAccessCatalog();
 });
 
-test('Salesperson that not belong to their parent account, login into the catalog buyer page (tags: @mcp1 @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
+test('Salesperson that not belong to their parent account, login into the catalog buyer page (tags: @mcp1 @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
     const catalog_url = 'https://c.market.staging.melaka.io/7451-sanity-fix-update'
     const anotherSales = {email:'sj1@mail.com', password: 'Testingdev123!'}
     /// Open catalog buyer page
@@ -648,7 +648,7 @@ test('Salesperson that not belong to their parent account, login into the catalo
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('hidden')
 })
 
-test('Salesperson that belong to their parent account, login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+test('Salesperson that belong to their parent account, login into the catalog buyer page (tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
     const catalog_url = 'https://c.market.staging.melaka.io/6149-piutang-catalog'
     const sales = {email:'old_email@sdet.com', password: 'Testingdev123!'}
     const update_email = {email:'new_email@sdet.com'}
@@ -687,7 +687,7 @@ test('Salesperson that belong to their parent account, login into the catalog bu
     */
 })
 
-test('Parent Account login into the catalog buyer page (tags: @e2e-catalog-login-as-sels-support-brand-dekstop-staging-serial @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
+test('Parent Account login into the catalog buyer page (tags: @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-single @melaka-catalog-brand-single-nigtly)', async({page})=>{
     const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
     const parentAccount = {email:process.env[env+'_SHOPMONITORING_3_EMAIL'], password:process.env[env+'_SHOPMONITORING_3_PASSWORD'], name: 'Shop Monitoring Dummy 2'}
     const anotherParentAccount = {email:process.env[env+'_SHOPMONITORING_1_EMAIL'], password:process.env[env+'_SHOPMONITORING_1_PASSWORD'], name: 'Shop Monitoring Dummy 1'}
