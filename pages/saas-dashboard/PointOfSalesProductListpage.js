@@ -380,6 +380,43 @@ constructor(page) {
     this.promo_diskon_name = '[data-testid="order-cashier-pricing__text__preview-promo-title"]';
     this.promo_diskon_value = '[data-testid="order-cashier-pricing__text__preview-promo-amount"]';
     this.total_belanja_in_popup_total_belanja = '[data-testid="order-cashier-pricing__text__preview-total-price-amount"]';
+
+// new componen for popup pemilihan pembayaran
+    this.total_tagihan_pilih_pembayaran_popup = '[data-testid="cashier-split-payment__info__total__value"]'
+}
+
+async cashierClickPilihPembayaranButton(){
+    await this.page.click(this.cashier_preview_continue_button, {timeout:20000});
+}
+
+async cashierValidateTotalPembayaranInATC(atc_data){
+    
+    var cashier_preview_product_price1 = await this.page.textContent(this.cashier_preview_product_price+">> nth=0");
+    var cashier_preview_product_price1_int = parseInt(cashier_preview_product_price1.replace(/\D/g, ""));
+    console.log('harga prodak 1 = ' + cashier_preview_product_price1_int)
+    console.log('di tambah')
+
+    var cashier_preview_product_price2 = await this.page.textContent(this.cashier_preview_product_price+">> nth=1");
+    var cashier_preview_product_price2_int = parseInt(cashier_preview_product_price2.replace(/\D/g, ""));
+    console.log('harga prodak 2 = ' + cashier_preview_product_price2_int)
+    console.log('sama dengan')
+
+    var cashier_preview_order_amount_value = await this.page.textContent(this.cashier_preview_order_amount_value);
+    var cashier_preview_order_amount_value_int = parseInt(cashier_preview_order_amount_value.replace(/\D/g, ""));
+    console.log('total pembayaran = ' + cashier_preview_order_amount_value_int)
+
+    var total_product = cashier_preview_product_price1_int + cashier_preview_product_price2_int
+    expect(cashier_preview_order_amount_value_int).toEqual(total_product)
+
+    atc_data.total_price = cashier_preview_order_amount_value_int
+}
+
+async CashierValidateTotalPembayaranInPopupPilihPembayaran(atc_data){
+    var total_tagihan_pilih_pembayaran_popup = await this.page.textContent(this.total_tagihan_pilih_pembayaran_popup);
+    var total_tagihan_pilih_pembayaran_popup_int = parseInt(total_tagihan_pilih_pembayaran_popup.replace(/\D/g, ""));
+
+    expect(total_tagihan_pilih_pembayaran_popup_int).toEqual(atc_data.total_price)
+
 }
 
 async cashierGoToOrderList(){
@@ -890,10 +927,8 @@ async addQttProduct1(product_qtt){
         await this.page.waitForTimeout(1000);
         await this.page.click(this.plush_button_add_qtt_list_product_atc+">> nth=0", {timeout:20000});
         await this.page.waitForTimeout(1000); 
-
         }
     await this.page.waitForTimeout(600);
-
     var qtt_product_1 = await this.page.textContent(this.cashier_preview_quantity_counter+">> nth=0");
     expect(qtt_product_1).toBe(product_qtt.product1);
     await this.page.waitForTimeout(1000);

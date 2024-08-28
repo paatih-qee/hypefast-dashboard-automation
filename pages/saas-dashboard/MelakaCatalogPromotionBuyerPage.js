@@ -111,6 +111,77 @@ constructor(page) {
     this.total_price = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
 }
 
+async buyerValidateTotalPembayaran(ProductData){
+    var total_Pembayaran = await this.page.textContent(this.promotion_melaka_catalog_buyer_total_price_text)
+    console.log('total pembayaran di list catalog = ' + total_Pembayaran)
+    var total_Pembayaran_int = parseInt(total_Pembayaran.replace(/\D/g, ""));
+
+    var price_calculation = parseInt(ProductData.initial_price_product1) + parseInt(ProductData.initial_price_product2)
+    console.log('total penjumlakah harga prodak = ' + price_calculation)
+
+    expect(price_calculation).toEqual(total_Pembayaran_int);  
+
+}
+
+async buyerSearchFirstProduct(ProductData){
+    await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name1)
+    await this.page.waitForTimeout(2000);
+    var product_search_result = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_name_text);
+    console.log(product_search_result);
+}
+
+async buyerAddQttProduct1(ProductData){
+    await this.page.waitForTimeout(600);
+    for (let i = 0; i < ProductData.quantity1; i++) 
+    {
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.promotion_melaka_catalog_buyer_list_plus_button+">> nth=0", {timeout:20000});
+    await this.page.waitForTimeout(1000); 
+    }    
+    await this.page.waitForTimeout(1000);
+    console.log('qtt input  : ' + ProductData.quantity1)
+    var qtt = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text)
+    console.log('qtt chart  : ' + qtt)
+    expect(qtt).toEqual(ProductData.quantity1);  
+
+    var harga_product1 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text)
+    var harga_product1_int = parseInt(harga_product1.replace(/\D/g, ""));
+    ProductData.initial_price_product1 = harga_product1_int
+
+}
+
+async buyerSearchScondProduct(ProductData){
+    await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name2)
+    await this.page.waitForTimeout(2000);
+    var product_search_result = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_name_text);
+    console.log(product_search_result);
+}
+
+async buyerAddQttProduct2(ProductData){
+    await this.page.waitForTimeout(600);
+    for (let i = 0; i < ProductData.quantity2; i++) 
+    {
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.promotion_melaka_catalog_buyer_list_plus_button+">> nth=0", {timeout:20000});
+    await this.page.waitForTimeout(1000); 
+    }    
+    await this.page.waitForTimeout(1000);
+    console.log('qtt input  : ' + ProductData.quantity2)
+    var qtt = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_counter_total_product_selected_text)
+    console.log('qtt chart  : ' + qtt)
+    var total_total_product = parseInt(ProductData.quantity2) + parseInt(ProductData.quantity1)
+    var qtt_int = parseInt(qtt)
+    expect(qtt_int).toEqual(total_total_product);  
+
+    var harga_product2 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text+">> nth=0")
+    var harga_product2_int = parseInt(harga_product2.replace(/\D/g, ""));
+    ProductData.initial_price_product2 = harga_product2_int
+}
+
+async buyerClickCheckoutButton(){
+    await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button)
+}
+
 async selsGoToCheckOutPage(){
     await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button)
     await this.page.click(this.lanjut_dengan_harga_baru_button)
@@ -414,7 +485,7 @@ async validateImagePopup(count_image){
 
 async openCatalogPromotionBuyer(catalog_url) {
     console.log('Catalog url = '+catalog_url)
-    await this.page.goto(catalog_url, {timeout:60000});
+    await this.page.goto(catalog_url.url, {timeout:60000});
     console.log(`Successfully open URL`);
 }
 

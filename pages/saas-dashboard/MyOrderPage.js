@@ -532,6 +532,70 @@ async selsGoToDetailTransaction(){
     await this.page.click(this.my_order_detail_order_button+">> nth=1", {timeout:20000}); 
 }
 
+async selsValidateDetailorderOflineTransferInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData){    
+    var my_order_detail_popup_oder_number = await this.page.textContent(this.my_order_detail_popup_oder_number);
+    expect(my_order_detail_popup_oder_number).toEqual(OrderData.Order_id);
+
+    var my_order_detail_popup_delivery_provider_name = await this.page.textContent(this.my_order_detail_popup_delivery_provider_name);
+    expect(my_order_detail_popup_delivery_provider_name).toEqual('Tanpa Pengiriman');
+
+    var payment_metode_value = await this.page.textContent(this.payment_metode_value);
+    expect(payment_metode_value).toEqual('Bank Transfer (Pengecekan Manual)');
+
+    var my_order_detail_page_order_status = await this.page.textContent(this.my_order_detail_page_order_status);
+    expect(my_order_detail_page_order_status).toEqual('Menunggu Pembayaran');
+    
+    var recipient_name = await this.page.textContent(this.recipient_name);
+    expect(recipient_name).toEqual(CustomerData.name);
+
+    var recipient_phone_number = await this.page.textContent(this.recipient_phone_number);
+    expect(recipient_phone_number).toContain(CustomerData.no_tlp);
+
+    var my_order_detail_page_notes = await this.page.textContent(this.my_order_detail_page_notes);
+    expect(my_order_detail_page_notes).toContain(CustomerData.informasi_pesanan);
+
+    var sels_person_name = await this.page.textContent(this.sels_person_name);
+    expect(sels_person_name).toContain(sales.name);
+
+    var base_price_before_discount_perproduct1 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=0");
+    var base_price_before_discount_perproduct1_int = parseInt(base_price_before_discount_perproduct1.replace(/\D/g, ""));
+    expect(base_price_before_discount_perproduct1_int).toEqual(ProductData.initial_price_product1);
+
+    var base_price_before_discount_perproduct2 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=1");
+    var base_price_before_discount_perproduct2_int = parseInt(base_price_before_discount_perproduct2.replace(/\D/g, ""));
+    expect(base_price_before_discount_perproduct2_int).toEqual(ProductData.initial_price_product2);
+
+    console.log('harga coret 1 = ' + base_price_before_discount_perproduct1 )
+    console.log('harga coret 2 = ' + base_price_before_discount_perproduct2 )
+
+    var my_order_detail_popup_product_price1 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=0");
+    var my_order_detail_popup_product_price1_int = parseInt(my_order_detail_popup_product_price1.replace(/\D/g, ""));
+    var discount1 = parseInt(DiscountPrice.discount1);
+    expect(my_order_detail_popup_product_price1_int).toEqual(discount1);
+    console.log('harga setelah diskon oleh sels 1 = ' + my_order_detail_popup_product_price1 )
+    console.log('harga setelah diskon oleh sels 1 setup = ' + discount1 )
+
+    
+    var my_order_detail_popup_product_price2 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=1");
+    var my_order_detail_popup_product_price2_int = parseInt(my_order_detail_popup_product_price2.replace(/\D/g, ""));
+    var discount2 = parseInt(DiscountPrice.discount2);
+    expect(my_order_detail_popup_product_price2_int).toEqual(discount2);
+    console.log('harga setelah diskon oleh sels 2 = ' + my_order_detail_popup_product_price2 )
+    console.log('harga setelah diskon oleh sels 2 setup = ' + discount2 )
+
+    var total_price_setup = (parseInt(DiscountPrice.discount1)+parseInt(DiscountPrice.discount2))
+    var my_order_detail_popup_price_paid_value = await this.page.textContent(this.my_order_detail_popup_price_paid_value);
+    var my_order_detail_popup_price_paid_value_int = parseInt(my_order_detail_popup_price_paid_value.replace(/\D/g, ""));
+    expect(my_order_detail_popup_price_paid_value_int).toEqual(total_price_setup);
+    console.log('harga dibayarkan  = ' + my_order_detail_popup_price_paid_value )
+
+    var my_order_detail_popup_total_price_value = await this.page.textContent(this.my_order_detail_popup_total_price_value);
+    expect(my_order_detail_popup_total_price_value).toEqual(my_order_detail_popup_price_paid_value);
+    console.log('Total Pendapatan= ' + my_order_detail_popup_total_price_value )
+
+    my_order_detail_popup_price_paid_value
+}
+
 async selsValidateDetailorderInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData){    
     var my_order_detail_popup_oder_number = await this.page.textContent(this.my_order_detail_popup_oder_number);
     expect(my_order_detail_popup_oder_number).toEqual(OrderData.Order_id);

@@ -7,7 +7,7 @@ const randomizer = require('../../helper/randomizer_user_saas')
 let apiContext1, login1, apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
-melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage
+melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess, melakaCatalogBuyerPaymentInfoPage
 
 //paralel
 //staging only
@@ -38,6 +38,9 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
     melakaCatalogBuyerShippingInfoPage = saaSDashboard.getMelakaCatalogBuyerShippingInfoPage();
     melakaCatalogBuyerOrderTrackingPage = saaSDashboard.getMelakaCatalogBuyerOrderTrackingPage();
+    melakaCatalogOrderConfirmationPage = saaSDashboard.getMelakaCatalogOrderConfirmationPage();
+    melakaCatalogPromotionOrderSuccess = saaSDashboard.getMelakaCatalogPromotionOrderSuccess()
+    melakaCatalogBuyerPaymentInfoPage = saaSDashboard.getMelakaCatalogBuyerPaymentInfoPage()
     myOrderPage = saaSDashboard.getMyOrderPage();
     xenditPage = saaSDashboard.getXenditPage();
     env = process.env.ENV;
@@ -1411,3 +1414,48 @@ test('Salesperson make an order catalog with discount price and original price w
     await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
     await melakaCatalogBuyerOrderTrackingPage.validateBuyerNotes(notes.correct_case);
 });
+
+test('Buyer buy product in catalog using promotio (tags: @cate2 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7485-service-fee', name:'service fee'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const sales = {email:'kuntoro@mail.com', password:'Testingdev123!', name: 'kuntoro'}
+    const ProductData = {initial_price_product1:'', initial_price_product2:'' ,product_name1:'[Pre Order] Arloji', product_sku1:'', quantity1:'1', product_name2:'Tong Kuning', varian_product_name2 : '', product_sku2:'', quantity2:'1'}
+    const CustomerData = {post_code :'17412', city:'timur', profinsi:'jakarta', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const PaymentMetode = {type:'Transfer'}
+    const OrderData = {Order_id :''}
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerSearchScondProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerValidatePrice()
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingMetode(DiscountPrice,ProductData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
+    
+    await melakaCatalogBuyerPaymentInfoPage.buyerValidateCustomerData(CustomerData)
+    await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(DiscountPrice,ProductData)
+    await melakaCatalogBuyerPaymentInfoPage.buyerValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickTnC()
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    await melakaCatalogPromotionOrderSuccess.selsValidateOrderInSuccessPage(OrderData, DiscountPrice, ProductData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.selsValidateListOrderInOms(ProductData);
+    await myOrderPage.selsGoToDetailTransaction();
+    await myOrderPage.selsValidateDetailorderInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData); 
+
+})

@@ -3604,3 +3604,42 @@ test('Validate successfully created order using cash payment and using ALL point
     //await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1);
     //await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
+
+test('Cashier do transaction using single payment metode = cash ( tags: @newzura payment popup @dekstop-e2e-pos-smoke-parallel )', async ({page})=>
+{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const product = {product1:'zzh bundle edit satu', product2:'zz monting 2pcs model', product3:'depan lx', product4:'belakang gts'}
+    const product_qtt = {product1:'7', product2:'2', product3:'1', product4:'1'}
+    const atc_data = {total_price : ''}
+    const payment_metode = {metode: 'Cash'}
+
+    const base_price_data_product = {base_price_product1:'', base_price_product2:'', base_price_product3:'', base_price_product4:''}
+    const total_base_price_data_product = {total_base_price_product1:'', total_base_price_product2:'', total_base_price_product3:'', total_base_price_product4:''}
+    const atur_discount_product = {percent:'5', nominal :'100', note: 'boleh lah'}
+    const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:''}
+    const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
+    const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+    const promotion_and_discount_apply = {}
+    const sels_data = {name:'kuncoro'}
+    const order_note = {note:''}
+    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+    const payment_data = {method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment:'BCA', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+
+
+   // Go to login page
+   await loginPage.goToPosLoginPage();
+   // Login to POS
+   await loginPage.loginWithValidEmailToPos(account.email, account.password);
+   // Open cashier menu
+   await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // Validate total order price after user select product and add quantity
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.cashierAddToCartProduct2(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt);
+    await pointOfSalesProductListpage.addQttProduct2(product_qtt);
+    await pointOfSalesProductListpage.cashierValidateTotalPembayaranInATC(atc_data)
+    await pointOfSalesProductListpage.cashierClickPilihPembayaranButton()
+    await pointOfSalesProductListpage.CashierValidateTotalPembayaranInPopupPilihPembayaran(atc_data)
+});

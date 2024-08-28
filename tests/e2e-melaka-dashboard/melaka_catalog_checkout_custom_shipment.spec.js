@@ -1502,7 +1502,7 @@ test('Salesperson update price and buy product(tags: @cate1 @e2e-catalog-checkou
 
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
@@ -1539,4 +1539,56 @@ test('Salesperson update price and buy product(tags: @cate1 @e2e-catalog-checkou
     await myOrderPage.selsGoToDetailTransaction();
     await myOrderPage.selsValidateDetailorderInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData); 
 
+})
+
+test('Salesperson update price and buy product using bank transfer (tags: @cateofliinetransfer2 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7493-sanity-7-august', name:'service fee'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const sales = {email:'kuntoro@mail.com', password:'Testingdev123!', name: 'kuntoro'}
+    const ProductData = {initial_price_product1:'', initial_price_product2:'' ,product_name1:'Tong Kuning', product_sku1:'TON-Z-39620', quantity1:'1', product_name2:'Soft Case Handphone', varian_product_name2 : 'Hitam', product_sku2:'SOF-H-34294', quantity2:'1'}
+    const DiscountPrice = {discount1:'5000',discount2:'3000' }
+    const CustomerData = {name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const PaymentMetode = {type:'Transfer'}
+    const OrderData = {Order_id :''}
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('show')
+    // search product -> edit price -> save price -> validate strikethroug price
+    await melakaCatalogPromotionBuyerPage.selsSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.salesChangePriceProduct1(DiscountPrice, ProductData)
+    await melakaCatalogPromotionBuyerPage.salesAddQttProduct1(ProductData)
+    await melakaCatalogPromotionBuyerPage.selsSearch2ndProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.selsChooiceVarian()
+    await melakaCatalogPromotionBuyerPage.salesChangePriceProduct2(DiscountPrice,ProductData)
+    await melakaCatalogPromotionBuyerPage.salesAddQttProduct2(ProductData)
+    await melakaCatalogPromotionBuyerPage.salesCheckTotalPembayaran(DiscountPrice)
+    await melakaCatalogPromotionBuyerPage.selsGoToCheckOutPage(DiscountPrice)
+
+    await melakaCatalogOrderConfirmationPage.selsValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogOrderConfirmationPage.selsInputDataCustomer(CustomerData)
+    await melakaCatalogOrderConfirmationPage.selsClicklanjutkanButton()
+
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidateCustomerData(CustomerData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsClickTnC()
+    await melakaCatalogPromotionBuyerPaymentPage.selsClickLanjutkanButton()
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsValidateInformationShiping(CustomerData)
+    await melakaCatalogPromotionBuyerPaymentPage.selsChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogPromotionBuyerPaymentPage.selsClickButtonKonfirmasiButton()
+
+    await melakaCatalogPromotionOrderSuccess.selsValidateOrderUsingTransferInSuccessPage(OrderData, DiscountPrice, ProductData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.selsValidateListOrderInOms(ProductData);
+    await myOrderPage.selsGoToDetailTransaction();
+    await myOrderPage.selsValidateDetailorderOflineTransferInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData); 
+
+    // please add cases to approve confirm transaction sehingga transaksi jadi sukses statusmya
 })

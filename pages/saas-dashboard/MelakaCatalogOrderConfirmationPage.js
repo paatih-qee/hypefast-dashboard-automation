@@ -17,7 +17,7 @@ constructor(page) {
     this.ongkos_kirim = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_fee"]'
     this.total_pembayaran_footer = '[data-testid="__text__total-price"]'
 
-    this.nama_penerima_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[1]/div/input'
+    this.nama_penerima_field = '[data-testid="catalog-melaka-promotion__field__recipient-name"]'
     this.phone_number_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[2]/div/div[1]/input'
     this.email_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[3]/div/input'
     this.check_box_email_samadengan_sels = '[data-testid="catalog-melaka-promotion__checkbox-sales-person"]'
@@ -29,6 +29,81 @@ constructor(page) {
     this.checkout_button = '[data-testid="__button__checkout"]'
 
     this.title_page = '[data-testid="__confirmation-stepper__step-1"]'
+
+    this.sels_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[4]/button/div/div/span'
+    this.search_field_sels_droplist = '[data-testid="catalog-melaka-promotion__field__salesperson-name__search__field"]'
+    this.search_sels_result = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[5]/ul/div/div[3]/li/div[1]/span/span'
+
+    this.alamat_field = '[data-testid="catalog-melaka-promotion__field__recipient-address"]'
+    this.profinsi_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div[2]/div[2]/button/div/div/input'
+    this.search_field_profinsi = '[data-testid="catalog-melaka-promotion__field__recipient-province__search__field"]'
+    this.search_result_profinsi = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div[2]/div[3]/ul/div/div[3]/li'
+    this.kota_field = '[data-testid="catalog-melaka-promotion__field__recipient-city"]'
+    this.search_field_kota = '[data-testid="undefined__search__field"]'
+    this.search_result_kota = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div[2]/div[4]/ul/div/div[3]/li'
+    this.kode_post = '[data-testid="catalog-melaka-promotion__field__recipient-zip-code"]'
+    this.informasi_pesanan_field = '[data-testid="catalog-melaka-promotion__field__order-notes"]'
+
+}
+
+async buyerValidatePrice(){
+    await this.page.waitForTimeout(1000); 
+
+    var product_name1 = await this.page.textContent(this.product_name_in_cart+">> nth=0");
+    var product_name2 = await this.page.textContent(this.product_name_in_cart+">> nth=1");
+    
+    var total_price_per_product_in_atc_product_1= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=0");
+    var total_price_per_product_in_atc_product_1_int = parseInt(total_price_per_product_in_atc_product_1.replace(/\D/g, ""));
+
+    var total_price_per_product_in_atc_product_2= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=1");
+    var total_price_per_product_in_atc_product_2_int = parseInt(total_price_per_product_in_atc_product_2.replace(/\D/g, ""));
+
+    console.log('Produk 1 : ' + product_name1 )
+    console.log('Produk 2 : ' + product_name2 )
+    console.log('Harga Produk 1 : ' + total_price_per_product_in_atc_product_1_int )
+    console.log('Harga Produk 2 : ' + total_price_per_product_in_atc_product_2_int )
+
+    var Subtotal_Harga_Produk= await this.page.textContent(this.Subtotal_Harga_Produk);
+    var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
+    console.log('Sub Total Harga : ' + Subtotal_Harga_Produk_int )
+
+}
+
+async buyerInputCustomerData(CustomerData){
+    await this.page.fill(this.nama_penerima_field,CustomerData.name)
+    await this.page.fill(this.phone_number_field,CustomerData.no_tlp)
+
+    await this.page.click(this.email_field)
+    const textToInput = CustomerData.email;
+  // Input the text one character at a time
+    for (const char of textToInput) {
+    await this.page.keyboard.type(char);
+    }
+
+    await this.page.click(this.sels_field)
+    await this.page.fill(this.search_field_sels_droplist,CustomerData.sels_name)
+    await this.page.click(this.search_sels_result)
+    await this.page.waitForTimeout(1000); 
+
+    await this.page.fill(this.alamat_field,CustomerData.addres)
+
+    await this.page.click(this.profinsi_field)
+    await this.page.fill(this.search_field_profinsi,CustomerData.profinsi)
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.search_result_profinsi)
+
+    await this.page.click(this.kota_field)
+    await this.page.fill(this.search_field_kota,CustomerData.city)
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.search_result_kota)
+    
+    await this.page.fill(this.kode_post,CustomerData.post_code)
+
+    await this.page.fill(this.informasi_pesanan_field,CustomerData.informasi_pesanan)
+
+}
+
+async buyerClickLanjutkanButton(){
 
 }
 
@@ -56,7 +131,7 @@ async selsInputDataCustomer(CustomerData){
     const textToInput = CustomerData.email;
   // Input the text one character at a time
     for (const char of textToInput) {
-        await this.page.keyboard.type(char);
+    await this.page.keyboard.type(char);
   }
 
     

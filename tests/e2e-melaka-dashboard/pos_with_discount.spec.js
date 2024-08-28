@@ -686,14 +686,4 @@ test('POS USING CONBINATION ALL (tags : @dekstop-e2e-pos-discount_prroduct-smoke
 
     await myOrderPage.cashierGoToDetailTransaction(transaction_data);
     
-
-
-    
-
-
-
-
-  
-
-
     });
