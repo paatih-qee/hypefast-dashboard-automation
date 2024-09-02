@@ -46,7 +46,7 @@ constructor(page) {
 
 }
 
-async buyerValidatePrice(){
+async buyerValidatePrice(ProductData){
     await this.page.waitForTimeout(1000); 
 
     var product_name1 = await this.page.textContent(this.product_name_in_cart+">> nth=0");
@@ -66,6 +66,9 @@ async buyerValidatePrice(){
     var Subtotal_Harga_Produk= await this.page.textContent(this.Subtotal_Harga_Produk);
     var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
     console.log('Sub Total Harga : ' + Subtotal_Harga_Produk_int )
+
+    ProductData.base_price_product_1 = total_price_per_product_in_atc_product_1_int
+    ProductData.base_price_product_2 = total_price_per_product_in_atc_product_2_int
 
 }
 
@@ -94,7 +97,7 @@ async buyerInputCustomerData(CustomerData){
 
     await this.page.click(this.kota_field)
     await this.page.fill(this.search_field_kota,CustomerData.city)
-    await this.page.waitForTimeout(1000); 
+    await this.page.waitForTimeout(1500); 
     await this.page.click(this.search_result_kota)
     
     await this.page.fill(this.kode_post,CustomerData.post_code)
@@ -104,7 +107,7 @@ async buyerInputCustomerData(CustomerData){
 }
 
 async buyerClickLanjutkanButton(){
-
+    await this.page.click(this.checkout_button)
 }
 
 async selsClicklanjutkanButton(){

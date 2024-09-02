@@ -61,6 +61,99 @@ constructor(page) {
     // back icon
     this.catalog_buyer_back_icon = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__back"]';
     this.service_fee = '[data-testid="TBA"]'
+
+    this.title_page = '[data-testid="__confirmation-stepper__step-2"]'
+    this.email_information = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[1]/p'
+    this.address_data = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[3]/p'
+    this.shipping_sicepat_reg = '[data-testid="catalog-buyer-shipping-info__REG-sicepat"]'
+    this.shipping_cost = '[data-testid="catalog-buyer-shipping-info__Rp 9.000"]'
+    this.shipping_cost_in_detail_pesanan = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_fee"]'
+
+    this.product_name_in_cart = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_name"]'
+    this.total_price_per_product_in_atc = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_item"]'
+    this.Subtotal_Harga_Produk = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
+    this.TnC_button = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[2]/label'
+    this.total_discount_and_promotion = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/button/div/span[2]'
+    this.discount_and_promotion_detail = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/div[3]/div/div/span'
+    this.total_pembayaran = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
+}
+
+async buyerValidateCustomerData(CustomerData){
+    var title_page =  await this.page.textContent(this.title_page);
+    console.log('selamat anada ada di step selanjutnya : ' + title_page )
+    expect(title_page).toEqual('2Pengiriman');
+
+    var email_information = await this.page.textContent(this.email_information);
+    expect(email_information).toEqual(CustomerData.email); 
+
+    var metode_pengiriman = await this.page.textContent(this.address_data);
+    expect(metode_pengiriman).toEqual(CustomerData.addres);
+
+    console.log('alamat : ' + metode_pengiriman )
+}
+async buyerChooseShipingMetode(){
+    await this.page.click(this.shipping_sicepat_reg)
+}
+async buyerValidatePrice(OrderData){
+    await this.page.waitForTimeout(1000); 
+
+    var shipping_cost = await this.page.textContent(this.shipping_cost+">> nth=0");
+    var shipping_cost_in_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
+    var shipping_cost_int = parseInt(shipping_cost.replace(/\D/g, ""));
+    var shipping_cost_in_detail_pesanan_int = parseInt(shipping_cost_in_detail_pesanan.replace(/\D/g, ""));
+    expect(shipping_cost_int).toEqual(shipping_cost_in_detail_pesanan_int);
+    OrderData.shiping_cost = shipping_cost_int
+
+    await this.page.waitForTimeout(1000); 
+
+    var product_name1 = await this.page.textContent(this.product_name_in_cart+">> nth=0");
+    var product_name2 = await this.page.textContent(this.product_name_in_cart+">> nth=1");
+    
+    var total_price_per_product_in_atc_product_1= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=0");
+    var total_price_per_product_in_atc_product_1_int = parseInt(total_price_per_product_in_atc_product_1.replace(/\D/g, ""));
+
+    var total_price_per_product_in_atc_product_2= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=1");
+    var total_price_per_product_in_atc_product_2_int = parseInt(total_price_per_product_in_atc_product_2.replace(/\D/g, ""));
+
+    console.log('Produk 1 : ' + product_name1 )
+    console.log('Produk 2 : ' + product_name2 )
+    console.log('Harga Produk 1 : ' + total_price_per_product_in_atc_product_1_int )
+    console.log('Harga Produk 2 : ' + total_price_per_product_in_atc_product_2_int )
+
+    var Subtotal_Harga_Produk= await this.page.textContent(this.Subtotal_Harga_Produk);
+    var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
+    console.log('Sub Total Harga : ' + Subtotal_Harga_Produk_int )
+
+    var total_discount_and_promotion= await this.page.textContent(this.total_discount_and_promotion);
+    var total_discount_and_promotion_int = parseInt(total_discount_and_promotion.replace(/\D/g, ""));
+    console.log('total discount and promotion : ' + total_discount_and_promotion )
+    OrderData.promo_product2 = total_discount_and_promotion_int
+
+    var discount_and_promotion_detail= await this.page.textContent(this.discount_and_promotion_detail);
+    var discount_and_promotion_detail_int = parseInt(discount_and_promotion_detail.replace(/\D/g, ""));
+    console.log('detail discount and promotion : ' + discount_and_promotion_detail_int )
+
+    var total_pembayaran= await this.page.textContent(this.total_pembayaran);
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+    console.log('total pembayaran: ' + total_pembayaran_int )
+
+    var calculation = Subtotal_Harga_Produk_int + shipping_cost_int - total_discount_and_promotion_int
+    expect(calculation).toEqual(total_pembayaran_int);
+
+    
+
+}
+async buyerClickTnC(){
+    await this.page.click(this.TnC_button)
+
+}
+async buyerClickLanjutkanButton(){
+    await this.page.click(this.catalog_buyer_delivery_info_continue_button)
+
+}
+
+async selsClickButtonKonfirmasiButton(){
+    await this.page.click(this.lanjutkan_button)
 }
 
 async validateDefaultDeliveryInfoPageHeader(){

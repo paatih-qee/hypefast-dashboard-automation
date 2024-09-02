@@ -148,6 +148,8 @@ async buyerAddQttProduct1(ProductData){
     var harga_product1_int = parseInt(harga_product1.replace(/\D/g, ""));
     ProductData.initial_price_product1 = harga_product1_int
 
+    console.log('harga prodak 1 = ' + harga_product1_int )
+
 }
 
 async buyerSearchScondProduct(ProductData){
@@ -176,6 +178,8 @@ async buyerAddQttProduct2(ProductData){
     var harga_product2 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text+">> nth=0")
     var harga_product2_int = parseInt(harga_product2.replace(/\D/g, ""));
     ProductData.initial_price_product2 = harga_product2_int
+    console.log('harga prodak 2 = ' + harga_product2_int )
+
 }
 
 async buyerClickCheckoutButton(){

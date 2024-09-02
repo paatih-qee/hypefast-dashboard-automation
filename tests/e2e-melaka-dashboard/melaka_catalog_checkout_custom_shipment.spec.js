@@ -1284,7 +1284,7 @@ test('Salesperson see checkout with change product price in single product on Ca
 
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url)
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);

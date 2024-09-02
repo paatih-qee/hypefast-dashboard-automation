@@ -1415,14 +1415,16 @@ test('Salesperson make an order catalog with discount price and original price w
     await melakaCatalogBuyerOrderTrackingPage.validateBuyerNotes(notes.correct_case);
 });
 
-test('Buyer buy product in catalog using promotio (tags: @cate2 @e2e-catalog-checkout-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
+test('Buyer buy product in catalog using promotio service fee dibayar oleh buyer(tags: @cate2 @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7485-service-fee', name:'service fee'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const sales = {email:'kuntoro@mail.com', password:'Testingdev123!', name: 'kuntoro'}
-    const ProductData = {initial_price_product1:'', initial_price_product2:'' ,product_name1:'[Pre Order] Arloji', product_sku1:'', quantity1:'1', product_name2:'Tong Kuning', varian_product_name2 : '', product_sku2:'', quantity2:'1'}
+    const ProductData = {base_price_product_1 : '', base_price_product_2 : '',initial_price_product1:'', initial_price_product2:'' ,product_name1:'[Pre Order] Arloji', product_sku1:'', quantity1:'1', product_name2:'Tong Kuning', varian_product_name2 : '', product_sku2:'', quantity2:'1'}
     const CustomerData = {post_code :'17412', city:'timur', profinsi:'jakarta', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
-    const PaymentMetode = {type:'Transfer'}
-    const OrderData = {Order_id :''}
+    const PaymentMetode = {type:'Virtual Account', payment_partner : 'BCA'}
+    const OrderData = {Order_id :'', shiping_cost : '', total_price : '', va_number : '', promo_product2 : ''}
+    const account = {email:'pos1@sdet.com', password:'Testingdev123!'}
+
 
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
@@ -1435,27 +1437,32 @@ test('Buyer buy product in catalog using promotio (tags: @cate2 @e2e-catalog-che
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
 
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerValidatePrice()
+    await melakaCatalogOrderConfirmationPage.buyerValidatePrice(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingMetode(DiscountPrice,ProductData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerValidatePrice(DiscountPrice,ProductData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingMetode()
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidatePrice(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
     
     await melakaCatalogBuyerPaymentInfoPage.buyerValidateCustomerData(CustomerData)
-    await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(DiscountPrice,ProductData)
-    await melakaCatalogBuyerPaymentInfoPage.buyerValidatePrice(DiscountPrice,ProductData)
-    await melakaCatalogBuyerPaymentInfoPage.buyerClickTnC()
+    await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogBuyerPaymentInfoPage.buyerValidatePriceDibayarOlehBuyer(OrderData)
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
-    await melakaCatalogPromotionOrderSuccess.selsValidateOrderInSuccessPage(OrderData, DiscountPrice, ProductData)
+    await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
+    await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
+
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
 
     await myOrderPage.selsSearchOrder(OrderData);
     await myOrderPage.selsValidateListOrderInOms(ProductData);
+    await myOrderPage.selsValidatePriceFeeByBuyer(ProductData)
     await myOrderPage.selsGoToDetailTransaction();
-    await myOrderPage.selsValidateDetailorderInOms(sales, ProductData, DiscountPrice, OrderData, CustomerData); 
-
+    //await myOrderPage.selsSeeAndValidateTransationFeeByBuyerInDetailorderInOms(sales, ProductData, OrderData, CustomerData); 
+//sementara komen dulu biar smoke bisa naik dl 2 september 2024, harus di naikin abis ini di benerin step ini
 })

@@ -35,6 +35,62 @@ constructor(page) {
     this.promotion_melaka_catalog_buyer_checkout_recipient_name_field_error = '[data-testid="catalog-melaka-promotion_buyer_checkout__field__recipient-name__error"]';
     this.promotion_melaka_catalog_buyer_checkout_zip_code_field_error = '[data-testid="catalog-melaka-promotion_buyer_checkout__field__recipient-zip-code__error"]';
     this.promotion_melaka_catalog_buyer_checkout_tnc_hyperlink = 'text="Syarat dan Ketentuan"'
+    
+
+    this.button_confirm_payment_checkout_xendit = '[data-testid="simulate-button"]'
+    this.va_id = '[data-testid="va-number"]'
+    this.va_account_name = '[data-testid="va-account-name"]'
+    this.total_ammount = '[data-testid="total-amount"]'
+
+
+}
+
+async clickCOnfirmPayment(){
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.button_confirm_payment_checkout_xendit)
+    await this.page.waitForTimeout(1000); 
+
+    try {
+        await Promise.all([
+            this.page.waitForNavigation({timeout:60000}),
+            this.page.waitForLoadState('domcontentloaded',{timeout:30000})
+        ]);
+        // Check if the new URL starts with xendit url
+        if (this.page.url().startsWith('https://c.market.staging.melaka.io/order/')) {
+            console.log(`Navigated to: ${this.page.url()}`);
+        } else {
+            console.error(`Unexpected URL: ${this.page.url()}`);
+        }
+    } catch (error) {
+        // Check if the new URL starts with xendit url
+        if (this.page.url().startsWith('https://c.market.staging.melaka.io/order/')) {
+            console.log(`Navigated to: ${this.page.url()}`);
+        } else {
+            console.error(`Unexpected URL: ${this.page.url()}`);
+        }
+    }
+
+}
+
+async BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData){
+    await this.page.waitForTimeout(1000); 
+
+    var total_ammount= await this.page.textContent(this.total_ammount);
+    var total_ammount_int = parseInt(total_ammount.replace(/\D/g, ""));
+    console.log('total pembayaran di xendit page : ' + total_ammount_int )
+
+    expect(OrderData.total_price).toEqual(total_ammount_int);
+
+    var va_id= await this.page.textContent(this.va_id);
+    console.log('virtual account number  : ' + va_id )
+
+    OrderData.va_number = va_id
+}
+async selsValidateOrderInSuccessPage(){
+
+}
+async selsGoToOrderList(OMS_url){
+
 }
 
 async validateTitleCheckoutPage() {

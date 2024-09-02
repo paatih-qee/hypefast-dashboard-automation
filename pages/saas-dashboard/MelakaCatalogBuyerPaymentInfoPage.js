@@ -26,6 +26,129 @@ constructor(page) {
     this.bank_transfer_info_copy_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__payment-method__bank_transfer__button__copy"]';
     this.bank_transfer_info_bank_holder_name = '[data-testid="catalog-melaka-promotion_buyer_checkout__payment-method__bank_transfer__bank-owner-name"]';
     this.bayar_sekarang_button = '[data-testid="__button__checkout"]';
+
+    this.title_page = '[data-testid="__confirmation-stepper__step-3"]'
+    this.email_information = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[1]/p'
+    this.address_data = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[3]/p'
+
+    this.virtual_account_tab = '[data-testid="catalog-melaka-promotion_buyer_checkout__input__payment-method__category__text"]'
+    this.ewallet_account_tab = '[data-testid="catalog-melaka-promotion_buyer_checkout__input__payment-method__category__text"]'
+    this.qris_account_tab = '[data-testid="catalog-melaka-promotion_buyer_checkout__input__payment-method__category__text"]'
+
+    this.Bank_BCA = '[data-testid="catalog-melaka-promotion_buyer_checkout__input__payment-method-BCA__radio-input"]'
+    this.OvO = '[data-testid="catalog-melaka-promotion_buyer_checkout__input__payment-method-OVO__radio-input"]'
+    this.QRIS = '[data-testid="catalog-melaka-promotion_buyer_checkout__input__payment-method-QRIS__radio-input"]'
+
+    this.shipping_cost = '[data-testid="catalog-buyer-shipping-info__Rp 9.000"]'
+    this.shipping_cost_in_detail_pesanan = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_fee"]'
+    this.product_name_in_cart = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_name"]'
+    this.total_price_per_product_in_atc = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_item"]'
+    this.Subtotal_Harga_Produk = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
+    this.total_discount_and_promotion = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/button/div/span[2]'
+    this.discount_and_promotion_detail = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/div[3]/div/div/span'
+    this.total_pembayaran = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
+    this.biaya_layanan = '[data-testid="catalog-melaka-promotion_buyer_checkout__service_fee"]'
+    this.TnC_checkbox = '[data-testid="__text"]'
+    this.total_pembayaran_footer = '[data-testid="__text__total-price"]'
+
+}
+async buyerValidatePriceDibayarOlehBuyer(OrderData){
+    await this.page.waitForTimeout(1000); 
+    var shipping_cost_in_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
+    var shipping_cost_in_detail_pesanan_int = parseInt(shipping_cost_in_detail_pesanan.replace(/\D/g, ""));
+    expect(shipping_cost_in_detail_pesanan_int).toEqual(OrderData.shiping_cost);
+
+    await this.page.waitForTimeout(1000); 
+
+    var product_name1 = await this.page.textContent(this.product_name_in_cart+">> nth=0");
+    var product_name2 = await this.page.textContent(this.product_name_in_cart+">> nth=1");
+    
+    var total_price_per_product_in_atc_product_1= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=0");
+    var total_price_per_product_in_atc_product_1_int = parseInt(total_price_per_product_in_atc_product_1.replace(/\D/g, ""));
+
+    var total_price_per_product_in_atc_product_2= await this.page.textContent(this.total_price_per_product_in_atc+">> nth=1");
+    var total_price_per_product_in_atc_product_2_int = parseInt(total_price_per_product_in_atc_product_2.replace(/\D/g, ""));
+
+    console.log('Produk 1 : ' + product_name1 )
+    console.log('Produk 2 : ' + product_name2 )
+    console.log('Harga Produk 1 : ' + total_price_per_product_in_atc_product_1_int )
+    console.log('Harga Produk 2 : ' + total_price_per_product_in_atc_product_2_int )
+
+    var Subtotal_Harga_Produk= await this.page.textContent(this.Subtotal_Harga_Produk);
+    var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
+    console.log('Sub Total Harga : ' + Subtotal_Harga_Produk_int )
+
+    var total_discount_and_promotion= await this.page.textContent(this.total_discount_and_promotion);
+    var total_discount_and_promotion_int = parseInt(total_discount_and_promotion.replace(/\D/g, ""));
+    console.log('total discount and promotion : ' + total_discount_and_promotion )
+
+    var discount_and_promotion_detail= await this.page.textContent(this.discount_and_promotion_detail);
+    var discount_and_promotion_detail_int = parseInt(discount_and_promotion_detail.replace(/\D/g, ""));
+    console.log('detail discount and promotion : ' + discount_and_promotion_detail_int )
+
+    var total_pembayaran= await this.page.textContent(this.total_pembayaran);
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+    console.log('total pembayaran: ' + total_pembayaran_int )
+
+    var biaya_layanan= await this.page.textContent(this.biaya_layanan);
+    var biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
+    console.log('total service Fee: ' + biaya_layanan_int )
+
+    var calculation = Subtotal_Harga_Produk_int + shipping_cost_in_detail_pesanan_int - total_discount_and_promotion_int + biaya_layanan_int
+    console.log('total calculation : ' + calculation )
+    expect(calculation).toEqual(total_pembayaran_int);
+
+    var total_pembayaran_footer= await this.page.textContent(this.total_pembayaran_footer);
+    var total_pembayaran_footer_int = parseInt(total_pembayaran_footer.replace(/\D/g, ""));
+    console.log('total pembayaran di footer : ' + total_pembayaran_footer )
+
+    expect(calculation).toEqual(total_pembayaran_footer_int);
+
+    OrderData.total_price = calculation
+}
+async buyerValidateCustomerData(CustomerData){
+    var title_page =  await this.page.textContent(this.title_page);
+    console.log('selamat anada ada di step selanjutnya : ' + title_page )
+    expect(title_page).toEqual('3Pembayaran');
+
+    var email_information = await this.page.textContent(this.email_information);
+    expect(email_information).toEqual(CustomerData.email); 
+
+    var metode_pengiriman = await this.page.textContent(this.address_data);
+    expect(metode_pengiriman).toEqual(CustomerData.addres);
+
+    console.log('alamat : ' + metode_pengiriman )
+}
+async buyerChoosePaymentMetode(PaymentMetode){
+    if (PaymentMetode.type === 'Virtual Account') {
+        await this.page.click(this.virtual_account_tab)// Replace with the actual selector for the transfer button
+      } else if (PaymentMetode.type === 'ewallet') {
+        await this.page.click(ewallet_account_tab); // Replace with the actual selector for the cash button
+      } else if (PaymentMetode.type === 'qris') {
+        await this.page.click(qris_account_tab); // Replace with the actual selector for the tempo button
+      } else {
+        console.error('************ Invalid choice ***************');
+        await this.browser.close();
+      }
+
+      if (PaymentMetode.payment_partner === 'BCA') {
+        await this.page.click(this.Bank_BCA)// Replace with the actual selector for the transfer button
+      } else if (PaymentMetode.payment_partner === 'Ovo') {
+        await this.page.click(OvO); // Replace with the actual selector for the cash button
+      } else if (PaymentMetode.payment_partner === 'qris') {
+        await this.page.click(QRIS); // Replace with the actual selector for the tempo button
+      } else {
+        console.error('************ Invalid choice payment channel***************');
+        await this.browser.close();
+      }
+
+}
+
+async buyerClickTnC(){
+    await this.page.click(this.TnC_checkbox)
+}
+async buyerClickConfirmationOrder(){
+    await this.page.click(this.bayar_sekarang_button)
 }
 
 async validateDefaultPaymentInfoPageHeader(shipping){

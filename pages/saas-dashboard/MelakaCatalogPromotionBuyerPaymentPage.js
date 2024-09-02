@@ -48,10 +48,6 @@ constructor(page) {
 
 }
 
-async selsClickButtonKonfirmasiButton(){
-    await this.page.click(this.lanjutkan_button)
-}
-
 async selsValidateInformationShiping(CustomerData){
     var title_page =  await this.page.textContent(this.title_page);
     console.log('selamat anada ada di step selanjutnya : ' + title_page )
@@ -76,6 +72,9 @@ async selsChoosePaymentMetode(PaymentMetode){
     }
 }
 
+async selsClickButtonKonfirmasiButton(){
+    await this.page.click(this.lanjutkan_button)
+}
 async selsClickLanjutkanButton(){
     await this.page.click(this.lanjutkan_button)
 }
