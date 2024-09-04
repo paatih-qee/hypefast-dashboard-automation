@@ -1045,11 +1045,11 @@ test('Validate buyer online shipment catalog checkout new catalog with valid dat
     await xenditPage.validateXenditPageLoaded();
 });
 
-test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @katfail @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment dropoff catalog checkout new catalog with valid data until paid with bank transfer ( tags: @katfail @melaka-regression-mcp-parallel )', async ({page})=>
 {
     console.log("kalo ada update transaksi fee, ini mesti di update stepnya");
     test.slow();
-    const catalog_url = 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/3306-auto-catalog-discount-pecentage'}
     const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Auto Catalog Discount Pecentage', total_sku:'3', total_product:'1'}
     const product_1 = {product_name:'Produk Catalog X', product_variant:'Merah', product_sku:'PRO-M-39980', product_price:'Rp 5.000', quantity:'1'};
     const product_2 = {product_name:'Produk Catalog X', product_variant:'Kuning', product_sku:'PRO-K-13227', product_price:'Rp 5.000', quantity:'2'};
@@ -1201,11 +1201,11 @@ test('Validate buyer online shipment pickup catalog checkout new catalog with va
     await melakaCatalogBuyerOrderTrackingPage.validateOrderSummaryPage(order_data);
 });
 
-test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @katfail @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @melaka-regression-mcp-parallel )', async ({page})=>
+test('Validate buyer online shipment pickup catalog checkout new catalog with valid data until paid with e-wallet ( tags: @katfail @melaka-regression-mcp-parallel )', async ({page})=>
 {
     console.log("ini pas payment akan berubah karena ada tambahan page pilih payment yang nambah service fee")
     test.slow();
-    const catalog_url = 'https://c.market.staging.melaka.io/5277-pickup-catalog'
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/5277-pickup-catalog'}
     const shop_info = {store_name:'TOKO AKUN A',catalog_name:'Pickup Catalog', total_sku:'4', total_product:'1'}
     const product_1 = {product_name:'Sticker Warna', product_variant:'Merah', product_sku:'STI-M-31480', product_price:'Rp 1.000', quantity:'1'};
     const product_2 = {product_name:'Sticker Warna', product_variant:'Kuning', product_sku:'STI-K-00507', product_price:'Rp 1.000', quantity:'1'};

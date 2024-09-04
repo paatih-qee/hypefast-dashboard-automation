@@ -756,10 +756,10 @@ async selsSearchOrder(OrderData){
 
 async selsValidateListOrderInOms(ProductData){
     var order_list_product_name1 = await this.page.textContent(this.order_list_product_name+">> nth=0");
-    expect(order_list_product_name1).toContain(ProductData.product_name2);
+    expect(order_list_product_name1).toContain(ProductData.product_name1);
 
     var order_list_product_name2 = await this.page.textContent(this.order_list_product_name+">> nth=1");
-    expect(order_list_product_name2).toContain(ProductData.product_name1);
+    expect(order_list_product_name2).toContain(ProductData.product_name2);
 
     //var order_list_product_variant_name1 = await this.page.textContent(this.order_list_product_variant_name+">> nth=0");
     //expect(order_list_product_variant_name1).toContain(ProductData.product_name2);

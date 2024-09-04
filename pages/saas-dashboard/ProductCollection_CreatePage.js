@@ -18,14 +18,14 @@ class ProductCollection_CreatePage{
         this.total_product_terpilih_create_page = '[data-testid="create-product-collection__text__product-list-counter"]';
 
         //popup add sku list product
-        this.search_product_add_product_popup = '[data-testid="create-product-collection__field__choose-sku-popup-search"]';
+        this.search_product_add_product_popup = '[data-testid="create-product-collection__input__search"]';
         this.check_box_pilih_semua_add_product_popup = '[data-testid="create-product-collection__checkbox__choose-sku-popup-choose-all"]';
         this.check_box_list_product_add_product_popup = '[data-testid="create-product-collection__checkbox__choose-sku-popup-product-checkbox"]';
         this.name_product_list_add_product_popup = '[data-testid="create-product-collection__text__choose-sku-popup-product-name"]';
         this.sku_product_list_add_product_popup = '[data-testid="create-product-collection__text__choose-sku-popup-product-sku"]';
         this.stock_product_list_add_product_popup = '[data-testid="create-product-collection__text__choose-sku-popup-product-total-stock"]';
         this.total_sku_terpilih_info_add_product_popup = '[data-testid="create-product-collection__text__choose-sku-popup-selected-sku-counter"]';
-        this.pilih_dan_simpan_button_add_product_popup = '[data-testid="create-catalog-melaka-promotion__button__choose-sku-popup-save"]';
+        this.pilih_dan_simpan_button_add_product_popup = '[data-testid="create-product-collection__button__choose-sku-popup-save"]';
         this.tutup_button_add_product_popup = '[data-testid="create-product-collection__button__choose-sku-popup-close"]';
    
     }
