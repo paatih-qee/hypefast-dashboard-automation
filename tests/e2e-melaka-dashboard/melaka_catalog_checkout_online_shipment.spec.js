@@ -1340,7 +1340,7 @@ test('Validate search with result when has no results ( tags: @non-e2e-melaka-re
     await melakaCatalogPromotionBuyerPage.validateSearchWithNoResult();
 });
 
-test('Salesperson make an order catalog with discount price and original price with notes on Online Payment ( tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
+test('Salesperson make an order catalog with discount price and original price with notes on Online Payment ( tags: @catalogonline1 @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly)', async ({page})=>
 {
     test.slow();
     const catalog_url = {url: 'https://c.market.staging.melaka.io/6145-automation-catalog-online-payment'}
@@ -1365,7 +1365,7 @@ test('Salesperson make an order catalog with discount price and original price w
     const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'3',payment_method:'E-Wallet DANA',products:[variant_product_a, variant_product_b, variant_product_c]}
 
     // Open catalog buyer page -> Login with salesperson that belong their parent account
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);

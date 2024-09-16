@@ -383,10 +383,307 @@ constructor(page) {
 
 // new componen for popup pemilihan pembayaran
     this.total_tagihan_pilih_pembayaran_popup = '[data-testid="cashier-split-payment__info__total__value"]'
+
+    // new revamp 
+    this.pilih_pembayaran_button = '[data-testid="order-cashier__button__preview-continue"]'
+    this.total_pembayaran_in_popup_payment = '[data-testid="cashier-split-payment__info__total__value"]'
+    this.total_pembayaran_debit = '[data-testid="cashier-split-payment__info__payment-method__value__debit"]'
+    this.total_pembayaran_Kartu_kredit = '[data-testid="cashier-split-payment__info__payment-method__value__credit-card"]'
+    this.total_pembayaran_tunai = '[data-testid="cashier-split-payment__info__payment-method__value__cash"]'
+    this.total_pembayaran_qris = '[data-testid="cashier-split-payment__info__payment-method__value__qris"]'
+    this.total_pembayaran_ewallet = '[data-testid="cashier-split-payment__info__payment-method__value__e-wallet"]'
+    this.total_sisa_pembayaran = '[data-testid="cashier-split-payment__info__outstanding__value"]'
+
+
+    // payment metode : 
+    this.debit = '[data-testid="cashier-split-payment__button__debit"]'
+    this.kartu_kredit = '[data-testid="cashier-split-payment__button__credit-card"]'
+    this.tunai = '[data-testid="cashier-split-payment__button__cash"]'
+    this.qris = '[data-testid="cashier-split-payment__button__qris"]'
+    this.ewallet = '[data-testid="cashier-split-payment__button__e-wallet"]'
+
+    this.credit_button = '[data-testid="cashier-split-payment__button__store-credit"]'
+    this.reference_number_field = '[data-testid="cashier-split-payment__text-field__reference"]'
+
+    this.kasir_total_value_in_popup_payment = '[data-testid="cashier-payment-method__total__value"]'
+    this.nominal_input_field = '[data-testid="cashier-payment-method__text-field__amount-value"]'
+    this.payment_note_field = '[data-testid="cashier-payment-method__text-field__notes-value"]'
+    this.payment_simpan_button = '[data-testid="cashier-payment-method__button__submit-payment"]'
+    this.sisa_tagihan = '[data-testid="cashier-payment-method__outstanding__value"]'
+
+    this.selesaikan_transakci_button = '[data-testid="cashier-split-payment__button__submit"]'
+
+    this.button_uang_pas = '[data-testid="cashier-payment-method__button__exact-amount"]'
+
+}
+
+async cashierValidateSinglePaymentUsingTunai(){
+    var total_tagihan_pilih_pembayaran_popup = await this.page.textContent(this.total_tagihan_pilih_pembayaran_popup);
+    var total_tagihan_pilih_pembayaran_popup_int = parseInt(total_tagihan_pilih_pembayaran_popup.replace(/\D/g, ""));
+    console.log('total tagihan pilih pembayaran popup = ' + total_tagihan_pilih_pembayaran_popup)
+    
+    var total_pembayaran_tunai = await this.page.textContent(this.total_pembayaran_tunai);
+    var total_pembayaran_tunai_int = parseInt(total_pembayaran_tunai.replace(/\D/g, ""));
+    console.log('total yang di bayar pake cash popup = ' + total_pembayaran_tunai)
+
+    var total_sisa_pembayaran = await this.page.textContent(this.total_sisa_pembayaran);
+    var total_sisa_pembayaran_int = parseInt(total_sisa_pembayaran.replace(/\D/g, ""));
+    console.log('total sisa bayaran = ' + total_sisa_pembayaran)
+
+    expect(total_tagihan_pilih_pembayaran_popup_int).toEqual(total_pembayaran_tunai_int)
+
+    var calculate_sisa = total_tagihan_pilih_pembayaran_popup_int - total_pembayaran_tunai_int
+
+    expect(total_sisa_pembayaran_int).toEqual(calculate_sisa)
+
+    
+}
+
+
+async cashierInputSinglePaymentTunaiUsingClickUangPasButton( ){
+    await this.page.click(this.button_uang_pas, {timeout:20000})
+
+    var nominal_input_field = await this.page.inputValue(this.nominal_input_field);
+    var nominal_input_field_int = parseInt(nominal_input_field.replace(/\D/g, ""));
+    console.log('pembayaran cash yang otomatis keisi = ' + nominal_input_field_int)
+    
+    var kasir_total_value_in_popup_payment = await this.page.textContent(this.kasir_total_value_in_popup_payment);
+    var kasir_total_value_in_popup_payment_int = parseInt(kasir_total_value_in_popup_payment.replace(/\D/g, ""));
+    console.log('pembayaran yang harus di bayar = ' + kasir_total_value_in_popup_payment_int)
+
+    expect(nominal_input_field_int).toEqual(kasir_total_value_in_popup_payment_int)
+
+    var sisa_tagihan = await this.page.textContent(this.sisa_tagihan);
+    var sisa_tagihan_int = parseInt(sisa_tagihan.replace(/\D/g, ""));
+    console.log('sisa pembayaran = ' + sisa_tagihan_int)
+
+    var calculation_sisa_tagihan = nominal_input_field_int - kasir_total_value_in_popup_payment_int
+
+    expect(calculation_sisa_tagihan).toEqual(sisa_tagihan_int)
+}
+
+
+async cashierValidatetotalPriceSingeProduct(total_base_price_data_product, base_price_data_product, product_qtt){
+    
+    var harga_perprodak_after_diskon_perprodak = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak);
+    var harga_perprodak_after_diskon_perprodak_int = parseInt(harga_perprodak_after_diskon_perprodak.replace(/\D/g, ""));
+    console.log('harga per prodak di list ATC = ' + harga_perprodak_after_diskon_perprodak)
+    base_price_data_product.base_price_product1 = harga_perprodak_after_diskon_perprodak_int
+
+    console.log('qtt prodak = ' + product_qtt.product1)
+
+    var total_price = product_qtt.product1 * harga_perprodak_after_diskon_perprodak_int
+    console.log('kalkulasi total harga belanja  = ' + total_price)
+
+    var cashier_preview_product_price = await this.page.textContent(this.cashier_preview_product_price);
+    var cashier_preview_product_price_int = parseInt(cashier_preview_product_price.replace(/\D/g, ""));
+    console.log('total harga per prodak di list ATC = ' + cashier_preview_product_price)
+
+    var total_belanja_in_popup_total_belanja = await this.page.textContent(this.total_belanja_in_popup_total_belanja);
+    var total_belanja_in_popup_total_belanja_int = parseInt(total_belanja_in_popup_total_belanja.replace(/\D/g, ""));
+    console.log('total harga belanja  = ' + total_belanja_in_popup_total_belanja)
+
+
+    expect(total_belanja_in_popup_total_belanja_int).toEqual(cashier_preview_product_price_int)
+    expect(total_price).toEqual(total_belanja_in_popup_total_belanja_int)
+
+    total_base_price_data_product.total_payment = total_belanja_in_popup_total_belanja_int
+    console.log('total harga belanja set  = ' + total_belanja_in_popup_total_belanja_int)
+
+}
+
+async cashierValidatemultiPayment(payment_data){
+    await this.page.waitForTimeout(1000);
+
+    var total_tagihan_pilih_pembayaran_popup = await this.page.textContent(this.total_tagihan_pilih_pembayaran_popup);
+    var total_tagihan_pilih_pembayaran_popup_int = parseInt(total_tagihan_pilih_pembayaran_popup.replace(/\D/g, ""));
+    console.log('total taihan di popup = ' + total_tagihan_pilih_pembayaran_popup_int)
+
+    var total_pembayaran_debit = await this.page.textContent(this.total_pembayaran_debit);
+    var total_pembayaran_debit_int = parseInt(total_pembayaran_debit.replace(/\D/g, ""));
+    console.log('yang udah di ayar oleh debit= ' + total_pembayaran_debit_int)
+
+
+    var total_pembayaran_tunai = await this.page.textContent(this.total_pembayaran_tunai);
+    var total_pembayaran_tunai_int = parseInt(total_pembayaran_tunai.replace(/\D/g, ""));
+    console.log('yang udah di ayar oleh tunai= ' + total_pembayaran_tunai_int)
+
+    var total_sisa_pembayaran = await this.page.textContent(this.total_sisa_pembayaran);
+    var total_sisa_pembayaran_int = parseInt(total_sisa_pembayaran.replace(/\D/g, ""));
+    console.log('yang udah di ayar oleh tunai= ' + total_sisa_pembayaran_int)
+    
+
+    var selisih = total_tagihan_pilih_pembayaran_popup_int - total_pembayaran_debit_int
+    expect(selisih).toEqual(payment_data.sisa_pembayaran)
+
+    
+}
+
+async cashierInputTheRestValueAmountFromTotalPaymentUsingClickUangPasButton(payment_data, total_base_price_data_product){
+    await this.page.click(this.button_uang_pas, {timeout:20000})
+
+    var nominal_input_field = await this.page.inputValue(this.nominal_input_field);
+    var nominal_input_field_int = parseInt(nominal_input_field.replace(/\D/g, ""));
+    console.log('pembayaran cash yang otomatis keisi = ' + nominal_input_field_int)
+    
+    var kasir_total_value_in_popup_payment = await this.page.textContent(this.kasir_total_value_in_popup_payment);
+    var kasir_total_value_in_popup_payment_int = parseInt(kasir_total_value_in_popup_payment.replace(/\D/g, ""));
+    console.log('pembayaran yang harus di bayar = ' + kasir_total_value_in_popup_payment_int)
+
+    expect(nominal_input_field_int).toEqual(kasir_total_value_in_popup_payment_int)
+
+    var sisa_tagihan = await this.page.textContent(this.sisa_tagihan);
+    var sisa_tagihan_int = parseInt(sisa_tagihan.replace(/\D/g, ""));
+    console.log('sisa pembayaran = ' + sisa_tagihan_int)
+
+    var calculation_sisa_tagihan = nominal_input_field_int - kasir_total_value_in_popup_payment_int
+
+    expect(calculation_sisa_tagihan).toEqual(sisa_tagihan_int)
+    expect(payment_data.sisa_pembayaran).toEqual(nominal_input_field_int)
+}
+
+async cashierChooicePaymentUsingCash(){
+    await this.page.click(this.tunai, {timeout:20000});
+    await this.page.waitForTimeout(1000);
+}
+
+async cashierCheckSisaPembayaran(payment_data){
+    await this.page.waitForTimeout(1000);
+
+    var total_sisa_pembayaran = await this.page.textContent(this.total_sisa_pembayaran);
+    var total_sisa_pembayarant_int = parseInt(total_sisa_pembayaran.replace(/\D/g, ""));
+    console.log('sisa pembayaran di popup = ' + total_sisa_pembayarant_int)
+    expect(total_sisa_pembayarant_int).toEqual(payment_data.sisa_pembayaran)
+
+    
+    var total_tagihan_pilih_pembayaran_popup = await this.page.textContent(this.total_tagihan_pilih_pembayaran_popup);
+    var total_tagihan_pilih_pembayaran_popup_int = parseInt(total_tagihan_pilih_pembayaran_popup.replace(/\D/g, ""));
+    console.log('total taihan di popup = ' + total_tagihan_pilih_pembayaran_popup_int)
+
+    var total_pembayaran_debit = await this.page.textContent(this.total_pembayaran_debit);
+    var total_pembayaran_debit_int = parseInt(total_pembayaran_debit.replace(/\D/g, ""));
+    console.log('yang udah di ayar oleh debit= ' + total_pembayaran_debit_int)
+
+    var selisih = total_tagihan_pilih_pembayaran_popup_int - total_pembayaran_debit_int
+    expect(selisih).toEqual(payment_data.sisa_pembayaran)
+
+    
+}
+
+async cashierClickSelesaikanTransaksi(){
+    await this.page.click(this.selesaikan_transakci_button, {timeout:20000});
+}
+
+async cashierInputReference(payment_data){
+    await this.page.waitForTimeout(1000);
+    await this.page.fill(this.reference_number_field, payment_data.reference, {timeout:50000});
+}
+
+async cashierValidateFinalPriceSinglePaymentUsingDebit(){
+    var total_pembayaran_in_popup_payment = await this.page.textContent(this.total_pembayaran_in_popup_payment);
+    var total_pembayaran_in_popup_payment_int = parseInt(total_pembayaran_in_popup_payment.replace(/\D/g, ""));
+    console.log('total harga di popup pilih pembayaran = ' + total_pembayaran_in_popup_payment_int)
+
+    var total_pembayaran_debit = await this.page.textContent(this.total_pembayaran_debit);
+    var total_pembayaran_debit_int = parseInt(total_pembayaran_debit.replace(/\D/g, ""));
+    console.log('total harga di popup pilih pembayaran debit = ' + total_pembayaran_debit_int)
+
+    var total_sisa_pembayaran = await this.page.textContent(this.total_sisa_pembayaran);
+    var total_sisa_pembayaran_int = parseInt(total_sisa_pembayaran.replace(/\D/g, ""));
+    console.log('total sisa pembayaran = ' + total_sisa_pembayaran_int)
+
+
+    var sisa_pembayaran_calculation_in_final_popup_payment = total_pembayaran_debit_int - total_pembayaran_in_popup_payment_int
+
+    expect(total_pembayaran_in_popup_payment_int).toEqual(total_pembayaran_in_popup_payment_int)
+    expect(sisa_pembayaran_calculation_in_final_popup_payment).toEqual(total_sisa_pembayaran_int)
+
+}
+
+
+async cashierInputValueAmountNotFullFromTotalPayment(payment_data, total_base_price_data_product){
+    await this.page.waitForTimeout(1000);
+
+    var kasir_total_value_in_popup_payment = await this.page.textContent(this.kasir_total_value_in_popup_payment);
+    var kasir_total_value_in_popup_payment_int = parseInt(kasir_total_value_in_popup_payment.replace(/\D/g, ""));
+    console.log('total harga di popup pembayaran input value  = ' + kasir_total_value_in_popup_payment_int)
+    console.log('total harga di list setelah diskon dll = ' + total_base_price_data_product.total_payment)
+
+    expect(kasir_total_value_in_popup_payment_int).toEqual(total_base_price_data_product.total_payment)
+    await this.page.waitForTimeout(1000);
+
+    var sisa_value = kasir_total_value_in_popup_payment_int - payment_data.first_amount
+    console.log('sisa pembayran pertama = ' + sisa_value)
+
+    await this.page.fill(this.nominal_input_field, payment_data.first_amount, {timeout:50000});
+
+    var sisa_tagihan = await this.page.textContent(this.sisa_tagihan);
+    var sisa_tagihan_int = parseInt(sisa_tagihan.replace(/\D/g, ""));
+    console.log('sisa pembayaran = ' + sisa_tagihan_int)
+
+    expect(sisa_value).toEqual(sisa_tagihan_int)
+
+    payment_data.sisa_pembayaran = sisa_value
+    payment_data.scond_amount = sisa_value
+
+}
+async cashierInputValueAmountSameWithTotalPayment(total_base_price_data_product){
+    await this.page.waitForTimeout(1000);
+
+    var kasir_total_value_in_popup_payment = await this.page.textContent(this.kasir_total_value_in_popup_payment);
+    var kasir_total_value_in_popup_payment_int = parseInt(kasir_total_value_in_popup_payment.replace(/\D/g, ""));
+    console.log('total harga di popup pembayaran input value  = ' + kasir_total_value_in_popup_payment_int)
+    console.log('total harga di list setelah diskon dll = ' + total_base_price_data_product.total_payment)
+
+    expect(kasir_total_value_in_popup_payment_int).toEqual(total_base_price_data_product.total_payment)
+    await this.page.waitForTimeout(1000);
+    kasir_total_value_in_popup_payment_int = kasir_total_value_in_popup_payment_int.toString();
+    await this.page.fill(this.nominal_input_field, kasir_total_value_in_popup_payment_int, {timeout:50000});
+
+    var sisa_tagihan = await this.page.textContent(this.sisa_tagihan);
+    var sisa_tagihan_int = parseInt(sisa_tagihan.replace(/\D/g, ""));
+    console.log('sisa pembayaran = ' + sisa_tagihan_int)
+
+    var sisa_pembayaran_calculation = kasir_total_value_in_popup_payment_int - total_base_price_data_product.total_payment
+    console.log('sisa pembayaran calculation = ' + sisa_pembayaran_calculation)
+
+    expect(sisa_pembayaran_calculation).toEqual(sisa_tagihan_int)
+
+}
+async cashierClickSimpanButton(){
+    await this.page.click(this.payment_simpan_button, {timeout:20000});
+
+}
+
+async cashierInputCatatanBank(payment_data){
+    await this.page.fill(this.payment_note_field, payment_data.spesific_payment1, {timeout:50000});
+}
+
+async cashierChooicePaymentUsingDebit(){
+    await this.page.click(this.debit, {timeout:20000});
+}
+
+async cashierClickPilihPembayaran(){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.pilih_pembayaran_button, {timeout:20000});
+    await this.page.waitForTimeout(1000);
+
+}
+
+async cashierValidateTotalPembayaranInPopupPilihPayment(total_base_price_data_product){
+    var total_pembayaran_in_popup_payment = await this.page.textContent(this.total_pembayaran_in_popup_payment);
+    var total_pembayaran_in_popup_payment_int = parseInt(total_pembayaran_in_popup_payment.replace(/\D/g, ""));
+    console.log('total harga di popup pembayaran= ' + total_pembayaran_in_popup_payment_int)
+    console.log('total harga di list setelah diskon dll = ' + total_base_price_data_product.total_payment)
+
+    expect(total_pembayaran_in_popup_payment_int).toEqual(total_base_price_data_product.total_payment)
+
 }
 
 async cashierClickPilihPembayaranButton(){
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.cashier_preview_continue_button, {timeout:20000});
+    await this.page.waitForTimeout(1000);
 }
 
 async cashierValidateTotalPembayaranInATC(atc_data){
@@ -632,6 +929,9 @@ async cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_produ
 
     //harus sama
     console.log('hasil perhitungan harga total pembelian dikurang semua diskon dan voucher  = ' + calculation + ' harus sama dengan hyang di display di popup yaitu = ' + total_belanja_in_popup_total_belanja);
+
+    total_base_price_data_product.total_payment = total_belanja_in_popup_total_belanja
+    
     if (calculation !== total_belanja_in_popup_total_belanja) {
         throw new Error(`Expected ${calculation} to equal ${total_belanja_in_popup_total_belanja}`);
       }

@@ -687,3 +687,168 @@ test('POS USING CONBINATION ALL (tags : @dekstop-e2e-pos-discount_prroduct-smoke
     await myOrderPage.cashierGoToDetailTransaction(transaction_data);
     
     });
+
+    test('POS USING CONBINATION ALL single payment debit (tags : @pos_split_payment @possplit1)', async ({page})=>
+{
+    // include check get not get point because transaction not eligible when gwtet discount
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const product = {product1:'z khusus POS DisVou', product2:'z POS DisVou', product3:'depan lx', product4:'belakang gts'}
+    const product_qtt = {product1:'7', product2:'2', product3:'1', product4:'1'}
+    const base_price_data_product = {base_price_product1:'', base_price_product2:'', base_price_product3:'', base_price_product4:''}
+    const total_base_price_data_product = {total_payment: '', total_base_price_product1:'', total_base_price_product2:'', total_base_price_product3:'', total_base_price_product4:'', cashier_preview_order_amount_value:''}
+    const atur_discount_product = {percent:'5', nominal :'100', note: 'boleh lah'}
+    const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:'', perproduct1:'', perproduct2:'', perproduct3:'', perproduct4:'',  total_belanja_after_add_qtt_and_discount_perproduct:''}
+    const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
+    const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+    const promotion_and_discount_apply = {}
+    const sels_data = {name:'kuncoro'}
+    const order_note = {note:''}
+    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+    const payment_data = {reference :'1234567890', method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment1:'BCA', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+
+
+    // Go to login page
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // serarch product and add product and set qtt
+    //product1
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt)
+    // product 2
+    await pointOfSalesProductListpage.cashierAddToCartProduct2(product);
+    await pointOfSalesProductListpage.addQttProduct2(product_qtt)
+    // product 3
+    await pointOfSalesProductListpage.cashierAddToCartProduct3(product);
+    // product 4
+    await pointOfSalesProductListpage.cashierAddToCartProduct4(product);
+
+    await pointOfSalesProductListpage.cashierCheckBasePrice(base_price_data_product, total_base_price_data_product, product_qtt)
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct1UsingNominal(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct2UsingPercentage(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+    
+    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+    
+    await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
+    await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
+    await pointOfSalesProductListpage.cashierAdd2DiscountOnTheFly(onthefly_discount);
+
+    await pointOfSalesProductListpage.cashierValidatePromotionAndDiscount();
+    await pointOfSalesProductListpage.cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_product, product_qtt);
+
+    await pointOfSalesProductListpage.cashierClickPilihPembayaran();
+
+    await pointOfSalesProductListpage.cashierValidateTotalPembayaranInPopupPilihPayment(total_base_price_data_product);
+
+    await pointOfSalesProductListpage.cashierChooicePaymentUsingDebit();
+    await pointOfSalesProductListpage.cashierInputValueAmountSameWithTotalPayment(total_base_price_data_product);
+    await pointOfSalesProductListpage.cashierInputCatatanBank(payment_data);
+    await pointOfSalesProductListpage.cashierClickSimpanButton(payment_data);
+
+    await pointOfSalesProductListpage.cashierValidateFinalPriceSinglePaymentUsingDebit();
+    await pointOfSalesProductListpage.cashierInputReference(payment_data)
+    await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
+
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierGoToOrderList();
+    await myOrderPage.cashierSearchOrder(transaction_data);
+    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
+    await myOrderPage.cashierGoToDetailTransaction(transaction_data);
+    await myOrderPage.cashierValidateDetailTransactionSinglePaymentMetode(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product);
+
+    });
+
+    test('POS USING CONBINATION ALL multiple payment debit and cash (tags : @pos_split_payment  @possplit2)', async ({page})=>
+{
+    // include check get not get point because transaction not eligible when gwtet discount
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const product = {product1:'z khusus POS DisVou', product2:'z POS DisVou', product3:'depan lx', product4:'belakang gts'}
+    const product_qtt = {product1:'7', product2:'2', product3:'1', product4:'1'}
+    const base_price_data_product = {base_price_product1:'', base_price_product2:'', base_price_product3:'', base_price_product4:''}
+    const total_base_price_data_product = {total_payment: '', total_base_price_product1:'', total_base_price_product2:'', total_base_price_product3:'', total_base_price_product4:'', cashier_preview_order_amount_value:''}
+    const atur_discount_product = {percent:'5', nominal :'100', note: 'boleh lah'}
+    const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:'', perproduct1:'', perproduct2:'', perproduct3:'', perproduct4:'',  total_belanja_after_add_qtt_and_discount_perproduct:''}
+    const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
+    const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+    const promotion_and_discount_apply = {}
+    const sels_data = {name:'kuncoro'}
+    const order_note = {note:''}
+    const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+    const payment_data = {sisa_pembayaran:'',scond_amount :'',first_amount :'1000000',reference :'1234567890', method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment1:'BCA', spesific_payment2:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+
+
+    // Go to login page
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    // serarch product and add product and set qtt
+    //product1
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt)
+    // product 2
+    await pointOfSalesProductListpage.cashierAddToCartProduct2(product);
+    await pointOfSalesProductListpage.addQttProduct2(product_qtt)
+    // product 3
+    await pointOfSalesProductListpage.cashierAddToCartProduct3(product);
+    // product 4
+    await pointOfSalesProductListpage.cashierAddToCartProduct4(product);
+
+    await pointOfSalesProductListpage.cashierCheckBasePrice(base_price_data_product, total_base_price_data_product, product_qtt)
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct1UsingNominal(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+    
+    await pointOfSalesProductListpage.cashierAddAturDiscountProduct2UsingPercentage(atur_discount_product);
+    await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
+    await pointOfSalesProductListpage.CashierSetDiscountProduct();
+    
+    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+    
+    await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
+    await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
+    await pointOfSalesProductListpage.cashierAdd2DiscountOnTheFly(onthefly_discount);
+
+    await pointOfSalesProductListpage.cashierValidatePromotionAndDiscount();
+    await pointOfSalesProductListpage.cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_product, product_qtt);
+
+    await pointOfSalesProductListpage.cashierClickPilihPembayaran();
+
+    await pointOfSalesProductListpage.cashierValidateTotalPembayaranInPopupPilihPayment(total_base_price_data_product);
+
+   await pointOfSalesProductListpage.cashierChooicePaymentUsingDebit();
+   await pointOfSalesProductListpage.cashierInputValueAmountNotFullFromTotalPayment(payment_data, total_base_price_data_product);
+   await pointOfSalesProductListpage.cashierInputCatatanBank(payment_data);
+   await pointOfSalesProductListpage.cashierClickSimpanButton(payment_data);
+
+   await pointOfSalesProductListpage.cashierCheckSisaPembayaran(payment_data);
+
+   await pointOfSalesProductListpage.cashierChooicePaymentUsingCash(payment_data);
+   await pointOfSalesProductListpage.cashierInputTheRestValueAmountFromTotalPaymentUsingClickUangPasButton(payment_data, total_base_price_data_product);
+   await pointOfSalesProductListpage.cashierClickSimpanButton(payment_data);
+
+   await pointOfSalesProductListpage.cashierValidatemultiPayment(payment_data);
+   await pointOfSalesProductListpage.cashierInputReference(payment_data)
+   await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
+   
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierGoToOrderList();
+    await myOrderPage.cashierSearchOrder(transaction_data);
+    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
+    await myOrderPage.cashierGoToDetailTransaction(transaction_data);
+    await myOrderPage.cashierValidateDetailTransactionUsingCashAndDebitPaymentMetode(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product);
+    });
