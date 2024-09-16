@@ -24,7 +24,7 @@ test.beforeEach(async({page}, testInfo)=>
     myOrderPage = saaSDashboard.getMyOrderPage();
     env = process.env.ENV;
 });
-    test('POS retur buy 1 product and retur 1  product using promotion pembelian minimum  single payment cash (tags : @pos_retur_payment @posretur1)', async ({page})=>
+    test('POS retur buy 1 product and retur 1  product using promotion pembelian minimum  single payment cash (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos_retur_payment @posretur1)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
@@ -98,7 +98,7 @@ test.beforeEach(async({page}, testInfo)=>
     
     });
 
-    test('POS USING CONBINATION ALL multiple payment debit and cash (tags : @pos_retur_payment  @posretur2)', async ({page})=>
+    test('POS USING CONBINATION ALL multiple payment debit and cash (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos_retur_payment  @posretur2)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
@@ -183,7 +183,7 @@ test.beforeEach(async({page}, testInfo)=>
     await myOrderPage.cashierValidateDetailTransactionUsingCashAndDebitPaymentMetode(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product);
     });
 
-    test('POS retur single product using discount per product (tags : @pos_retur_payment  @posretur3)', async ({page})=>
+    test('POS retur single product using discount per product (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos_retur_payment  @posretur3)', async ({page})=>
 {
     // include check get not get point because transaction not eligible when gwtet discount
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
