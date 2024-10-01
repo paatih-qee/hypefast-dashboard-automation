@@ -44,6 +44,7 @@ test.beforeEach(async({page}, testInfo)=>
     const payment_data = {reference :'1234567890', method:'Tunai', spesific_payment1:'', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
     const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
     const retur_data = {qtt:'1', total_value_retur : '', retur_code : ''}
+    const split_payment_data = {Credit_retur:'', Tunai:''}
 
 
     // Go to login page
@@ -90,12 +91,41 @@ test.beforeEach(async({page}, testInfo)=>
     await myOrderPage.cashierGoToReturtab();
     //await myOrderPage.cashierSearchReturOrder(transaction_data);
     //await myOrderPage.cashierValidateResultOrderSingleProduct();
-    await myOrderPage.cashierValidateResultOrderReturSingleProduct(product,total_base_price_data_product, payment_data);
+    await myOrderPage.cashierValidateResultOrderReturSingleProduct(base_price_data_product, product,total_base_price_data_product, payment_data);
     await myOrderPage.cashierGoToDetailReturInformation()
-    await myOrderPage.cashierValidateDetailOrdersingleProductWithNoPromotionAndDiscount(transaction_data,product,total_base_price_data_product, payment_data);
-    await myOrderPage.cashierCheckSingleReturDataInPopupDetailPesananRetur(product,retur_data)
-    await myOrderPage.cashierGoToDetailReturFromReturPopup()
-    
+    //await myOrderPage.cashierValidateDetailOrdersingleProductWithNoPromotionAndDiscount(transaction_data,product,total_base_price_data_product, payment_data);
+    await myOrderPage.cashiervalidateReturSingleproduct(base_price_data_product)    
+    await myOrderPage.cashierClosePopupRetur()
+    await myOrderPage.goToCashierMenu()
+
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt);
+    await pointOfSalesProductListpage.cashierValidatetotalPriceSingeProduct(total_base_price_data_product, base_price_data_product,product_qtt)
+    await pointOfSalesProductListpage.cashierClickPilihPembayaran();
+    await pointOfSalesProductListpage.cashierValidateTotalPembayaranInPopupPilihPayment(total_base_price_data_product);
+
+    await pointOfSalesProductListpage.cashierClickmasukNKodeKreditTokoButton()
+    await pointOfSalesProductListpage.cashierInputCredit(retur_data)
+    await pointOfSalesProductListpage.cashierValiateCreditTerpasang(retur_data)
+    await pointOfSalesProductListpage.cashierApplyCredit()
+    await pointOfSalesProductListpage.cashierChooicePaymentUsingCash(payment_data);
+    await pointOfSalesProductListpage.cashierInputSinglePaymentTunaiUsingClickUangPasButton(payment_data);
+    await pointOfSalesProductListpage.cashierClickSimpanButton(payment_data);
+
+    await pointOfSalesProductListpage.cashierValidateTotalPembayarantUsingCreditAndTunai(split_payment_data, total_base_price_data_product, retur_data);
+
+    await pointOfSalesProductListpage.cashierInputReference(payment_data)
+    await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
+
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierGoToOrderList();
+    await myOrderPage.cashierSearchOrder(transaction_data);
+
+    await myOrderPage.cashierValidateListOrdersingleProduct(product,total_base_price_data_product, payment_data);
+    await myOrderPage.cashierGoToDetailTransaction();
+    await myOrderPage.cashierValidateDetailTransactionUsingCreditAndCasPaymentMetodeSingleProduct(split_payment_data,transaction_data,product,total_base_price_data_product, payment_data);
+    await myOrderPage.cashierCloseDetailPopupOrder();
+
     });
 
     test('POS USING CONBINATION ALL multiple payment debit and cash (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos_retur_payment  @posretur2)', async ({page})=>

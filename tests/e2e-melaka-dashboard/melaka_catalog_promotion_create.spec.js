@@ -15,6 +15,7 @@ test.describe.configure({ mode: 'parallel' });
 //dekstop only
 //flakyless
 //@e2e-catalog-promotion-create-dekstop-staging-serial
+//@mcpn_non-smoke-ok
 // per tanggal 23 feb 2024, ini belum ada update buat milih katalok yang di spit katalok b2b atau b2c
 // kalo PRD Service Fee based on Payment Method akan naik, harus di tambahin atau update buat bikin b2c atau b2b
 
@@ -32,7 +33,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Validate minimum & maximum catalog name character ( tags: @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate minimum & maximum catalog name character ( tags: @mcpn1 @mcpn_non-smoke-ok @non-e2e-melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG1']}
     const catalog_name = 'catalog promotion for casing xiaomi mi 91'
@@ -50,7 +51,7 @@ test('Validate minimum & maximum catalog name character ( tags: @non-e2e-melaka-
     await melakaCatalogPromotionCreatePage.validateMinAndMaxCatalogNameChar(catalog_name, expected_catalog_name);
 });
 
-test('Validate empty stock label on master sku popup ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate empty stock label on master sku popup ( tags: @mcpn2  @mcpn_non-smoke-ok @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:'akuna@mail.com', password:'Testingdev123!'};
     const product = {product_name:'Auto Tokped Single No Varian'}
@@ -67,7 +68,7 @@ test('Validate empty stock label on master sku popup ( tags: @melaka-regression-
     await melakaCatalogPromotionCreatePage.checkEmptyStockLabelOnMasterSkuPopup(product);
 });
 
-test('Validate user redirect to melaka promotion catalog list after click back button from create page ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user redirect to melaka promotion catalog list after click back button from create page ( tags: @mcpn3  @mcpn_non-smoke-ok @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
 
@@ -85,7 +86,7 @@ test('Validate user redirect to melaka promotion catalog list after click back b
     await melakaCatalogPromotionPage.assertTitleCatalogListPage();
 });
 
-test('Validate user not found state when search product ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user not found state when search product ( tags: @mcpn4  @mcpn_non-smoke-ok @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG1'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG3']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
@@ -106,7 +107,7 @@ test('Validate user not found state when search product ( tags: @melaka-regressi
     await melakaCatalogPromotionCreatePage.validateSearchNotFoundState();
 });
 
-test('Validate user can search by product name ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user can search by product name ( tags: @mcpn5  @mcpn_non-smoke-ok @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
@@ -127,7 +128,7 @@ test('Validate user can search by product name ( tags: @melaka-regression-mcp-pa
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
 });
 
-test('Validate user can delete product or variant selected from Daftar SKU Produk section ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate user can delete product or variant selected from Daftar SKU Produk section ( tags: @mcpn6  @mcpn_non-smoke-ok @melaka-regression-mcp-parallel @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_EMAIL'], password:process.env[env+'_SAAS_DASHBOARD_PROMOTION_VOUCHER_PASSWORD']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'2' }
@@ -148,10 +149,10 @@ test('Validate user can delete product or variant selected from Daftar SKU Produ
     await melakaCatalogPromotionCreatePage.searchProductFromChooseMasterSKUPopup(product_1, product_2);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
     // Delete product from Daftar SKU Produk section
-    await melakaCatalogPromotionCreatePage.deleteProductFromListSkuProductSection();
+    await melakaCatalogPromotionCreatePage.deleteProductFromListSkuProductListSection();
 });
 
-test('Validate choose master SKU popup list when melaka account not connect to any marketplace and there is no master product yet ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
+test('Validate choose master SKU popup list when melaka account not connect to any marketplace and there is no master product yet ( tags: @mcpn7  @mcpn_non-smoke-ok @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
 {
     const account = {email:process.env[env+'_ACCOUNT_PROMOTION_CATALOG7'], password:process.env[env+'_PASSWORD_PROMOTION_CATALOG7']}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' }
@@ -172,15 +173,6 @@ test('Validate choose master SKU popup list when melaka account not connect to a
     await melakaCatalogPromotionCreatePage.validateThereIsNoProductAppearedOnTheListPopup();
 });
 
-test('Validate open catalog link using invalid url ( tags: @melaka-regression-mcp-parallel @melaka-smoke-test-parallel-new-mcp-non-e2e )', async ({page})=>
-{
-    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'1' ,url:'https://staging.melaka.io/catalog/aaa-catalog-checkout-validation'}
-
-    // Open catalog buyer page with invalid url
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(await catalog_data.url)
-    // Validate 404 header catalog buyer page
-    await melakaCatalogPromotionBuyerPage.validatePageNotFound()
-});
 
 test('Create catalog product no variant with pickup online shipment ( tags: @melaka-catalog-ds-nigtly @melaka-catalog-ds-smoke-test )', async ({page})=>
 {

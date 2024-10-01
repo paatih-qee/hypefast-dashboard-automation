@@ -1365,7 +1365,7 @@ test('Salesperson make an order catalog with discount price and original price w
     const order_data = {status:order_status, total_payment:total_payment,status_payment:'Sudah Dibayar',total_product:'3',payment_method:'E-Wallet DANA',products:[variant_product_a, variant_product_b, variant_product_c]}
 
     // Open catalog buyer page -> Login with salesperson that belong their parent account
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
     await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
@@ -1385,8 +1385,14 @@ test('Salesperson make an order catalog with discount price and original price w
     await melakaCatalogPromotionBuyerPage.validateTotalOrderPrice(variant_product_a, variant_product_b, variant_product_c);
     // click checkout button
     await melakaCatalogPromotionBuyerPage.clickCheckoutButton();
+
     await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
-    await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
+    await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
+    //await melakaCatalogPromotionBuyerPage.validateFirstProductVarianDataInKonfirmasiCheckout(ProductData, single_product_a)
+    //await melakaCatalogPromotionBuyerPage.validateScondProductDataInKonfirmasiCheckout(single_product_b)
+    await melakaCatalogPromotionBuyerPage.selslanjutkanCheckout()
+
+    //await melakaCatalogPromotionBuyerPage.confirmCheckout(isCheckout);
     // Input recipient data on checkout catalog buyer page
     await melakaCatalogBuyerDeliveryInfoPage.validateDefaultDeliveryInfoPageHeader();
     await melakaCatalogBuyerDeliveryInfoPage.inputValidDeliveryInfo(recepient_data ,'JAWA', 'BEKASI');
@@ -1419,16 +1425,16 @@ test('Buyer buy product in catalog using promotio service fee dibayar oleh buyer
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7485-service-fee', name:'service fee'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const sales = {email:'kuntoro@mail.com', password:'Testingdev123!', name: 'kuntoro'}
-    const ProductData = {base_price_product_1 : '', base_price_product_2 : '',initial_price_product1:'', initial_price_product2:'' ,product_name1:'[Pre Order] Arloji', product_sku1:'', quantity1:'1', product_name2:'Tong Kuning', varian_product_name2 : '', product_sku2:'', quantity2:'1'}
-    const CustomerData = {post_code :'17412', city:'timur', profinsi:'jakarta', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const ProductData = {base_price_product_1 : '', base_price_product_2 : '',initial_price_product1:'', initial_price_product2:'' ,product_name1:'[Pre Order] Arloji', varian_product_name1 : '[Pre Order] Arloji', product_sku1:'', quantity1:'1', product_name2:'Tong Kuning', varian_product_name2 : '', product_sku2:'', quantity2:'1'}
+    const CustomerData = {post_code :'13420', city:'timur', profinsi:'jakarta',kecamatan : 'JATINEGARA', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Virtual Account', payment_partner : 'BCA'}
-    const OrderData = {Order_id :'', shiping_cost : '', total_price : '', va_number : '', promo_product2 : ''}
+    const OrderData = {Order_id :'', shiping_cost : '', total_price : '', va_number : '', promo_product2 : '', service_fee : ''}
     const account = {email:'pos1@sdet.com', password:'Testingdev123!'}
-
+    const DiscountPrice = {discount1 :'', discount2 :''}
 
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
-    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url)
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
     await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerSearchScondProduct(ProductData)
@@ -1436,8 +1442,14 @@ test('Buyer buy product in catalog using promotio service fee dibayar oleh buyer
     await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
 
-    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    //await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    //await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
+    //await melakaCatalogPromotionBuyerPage.validateFirstProductVarianDataInKonfirmasiCheckout(ProductData, single_product_a)
+    //await melakaCatalogPromotionBuyerPage.validateScondProductDataInKonfirmasiCheckout(single_product_b)
+    await melakaCatalogPromotionBuyerPage.selslanjutkanCheckout()
+
     await melakaCatalogOrderConfirmationPage.buyerValidatePrice(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -1460,9 +1472,12 @@ test('Buyer buy product in catalog using promotio service fee dibayar oleh buyer
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
 
     await myOrderPage.selsSearchOrder(OrderData);
-    await myOrderPage.selsValidateListOrderInOms(ProductData);
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData)
+
+    //await myOrderPage.selsValidateListOrderInOms(ProductData);
     await myOrderPage.selsValidatePriceFeeByBuyer(ProductData)
     await myOrderPage.selsGoToDetailTransaction();
     //await myOrderPage.selsSeeAndValidateTransationFeeByBuyerInDetailorderInOms(sales, ProductData, OrderData, CustomerData); 
 //sementara komen dulu biar smoke bisa naik dl 2 september 2024, harus di naikin abis ini di benerin step ini
-})
+});

@@ -478,6 +478,7 @@ constructor(page) {
     this.my_order_detail_popup_send_reminder_due_date_value = '[data-testid="my-order__text__send-reminder-modal-invoice-due-at-value"]:visible';
     this.my_order_detail_popup_confirmation_send_reminder_button = '[data-testid="my-order__button__send-reminder-modal-send"]:visible';
     this.my_order_list_pay_button = '[data-testid="my-order__secondary-action-button"]>span';
+    this.my_order_confirm_pembayaran_button_in_popup_konfirmasi_pembayaran = '[data-testid="my-order__confirm-payment__button__primary"]';
     // Return popup
     this.my_order_list_return_button = '[data-testid="my-order__tertiary-action-button"]';
     this.my_order_popup_return_store_name = '[data-testid="my-order-popup-return__text__store-name__value"]';
@@ -558,10 +559,191 @@ constructor(page) {
     this.detail_retur_button = '[data-testid="returned-product-indicator__return-detail__button"]'
 
     this.original_product_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__product-original-price"]'
-    this.total_calculation_retur_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__returned-amount""]'
+    this.total_calculation_retur_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__returned-amount"]'
+    this.retur_qtt = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[1]/div[2]/div[1]/div/div[1]/div[1]/span'
     this.total_retur_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__returned-total-amount"]'
 
+    this.status_history_timestamp_detail_transaction = '[data-testid="my-order-detail-popup__history-changed-at"]'
+
+    this.close_retur_popup = '[data-testid="my-order__button__close"]'
+    this.go_to_cashier_menu = '[data-testid="home__menu__kasir"]'
 }
+
+async cashierValidateDetailTransactionUsingCreditAndCasPaymentMetodeSingleProduct(split_payment_data, transaction_data,product,total_base_price_data_product, payment_data){
+    var my_order_detail_popup_product_name = await this.page.textContent(this.my_order_detail_popup_product_name);
+    console.log('nama barang = ' + my_order_detail_popup_product_name)
+    expect(product.product1).toEqual(my_order_detail_popup_product_name);
+
+    var my_order_detail_popup_product_price = await this.page.textContent(this.my_order_detail_popup_product_price);
+    var my_order_detail_popup_product_price_int = parseInt(my_order_detail_popup_product_price.replace(/\D/g, ""));
+    console.log('total harga per prodak di detail OMS = ' + my_order_detail_popup_product_price)
+    expect(total_base_price_data_product.total_payment).toEqual(my_order_detail_popup_product_price_int)
+
+    var my_order_detail_popup_price_paid_value = await this.page.textContent(this.my_order_detail_popup_price_paid_value);
+    var my_order_detail_popup_price_paid_value_int = parseInt(my_order_detail_popup_price_paid_value.replace(/\D/g, ""));
+    console.log('harga yang dibayarkan detail OMS = ' + my_order_detail_popup_price_paid_value)
+    expect(total_base_price_data_product.total_payment).toEqual(my_order_detail_popup_price_paid_value_int)
+
+    var paymet_amount_split_credit = await this.page.textContent(this.paymet_amount_split+">> nth=0");
+    var paymet_amount_split_credit_int = parseInt(paymet_amount_split_credit.replace(/\D/g, ""));
+    console.log('harga yang dibayarkan dengan Credit = ' + paymet_amount_split_credit)
+    expect(split_payment_data.Credit_retur).toEqual(paymet_amount_split_credit_int)
+
+    var paymet_amount_split_cash = await this.page.textContent(this.paymet_amount_split+">> nth=1");
+    var paymet_amount_split_cash_int = parseInt(paymet_amount_split_cash.replace(/\D/g, ""));
+    console.log('harga yang dibayarkan dengan tunai = ' + paymet_amount_split_cash)
+    expect(split_payment_data.Tunai).toEqual(paymet_amount_split_cash_int)
+
+    var payment_metode_name1 = await this.page.textContent(this.payment_metode_name+">> nth=0");
+    console.log('metode pembayaran = ' + payment_metode_name1)
+    expect(payment_metode_name1).toEqual('Kredit Toko');
+
+    var payment_metode_name2 = await this.page.textContent(this.payment_metode_name+">> nth=1");
+    console.log('metode pembayaran = ' + payment_metode_name2)
+    expect(payment_metode_name2).toEqual('Tunai');
+
+    var my_order_detail_page_total_income_price = await this.page.textContent(this.my_order_detail_page_total_income_price);
+    var my_order_detail_page_total_income_price_int = parseInt(my_order_detail_page_total_income_price.replace(/\D/g, ""));
+    console.log('harga yang dibayarkan detail OMS = ' + my_order_detail_page_total_income_price)
+    expect(total_base_price_data_product.total_payment).toEqual(my_order_detail_page_total_income_price_int);
+
+    var reference_number_detail_transaction = await this.page.textContent(this.reference_number_detail_transaction);
+    console.log('reference number = ' + reference_number_detail_transaction)
+    expect(payment_data.reference).toEqual(reference_number_detail_transaction);
+
+    var my_order_detail_popup_oder_number = await this.page.textContent(this.my_order_detail_popup_oder_number);
+    console.log('order number = ' + my_order_detail_popup_oder_number)
+    expect(transaction_data.no_order).toEqual(my_order_detail_popup_oder_number);
+
+}
+
+async goToCashierMenu(){
+    await this.page.click(this.go_to_cashier_menu, {timeout:20000});
+    await this.page.waitForTimeout(1000);
+}
+
+async cashierClosePopupRetur(){
+    await this.page.click(this.close_retur_popup, {timeout:20000});
+    await this.page.waitForTimeout(1000);
+    
+}
+async cashiervalidateReturSingleproduct(base_price_data_product){
+    
+    var original_product_price_in_detail_pesanan_retur_popup = await this.page.textContent(this.original_product_price_in_detail_pesanan_retur_popup);
+    var original_product_price_in_detail_pesanan_retur_popup_int = parseInt(original_product_price_in_detail_pesanan_retur_popup.replace(/\D/g, ""));
+    console.log('harga  prodak di detail popup retur = ' + original_product_price_in_detail_pesanan_retur_popup)
+    expect(original_product_price_in_detail_pesanan_retur_popup_int).toEqual(base_price_data_product.base_price_product1);
+
+    var retur_qtt = await this.page.textContent(this.retur_qtt);
+    var retur_qtt_int = parseInt(retur_qtt.replace(/\D/g, ""));
+    console.log('total qtt prodak yang di retur = ' + retur_qtt)
+
+    var total_calculation_retur_price_in_detail_pesanan_retur_popup = await this.page.textContent(this.total_calculation_retur_price_in_detail_pesanan_retur_popup);
+    var total_calculation_retur_price_in_detail_pesanan_retur_popup_int = parseInt(total_calculation_retur_price_in_detail_pesanan_retur_popup.replace(/\D/g, ""));
+    console.log(' total harga  prodak di detail popup retur = ' + total_calculation_retur_price_in_detail_pesanan_retur_popup)
+
+    var total_retur_price_in_detail_pesanan_retur_popup = await this.page.textContent(this.total_retur_price_in_detail_pesanan_retur_popup);
+    var total_retur_price_in_detail_pesanan_retur_popup_int = parseInt(total_retur_price_in_detail_pesanan_retur_popup.replace(/\D/g, ""));
+    console.log('total pengembalian nominal retur = ' + total_retur_price_in_detail_pesanan_retur_popup)
+
+    var total_kalkulasi = original_product_price_in_detail_pesanan_retur_popup_int * retur_qtt_int
+    expect(total_kalkulasi).toEqual(total_calculation_retur_price_in_detail_pesanan_retur_popup_int);
+
+    expect(total_retur_price_in_detail_pesanan_retur_popup_int).toEqual(total_calculation_retur_price_in_detail_pesanan_retur_popup_int);
+
+}
+
+async selsCloseDetailPopupOrder(){
+    await this.page.click(this.my_order_detail_popup_close_button, {timeout:20000});
+    await this.page.waitForTimeout(1000);
+}
+
+async selsValidateStatusPaymentSucessConfirmTransfer(){
+    var my_order_detail_history_order_created = await this.page.textContent(this.my_order_detail_history_order_created+">> nth=0");
+    console.log('status di detail  oms  = ' + my_order_detail_history_order_created)
+    expect(my_order_detail_history_order_created).toContain('Order Selesai');
+}
+
+
+async selsConfirmPembayaranTransfermanualInPopupConfirmation(){
+    await this.page.click(this.my_order_confirm_pembayaran_button_in_popup_konfirmasi_pembayaran, {timeout:20000});
+    await this.page.waitForTimeout(2000);
+    await this.page.waitForSelector(this.order_list_atur_pengiriman_button, { state: 'hidden' });
+
+}
+
+async selsConfirmPembayaranTransfermanual(){
+    await this.page.click(this.my_order_list_pay_button, {timeout:20000});
+    await this.page.waitForTimeout(2000);
+}
+
+async selsValidateListOrderFirstProductInOms(ProductData){
+    var order_list_product_name1 = await this.page.textContent(this.order_list_product_name+">> nth=0");
+    console.log('nama prodak  pertama di list oms  = ' + order_list_product_name1)
+    expect(order_list_product_name1).toContain(ProductData.product_name2);
+
+    var order_list_product_variant_name1 = await this.page.textContent(this.order_list_product_variant_name+">> nth=0");
+    console.log('nama prodak varian pertama di list oms  = ' + order_list_product_variant_name1)
+    expect(order_list_product_variant_name1).toContain(ProductData.product_name2);
+
+    var order_list_product_variant_price1 = await this.page.textContent(this.order_list_product_variant_price+">> nth=0");
+    var order_list_product_variant_price1_int = parseInt(order_list_product_variant_price1.replace(/\D/g, ""));
+    console.log('harga prodak pertama di list oms  = ' + order_list_product_variant_price1_int)
+    expect(order_list_product_variant_price1_int).toEqual(parseInt(ProductData.base_price_product_2));
+}
+
+async selsValidateListOrderscondProductInOms(ProductData){
+    var order_list_product_name2 = await this.page.textContent(this.order_list_product_name+">> nth=1");
+    console.log('nama prodak  kedua di list oms  = ' + order_list_product_name2)
+    expect(order_list_product_name2).toContain(ProductData.product_name1);
+
+    var order_list_product_variant_name2 = await this.page.textContent(this.order_list_product_variant_name+">> nth=1");
+    console.log('nama prodak varian kedua di list oms  = ' + order_list_product_variant_name2)
+    expect(order_list_product_variant_name2).toEqual(ProductData.varian_product_name1);
+
+    var order_list_product_variant_price2 = await this.page.textContent(this.order_list_product_variant_price+">> nth=1");
+    var order_list_product_variant_price2_int = parseInt(order_list_product_variant_price2.replace(/\D/g, ""));
+    console.log('harga prodak kedua di list oms  = ' + order_list_product_variant_price2_int)
+    expect(order_list_product_variant_price2_int).toEqual(parseInt(ProductData.base_price_product_1));
+}
+
+
+async selsValidateListOrderInOms(ProductData){
+    var order_list_product_name1 = await this.page.textContent(this.order_list_product_name+">> nth=0");
+    console.log('nama prodak  pertama di list oms  = ' + order_list_product_name1)
+    expect(order_list_product_name1).toContain(ProductData.product_name2);
+
+    var order_list_product_name2 = await this.page.textContent(this.order_list_product_name+">> nth=1");
+    console.log('nama prodak  kedua di list oms  = ' + order_list_product_name2)
+    expect(order_list_product_name2).toContain(ProductData.product_name1);
+
+    var order_list_product_variant_name1 = await this.page.textContent(this.order_list_product_variant_name+">> nth=0");
+    console.log('nama prodak varian pertama di list oms  = ' + order_list_product_variant_name1)
+    expect(order_list_product_variant_name1).toContain(ProductData.product_name2);
+
+    var order_list_product_variant_name2 = await this.page.textContent(this.order_list_product_variant_name+">> nth=1");
+    console.log('nama prodak varian kedua di list oms  = ' + order_list_product_variant_name2)
+    expect(order_list_product_variant_name2).toEqual(ProductData.varian_product_name1);
+
+    var order_list_product_variant_price1 = await this.page.textContent(this.order_list_product_variant_price+">> nth=0");
+    var order_list_product_variant_price1_int = parseInt(order_list_product_variant_price1.replace(/\D/g, ""));
+    console.log('harga prodak pertama di list oms  = ' + order_list_product_variant_price1_int)
+    expect(order_list_product_variant_price1_int).toEqual(parseInt(DiscountPrice.discount1));
+
+    var order_list_product_variant_price2 = await this.page.textContent(this.order_list_product_variant_price+">> nth=1");
+    var order_list_product_variant_price2_int = parseInt(order_list_product_variant_price2.replace(/\D/g, ""));
+    console.log('harga prodak kedua di list oms  = ' + order_list_product_variant_price2_int)
+    expect(order_list_product_variant_price2_int).toEqual(parseInt(DiscountPrice.discount2));
+
+    var order_list_product_order_price_value = await this.page.textContent(this.order_list_product_order_price_value);
+    var order_list_product_order_price_value_int = parseInt(order_list_product_order_price_value.replace(/\D/g, ""));
+    console.log('total harga di list oms  = ' + order_list_product_order_price_value_int)
+
+    var calculation_total_price = order_list_product_variant_price2_int + order_list_product_variant_price1_int
+   
+    expect(order_list_product_order_price_value_int).toEqual(calculation_total_price);
+}
+
 async cashierGoToDetailReturFromReturPopup(){
     await this.page.click(this.detail_retur_button, {timeout:20000});
     await this.page.waitForTimeout(1000);
@@ -583,7 +765,7 @@ async cashierGoToDetailReturInformation(){
     await this.page.waitForTimeout(1000);
 }
 
-async cashierValidateResultOrderReturSingleProduct(product,total_base_price_data_product, payment_data){
+async cashierValidateResultOrderReturSingleProduct(base_price_data_product, product,total_base_price_data_product, payment_data){
     
     var order_list_status = await this.page.textContent(this.order_list_status);
     console.log('status transaksi = ' + order_list_status)
@@ -605,7 +787,7 @@ async cashierValidateResultOrderReturSingleProduct(product,total_base_price_data
     var order_list_product_order_price_value_int = parseInt(order_list_product_order_price_value.replace(/\D/g, ""));
     console.log('total pendapatan = ' + order_list_product_order_price_value)
     
-    expect(total_base_price_data_product.total_payment).toEqual(order_list_product_order_price_value_int);
+    expect(base_price_data_product.base_price_product1).toEqual(order_list_product_order_price_value_int);
     var total_calculation = order_list_product_variant_price_int * order_list_product_variant_total_int
 
     expect(total_calculation).toEqual(order_list_product_order_price_value_int);
@@ -1201,20 +1383,7 @@ async selsSearchOrder(OrderData){
     await this.page.waitForTimeout(1000);
 }
 
-async selsValidateListOrderInOms(ProductData){
-    var order_list_product_name1 = await this.page.textContent(this.order_list_product_name+">> nth=0");
-    expect(order_list_product_name1).toContain(ProductData.product_name2);
 
-    var order_list_product_name2 = await this.page.textContent(this.order_list_product_name+">> nth=1");
-    expect(order_list_product_name2).toContain(ProductData.product_name1);
-
-    //var order_list_product_variant_name1 = await this.page.textContent(this.order_list_product_variant_name+">> nth=0");
-    //expect(order_list_product_variant_name1).toContain(ProductData.product_name2);
-
-    //var order_list_product_variant_name2 = await this.page.textContent(this.order_list_product_variant_name+">> nth=1");
-    //expect(order_list_product_variant_name2).toContain(ProductData.varian_product_name1);
-
-}
 
 async cashierValidateDetailMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
     

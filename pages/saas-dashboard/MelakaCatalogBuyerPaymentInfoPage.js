@@ -93,6 +93,7 @@ async buyerValidatePriceDibayarOlehBuyer(OrderData){
     var biaya_layanan= await this.page.textContent(this.biaya_layanan);
     var biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
     console.log('total service Fee: ' + biaya_layanan_int )
+    OrderData.service_fee = biaya_layanan_int
 
     var calculation = Subtotal_Harga_Produk_int + shipping_cost_in_detail_pesanan_int - total_discount_and_promotion_int + biaya_layanan_int
     console.log('total calculation : ' + calculation )

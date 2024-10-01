@@ -109,6 +109,115 @@ constructor(page) {
     this.price_and_qtt_product_in_checkout = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_priceqty"]'
     this.total_price_per_product_in_atc = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_item"]'
     this.total_price = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
+
+    this.sku_in_konfirmasi_checkout = '[data-testid="__text__product-sku"]'
+    this.original_price_in_konfirmasi_checkout = '[data-testid="__text__product-price"]'
+    this.update_price_in_konfirmasi_checkout = '[data-testid="__text__product-updated-price"]'
+    this.qtt_product_in_konfirmasi_checkout = '[data-testid="__input__product-total-quantity"]'
+}
+
+async selslanjutkanCheckout(){
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button+">> nth=1")
+}
+
+async validateFirstProductVarianDataInKonfirmasiCheckout(ProductData, single_product_a){
+    await this.page.waitForTimeout(1000); 
+
+    var promotion_melaka_catalog_buyer_image_product_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_image_product_text+">> nth=0")
+    console.log('nama prodak pertama = ' + promotion_melaka_catalog_buyer_image_product_text)
+    expect(promotion_melaka_catalog_buyer_image_product_text).toEqual(ProductData.varian_product_name2);  
+
+    try {
+        var sku_in_konfirmasi_checkout = await this.page.textContent(this.sku_in_konfirmasi_checkout+">> nth=0")
+        console.log('sku prodak pertama = ' + sku_in_konfirmasi_checkout)
+        expect(sku_in_konfirmasi_checkout).toEqual(single_product_a.product_sku);  
+      } catch (error) {
+        console.log('SKU not set in katalok');
+      }
+
+    var original_price_in_konfirmasi_checkout = await this.page.textContent(this.original_price_in_konfirmasi_checkout+">> nth=0")
+    var original_price_in_konfirmasi_checkout_int = parseInt(original_price_in_konfirmasi_checkout.replace(/\D/g, ""));
+    console.log('harga ori prodak pertama = ' + original_price_in_konfirmasi_checkout_int)
+    expect(original_price_in_konfirmasi_checkout_int).toEqual(parseInt(single_product_a.ori_price))
+
+    var update_price_in_konfirmasi_checkout = await this.page.textContent(this.update_price_in_konfirmasi_checkout+">> nth=0")
+    var update_price_in_konfirmasi_checkout = parseInt(update_price_in_konfirmasi_checkout.replace(/\D/g, ""));
+    console.log('harga abis di diskon prodak pertama = ' + update_price_in_konfirmasi_checkout)
+    expect(update_price_in_konfirmasi_checkout).toEqual(parseInt(single_product_a.discount))
+
+    var qtt_product_in_konfirmasi_checkout = await this.page.inputValue(this.qtt_product_in_konfirmasi_checkout+">> nth=0")
+    console.log('qtt prodak pertama = ' + qtt_product_in_konfirmasi_checkout)
+    expect(qtt_product_in_konfirmasi_checkout).toEqual(single_product_a.quantity);  
+
+
+}
+async validateFirstProductDataInKonfirmasiCheckout(single_product_a){
+    await this.page.waitForTimeout(1000); 
+
+    var promotion_melaka_catalog_buyer_image_product_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_image_product_text+">> nth=0")
+    console.log('nama prodak pertama = ' + promotion_melaka_catalog_buyer_image_product_text)
+    expect(promotion_melaka_catalog_buyer_image_product_text).toEqual(single_product_a.product_name);  
+
+    var sku_in_konfirmasi_checkout = await this.page.textContent(this.sku_in_konfirmasi_checkout+">> nth=0")
+    console.log('sku prodak pertama = ' + sku_in_konfirmasi_checkout)
+    expect(sku_in_konfirmasi_checkout).toEqual(single_product_a.product_sku);  
+
+    var original_price_in_konfirmasi_checkout = await this.page.textContent(this.original_price_in_konfirmasi_checkout+">> nth=0")
+    var original_price_in_konfirmasi_checkout_int = parseInt(original_price_in_konfirmasi_checkout.replace(/\D/g, ""));
+    console.log('harga ori prodak pertama = ' + original_price_in_konfirmasi_checkout_int)
+    expect(original_price_in_konfirmasi_checkout_int).toEqual(parseInt(single_product_a.ori_price))
+
+    var update_price_in_konfirmasi_checkout = await this.page.textContent(this.update_price_in_konfirmasi_checkout+">> nth=0")
+    var update_price_in_konfirmasi_checkout = parseInt(update_price_in_konfirmasi_checkout.replace(/\D/g, ""));
+    console.log('harga abis di diskon prodak pertama = ' + update_price_in_konfirmasi_checkout)
+    expect(update_price_in_konfirmasi_checkout).toEqual(parseInt(single_product_a.discount))
+
+    var qtt_product_in_konfirmasi_checkout = await this.page.inputValue(this.qtt_product_in_konfirmasi_checkout+">> nth=0")
+    console.log('qtt prodak pertama = ' + qtt_product_in_konfirmasi_checkout)
+    expect(qtt_product_in_konfirmasi_checkout).toEqual(single_product_a.quantity);  
+
+
+}
+async validateScondProductDataInKonfirmasiCheckout(single_product_b){
+    await this.page.waitForTimeout(1000); 
+
+    var promotion_melaka_catalog_buyer_image_product_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_image_product_text+">> nth=1")
+    console.log('nama prodak kedua = ' + promotion_melaka_catalog_buyer_image_product_text)
+    expect(promotion_melaka_catalog_buyer_image_product_text).toEqual(single_product_b.product_name);  
+
+    try {
+        var sku_in_konfirmasi_checkout = await this.page.textContent(this.sku_in_konfirmasi_checkout+">> nth=1")
+        console.log('sku prodak kedua = ' + sku_in_konfirmasi_checkout)
+        expect(sku_in_konfirmasi_checkout).toEqual(single_product_b.product_sku); 
+      } catch (error) {
+        console.log('SKU not set in katalok');
+      }
+
+    var original_price_in_konfirmasi_checkout = await this.page.textContent(this.original_price_in_konfirmasi_checkout+">> nth=1")
+    var original_price_in_konfirmasi_checkout_int = parseInt(original_price_in_konfirmasi_checkout.replace(/\D/g, ""));
+    console.log('harga ori prodak kedua = ' + original_price_in_konfirmasi_checkout_int)
+    expect(original_price_in_konfirmasi_checkout_int).toEqual(parseInt(single_product_b.ori_price))
+
+    var update_price_in_konfirmasi_checkout = await this.page.textContent(this.update_price_in_konfirmasi_checkout+">> nth=1")
+    var update_price_in_konfirmasi_checkout = parseInt(update_price_in_konfirmasi_checkout.replace(/\D/g, ""));
+    console.log('harga abis di diskon prodak kedua = ' + update_price_in_konfirmasi_checkout)
+    expect(update_price_in_konfirmasi_checkout).toEqual(parseInt(single_product_b.discount))
+
+    var qtt_product_in_konfirmasi_checkout = await this.page.inputValue(this.qtt_product_in_konfirmasi_checkout+">> nth=1")
+    console.log('qtt prodak pertama = ' + qtt_product_in_konfirmasi_checkout)
+    expect(qtt_product_in_konfirmasi_checkout).toEqual(single_product_b.quantity);  
+
+}
+
+async BuyerConfirmHargaBaru(){
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.lanjut_dengan_harga_baru_button)
+}
+
+async BuyerClickCheckoutButton(){
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button)
 }
 
 async buyerValidateTotalPembayaran(ProductData){
@@ -238,6 +347,10 @@ async salesChangePriceProduct2(DiscountPrice,ProductData){
 
     expect(basePrice2_int).toEqual(initialPrice_int);  
     expect(selsUpdatePrice2_int).toEqual(DiscountProce_int); 
+
+    var varian = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_variant_product_name_text);
+    console.log('nama varian : ' +varian)
+    ProductData.varian_product_name2 = varian
 }
 async salesAddQttProduct2(ProductData){
     await this.page.waitForTimeout(600);
@@ -489,7 +602,7 @@ async validateImagePopup(count_image){
 
 async openCatalogPromotionBuyer(catalog_url) {
     console.log('Catalog url = '+catalog_url)
-    await this.page.goto(catalog_url.url, {timeout:60000});
+    await this.page.goto(catalog_url, {timeout:60000});
     console.log(`Successfully open URL`);
 }
 

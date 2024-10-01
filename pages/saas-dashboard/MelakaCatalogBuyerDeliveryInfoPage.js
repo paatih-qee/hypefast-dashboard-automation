@@ -78,6 +78,8 @@ constructor(page) {
     this.total_pembayaran = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
 }
 
+
+
 async buyerValidateCustomerData(CustomerData){
     var title_page =  await this.page.textContent(this.title_page);
     console.log('selamat anada ada di step selanjutnya : ' + title_page )
@@ -293,7 +295,7 @@ async inputRecipientAddress(address, province_query, city_query){
 }
 
 async inputValidDeliveryInfo(recipient,province_query, city_query){
-    await this.page.click(this.catalog_buyer_manual_shipment, { timeout: 10000 });
+    //await this.page.click(this.catalog_buyer_manual_shipment, { timeout: 10000 });
     await this.inputRecipientName(recipient.name);
     await this.inputRecipientPhoneNumber(recipient.phone);
     await this.inputRecipientEmail(recipient.email);
@@ -423,6 +425,7 @@ async validateProductListOrderDetailsManualWithShippingFee(shipment,total_paymen
 }
 
 async validateTotalProductAndPayment(total_payment,...products) {
+    await this.page.waitForTimeout(900)
     let total_product = products.length
     let total_qty = 0
     // verify products

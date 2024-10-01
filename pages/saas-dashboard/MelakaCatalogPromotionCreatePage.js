@@ -133,7 +133,21 @@ constructor(page) {
     
     // togel munculin stok yang hanya >0
     this.toggle_stock_not_zero = '[data-testid="create-catalog-melaka-promotion__settings__toggle__hide-empty-stock"]'
+    this.create_catalog_melaka_romotion__checkbox__collection_card = '[data-testid="create-catalog-melaka-promotion__checkbox__collection-card"]';
+    this.delete_list_produduct_create_catalog_page = '[data-testid="create-catalog-melaka-promotion__button__bulk-delete-sku-pro"]'
+    this.confirm_delete_product_from_list = '[data-testid="__bulk-delete__save-button"]'
+    this.empty_page_product_list = '[data-testid="create-catalog-melaka-promotion__text__empty-items-title"]'
+}
 
+async deleteProductFromListSkuProductListSection(){
+    await this.page.click(this.create_catalog_melaka_romotion__checkbox__collection_card);
+    await this.page.click(this.delete_list_produduct_create_catalog_page);
+    await this.page.click(this.confirm_delete_product_from_list);
+
+    var empty_page_product_list = await this.page.textContent(this.empty_page_product_list);
+    console.log('status di detail  list sku  = ' + empty_page_product_list)
+    expect(empty_page_product_list).toEqual('Belum ada SKU terpilih');
+    
 }
 
 async chooseStockAvailableTogleOn(){
@@ -256,7 +270,7 @@ async addProductFromChooseMasterSKUPopup(...products) {
 async searchProductFromChooseMasterSKUPopup(...products) {
     // Assert title popup
     await this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_product_name_text).first().waitFor();
-    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih Master SKU');
+    await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_title)).toHaveText('Pilih SKU Produk');
     // verify products
     for (let x = 0; x < products.length; x++)  {
         // search spesific product
