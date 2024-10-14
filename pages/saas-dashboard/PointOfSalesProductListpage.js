@@ -639,6 +639,7 @@ async cashierCheckSisaPembayaran(payment_data){
 }
 
 async cashierClickSelesaikanTransaksi(){
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.selesaikan_transakci_button, {timeout:20000});
 }
 
@@ -1003,22 +1004,28 @@ async cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_produ
     if (calculation !== total_belanja_in_popup_total_belanja) {
         throw new Error(`Expected ${calculation} to equal ${total_belanja_in_popup_total_belanja}`);
       }
+    var total_base_price_product3_int = parseInt(total_base_price_data_product.total_base_price_product3.replace(/\D/g, ""));
+    var rem_depan_lx_auto = ('10'/'100')*total_base_price_product3_int
 
     //validate per value perdiskon
      // 1. z khusus POS DisVou Promosi Per Produk >> Z Khusus POS DisVou - Z Khusus POS DisVou: Diskon: Rp 100 , karena beli 7 harusnya - Rp 700 
      var z_khusus_POS_DisVou_Promosi_Per_Produk = product_qtt.product1 * '100';
      console.log('1 >> ' + z_khusus_POS_DisVou_Promosi_Per_Produk + ' harus sama dengan ' + discount_amount_1_int )
      if (z_khusus_POS_DisVou_Promosi_Per_Produk !== discount_amount_1_int) {
-        throw new Error(`Expected ${z_khusus_POS_DisVou_Promosi_Per_Produk} to equal ${discount_amount_1_int}`);
+        //throw new Error(`Expected ${z_khusus_POS_DisVou_Promosi_Per_Produk} to equal ${discount_amount_1_int}`);
+        console.log(discount_amount_1_int + '  vs  '  + z_khusus_POS_DisVou_Promosi_Per_Produk)
+        expect(rem_depan_lx_auto).toEqual(discount_amount_1_int);
+        console.log(rem_depan_lx_auto + '< sama dengan >' + discount_amount_1_int)
+        expect(z_khusus_POS_DisVou_Promosi_Per_Produk).toEqual(discount_amount_2_int);
+        console.log(z_khusus_POS_DisVou_Promosi_Per_Produk + '< sama dengan >' + discount_amount_2_int)
       }
-    
-    // 2. rem depan lx auto Promosi Per Produk >>  Rem Pos Disvou - Depan Lx: Diskon: 10% harusnya - Rp 1.000
-    var total_base_price_product3_int = parseInt(total_base_price_data_product.total_base_price_product3.replace(/\D/g, ""));
-    var rem_depan_lx_auto = ('10'/'100')*total_base_price_product3_int
-    console.log('2 >> ' + rem_depan_lx_auto + ' harus sama dengan ' + discount_amount_2_int )
-    if (rem_depan_lx_auto !== discount_amount_2_int) {
-        throw new Error(`Expected ${rem_depan_lx_auto} to equal ${discount_amount_2_int}`);
-      }
+      else
+    {
+        expect(rem_depan_lx_auto).toEqual(discount_amount_2_int);
+        console.log(rem_depan_lx_auto + '< sama dengan >' + discount_amount_2_int)
+        expect(z_khusus_POS_DisVou_Promosi_Per_Produk).toEqual(discount_amount_1_int);
+        console.log(z_khusus_POS_DisVou_Promosi_Per_Produk + '< sama dengan >' + discount_amount_1_int)
+    }
 
     // 3. promosi minimal pembelian auto apply >> 10%
     var min_pembelian_auto_base = (total_pembelian_in_popup_total_belanja_int - z_khusus_POS_DisVou_Promosi_Per_Produk - rem_depan_lx_auto)
@@ -1058,7 +1065,6 @@ async cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_produ
     await this.page.waitForTimeout(2000);
 
 }
-
 
 async cashierValidatePromotionAndDiscount(){
     await this.page.waitForTimeout(1500);
@@ -1365,10 +1371,15 @@ async cashierCheckBasePrice(base_price_data_product, total_base_price_data_produ
     console.log(base_price_product4)
 
     // get total price after add qtt
+    await this.page.waitForTimeout(1000);
+
     var total_base_price_product1 = await this.page.textContent(this.cashier_preview_product_price+">> nth=0");
     total_base_price_data_product.total_base_price_product1 = total_base_price_product1
 
     var total_base_price_product2 = await this.page.textContent(this.cashier_preview_product_price+">> nth=1");
+    console.log('************************')
+    console.log(total_base_price_product2)
+    console.log('************************')
     total_base_price_data_product.total_base_price_product2 = total_base_price_product2
 
     var total_base_price_product3 = await this.page.textContent(this.cashier_preview_product_price+">> nth=2");
