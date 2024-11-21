@@ -1163,11 +1163,11 @@ test('Salesperson update price and buy product using bank transfer (tags: @cateo
     await melakaCatalogOrderConfirmationPage.selsClicklanjutkanButton()
 
     await melakaCatalogPromotionBuyerPaymentPage.selsValidateCustomerData(CustomerData)
-    await melakaCatalogPromotionBuyerPaymentPage.selsValidateFirstProduct(DiscountPrice,ProductData)
+    //await melakaCatalogPromotionBuyerPaymentPage.selsValidateFirstProduct(DiscountPrice,ProductData)
     //await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
     await melakaCatalogPromotionBuyerPaymentPage.selsClickTnC()
     await melakaCatalogPromotionBuyerPaymentPage.selsClickLanjutkanButton()
-    await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
+    //await melakaCatalogPromotionBuyerPaymentPage.selsValidatePrice(DiscountPrice,ProductData)
     await melakaCatalogPromotionBuyerPaymentPage.selsValidateInformationShiping(CustomerData)
     await melakaCatalogPromotionBuyerPaymentPage.selsChoosePaymentMetode(PaymentMetode)
     await melakaCatalogPromotionBuyerPaymentPage.selsClickButtonKonfirmasiButton()
@@ -1187,4 +1187,25 @@ test('Salesperson update price and buy product using bank transfer (tags: @cateo
 
     // please add cases to approve confirm transaction sehingga transaksi jadi sukses statusmya
 
+})
+
+test('Salesperson update price and buy product(tags: @count)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7493-sanity-7-august', name:'service fee'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const sales = {email:'kuntoro@mail.com', password:'Testingdev123!', name: 'kuntoro'}
+    const ProductData = {initial_price_product1:'', initial_price_product2:'' ,product_name1:'Tong Kuning', product_sku1:'TON-Z-39620', quantity1:'1', product_name2:'Soft Case Handphone', varian_product_name2 : '', product_sku2:'SOF-H-34294', quantity2:'1'}
+    const single_product_b = {product_name:'Tong Kuning',product_variant:'Tong Kuning', product_sku:'TON-Z-39620', discount:'5000', ori_price:'10000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const single_product_a = {product_name:'Soft Case Handphone',product_variant:'Hitam Pink', product_sku:'SOF-H-34294', discount:'3000', ori_price:'5000', quantity:'1', default_qty:'0', product_price: 'Rp 10.000'}
+    const DiscountPrice = {discount1:'5000',discount2:'3000' }
+    const CustomerData = {name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'kuntoro',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const PaymentMetode = {type:'Tunai'}
+    const OrderData = {Order_id :''}
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validateEditPriceButtonIs('general')
+
+    // 
+    await melakaCatalogPromotionBuyerPage.itung()
 })

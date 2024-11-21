@@ -428,6 +428,8 @@ constructor(page) {
     this.cash_in_rincian_payment = '[data-testid="cashier-split-payment__info__payment-method__label__cash"]'
 }
 
+
+
 async cashierValidateTotalPembayarantUsingCreditAndTunai(split_payment_data, total_base_price_data_product, retur_data)
 {
     var total_tagihan_pilih_pembayaran_popup = await this.page.textContent(this.total_tagihan_pilih_pembayaran_popup);
@@ -3064,6 +3066,9 @@ async inputDiscountAndValidateTotalPayment(discount_data, payment_data) {
             break;
     }
 
+    await this.page.fill(this.note_discount_onthefly_popup, "oke deh", {timeout:50000});
+
+
     // Click save discount button
     this.page.click(this.cashier_preview_save_discount_button, {timeout:20000})
     // Click back from promotion and discount applied popup
@@ -3645,8 +3650,8 @@ async validatePointInPilihPelanggan(loyalty_point, recipient_data ){
 
 async clickSimpanDraftButton (){
     await this.page.waitForTimeout(3000);
-    //await this.page.click(this.simpanDraftButton, {timeout:20000});
-    await this.page.getByRole('button', { name: 'Simpan' }).click();
+    await this.page.click(this.cashier_product_list_save_button, {timeout:20000});
+    //await this.page.getByRole('button', { name: 'Simpan' }).click();
 }
 
 async inputDraftPopup (draft_Name, draft_Note, get_Value_Product_Popup_Draft, get_Value_Barang_Popup_Draft, get_Value_Total_Price_Order_Popup_Draft){
@@ -3666,9 +3671,9 @@ async inputDraftPopup (draft_Name, draft_Note, get_Value_Product_Popup_Draft, ge
 
     await this.page.fill(this.namaOrderPopUpDraft, draft_Name);
     await this.page.fill(this.catatanOrderPopupDraft, draft_Note );
-
+    console.log("-----------------<>---------------")
+    await this.page.waitForTimeout(1000);
     await this.page.click(this.simpanOrderPopupDraft, {timeout:20000});
-
 }
 
 async goToDraftListkKasirMenu (){

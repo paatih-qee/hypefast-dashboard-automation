@@ -66,9 +66,11 @@ constructor(page) {
     this.email_information = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[1]/p'
     this.address_data = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div/div[3]/p'
     this.shipping_sicepat_reg = '[data-testid="catalog-buyer-shipping-info__REG-sicepat"]'
+    this.shipping_sicepat_vip = '[data-testid="catalog-buyer-shipping-info__SiCepat Ekspres REGVIP"]'
+    this.shipping_JnT_reg = '[data-testid="catalog-buyer-shipping-info__EZ-jnt"]'
     this.shipping_cost = '[data-testid="catalog-buyer-shipping-info__Rp 9.000"]'
     this.shipping_cost_in_detail_pesanan = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_fee"]'
-
+    this.shipping_NinjaExpressReguler = '[data-testid="catalog-buyer-shipping-info__standard-ninja"]'
     this.product_name_in_cart = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_name"]'
     this.total_price_per_product_in_atc = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_item"]'
     this.Subtotal_Harga_Produk = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
@@ -76,13 +78,135 @@ constructor(page) {
     this.total_discount_and_promotion = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/button/div/span[2]'
     this.discount_and_promotion_detail = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/div[3]/div/div/span'
     this.total_pembayaran = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
+
+    this.Kurir_JnE_OKE = '[data-testid="catalog-buyer-shipping-info__oke-jne"]'
+    this.JnE_OKE_fee = '[data-testid="catalog-buyer-shipping-info__JNEOKE-fee"]'
+    this.sicepat_shipping_fee = '[data-testid="catalog-buyer-shipping-info__SiCepatReguler-fee"]'
+    this.JnT_shippint_fee = '[data-testid="catalog-buyer-shipping-info__J&TExpressEZ-fee"]'
+    this.ninja_cargo_service_fee = '[data-testid="catalog-buyer-shipping-info__NinjaExpressReguler-fee"]'
+
+    this.promotion_amount = '.body-b3.text-he.whitespace-nowrap'
+
 }
 
+
+async buyerChooseShipingCourier(OrderData)
+{
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerChooseShipingCourier -----------------")
+    await this.page.waitForTimeout(1000); 
+    console.log('anda memilih kurir = ', OrderData.courier)
+
+    if(OrderData.courier == 'JNE OKE'){
+        await this.page.click(this.Kurir_JnE_OKE)
+        var JnE_OKE_fee =  await this.page.textContent(this.JnE_OKE_fee);
+        console.log(' sicepat_shipping_fee : ' + JnE_OKE_fee )
+        var JnE_OKE_fee_int = parseInt(JnE_OKE_fee.replace(/\D/g, ""));
+        OrderData.coureer_fee = JnE_OKE_fee_int
+    }
+
+    if(OrderData.courier=='SiCepat Ekspres REG'){
+        await this.page.click(this.shipping_sicepat_reg)
+        var sicepat_shipping_fee =  await this.page.textContent(this.sicepat_shipping_fee);
+        console.log(' sicepat_shipping_fee : ' + sicepat_shipping_fee )
+        var sicepat_shipping_fee_int = parseInt(sicepat_shipping_fee.replace(/\D/g, ""));
+        OrderData.coureer_fee = sicepat_shipping_fee_int
+    }
+    if(OrderData.courier=='J&T Express EZ'){
+        await this.page.click(this.shipping_JnT_reg)
+        var JnT_shippint_fee =  await this.page.textContent(this.JnT_shippint_fee);
+        console.log(' JnT_shippint_fee : ' + JnT_shippint_fee )
+        var JnT_shippint_fee_int = parseInt(JnT_shippint_fee.replace(/\D/g, ""));
+        OrderData.coureer_fee = JnT_shippint_fee_int
+    }
+    if(OrderData.courier=='Ninja CARGO'){
+        await this.page.click(this.shipping_NinjaExpressReguler)
+        var ninja_cargo_service_fee =  await this.page.textContent(this.ninja_cargo_service_fee);
+        console.log(' JnT_shippint_fee : ' + ninja_cargo_service_fee )
+        var ninja_cargo_service_fee_int = parseInt(ninja_cargo_service_fee.replace(/\D/g, ""));
+        OrderData.coureer_fee = ninja_cargo_service_fee_int
+    }
+    console.log(' >>>>>>>>>. ga ada yang di pilih <<<<<<<<<<< ' )
+
+    await this.page.waitForTimeout(1000); 
+    
+    var shipping_cost_in_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
+    var shipping_cost_in_detail_pesanan_int = parseInt(shipping_cost_in_detail_pesanan.replace(/\D/g, ""));
+
+    OrderData.shiping_cost = shipping_cost_in_detail_pesanan_int
+    console.log("OrderData.shiping_cost : " + OrderData.shiping_cost)
+
+}
+
+
+async buyerValidateTotalPaymentIncludeShipingFee(OrderData){
+    await this.page.waitForTimeout(1000); 
+
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerValidateTotalPaymentIncludeShipingFee -----------------")
+
+    var total_pembayaran =  await this.page.textContent(this.total_pembayaran);
+    console.log(' total_pembayaran : ' + total_pembayaran )
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+
+    var totalPayment = OrderData.coureer_fee + OrderData.total_price
+    console.log(' OrderData.total_price : ' + OrderData.total_price )
+    console.log(' OrderData.coureer_fee : ' + OrderData.coureer_fee )
+    console.log(' totalPayment : ' + totalPayment )
+
+    const element = await this.page.$(this.promotion_amount)
+    if (element) {
+      var promotion_amount = await this.page.textContent(this.promotion_amount)
+      var promotion_amount_int = parseInt(promotion_amount.replace(/\D/g, ""));
+      console.log("promotion_amount_int = ", promotion_amount_int);
+      var totalPayment = totalPayment - promotion_amount_int
+    } else {
+      console.log("Elemen tidak ditemukan.");
+    }
+  
+
+    console.log('OrderData.VoucherCalculation = ', OrderData.VoucherCalculation)
+
+    if(OrderData.VoucherCalculation === ''){
+    console.log(' <<<< Ga pake voucher cuy >>>>')
+    expect(total_pembayaran_int).toEqual(totalPayment);
+    OrderData.paymenIncludeCoureerFee = totalPayment
+    console.log(' OrderData.paymenIncludeCoureerFee = ', OrderData.paymenIncludeCoureerFee)
+
+    }
+    else{
+        console.log(' <<<< nah pake voucher cuy >>>>')
+
+        var calculate = totalPayment - OrderData.VoucherCalculation
+        expect(total_pembayaran_int).toEqual(calculate);
+        OrderData.paymenIncludeCoureerFee = calculate
+        console.log(' OrderData.paymenIncludeCoureerFee = ', OrderData.paymenIncludeCoureerFee)
+    }
+}
+
+async buyerVlidateEmailinCheckoutPage(CustomerData){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerVlidateEmailinCheckoutPage -----------------")
+
+    var email_information =  await this.page.textContent(this.email_information);
+    console.log(' email_information : ' + email_information )
+    expect(email_information).toEqual(CustomerData.email);
+}
+
+async buyerVlidateaddressSendinCheckoutPage(CustomerData){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerVlidateaddressSendinCheckoutPage -----------------")
+
+    var address_data =  await this.page.textContent(this.address_data);
+    console.log(' address_data : ' + address_data )
+    expect(address_data).toEqual(CustomerData.addres);
+}
 
 
 async buyerValidateCustomerData(CustomerData){
     var title_page =  await this.page.textContent(this.title_page);
-    console.log('selamat anada ada di step selanjutnya : ' + title_page )
+    console.log("")
+    console.log('------------------ selamat anada ada di step selanjutnya : buyerValidateCustomerData --------------' )
     expect(title_page).toEqual('2Pengiriman');
 
     var email_information = await this.page.textContent(this.email_information);
@@ -150,6 +274,10 @@ async buyerClickTnC(){
 
 }
 async buyerClickLanjutkanButton(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerClickLanjutkanButton -----------------")
+
+    await this.page.waitForTimeout(2000); 
     await this.page.click(this.catalog_buyer_delivery_info_continue_button)
 
 }

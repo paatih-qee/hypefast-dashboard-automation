@@ -519,7 +519,7 @@ constructor(page) {
 
     // harga original sebelum di potong diskon per prodak
     this.base_price_before_discount_perproduct = '[data-testid="my-order-detail-popup__text__product-variant-original-price"]';
-
+    
     //value round up
     this.round_up_value = '[data-testid="my-order-detail-popup__text__rounding-up__value"]';
 
@@ -574,6 +574,742 @@ constructor(page) {
 
     this.close_retur_popup = '[data-testid="my-order__button__close"]'
     this.go_to_cashier_menu = '[data-testid="home__menu__kasir"]'
+
+    this.customer_name = '[data-testid="my-order__text__order-list-time"]'
+    this.product_detail_section = 'xpath=//*[@id="headlessui-disclosure-panel-:r9h:"]/div/div[1]/div'
+    this.discount_perproduct = '[data-testid="my-order-detail-popup__text__product-variant-promo-amount"]'
+    this.service_fee = '[data-testid="my-order-detail-popup__text__service-fee__value"]'
+
+    this.product_detail_info = '[data-testid="my-order-detail-pop-up__container-promo-per-product"]'
+    this.total_payment_perproduct = '[data-testid="my-order-detail-popup__text__product-variant-total-amount"]'
+    this.service_fee_label = '[data-testid="my-order-detail-popup__text__service-fee__label"]'
+
+    this.container_product_in_list = '[data-testid="my-order-detail-pop-up__container-promo-per-product"]'
+}
+
+async selsValidatingListOrderFirstProductInOms(ProductData){
+
+    await this.page.waitForTimeout(1000); 
+    console.log("")
+    console.log("----------- anda ada di step : selsValidatingListOrderFirstProductInOms ------------")
+    
+    const containerElements = await this.page.$$(this.container_product_in_list+">> nth=0");
+    for (const container of containerElements) 
+    {
+      const testIdElements = await container.$$('[data-testid]');
+      const testIdValues = {}
+      for (const element of testIdElements) 
+      {
+        const testId = await element.getAttribute('data-testid');
+        const value = await element.textContent();
+        testIdValues[`[data-testid="${testId}"]`] = value;
+      }
+      console.log(testIdValues)
+      
+      if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_name)) 
+      {
+        var name = testIdValues[this.my_order_detail_popup_product_name]
+        console.log('product_name_in_cart : ' , name)
+        if (name === ProductData.varian_product_name1)
+        {
+          console.log('- product name pertama di list checkout adalah : ', name)
+        }
+        else
+        {
+          expect(name).toEqual(ProductData.varian_product_name2);
+          console.log('- product name pertama di list checkout adalah : ', name)
+        }
+      }      
+      else 
+      {
+        console.log("- product Name tidak ditemukan.");
+      }
+      
+      if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_price)) 
+      {
+        const base_price_product = testIdValues[this.my_order_detail_popup_product_price]
+        console.log('original_price_per_product_in_atc : ', base_price_product)
+        var base_price_product_int = parseInt(base_price_product.replace(/\D/g, ""));
+        console.log('original_price_per_product_in_atc : ', base_price_product_int)
+
+      if (base_price_product_int === ProductData.base_price_product_1)
+      {
+        console.log('- base_price_product pertama di list checkout adalah : ', base_price_product_int)
+      }
+      else
+      {
+        expect(base_price_product_int).toEqual(ProductData.base_price_product_2);
+        console.log('- base_price_product pertama di list checkout adalah : ', base_price_product_int)
+      }
+      }      
+      else 
+      {
+        console.log("- base_price_product tidak ditemukan.");
+      }
+     
+      if (testIdValues.hasOwnProperty(this.total_payment_perproduct)) 
+      {
+        const total_payment_perproduct = testIdValues[this.total_payment_perproduct]
+        console.log('total_payment_perproduct : ' , total_payment_perproduct)
+        var total_payment_perproduct_int = parseInt(total_payment_perproduct.replace(/\D/g, ""));
+        if (total_payment_perproduct_int === ProductData.initial_price_product1)
+        {
+            console.log('- total_payment_perproduct_int pertama di list checkout adalah : ', total_payment_perproduct_int)
+        }
+        else
+        {
+            expect(total_payment_perproduct_int).toEqual(ProductData.initial_price_product2);
+            console.log('- total_payment_perproduct_int pertama di list checkout adalah : ', total_payment_perproduct_int)
+        }
+      }      
+      else 
+      {
+        console.log("total_payment_perproduct tidak ditemukan.");
+      }
+  
+      if (testIdValues.hasOwnProperty(this.discount_perproduct)) 
+      {
+        const discount_perproduct = testIdValues[this.discount_perproduct]
+        console.log('discount_perproduct : ' , discount_perproduct)
+        var discount_perproduct_int = parseInt(discount_perproduct.replace(/\D/g, ""));
+        if (discount_perproduct_int === ProductData.nominal_discount1)
+        {
+            console.log('discount_perproduct_int product pertama : ' , discount_perproduct_int)
+        }
+        else
+        {
+            expect(discount_perproduct_int).toEqual(ProductData.nominal_discount2);
+            console.log('- discount_perproduct_int pertama di list checkout adalah : ', discount_perproduct_int)
+        }
+
+      }      
+      else 
+      {
+        console.log("- discount_perproduct tidak ditemukan.");
+      }
+      
+    }
+  
+  }
+
+  async selsValidatingListOrderScondProductInOms(ProductData){
+
+    await this.page.waitForTimeout(1000); 
+    console.log("")
+    console.log("----------- anda ada di step : selsValidatingListOrderScondProductInOms ------------")
+    
+    const containerElements = await this.page.$$(this.container_product_in_list+">> nth=1");
+    for (const container of containerElements) 
+    {
+      const testIdElements = await container.$$('[data-testid]');
+      const testIdValues = {}
+      for (const element of testIdElements) 
+      {
+        const testId = await element.getAttribute('data-testid');
+        const value = await element.textContent();
+        testIdValues[`[data-testid="${testId}"]`] = value;
+      }
+      console.log(testIdValues)
+      
+      if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_name)) 
+      {
+        var name = testIdValues[this.my_order_detail_popup_product_name]
+        console.log('product_name_in_cart : ' , name)
+        if (name === ProductData.varian_product_name1)
+        {
+          console.log('- product name pertama di list checkout adalah : ', name)
+        }
+        else
+        {
+          expect(name).toEqual(ProductData.varian_product_name2);
+          console.log('- product name pertama di list checkout adalah : ', name)
+        }
+      }      
+      else 
+      {
+        console.log("- product Name tidak ditemukan.");
+      }
+      
+      if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_price)) 
+      {
+        const base_price_product = testIdValues[this.my_order_detail_popup_product_price]
+        console.log('original_price_per_product_in_atc : ', base_price_product)
+        console.log('ProductData.base_price_product_1 : ', ProductData.base_price_product_1)
+
+        var base_price_product_int = parseInt(base_price_product.replace(/\D/g, ""));
+        console.log('original_price_per_product_in_atc : ', base_price_product_int)
+
+      if (base_price_product_int === ProductData.base_price_product_1)
+      {
+        console.log('- base_price_product pertama di list checkout adalah : ', base_price_product_int)
+      }
+      else
+      {
+        expect(base_price_product_int).toEqual(ProductData.base_price_product_2);
+        console.log('- base_price_product pertama di list checkout adalah : ', base_price_product_int)
+      }
+      }      
+      else 
+      {
+        console.log("- base_price_product tidak ditemukan.");
+      }
+     
+      if (testIdValues.hasOwnProperty(this.total_payment_perproduct)) 
+      {
+        const total_payment_perproduct = testIdValues[this.total_payment_perproduct]
+        console.log('total_payment_perproduct : ' , total_payment_perproduct)
+        var total_payment_perproduct_int = parseInt(total_payment_perproduct.replace(/\D/g, ""));
+        if (total_payment_perproduct_int === ProductData.initial_price_product1)
+        {
+            console.log('- total_payment_perproduct_int pertama di list checkout adalah : ', total_payment_perproduct_int)
+        }
+        else
+        {
+            expect(total_payment_perproduct_int).toEqual(ProductData.initial_price_product2);
+            console.log('- total_payment_perproduct_int pertama di list checkout adalah : ', total_payment_perproduct_int)
+        }
+      }      
+      else 
+      {
+        console.log("total_payment_perproduct tidak ditemukan.");
+      }
+  
+      if (testIdValues.hasOwnProperty(this.discount_perproduct)) 
+      {
+        const discount_perproduct = testIdValues[this.discount_perproduct]
+        console.log('discount_perproduct : ' , discount_perproduct)
+        var discount_perproduct_int = parseInt(discount_perproduct.replace(/\D/g, ""));
+        if (discount_perproduct_int === ProductData.nominal_discount1)
+        {
+            console.log('discount_perproduct_int product pertama : ' , discount_perproduct_int)
+        }
+        else
+        {
+            expect(discount_perproduct_int).toEqual(ProductData.nominal_discount2);
+            console.log('- discount_perproduct_int pertama di list checkout adalah : ', discount_perproduct_int)
+        }
+
+      }      
+      else 
+      {
+        console.log("- discount_perproduct tidak ditemukan.");
+      }
+      
+    }
+  
+  }
+
+async selsValidateOngkosKirim(OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateOngkosKirim -----------------")
+    console.log(" ")
+    var my_order_detail_popup_delivery_fee_value = await this.page.textContent(this.my_order_detail_popup_delivery_fee_value)
+    var my_order_detail_popup_delivery_fee_value_int= parseInt(my_order_detail_popup_delivery_fee_value.replace(/\D/g, ""));
+    console.log("my_order_detail_popup_delivery_fee_value = " + my_order_detail_popup_delivery_fee_value_int)
+    expect(my_order_detail_popup_delivery_fee_value_int).toEqual(OrderData.coureer_fee);
+}
+
+async selsValidateTotalPayment(OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateTotalPayment -----------------")
+    console.log(" ")
+    var my_order_detail_popup_price_paid_value = await this.page.textContent(this.my_order_detail_popup_price_paid_value)
+    var my_order_detail_popup_price_paid_value_int= parseInt(my_order_detail_popup_price_paid_value.replace(/\D/g, ""));
+    console.log("my_order_detail_popup_price_paid_value_int = " + my_order_detail_popup_price_paid_value)
+    expect(my_order_detail_popup_price_paid_value_int).toEqual(OrderData.total_price);
+}
+
+async SelsValidateTotalPendapatanInDetailOMS(OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateTotalPendapattan -----------------")
+    console.log(" ")
+
+    console.log("total_price = " + OrderData.total_price)
+    console.log("serviceFee = " + OrderData.serviceFee)
+    console.log("coureer_fee = " + OrderData.coureer_fee)
+
+    if (OrderData.serviceFee === "Gratis!" ){
+        var TotalPendapatan = OrderData.total_price - OrderData.coureer_fee
+
+        console.log("TotalPendapatan = " + TotalPendapatan)
+    }
+    else {
+        var TotalPendapatan = OrderData.total_price - OrderData.serviceFee - OrderData.coureer_fee
+        console.log("TotalPendapatan = " + TotalPendapatan)
+    }
+    
+    var my_order_detail_popup_total_price_value = await this.page.textContent(this.my_order_detail_popup_total_price_value)
+    var my_order_detail_popup_total_price_value_int= parseInt(my_order_detail_popup_total_price_value.replace(/\D/g, ""));
+    console.log("my_order_detail_popup_total_price_value_int = " + my_order_detail_popup_total_price_value_int)
+
+    expect(my_order_detail_popup_total_price_value_int).toEqual(TotalPendapatan);
+}
+
+async selsValidateServiceFee(OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateServiceFee -----------------")
+    console.log(" ")
+    var service_fee = await this.page.textContent(this.service_fee)
+    var service_fee_int= parseInt(service_fee.replace(/\D/g, ""));
+    console.log("service_fee = " + service_fee_int)
+
+    var service_fee_label = await this.page.textContent(this.service_fee_label)
+    console.log("service_fee_label = " + service_fee_label)
+
+    if (service_fee_int !== OrderData.serviceFee){
+        var service_fee_label = await this.page.textContent(this.service_fee_label)
+        expect(service_fee_label).toEqual("Biaya Jasa(Ditanggung Penjual)");
+        OrderData.serviceFee = service_fee_int
+    }
+    else
+    {
+        expect(service_fee_label).toEqual("Biaya Jasa(Ditanggung Pembeli)");
+        expect(service_fee_int).toEqual(OrderData.serviceFee);
+    }
+}
+
+async resetData(ProductData){
+    console.log("")
+    console.log(" --------------- ada ada di step : resetData -----------------")
+    console.log(" ")
+
+    var name1 = ProductData.product_name1
+    var name2 = ProductData.product_name2
+    ProductData.product_name1 = name1
+    ProductData.product_name2 = name2
+    console.log("ProductData.product_name1 .  " , ProductData.product_name1 );
+    console.log("ProductData.product_name2 .   ", ProductData.product_name2 );
+    
+    var price_product_1 = ProductData.base_price_product_1 
+    var price_product_2 = ProductData.base_price_product_2 
+    ProductData.base_price_product_1 = price_product_1
+    ProductData.base_price_product_2 = price_product_2
+    console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
+    console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
+    
+    var discount_perproduct1 = ProductData.discount_perproduct1
+    var discount_perproduct2 = ProductData.discount_perproduct2
+    ProductData.discount_perproduct1 = discount_perproduct1
+    ProductData.discount_perproduct2 = discount_perproduct2
+    console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
+    console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
+    
+    var price_product1 = ProductData.initial_price_product1
+    var price_product2 = ProductData.initial_price_product2
+    ProductData.initial_price_product1 = price_product1
+    ProductData.initial_price_product2 = price_product2
+    console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+ 
+}
+
+async syncdata(ProductData){
+    
+    console.log("")
+    console.log(" --------------- ada ada di step : syncdata -----------------")
+    console.log(" ")
+    console.log(" ")
+    console.log(ProductData)
+    console.log(" ")
+    console.log(" ")
+
+    console.log(" data awal ==== ")
+
+    console.log("" );
+
+    console.log("ProductData.product_name1 .  " , ProductData.product_name1 );
+    console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
+    console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
+    console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    
+    console.log("" );
+
+    console.log("ProductData.product_name2 .   ", ProductData.product_name2 );
+    console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
+    console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
+    console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+
+    console.log(" ---------------------------- " );
+
+
+    console.log("ProductData.product_name1 .  " , ProductData.product_name1 );
+    console.log("ProductData.product_name2 .   ", ProductData.product_name2 );
+    var name1 = ProductData.product_name1
+    var name2 = ProductData.product_name2
+    ProductData.product_name1 = name2
+    ProductData.product_name2 = name1
+    console.log(" data akhir ==== ")
+    console.log("ProductData.product_name1 .  " , ProductData.product_name1 );
+    console.log("ProductData.product_name2 .   ", ProductData.product_name2 );
+
+    console.log(" data awal ==== ")
+    console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
+    console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
+    var price_product_1 = ProductData.base_price_product_1 
+    var price_product_2 = ProductData.base_price_product_2 
+    ProductData.base_price_product_1 = price_product_2
+    ProductData.base_price_product_2 = price_product_1
+    console.log(" data akhir ==== ")
+    console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
+    console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
+
+    console.log(" data awal ==== ")
+    console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
+    console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
+    var discount_perproduct1 = ProductData.discount_perproduct1
+    var discount_perproduct2 = ProductData.discount_perproduct2
+    ProductData.discount_perproduct1 = discount_perproduct2
+    ProductData.discount_perproduct2 = discount_perproduct1
+    console.log(" data akhir ==== ")
+    console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
+    console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
+
+    console.log(" data awal ==== ")
+    console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+    var price_product1 = ProductData.initial_price_product1
+    var price_product2 = ProductData.initial_price_product2
+    ProductData.initial_price_product1 = price_product2
+    ProductData.initial_price_product2 = price_product1
+    console.log(" data akhir ==== ")
+    console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+
+    console.log("" );
+    console.log("FINAL SWICH" );
+
+    console.log("" );
+
+    console.log("ProductData.product_name1 .  " , ProductData.product_name1 );
+    console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
+    console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
+    console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    
+    console.log("" );
+
+    console.log("ProductData.product_name2 .   ", ProductData.product_name2 );
+    console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
+    console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
+    console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+
+    console.log(" ")
+    console.log(ProductData)
+    console.log(" ")
+
+  }
+
+async selsValidatScondproductinDetailOMS(ProductData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidatScondproductinDetailOMS -----------------")
+ 
+    var i = "1"
+    const containerElements = await this.page.$$(this.product_detail_info+">> nth="+i);
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+    console.log(testIdValues)
+
+    if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_name)) {
+        var name = testIdValues[this.my_order_detail_popup_product_name]
+        console.log("product Name :", name);
+        if(name !== ProductData.product_name2)
+        {
+            const name1 = name.replace(/[\s-]+/g, '');
+            const name_and_varian = ProductData.product_name_include_varian2.replace(/[\s-]+/g, '');
+            expect(name1).toEqual(name_and_varian);
+        }
+        else
+        {
+            expect(name).toEqual(ProductData.product_name2);
+        }
+    } else {
+        console.log("product Namet tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.base_price_before_discount_perproduct)) {
+        const hargaSebelumDiskon = testIdValues[this.base_price_before_discount_perproduct]
+        console.log("Harga sebelum diskon :", hargaSebelumDiskon);
+        
+    
+    } else {
+        console.log("Harga sebelum diskon tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_price)) {
+        const HargaInisial = testIdValues[this.my_order_detail_popup_product_price]
+        console.log("harga inisial prodak :", HargaInisial);
+        var HargaInisial_int = parseInt(HargaInisial.replace(/\D/g, ""));
+            if(HargaInisial_int !== ProductData.base_price_product_2){
+                console.log("harga inisial prodak tidak ditemukan.");
+                expect(parseInt(HargaInisial_int)).toEqual(ProductData.initial_price_product2);
+            }
+            else {
+                expect(parseInt(HargaInisial_int)).toEqual(ProductData.base_price_product_2);
+            }
+
+    } else {
+        console.log("harga inisial prodak tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.discount_perproduct)) {
+        const discountPerproduct = testIdValues[this.discount_perproduct]
+        console.log("diskon value per prodak :", discountPerproduct);
+        var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
+        expect (discountPerproduct_int).toEqual(ProductData.discount_perproduct2);
+    } else {
+        console.log("diskon value per prodak  tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.total_payment_perproduct)) {
+        const totalPaymentPerproduct = testIdValues[this.total_payment_perproduct]
+        console.log("total payment prodak :", totalPaymentPerproduct);
+        var totalPaymentPerproduct_int = parseInt(totalPaymentPerproduct.replace(/\D/g, ""));
+        expect(parseInt(totalPaymentPerproduct_int)).toEqual(ProductData.initial_price_product2);
+    } else {
+        console.log("total payment tidak ditemukan.");
+    }
+    }
+}
+
+async selsValidatFirstproductinDetailOMS(ProductData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidatFirstproductinDetailOMS -----------------")
+ 
+    var i = "0"
+    const containerElements = await this.page.$$(this.product_detail_info+">> nth="+i);
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+    console.log(testIdValues)
+
+    if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_name)) {
+        var name = testIdValues[this.my_order_detail_popup_product_name]
+        console.log("product Name :", name);
+        if(name !== ProductData.product_name1)
+        {
+            const name1 = name.replace(/[\s-]+/g, '');
+            const name_and_varian = ProductData.product_name_include_varian1.replace(/[\s-]+/g, '');
+            expect(name1).toEqual(name_and_varian);
+        }
+        else
+        {
+            expect(name).toEqual(ProductData.product_name1);
+        }
+    } else {
+        console.log("product Namet tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.base_price_before_discount_perproduct)) {
+        const hargaSebelumDiskon = testIdValues[this.base_price_before_discount_perproduct]
+        console.log("Harga sebelum diskon :", hargaSebelumDiskon);
+        //expect dengan harga coret
+    } else {
+        console.log("Harga sebelum diskon tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_price)) {
+        const HargaInisial = testIdValues[this.my_order_detail_popup_product_price]
+        console.log("harga inisial prodak :", HargaInisial);
+        var HargaInisial_int = parseInt(HargaInisial.replace(/\D/g, ""));
+        if(HargaInisial_int !== ProductData.base_price_product_1){
+            console.log("harga inisial prodak tidak ditemukan.");
+            expect(parseInt(HargaInisial_int)).toEqual(ProductData.initial_price_product1);
+        }
+        else {
+            expect(parseInt(HargaInisial_int)).toEqual(ProductData.base_price_product_1);
+        }
+    } else {
+        console.log("harga inisial prodak tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.discount_perproduct)) {
+        const discountPerproduct = testIdValues[this.discount_perproduct]
+        console.log("diskon value per prodak :", discountPerproduct);
+        var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
+        expect (discountPerproduct_int).toEqual(ProductData.discount_perproduct1);
+        
+    } else {
+        console.log("diskon value per prodak  tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.total_payment_perproduct)) {
+        const totalPaymentPerproduct = testIdValues[this.total_payment_perproduct]
+        console.log("total payment prodak :", totalPaymentPerproduct);
+        var totalPaymentPerproduct_int = parseInt(totalPaymentPerproduct.replace(/\D/g, ""));
+        expect(parseInt(totalPaymentPerproduct_int)).toEqual(ProductData.initial_price_product1);
+    } else {
+        console.log("total payment tidak ditemukan.");
+    }
+    }
+}
+
+async selsValidateProductDetailInDetailOMS(){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidatePrice -----------------")
+    console.log(" ")
+
+    const produkName = {}; 
+    const total_product_list_OMS_detail= await this.page.locator(this.product_detail_info).count();
+    for (let i = 0; i < total_product_list_OMS_detail; i++) {
+        const product_detail_info= await this.page.textContent(this.product_detail_info+">> nth="+i);
+        console.log("product_detail_info ke " +i+ " >> " + product_detail_info)
+        console.log(" ")
+        produkName[`produkName${i + 1}`] = product_detail_info; 
+    }
+    console.log(produkName)
+    console.log("")
+
+    // Selector untuk kontainer
+    const containerSelector = this.product_detail_info;
+    // Mengambil semua kontainer dengan selector yang sama
+    const containerElements = await this.page.$$(containerSelector);
+    const allTestIdValues = [];
+    for (const container of containerElements) {
+        // Mengambil semua elemen dengan data-testid di dalam kontainer
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = [];
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues.push({ testId, value });
+        }
+        allTestIdValues.push(testIdValues); // Menyimpan hasil untuk setiap kontainer
+    }
+    // Menampilkan hasil dari setiap kontainer
+    allTestIdValues.forEach((testIdValues, index) => {
+        console.log(`Data Product ke ${index + 1} : `, testIdValues);
+    });
+}
+async selsValidatePrice(ProductData, price_perproduct, OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidatePrice -----------------")
+ 
+  var my_order_detail_popup_product_price1 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=0")
+  var my_order_detail_popup_product_price1_int= parseInt(my_order_detail_popup_product_price1.replace(/\D/g, ""));
+  console.log("my_order_detail_popup_product_price1_int = " + my_order_detail_popup_product_price1_int)
+  expect(my_order_detail_popup_product_price1_int).toEqual(parseInt(ProductData.base_price_product_2));
+
+  var my_order_detail_popup_product_price2 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=1")
+  var my_order_detail_popup_product_price2_int= parseInt(my_order_detail_popup_product_price2.replace(/\D/g, ""));
+  console.log("my_order_detail_popup_product_price2_int = " + my_order_detail_popup_product_price2_int)
+  expect(my_order_detail_popup_product_price2_int).toEqual(parseInt(ProductData.base_price_product_1));
+
+  var discount_perproduct = await this.page.textContent(this.discount_perproduct)
+  var discount_perproduct_int= parseInt(discount_perproduct.replace(/\D/g, ""));
+  console.log("discount_perproduct = " + discount_perproduct_int)
+  expect(discount_perproduct_int).toEqual(ProductData.discount_perproduct2);
+
+  var final_price = await this.page.textContent(this.final_price)
+  var final_price_int= parseInt(final_price.replace(/\D/g, ""));
+  console.log("final_price = " + final_price_int)
+  expect(final_price_int).toEqual(price_perproduct.product1);
+
+  var my_order_detail_popup_delivery_fee_value = await this.page.textContent(this.my_order_detail_popup_delivery_fee_value)
+  var my_order_detail_popup_delivery_fee_value_int= parseInt(my_order_detail_popup_delivery_fee_value.replace(/\D/g, ""));
+  console.log("my_order_detail_popup_delivery_fee_value_int = " + my_order_detail_popup_delivery_fee_value_int)
+  expect(my_order_detail_popup_delivery_fee_value_int).toEqual(OrderData.coureer_fee);
+
+
+  var service_fee = await this.page.textContent(this.service_fee)
+  var service_fee_int= parseInt(service_fee.replace(/\D/g, ""));
+  console.log("service_fee = " + service_fee_int)
+  expect(service_fee_int).toEqual(parseInt(OrderData.serviceFee));
+
+  var my_order_detail_popup_price_paid_value = await this.page.textContent(this.my_order_detail_popup_price_paid_value)
+  var my_order_detail_popup_price_paid_value_int= parseInt(my_order_detail_popup_price_paid_value.replace(/\D/g, ""));
+  console.log("my_order_detail_popup_price_paid_value = " + my_order_detail_popup_price_paid_value_int)
+  expect(my_order_detail_popup_price_paid_value_int).toEqual(OrderData.paymenIncludeCoureerFee);
+
+  
+  var my_order_detail_popup_total_price_value = await this.page.textContent(this.my_order_detail_popup_total_price_value)
+  var my_order_detail_popup_total_price_value_int= parseInt(my_order_detail_popup_total_price_value.replace(/\D/g, ""));
+  console.log("my_order_detail_popup_total_price_value = " + my_order_detail_popup_total_price_value_int)
+  expect(my_order_detail_popup_total_price_value_int).toEqual(OrderData.Total_Pendapatan);
+
+}
+
+async selsValidatefirstProductInDetail(){
+
+  var initial_price1 = await this.page.textContent(this.my_order_detail_popup_product_price+">> nth=0")
+  var initial_price= parseInt(initial_price1.replace(/\D/g, ""));
+  console.log("initial_price = " + initial_price)
+
+  const product_detail_section = await this.page.locator(this.product_detail_section+">> nth=0");
+  var product_detail_section_atc = await this.page.textContent(this.product_detail_section+">> nth=0")
+  console.log("detail_product1_atc prodak 1 = " + product_detail_section_atc)
+    
+  if (await product_detail_section.count() > 0){
+    const hargaCoret1 = product_detail_section.locator(this.discount_perproduct); // Ganti dengan data-testid anak yang sesuai
+    if (await hargaCoret1.count() > 0) {
+        // Jika elemen ada, ambil nilainya
+        var discount_perproduct1 = await this.page.textContent(this.discount_perproduct)
+        var discount_perproduct1_int = parseInt(discount_perproduct1.replace(/\D/g, ""));
+        console.log("discount_perproduct prodak 1 : ", discount_perproduct1);
+        console.log("discount_perproduct prodak 1 : ", discount_perproduct1_int);
+        initial_price = initial_price-discount_perproduct1_int
+
+        var total_price_per_product_in_atc = await this.page.textContent(this.total_price_per_product_in_atc)
+        var total_price_per_product_in_atc_int = parseInt(total_price_per_product_in_atc.replace(/\D/g, ""));
+        
+        expect(initial_price).toEqual(total_price_per_product_in_atc_int); 
+    } else {
+        console.log("------ discount_perproduct_int di prodak pertama tidak ditemukan ----------");
+    }
+  }
+    if(product_name_in_cart!==ProductData.product_name1){
+    expect(product_name_in_cart).toEqual(ProductData.product_name2); 
+    expect(initial_price).toEqual(ProductData.initial_price_product2);     
+    expect(qtt).toEqual(ProductData.quantity2); 
+  }
+}
+
+async selsValidateTotalPendapatan(OrderData, PaymentMetode){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateTotalPendapatan -----------------")
+
+    var order_list_product_order_price_value = await this.page.textContent(this.order_list_product_order_price_value);
+    var order_list_product_order_price_value_int = parseInt(order_list_product_order_price_value.replace(/\D/g, ""));
+    console.log('order_list_product_order_price_value_int : ' + order_list_product_order_price_value_int)
+
+    console.log('OrderData.serviceFee : ' + OrderData.serviceFee)
+    console.log('PaymentMetode.payment_partner : ' + PaymentMetode.payment_partner)
+    console.log('OrderData.total_price : ' + OrderData.total_price)
+
+    if (OrderData.serviceFee == 'Gratis!'){
+        if(PaymentMetode.payment_partner == 'BCA')
+        {
+            console.log('OrderData.paymenIncludeCoureerFee : ' + OrderData.paymenIncludeCoureerFee)
+            console.log('OrderData.shiping_cost : ' + OrderData.shiping_cost)
+
+            var Total_Pendapatan = OrderData.paymenIncludeCoureerFee - '4440' - OrderData.shiping_cost
+            console.log('Total_Pendapatan sebelum ketauan diskon : ' + Total_Pendapatan)
+
+
+            if (OrderData.voucherCode !== '')
+            {
+                console.log("--- pake voucher brooo ---")
+                console.log("OrderData.voucherCode = ", OrderData.voucherCode)
+                console.log("OrderData.VoucherCalculation = ", OrderData.VoucherCalculation)
+                var Total_Pendapatan = Total_Pendapatan - OrderData.VoucherCalculation
+                console.log('Total_Pendapatan pake diskon : ' + Total_Pendapatan)
+            }
+            console.log('Total_Pendapatan : ' + Total_Pendapatan)
+            expect(Total_Pendapatan).toEqual(order_list_product_order_price_value_int);
+            OrderData.Total_Pendapatan = Total_Pendapatan
+            OrderData.serviceFee = '4440'
+        }
+    }
+    
 }
 
 async cashierValidateDetailTransactionUsingCreditAndCasPaymentMetodeSingleProduct(split_payment_data, transaction_data,product,total_base_price_data_product, payment_data){
@@ -621,6 +1357,31 @@ async cashierValidateDetailTransactionUsingCreditAndCasPaymentMetodeSingleProduc
     var my_order_detail_popup_oder_number = await this.page.textContent(this.my_order_detail_popup_oder_number);
     console.log('order number = ' + my_order_detail_popup_oder_number)
     expect(transaction_data.no_order).toEqual(my_order_detail_popup_oder_number);
+
+}
+
+async selsValidateOrderDataInOrderList(OrderData, CustomerData){
+    console.log("")
+    console.log("--------------- ada ada di step : selsValidateOrderDataInOrderList -----------------")
+    await this.page.waitForTimeout(1000);
+
+    var order_list_status = await this.page.textContent(this.order_list_status);
+    if (order_list_status === 'Menunggu Dikirim')
+    {
+        var order_list_awb_field = await this.page.textContent(this.order_list_awb_field);
+        console.log('order_list_awb_field = ' + order_list_awb_field)
+        OrderData.awb = order_list_awb_field
+    }
+    else
+    {
+        expect(order_list_status).toEqual("Sudah Dibayar");
+    }
+
+    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
+    expect(order_list_orderid).toEqual(OrderData.Order_id);
+
+    var customer_name = await this.page.textContent(this.customer_name+">> nth=0");
+    expect(customer_name).toEqual(CustomerData.name);
 
 }
 
@@ -777,34 +1538,72 @@ async selsConfirmPembayaranTransfermanual(){
     await this.page.waitForTimeout(2000);
 }
 
-async selsValidateListOrderFirstProductInOms(ProductData){
+
+
+async selsValidateListOrderFirstProductInOms(ProductData, priceUpdate){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateListOrderFirstProductInOms -----------------")
+
     var order_list_product_name1 = await this.page.textContent(this.order_list_product_name+">> nth=0");
     console.log('nama prodak  pertama di list oms  = ' + order_list_product_name1)
-    expect(order_list_product_name1).toContain(ProductData.product_name2);
+    expect(order_list_product_name1).toContain(ProductData.product_name1);
 
     var order_list_product_variant_name1 = await this.page.textContent(this.order_list_product_variant_name+">> nth=0");
     console.log('nama prodak varian pertama di list oms  = ' + order_list_product_variant_name1)
-    expect(order_list_product_variant_name1).toContain(ProductData.product_name2);
 
+    if (order_list_product_variant_name1 != ProductData.product_name1){
+        expect(order_list_product_variant_name1).toContain(ProductData.varian_product_name1)
+    }
+    else{
+        expect(order_list_product_variant_name1).toContain(ProductData.product_name1)
+    }
+    
     var order_list_product_variant_price1 = await this.page.textContent(this.order_list_product_variant_price+">> nth=0");
     var order_list_product_variant_price1_int = parseInt(order_list_product_variant_price1.replace(/\D/g, ""));
     console.log('harga prodak pertama di list oms  = ' + order_list_product_variant_price1_int)
-    expect(order_list_product_variant_price1_int).toEqual(parseInt(ProductData.base_price_product_2));
+
+    if  ( order_list_product_variant_price1_int === ProductData.base_price_product_1){
+        console.log('prodak 1  ga ada harga potong by sels = ')
+    }
+    else {
+        console.log('prodak ini ada harga potong by sels yaitu  = ' + priceUpdate.product1)
+        console.log('dari harga asli   = ' + ProductData.base_price_product_1)
+        expect(order_list_product_variant_price1_int).toEqual(parseInt(priceUpdate.product1));
+    }
+    
 }
 
-async selsValidateListOrderscondProductInOms(ProductData){
+async selsValidateListOrderscondProductInOms(ProductData, priceUpdate){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsValidateListOrderscondProductInOms -----------------")
+
     var order_list_product_name2 = await this.page.textContent(this.order_list_product_name+">> nth=1");
     console.log('nama prodak  kedua di list oms  = ' + order_list_product_name2)
-    expect(order_list_product_name2).toContain(ProductData.product_name1);
+    expect(order_list_product_name2).toContain(ProductData.product_name2);
 
     var order_list_product_variant_name2 = await this.page.textContent(this.order_list_product_variant_name+">> nth=1");
     console.log('nama prodak varian kedua di list oms  = ' + order_list_product_variant_name2)
-    expect(order_list_product_variant_name2).toEqual(ProductData.varian_product_name1);
+
+    if (order_list_product_variant_name2 != ProductData.product_name2){
+        expect(order_list_product_variant_name2).toContain(ProductData.varian_product_name2)
+    }
+    else{
+        expect(order_list_product_variant_name2).toEqual(ProductData.varian_product_name1);
+    }
 
     var order_list_product_variant_price2 = await this.page.textContent(this.order_list_product_variant_price+">> nth=1");
     var order_list_product_variant_price2_int = parseInt(order_list_product_variant_price2.replace(/\D/g, ""));
     console.log('harga prodak kedua di list oms  = ' + order_list_product_variant_price2_int)
-    expect(order_list_product_variant_price2_int).toEqual(parseInt(ProductData.base_price_product_1));
+
+    if  ( order_list_product_variant_price2_int === ProductData.base_price_product_2){
+        console.log('prodak 2  ga ada harga potong by sels = ')
+    }
+    else {
+        console.log('prodak ini ada harga potong by sels yaitu  = ' + priceUpdate.product1)
+        console.log('dari harga asli   = ' +  ProductData.base_price_product_2)
+        expect(order_list_product_variant_price2_int).toEqual(parseInt(priceUpdate.product1));
+    }
+    
 }
 
 
@@ -1580,6 +2379,9 @@ async selsValidatePriceFeeByBuyer(ProductData){
 }
 
 async selsGoToDetailTransaction(){
+    console.log("")
+    console.log(" --------------- ada ada di step : selsGoToDetailTransaction -----------------")
+
     await this.page.waitForTimeout(600);
     await this.page.click(this.my_order_detail_order_button+">> nth=1", {timeout:20000}); 
     await this.page.waitForTimeout(600);

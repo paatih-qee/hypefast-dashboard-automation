@@ -17,9 +17,10 @@ class PromosiMelaka_Page{
         this.conforim_togle_action = '[data-testid="melaka-promo-table-active-modal__button__toggle-promo-active"]';
         this.status_promotion_list = '[data-testid="melaka-promo-table__text_promo-active-status-label"]';
     
-        this.promotion_name_detail_popup_promotion_list = '[data-testid="melaka-promo__info-modal__title"]';
+        this.promotion_name_detail_popup_promotion_list = '[data-testid="melaka-promo__field__promotion-name"]';
         this.detail_popup_aturan_promosi_list = '[//*[@id="headlessui-dialog-:r1gc:"]/div/div[2]/div[2]/div/div/div/ol/li[1]/span[1]]';
         this.close_popup_detail_promotion_popup = '[data-testid="melaka-promo__info-modal__button__close"]';
+        this.back_button_from_detail_promotion = '[data-testid="melaka-promo-detail__button__cancel"]'
     
     }
 
@@ -42,12 +43,14 @@ class PromosiMelaka_Page{
 
         await this.page.click(this.lihat_detail_aturan_promosi+'>> nth=0', { timeout: 10000 });
         await this.page.waitForTimeout(500);
-        var PromotionName = await this.page.textContent(this.promotion_name_detail_popup_promotion_list);
-        console.log(PromotionName);
+        var PromotionName = await this.page.inputValue(this.promotion_name_detail_popup_promotion_list);
+        console.log('------->>>' + PromotionName);
 
-        await expect(this.page.locator(this.promotion_name_detail_popup_promotion_list)).toHaveText(promotion_create_data.name, { timeout: 5000 });
+        expect(PromotionName).toEqual(promotion_create_data.name, { timeout: 5000 });
 
-        await this.page.click(this.close_popup_detail_promotion_popup+'>> nth=0', { timeout: 10000 });
+        // add moe data validation, karena skarang promotion ini detailnya udah seperti voucher
+
+        await this.page.click(this.back_button_from_detail_promotion, { timeout: 10000 });
 
     }
 

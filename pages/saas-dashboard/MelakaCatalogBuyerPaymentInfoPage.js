@@ -52,6 +52,52 @@ constructor(page) {
     this.total_pembayaran_footer = '[data-testid="__text__total-price"]'
 
 }
+
+async buyerValideteIncludepaymentFee(OrderData){
+    await this.page.waitForTimeout(2000); 
+
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerValideteIncludepaymentFee -----------------")
+
+
+
+    await this.page.waitForTimeout(1000); 
+
+    var biaya_layanan = await this.page.textContent(this.biaya_layanan);
+    var total_pembayaran = await this.page.textContent(this.total_pembayaran);
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+    console.log("total_pembayaran_int = "+ total_pembayaran_int)
+    console.log("Biaya Layanan = "+ biaya_layanan)
+
+
+    if (biaya_layanan === "Gratis!")
+    {
+    OrderData.serviceFee = biaya_layanan
+    console.log('biaya_layanan  = ' + biaya_layanan )
+
+    OrderData.serviceFee = "Gratis!"
+
+    var totalpayment = total_pembayaran_int
+    OrderData.total_price = totalpayment
+
+    }
+    else
+    {
+    var biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
+    console.log('biaya_layanan_int  ' + biaya_layanan_int )
+
+    var totalpayment = OrderData.paymenIncludeCoureerFee + biaya_layanan_int
+    console.log('totalpayment  ' + totalpayment )
+    expect(totalpayment).toEqual(total_pembayaran_int);
+
+    OrderData.serviceFee = biaya_layanan_int
+    OrderData.total_price = totalpayment
+
+
+    }
+}
+
+
 async buyerValidatePriceDibayarOlehBuyer(OrderData){
     await this.page.waitForTimeout(1000); 
     var shipping_cost_in_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
@@ -123,10 +169,13 @@ async buyerValidateCustomerData(CustomerData){
 async buyerChoosePaymentMetode(PaymentMetode){
     if (PaymentMetode.type === 'Virtual Account') {
         await this.page.click(this.virtual_account_tab)// Replace with the actual selector for the transfer button
+        await this.page.waitForTimeout(1000)
       } else if (PaymentMetode.type === 'ewallet') {
-        await this.page.click(ewallet_account_tab); // Replace with the actual selector for the cash button
+        await this.page.click(ewallet_account_tab);
+        await this.page.waitForTimeout(1000) // Replace with the actual selector for the cash button
       } else if (PaymentMetode.type === 'qris') {
         await this.page.click(qris_account_tab); // Replace with the actual selector for the tempo button
+        await this.page.waitForTimeout(1000)
       } else {
         console.error('************ Invalid choice ***************');
         await this.browser.close();
@@ -134,10 +183,13 @@ async buyerChoosePaymentMetode(PaymentMetode){
 
       if (PaymentMetode.payment_partner === 'BCA') {
         await this.page.click(this.Bank_BCA)// Replace with the actual selector for the transfer button
+        await this.page.waitForTimeout(1000)
       } else if (PaymentMetode.payment_partner === 'Ovo') {
         await this.page.click(OvO); // Replace with the actual selector for the cash button
+        await this.page.waitForTimeout(1000)
       } else if (PaymentMetode.payment_partner === 'qris') {
         await this.page.click(QRIS); // Replace with the actual selector for the tempo button
+        await this.page.waitForTimeout(1000)
       } else {
         console.error('************ Invalid choice payment channel***************');
         await this.browser.close();
@@ -149,7 +201,11 @@ async buyerClickTnC(){
     await this.page.click(this.TnC_checkbox)
 }
 async buyerClickConfirmationOrder(){
+    await this.page.waitForTimeout(900)
     await this.page.click(this.bayar_sekarang_button)
+    await this.page.waitForTimeout(3000)
+
+
 }
 
 async validateDefaultPaymentInfoPageHeader(shipping){

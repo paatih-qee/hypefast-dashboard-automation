@@ -40,9 +40,10 @@ constructor(page) {
     this.button_confirm_payment_checkout_xendit = '[data-testid="simulate-button"]'
     this.va_id = '[data-testid="va-number"]'
     this.va_account_name = '[data-testid="va-account-name"]'
-    this.total_ammount = '[data-testid="total-amount"]'
+    //this.total_ammount = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
+    this.total_ammount = '[data-testid="total-due"]'
 
-
+    
 }
 
 async clickCOnfirmPayment(){
@@ -73,7 +74,11 @@ async clickCOnfirmPayment(){
 }
 
 async BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData){
-    await this.page.waitForTimeout(1000); 
+
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerValideteIncludepaymentFee -----------------")
+
+    await this.page.waitForTimeout(3000); 
 
     var total_ammount= await this.page.textContent(this.total_ammount);
     var total_ammount_int = parseInt(total_ammount.replace(/\D/g, ""));

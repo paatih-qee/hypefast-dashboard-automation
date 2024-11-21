@@ -19,18 +19,244 @@ constructor(page) {
     this.product_price_list_detail_pesanan = '[data-testid="catalog-buyer-order-tracking__products-price__text"]'
     this.product_qtt_list_detail_pesanan = '[data-testid="catalog-buyer-order-tracking__products-qty__text"]'
     this.total_product = '[data-testid="catalog-buyer-order-tracking__total-product__text"]'
-    
+    this.product_original_price = '[data-testid="catalog-buyer-order-tracking__products-original-price__text"]'
+    this.promotion_name = '[data-testid="catalog-buyer-order-tracking__promotion-name__text"]'
+    this.promotion_ammount = '[data-testid="catalog-buyer-order-tracking__promotion-price__text"]'
+    this.total_price_product = '[data-testid="catalog-buyer-order-tracking__products-total-price__text"]'
     this.catatan_pembeli = '[data-testid="catalog-buyer-order-tracking__notes__value__text"]'
+    this.order_product_container = '[data-testid="catalog-buyer-order-tracking__container"]'
+    this.order_product2_container = 'xpath=/html/body/div/div/div[3]/div[2]/div[1]/div[5]/div[2]/div[1]/div[2]'
+    this.varian_name_product = '[data-testid="catalog-buyer-order-tracking__products-variant-name__text"]'
 }
 
-async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
+async BuyerValidateFirstDetailOrderInSucessPage(ProductData){
+    console.log("")
+    console.log(ProductData.discount_perproduct1)
+    console.log(ProductData.discount_perproduct2)
+
+    console.log(" --------------- ada ada di step : BuyerValidateFirstDetailOrderInSucessPage -----------------")
+    console.log(" --------------- PRODAK PERTAMA -----------------")
+
+    var containerElements = await this.page.$$(this.order_product_container+">> nth=0");
+    if (containerElements.length === 0) 
+    {
+        console.log('No container elements found');
+    } 
+    else {
+        for (var container of containerElements) 
+        {
+            var testIdElements = await container.$$('[data-testid]');
+            var testIdValues = {};
+            for (var element of testIdElements) 
+            {
+                var testId = await element.getAttribute('data-testid');
+                var value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues);
+        }
+    }
+    if (testIdValues.hasOwnProperty(this.product_list_detail_pesanan)) {
+        const product_list_detail_pesanan = testIdValues[this.product_list_detail_pesanan]
+        console.log("NAMA product_list_detail_pesanan :", product_list_detail_pesanan);
+
+        let product_list_detail_pesanan_ = product_list_detail_pesanan
+        .replace(/\s+/g, '')      // Remove all spaces
+        .replace(' - ', '-')
+
+        let product_name1 = ProductData.product_name1
+        .replace(/\s+/g, '')      // Remove all spaces
+        .replace(' - ', '-')
+
+        expect(product_list_detail_pesanan_).toEqual(product_name1);
+
+    } else {
+        console.log("NAMA product_list_detail_pesanan tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.varian_name_product)) {
+        const varian_name_product = testIdValues[this.varian_name_product]
+        console.log("NAMA varian_name_product :", varian_name_product);
+        expect(varian_name_product).toEqual(ProductData.varian_product_name1);
+    } else {
+        console.log("NAMA varian_name_product tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.product_qtt_list_detail_pesanan)) {
+        const product_qtt_list_detail_pesanan = testIdValues[this.product_qtt_list_detail_pesanan]
+        var product_qtt_list_detail_pesanan_int = parseInt(product_qtt_list_detail_pesanan.replace(/\D/g, ""));
+        console.log("product_qtt_list_detail_pesanan_int :", product_qtt_list_detail_pesanan_int);
+        expect(product_qtt_list_detail_pesanan_int).toEqual(parseInt(ProductData.quantity1));
+
+    } else {
+        console.log("product_qtt_list_detail_pesanan_int tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.product_original_price)) {
+        const product_original_price = testIdValues[this.product_original_price]
+        var product_original_price_int = parseInt(product_original_price.replace(/\D/g, ""));
+        console.log("product_original_price_int :", product_original_price_int);
+        expect(product_original_price_int).toEqual(ProductData.base_price_product_1); 
+    } else {
+        console.log("product_original_price_int tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.promotion_name)) {
+        const promotion_name = testIdValues[this.promotion_name]
+        console.log("promotion_name :", promotion_name);
+    } else {
+        console.log("promotion_name tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.promotion_ammount)) {
+        const promotion_ammount = testIdValues[this.promotion_ammount]
+        var promotion_ammount_int = parseInt(promotion_ammount.replace(/\D/g, ""));
+        console.log("promotion_ammount_int :", promotion_ammount_int);
+        expect(promotion_ammount_int).toEqual(ProductData.discount_perproduct1);
+    } else {
+        console.log("promotion_ammount_int tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.total_price_product)) {
+        const total_price_product = testIdValues[this.total_price_product]
+        var total_price_product_int = parseInt(total_price_product.replace(/\D/g, ""));
+        console.log("total_price_product_int :", total_price_product_int);
+        expect(total_price_product_int).toEqual(ProductData.initial_price_product1);
+
+    } else {
+        console.log("total_price_product tidak ditemukan.");
+    }
+}
+
+async BuyerValidateScondfDetailOrderInSucessPage(ProductData){
+    console.log("")
+    console.log(ProductData.discount_perproduct1)
+    console.log(ProductData.discount_perproduct2)
+    console.log(" --------------- ada ada di step : BuyerValidateScondfDetailOrderInSucessPage -----------------")
+    console.log(" --------------- PRODAK KEDUA -----------------")
+    console.log("")
+    console.log(ProductData)
+    console.log("")
+
+
+    var containerElements = await this.page.$$(this.order_product_container+">> nth=1");
+    if (containerElements.length === 0) 
+    {
+        console.log('No container elements found');
+    } 
+    else {
+        for (var container of containerElements) 
+        {
+            var testIdElements = await container.$$('[data-testid]');
+            var testIdValues = {};
+            for (var element of testIdElements) 
+            {
+                var testId = await element.getAttribute('data-testid');
+                var value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues);
+        }
+    }
+    if (testIdValues.hasOwnProperty(this.product_list_detail_pesanan)) {
+        const product_list_detail_pesanan = testIdValues[this.product_list_detail_pesanan]
+        console.log("NAMA product_list_detail_pesanan :", product_list_detail_pesanan);
+
+        let product_list_detail_pesanan_ = product_list_detail_pesanan
+        .replace(/\s+/g, '')      // Remove all spaces
+        .replace(' - ', '-')
+
+        let product_name2 = ProductData.product_name2
+        .replace(/\s+/g, '')      // Remove all spaces
+        .replace(' - ', '-')
+
+        expect(product_list_detail_pesanan_).toEqual(product_name2);
+        
+    } else {
+        console.log("NAMA product_list_detail_pesanan tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.varian_name_product)) {
+        const varian_name_product = testIdValues[this.varian_name_product]
+        console.log("NAMA varian_name_product :", varian_name_product);
+        expect(varian_name_product).toEqual(ProductData.varian_product_name2);
+    } else {
+        console.log("NAMA varian_name_product tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.product_qtt_list_detail_pesanan)) {
+        const product_qtt_list_detail_pesanan = testIdValues[this.product_qtt_list_detail_pesanan]
+        var product_qtt_list_detail_pesanan_int = parseInt(product_qtt_list_detail_pesanan.replace(/\D/g, ""));
+        console.log("product_qtt_list_detail_pesanan_int :", product_qtt_list_detail_pesanan_int);
+        expect(product_qtt_list_detail_pesanan_int).toEqual(parseInt(ProductData.quantity2));
+    } else {
+        console.log("product_qtt_list_detail_pesanan_int tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.product_original_price)) {
+        const product_original_price = testIdValues[this.product_original_price]
+        var product_original_price_int = parseInt(product_original_price.replace(/\D/g, ""));
+        console.log("product_original_price_int :", product_original_price_int); 
+        expect(product_original_price_int).toEqual(ProductData.base_price_product_2); 
+    } else {
+        console.log("product_original_price_int tidak ditemukan.");
+    }
+    
+    if (testIdValues.hasOwnProperty(this.promotion_name)) {
+        const promotion_name = testIdValues[this.promotion_name]
+        console.log("promotion_name :", promotion_name);
+    } else {
+        console.log("promotion_name tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.promotion_ammount)) {
+        const promotion_ammount = testIdValues[this.promotion_ammount]
+        var promotion_ammount_int = parseInt(promotion_ammount.replace(/\D/g, ""));
+        console.log("promotion_ammount_int :", promotion_ammount_int);
+        expect(promotion_ammount_int).toEqual(ProductData.discount_perproduct2);
+    } else {
+        console.log("promotion_ammount_int tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.total_price_product)) {
+        const total_price_product = testIdValues[this.total_price_product]
+        var total_price_product_int = parseInt(total_price_product.replace(/\D/g, ""));
+        console.log("total_price_product_int :", total_price_product_int);
+        expect(total_price_product_int).toEqual(ProductData.initial_price_product2);
+    } else {
+        console.log("total_price_product tidak ditemukan.");
+    }
+}
+
+async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
+    console.log("")
+    console.log(" --------------- ada ada di step : BuyerValidateOrderDataInSucessPage -----------------")
 
     await this.page.waitForSelector(this.order_id,{timeout:30000});
-
     var order_id = await this.page.textContent(this.order_id);
     OrderData.Order_id = order_id 
     console.log('order id : ' + order_id)
 
+    var status_pembayaran = await this.page.textContent(this.status_pembayaran);
+    expect(status_pembayaran).toEqual('Sudah Dibayar');
+    console.log('status pembayaran : ' + status_pembayaran)
+
+    var catatan_pembeli = await this.page.textContent(this.catatan_pembeli);
+    expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
+    console.log('catatan pembeli  : ' + catatan_pembeli)
+
+    var total_pembayaran = await this.page.textContent(this.total_pembayaran);
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+    expect(total_pembayaran_int).toEqual(OrderData.total_price); 
+    console.log('total pembayaran : ' + total_pembayaran)
+}
+
+
+async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
+    await this.page.waitForSelector(this.order_id,{timeout:30000});
+    var order_id = await this.page.textContent(this.order_id);
+    OrderData.Order_id = order_id 
+    console.log('order id : ' + order_id)
 
     var total_pembayaran = await this.page.textContent(this.total_pembayaran);
     var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
@@ -45,28 +271,61 @@ async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
     expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
     console.log('catatan pembeli  : ' + catatan_pembeli)
 
+    var product_name_pesanan1 = await this.page.textContent(this.product_list_detail_pesanan+">> nth=0");
+    var product_name_pesanan2 = await this.page.textContent(this.product_list_detail_pesanan+">> nth=1");
+    console.log('product_name_pesanan1  : ' + product_name_pesanan1)
+    console.log('product_name_pesanan2  : ' + product_name_pesanan2)
+
+
     var product_qtt_list_detail_pesanan1 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
-    var product_qtt_list_detail_pesanan2 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
+    var product_qtt_list_detail_pesanan2 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=1");
     const product_qtt_list_detail_pesanan1_char = product_qtt_list_detail_pesanan1.slice(-1); // Extract the last character
     const product_qtt_list_detail_pesanan2_char = product_qtt_list_detail_pesanan2.slice(-1); // Extract the last character
     console.log('qtt prodak 1 : ' + product_qtt_list_detail_pesanan1_char)
     console.log('qtt prodak 2 : ' + product_qtt_list_detail_pesanan2_char)
 
-    expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity1);
-    expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity2);
+    //expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity1);
+    //expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity2);
 
     var product_price_list_detail_pesanan1 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
     const product_price_list_detail_pesanan1_cal = product_price_list_detail_pesanan1.slice(0, -1);
     var product_price_list_detail_pesanan1_cal_int = parseInt(product_price_list_detail_pesanan1_cal.replace(/\D/g, ""));
-    expect(product_price_list_detail_pesanan1_cal_int).toEqual(ProductData.base_price_product_1);
-    console.log('harga prodak 1 : ' + product_price_list_detail_pesanan1_cal_int)
 
     var product_price_list_detail_pesanan2 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=1");
     const product_price_list_detail_pesanan2_cal = product_price_list_detail_pesanan2.slice(0, -1);
     var product_price_list_detail_pesanan2_cal_int = parseInt(product_price_list_detail_pesanan2_cal.replace(/\D/g, ""));
-    expect(product_price_list_detail_pesanan2_cal_int).toEqual(ProductData.base_price_product_2);
     console.log('harga prodak 2 : ' + product_price_list_detail_pesanan2_cal_int)
+    console.log('harga prodak 1 : ' + product_price_list_detail_pesanan1_cal_int)
 
+    var product_Parent_name_pesanan1 = product_name_pesanan1.split(' - ')[0];
+    var product_Parent_name_pesanan2 = product_name_pesanan2.split(' - ')[0];
+    console.log('product_Parent_name_pesanan1 : ' + product_Parent_name_pesanan1)
+    console.log('product_Parent_name_pesanan2 : ' + product_Parent_name_pesanan2)
+
+    if (product_Parent_name_pesanan1 == ProductData.product_name1){
+        expect(product_Parent_name_pesanan1).toEqual(ProductData.product_name1);
+        expect(product_Parent_name_pesanan2).toEqual(ProductData.product_name2);
+
+        expect(product_price_list_detail_pesanan1_cal_int).toEqual(ProductData.base_price_product_1);
+        expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity1);
+
+        expect(product_price_list_detail_pesanan2_cal_int).toEqual(ProductData.base_price_product_2);
+        expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity2);
+
+        console.log (' <<<<<<<<<< validate price in detail pesanan sucess done >>>>>>>>>  ' + product_Parent_name_pesanan1)
+    }
+    else {
+        expect(product_Parent_name_pesanan1).toEqual(ProductData.product_name2);
+        expect(product_Parent_name_pesanan2).toEqual(ProductData.product_name1);
+
+        expect(product_price_list_detail_pesanan1_cal_int).toEqual(ProductData.base_price_product_2);
+        expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity2);
+
+        expect(product_price_list_detail_pesanan2_cal_int).toEqual(ProductData.base_price_product_1);
+        expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity1);
+        console.log (' <<<<<<<<<< validate price in detail pesanan sucess done >>>>>>>>> ' + product_Parent_name_pesanan2)
+
+    }
 
     var total_product = await this.page.textContent(this.total_product);
     var total_product_int = parseInt(total_product.replace(/\D/g, ""));
@@ -76,7 +335,106 @@ async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
 
 }
 
-async selsValidateOrderUsingTransferInSuccessPage(OrderData,DiscountPrice, ProductData){
+
+async BuyerValidateOrderWithVarianInSuccessPage(OrderData, ProductData, CustomerData){
+
+    console.log("")
+    console.log(" --------------- ada ada di step : BuyerValidateOrderWithVarianInSuccessPage -----------------")
+
+
+    await this.page.waitForSelector(this.order_id,{timeout:30000});
+
+    var order_id = await this.page.textContent(this.order_id);
+    OrderData.Order_id = order_id 
+    console.log('order id : ' + order_id)
+
+    // var total_pembayaran = await this.page.textContent(this.total_pembayaran);
+    // var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+    // expect(total_pembayaran_int).toEqual(OrderData.total_price); 
+    // console.log('total pembayaran : ' + total_pembayaran)
+
+    // var status_pembayaran = await this.page.textContent(this.status_pembayaran);
+    // expect(status_pembayaran).toEqual('Sudah Dibayar');
+    // console.log('status pembayaran : ' + status_pembayaran)
+
+    // var catatan_pembeli = await this.page.textContent(this.catatan_pembeli);
+    // expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
+    // console.log('catatan pembeli  : ' + catatan_pembeli)
+
+    // var product_name_pesanan1 = await this.page.textContent(this.product_list_detail_pesanan+">> nth=0");
+    // var product_name_pesanan2 = await this.page.textContent(this.product_list_detail_pesanan+">> nth=1");
+    // console.log('product_name_pesanan1  : ' + product_name_pesanan1)
+    // console.log(' ProductData.product_name_include_varian1  : ' +  ProductData.product_name_include_varian1)
+
+   
+    // console.log('product_name_pesanan2  : ' + product_name_pesanan2)
+    // console.log(' ProductData.product_name_include_varian2  : ' +  ProductData.product_name_include_varian2)
+
+
+    // var product_qtt_list_detail_pesanan1 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
+    // var product_qtt_list_detail_pesanan2 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=1");
+    // const product_qtt_list_detail_pesanan1_char = product_qtt_list_detail_pesanan1.slice(-1); // Extract the last character
+    // const product_qtt_list_detail_pesanan2_char = product_qtt_list_detail_pesanan2.slice(-1); // Extract the last character
+    // console.log('qtt prodak 1 : ' + product_qtt_list_detail_pesanan1_char)
+    // console.log('qtt prodak 2 : ' + product_qtt_list_detail_pesanan2_char)
+
+    // //expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity1);
+    // //expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity2);
+
+    // var product_price_list_detail_pesanan1 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
+    // const product_price_list_detail_pesanan1_cal = product_price_list_detail_pesanan1.slice(0, -1);
+    // var product_price_list_detail_pesanan1_cal_int = parseInt(product_price_list_detail_pesanan1_cal.replace(/\D/g, ""));
+
+    // var product_price_list_detail_pesanan2 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=1");
+    // const product_price_list_detail_pesanan2_cal = product_price_list_detail_pesanan2.slice(0, -1);
+    // var product_price_list_detail_pesanan2_cal_int = parseInt(product_price_list_detail_pesanan2_cal.replace(/\D/g, ""));
+    // console.log('harga prodak 2 : ' + product_price_list_detail_pesanan2_cal_int)
+    // console.log('harga prodak 1 : ' + product_price_list_detail_pesanan1_cal_int)
+
+    // var product_Parent_name_pesanan1 = product_name_pesanan1.split(' - ')[0];
+    // var product_Parent_name_pesanan2 = product_name_pesanan2.split(' - ')[0];
+    // console.log('product_Parent_name_pesanan1 : ' + product_name_pesanan1)
+    // console.log('product_Parent_name_pesanan2 : ' + product_name_pesanan2)
+
+    // if (product_name_pesanan1 == ProductData.product_name_include_varian1){
+    //     expect(product_name_pesanan1).toEqual(ProductData.product_name_include_varian1);
+    //     expect(product_name_pesanan2).toEqual(ProductData.product_name_include_varian2);
+
+    //     expect(product_price_list_detail_pesanan1_cal_int).toEqual(ProductData.base_price_product_1);
+    //     expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity1);
+
+    //     expect(product_price_list_detail_pesanan2_cal_int).toEqual(ProductData.base_price_product_2);
+    //     expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity2);
+
+    //     console.log (' <<<<<<<<<< validate price in detail pesanan sucess done >>>>>>>>>  ' + product_Parent_name_pesanan1)
+    // }
+    // else {
+    //     expect(product_name_pesanan1).toEqual(ProductData.product_name_include_varian2);
+    //     expect(product_name_pesanan2).toEqual(ProductData.product_name_include_varian1);
+
+    //     expect(product_price_list_detail_pesanan1_cal_int).toEqual(ProductData.base_price_product_2);
+    //     expect(product_qtt_list_detail_pesanan1_char).toEqual(ProductData.quantity2);
+
+    //     expect(product_price_list_detail_pesanan2_cal_int).toEqual(ProductData.base_price_product_1);
+    //     expect(product_qtt_list_detail_pesanan2_char).toEqual(ProductData.quantity1);
+    //     console.log (' <<<<<<<<<< validate price in detail pesanan sucess done >>>>>>>>> ' + product_Parent_name_pesanan2)
+
+    // }
+
+    // var total_product = await this.page.textContent(this.total_product);
+    // var total_product_int = parseInt(total_product.replace(/\D/g, ""));
+    // var calculation_qtt = parseInt(product_qtt_list_detail_pesanan1_char) + parseInt(product_qtt_list_detail_pesanan2_char)
+    // expect(total_product_int).toEqual(calculation_qtt);
+    // console.log('total qttpembelian  prodak  : ' + total_product)
+
+}
+
+
+
+
+
+async selsValidateOrderUsingTransferInSuccessPage(OrderData,DiscountPrice, ProductData)
+{
 
     await this.page.waitForSelector(this.order_id,{timeout:30000});
 
@@ -124,8 +482,8 @@ async selsValidateOrderUsingTransferInSuccessPage(OrderData,DiscountPrice, Produ
 }
 
 
-async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData){
-
+async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData)
+{
     await this.page.waitForSelector(this.order_id,{timeout:30000});
 
     var order_id = await this.page.textContent(this.order_id);
@@ -172,13 +530,14 @@ async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData){
 }
 
 async selsGoToOrderList(OMS_url) {
+    await this.page.waitForTimeout(1000); 
     console.log('oms url = '+OMS_url.url)
     await this.page.goto(OMS_url.url, {timeout:60000});
-    console.log(`Successfully open URL`);
-    await this.home.checkNotificationReminder();
+    await this.page.waitForTimeout(1000); 
 
+    console.log(`----------- Successfully open URL-------------`);
+    //await this.home.checkNotificationReminder();
 }
-
 
 }
 module.exports = {MelakaCatalogPromotionOrderSuccess};

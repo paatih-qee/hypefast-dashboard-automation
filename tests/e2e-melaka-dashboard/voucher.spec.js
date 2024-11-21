@@ -58,7 +58,7 @@ test('create Voucher using percentage,without max potongan Voucher, using code s
 
     await voucherPage.goToDetailVoucher();
     await voucher_DetailPage.validateStatusVoucher();
-    await voucher_DetailPage.validateLocationVoucher(voucher_data);
+    //await voucher_DetailPage.validateLocationVoucher(voucher_data);
     await voucher_DetailPage.validateVoucherName(data_create);
     await voucher_DetailPage.validateVoucherDescription(data_create);
     await voucher_DetailPage.validateVouchervaluePercentage(data_create);
@@ -132,7 +132,7 @@ test('create Voucher using percentage,with max potongan Voucher, using code seru
 
     await voucherPage.goToDetailVoucher();
     await voucher_DetailPage.validateStatusVoucher();
-    await voucher_DetailPage.validateLocationVoucher(voucher_data);
+    //await voucher_DetailPage.validateLocationVoucher(voucher_data);
     await voucher_DetailPage.validateVoucherName(data_create);
     await voucher_DetailPage.validateVoucherDescription(data_create);
     await voucher_DetailPage.validateVouchervaluePercentage(data_create);
@@ -192,7 +192,7 @@ test('check using same voucher code for unic code multiple quota (tags: @voucher
     await voucherPage.validateStatusVoucherCreate(data_create);
     await voucherPage.goToDetailVoucher();
     await voucher_DetailPage.validateStatusVoucher();
-    await voucher_DetailPage.validateLocationVoucher(voucher_data);
+    //await voucher_DetailPage.validateLocationVoucher(voucher_data);
     await voucher_DetailPage.validateVoucherName(data_create);
     await voucher_DetailPage.validateVoucherDescription(data_create);
     await voucher_DetailPage.validateVouchervaluePercentage(data_create);

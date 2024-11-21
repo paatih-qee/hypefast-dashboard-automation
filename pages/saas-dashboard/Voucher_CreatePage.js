@@ -5,8 +5,8 @@ class Voucher_CreatePage{
         this.page = page;
         this.env = process.env.ENV;
 
-        this.voucher_location_droplist = '[data-testid="melaka-voucher__field__dropdown-channel"]';
-        this.voucher_location_kasir = '[data-testid="melaka-voucher__field__option__voucher-location-cashier"]';
+        this.voucher_location_droplist = '[data-testid="melaka-voucher__field__field__promotion-location__dropdown"]';
+        this.voucher_location_kasir = '[data-testid="melaka-voucher__field__field__promotion-location__field__option__melaka-cashier"]';
         this.voucher_name = '[data-testid="melaka-voucher__field__info__input-name__text-field"]';
         this.voucher_description = '[data-testid="melaka-voucher__field__info__input-description__text-field"]';
         this.voucher_percentage_radiobutton = '[data-testid="melaka-voucher__field__value__input-percentage__radio"]';
