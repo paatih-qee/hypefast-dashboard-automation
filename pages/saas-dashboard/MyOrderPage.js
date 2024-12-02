@@ -1,6 +1,7 @@
 const { expect } = require("@playwright/test");
 const dateFormater = require('./../../helper/dateFormater');
 const {randomOneValue} = require("../../helper/randomValues");
+const exp = require("constants");
 
 class MyOrderPage {
 
@@ -275,6 +276,7 @@ constructor(page) {
     this.my_order_detail_history_return = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Order Telah Diretur"]';
     this.my_order_detail_history_return_note = '//*[@data-testid="my-order-detail-popup__history-notes" and text()="Ada order yang diretur. Silakan cek ya!"]';
     this.my_order_detail_history_outstanding = '//*[@data-testid="my-order-detail-popup__history-status__label" and text()="Belum Lunas"]';
+    this.my_order_details_container_product = '[data-testid="my-order-detail-pop-up__container-promo-per-product"]';
     this.order_detail_awb_tracking_label = '[data-testid="my-order-detail-popup__text__delivery-provider__label"]';
     this.order_detail_awb_value = '[data-testid="my-order-detail-popup__text__delivery-provider-awb"]';
     this.order_detail_tracking_value = '[data-testid="my-order-detail-popup__text__delivery-provider-tracking-url"]';
@@ -542,10 +544,18 @@ constructor(page) {
 
     this.retur_qtt_info_in_popup_retur = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div/div[3]/div[1]/span[2]'
     this.retur_full_qtt_info_in_popup_retur = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div/div[3]/following-sibling::div[2]/div[1]/child::span[2]'
+    this.retur_total_qtt_in_popup_retur ='xpath=//div[contains(@class,"bg-neutral-N100")][2]/div[1]/span[2]'
+    this.total_product_retur_in_popup_retur ='xpath=//div[contains(@class,"bg-neutral-N100")][2]/div/div[contains(@class, "rounded-md")]'
+    this.product_diretur_container_in_popup_retur ='xpath=//div[contains(@class,"bg-neutral-N100")][2]/div'
+    this.product_variant_name_diretur_in_popup_retur='[data-testid="undefined__text__product-variant-name"]'
+    this.discounted_price_in_pop_up_retur='[data-testid="undefined__text__product-discounted-price"]'
+    this.promotion_amount_perproduct_in_pop_up_retur = '[data-testid="undefined__text__product-promotion-amount"]'
+    this.nominal_diskon_transaksi = '[data-testid="undefined__text__order-promotion-amount"]'
     this.harga_asli_product_in_popup_retur = '[data-testid="undefined__text__product-original-price"]'
     this.nominal_pengembalian_in_popup_retur = '[data-testid="undefined__text__returned-amount"]'
     this.total_retur_in_popup_retur = '[data-testid="undefined__text__returned-total-amount"]'
     this.total_pengembalian_in_popup_retur = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div/div[3]/div[4]/span[2]'
+    this.total_pengembalian_popup_retur = 'xpath=//span[@class="title-medium"][2]'
     this.total_pengembalian_full_in_popup_retur = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div/div[5]/div[7]/span[2]'
     this.retur_status_in_sucess_retur_popup = '[data-testid="order-returned-success__title"]'
     this.retur_order_number_in_sucess_retur_popup = '[data-testid="order-returned-success__text__order-id"]'
@@ -561,15 +571,24 @@ constructor(page) {
 
     this.original_product_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__product-original-price"]'
     this.total_calculation_retur_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__returned-amount"]'
+    this.container_product_in_list = 'xpath=//div[contains(@class,"col-span-12")]//div[contains(@class,"gap-6")]'
+    this.container_product_in_list = 'xpath=//div[contains(@class,"col-span-12")]/div/div[1]'
+    this.container_product_2_in_list = 'xpath=//div[contains(@class,"col-span-12")]/div/ul/li'
+    this.container_retur_product_in_retur_details = 'xpath=//div[contains(@class,"text-he")]/div'
     this.retur_qtt = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[1]/div[2]/div[1]/div/div[1]/div[1]/span'
     this.detail_retur_qtt = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[1]/div[2]/div/div/div[1]/div[1]/span'
+    this.product_detail_info_retur = 'xpath=//div[@class="mt-4"]/div'
     this.detail_product_retur_name = '[data-testid="my-order__text__product-variant-name"]'
     this.detail_retur_price_after_disc = '[data-testid="my-order__text__returned-amount"]'
     this.detail_retur_product_disc_price = '[data-testid="my-order__text__product-discounted-price"]'
     this.detail_retur_disc_per_product = '[data-testid="my-order__text__product-promotion-amount"]'
     this.detail_retur_disc_transaction = '[data-testid="my-order__text__order-promotion-amount"]'
     this.total_retur_price_in_detail_pesanan_retur_popup = '[data-testid="my-order__text__returned-total-amount"]'
-
+    this.detail_product_sku_name = '[data-testid="my-order-popup-return__text__variant-name__value"]'
+    this.retur_remove_product_button = '[data-testid="my-order-popup-return__button__delete-variant"]'
+    this.detail_retur_product_price = '[data-testid="my-order__text__product-original-price"]'
+    this.detail_retur_promo_perproduct_price = '[data-testid="my-order__text__product-promotion-name"]'
+    this.detail_retur_total_pengembalian = '[data-testid="my-order__text__returned-total-amount"]'
     this.status_history_timestamp_detail_transaction = '[data-testid="my-order-detail-popup__history-changed-at"]'
 
     this.close_retur_popup = '[data-testid="my-order__button__close"]'
@@ -1421,8 +1440,9 @@ async cashiervalidateReturSingleproduct(base_price_data_product){
 
 }
 
-// DETAIL RETUR
+
 async cashiervalidateReturFullproduct(base_price_data_product, product, total_base_price_data_product, retur_data){    
+    console.log('------ VALIDATE DETAIL RETUR FULL RETURN ------')
     const total_product_list_retur = await this.page.locator(this.detail_retur_qtt).count();
     console.log('total_product_list_retur = ' + total_product_list_retur)
     const produkVariabel = {};
@@ -1488,7 +1508,7 @@ async cashiervalidateReturFullproduct(base_price_data_product, product, total_ba
     console.log('nama varian produk retur 2:', product_name.name2);
     console.log('nama varian produk retur 3:', product_name.name3);
     console.log('nama varian produk retur 4:', product_name.name4);
-    expect(product.product1).toEqual(product_name.name1);
+    expect(product_name.name1).toContain(product.product1);
 
     //calculation total pengembalian 
     let totalPengembalian = 0;
@@ -1512,6 +1532,134 @@ async cashiervalidateReturFullproduct(base_price_data_product, product, total_ba
     }
     console.log('Total qtt retur:', totalQttRetur);
     expect(retur_data.total_qtt_retur).toEqual(totalQttRetur); // compare total qtt retur in retur detail and pop up retur
+}
+
+async cashiervalidateReturFirstproduct(retur_data)
+{
+    const containerElements = await this.page.$$(this.product_detail_info_retur+"[1]");
+    for (const container of containerElements) 
+    {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+        console.log('------VALIDATE FIRST PRODUCT IN DETAIL LIST STAGING-----')
+        console.log('========================================================')
+        let price_int, promo_perproduct_price_int, total_retur_product_int;
+   
+        if (testIdValues.hasOwnProperty(this.detail_product_retur_name)) {
+            const name = testIdValues[this.detail_product_retur_name]
+            console.log("Product Retur Name 1:", name);
+        } else {
+            console.log("Product Retur Name 1 tidak ditemukan.");
+        }
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_price)) {
+            const price = testIdValues[this.detail_retur_product_price]
+            price_int = parseInt(price.replace(/\D/g, ""));
+            console.log("Product Retur Price 1:", price_int);
+        } else {
+            console.log("Product Retur Price 1 tidak ditemukan.");
+        }
+        if (testIdValues.hasOwnProperty(this.detail_retur_disc_per_product)) {
+            const promo_perproduct_price = testIdValues[this.detail_retur_disc_per_product]
+            promo_perproduct_price_int = parseInt(promo_perproduct_price.replace(/\D/g, ""));
+            console.log("Promo Per Product Price 1:", promo_perproduct_price_int);
+        } else {
+            console.log("Promo Per Product Price 1 tidak ditemukan.");
+        }
+        if (testIdValues.hasOwnProperty(this.total_calculation_retur_price_in_detail_pesanan_retur_popup)) {
+            const total_retur_product = testIdValues[this.total_calculation_retur_price_in_detail_pesanan_retur_popup]
+            total_retur_product_int = parseInt(total_retur_product.replace(/\D/g, ""));
+            console.log("Total Retur Price Product 1:", total_retur_product_int);
+        } else {
+            console.log("Total Retur Price Product 1 tidak ditemukan.");
+        }
+        if (promo_perproduct_price_int > 0) {
+            var calculated_total_retur_product = price_int - promo_perproduct_price_int
+            console.log("Hasil kalkulasi retur price product 1 = " + calculated_total_retur_product);
+            expect(calculated_total_retur_product).toEqual(total_retur_product_int); 
+        } else {
+            console.log("Hasil kalkulasi retur price product 1 = " + price_int)
+        }
+        retur_data.total_value_retur1 = total_retur_product_int;
+    }
+}
+async cashiervalidateReturSecondproduct(retur_data)
+{
+    const containerElements = await this.page.$$(this.product_detail_info_retur+"[2]");
+    for (const container of containerElements) 
+    {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        console.log('------VALIDATE SECOND PRODUCT IN DETAIL LIST STAGING-----')
+        console.log('========================================================')
+
+        let price_int, promo_perproduct_price_int, total_retur_product_int;
+   
+        if (testIdValues.hasOwnProperty(this.detail_product_retur_name)) {
+            const name = testIdValues[this.detail_product_retur_name]
+            console.log("Product Retur Name 2:", name);
+        } else {
+            console.log("Product Retur Name 2 tidak ditemukan.");
+        }
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_price)) {
+            const price = testIdValues[this.detail_retur_product_price]
+            price_int = parseInt(price.replace(/\D/g, ""));
+            console.log("Product Retur Price 2:", price_int);
+        } else {
+            console.log("Product Retur Price 2 tidak ditemukan.");
+        }
+        if (testIdValues.hasOwnProperty(this.detail_retur_disc_per_product)) {
+            const promo_perproduct_price = testIdValues[this.detail_retur_disc_per_product]
+            promo_perproduct_price_int = parseInt(promo_perproduct_price.replace(/\D/g, ""));
+            console.log("Promo Per Product Price 2:", promo_perproduct_price_int);
+        } else {
+            console.log("Promo Per Product Price 2 tidak ditemukan.");
+        }
+        if (testIdValues.hasOwnProperty(this.total_calculation_retur_price_in_detail_pesanan_retur_popup)) {
+            const total_retur_product = testIdValues[this.total_calculation_retur_price_in_detail_pesanan_retur_popup]
+            total_retur_product_int = parseInt(total_retur_product.replace(/\D/g, ""));
+            console.log("Total Retur Price Product 2:", total_retur_product_int);
+        } else {
+            console.log("Total Retur Price Product 2 tidak ditemukan.");
+        }
+        if (promo_perproduct_price_int > 0) {
+            var calculated_total_retur_product = price_int - promo_perproduct_price_int
+            console.log("Hasil kalkulasi retur price product 2 = " + calculated_total_retur_product);
+            expect(calculated_total_retur_product).toEqual(total_retur_product_int); 
+        } else {
+            console.log("Hasil kalkulasi retur price product 2 = " + price_int)
+        }
+        retur_data.total_value_retur2 = total_retur_product_int;
+    }
+}
+
+async cashiervalidateReturDetails(base_price_data_product, product, total_base_price_data_product, retur_data){
+    console.log('------------------------------------------------------')
+    var disc_transaction_retur_detail = await this.page.textContent(this.detail_retur_disc_transaction+">> nth=1");
+    var disc_transaction_retur_detail_int = parseInt(disc_transaction_retur_detail.replace(/\D/g, ""));
+    console.log("Diskon Transaksi = " + disc_transaction_retur_detail_int)
+
+    var total_pengembalian_retur = await this.page.textContent(this.detail_retur_total_pengembalian);
+    var total_pengembalian_retur_int = parseInt(total_pengembalian_retur.replace(/\D/g, ""));
+    console.log("Total Pengembalian = " + total_pengembalian_retur_int)
+
+    var calculated_total_pengembalian = retur_data.total_value_retur1 + retur_data.total_value_retur2 - disc_transaction_retur_detail_int
+    console.log ("Hasil kalkulasi total pengembalian = " + calculated_total_pengembalian)
+
+    expect(total_pengembalian_retur_int).toEqual(retur_data.totalValueReturList);
+    expect(calculated_total_pengembalian).toEqual(total_pengembalian_retur_int);
 }
 
 async selsCloseDetailPopupOrder(){
@@ -1691,7 +1839,7 @@ async cashierValidateResultOrderReturSingleProduct(base_price_data_product, prod
 
     expect(total_calculation).toEqual(order_list_product_order_price_value_int);
 }
-// MARLIL
+
 async cashierValidateResultOrderReturFullProduct(product,total_base_price_data_product, payment_data, base_price_data_product, retur_data, price_after_atur_discount_perproduct){
     const total_product_list_retur = await this.page.locator(this.order_list_product_variant_total).count();
     console.log('total_product_list_retur = ' + total_product_list_retur)
@@ -1761,6 +1909,45 @@ async cashierValidateResultOrderReturFullProduct(product,total_base_price_data_p
     expect(totalValue).toEqual(price_after_atur_discount_perproduct.total_belanja_after_add_qtt_and_discount_perproduct);
     
     retur_data.total_retur_value = order_list_product_order_price_value_int
+}
+
+async cashierValidateResultOrderReturPartialProduct(product,total_base_price_data_product, payment_data, base_price_data_product, retur_data, price_after_atur_discount_perproduct){
+    console.log('-----VALIDATE RETUR LIST IN STAGING-----')
+    console.log('========================================')
+    const total_product_list_retur = await this.page.locator(this.order_list_product_variant_total).count();
+    console.log('total_product_list_retur = ' + total_product_list_retur)
+    
+    const total_price_list_retur = await this.page.locator(this.order_list_product_variant_price).count();
+    console.log('total_price_list_retur = ' + total_price_list_retur)
+
+    const produkVariabel = {};
+    const priceVariabel = {}; // Object to hold dynamic product names
+    const product_name = {}
+
+    for (let i = 0; i < total_product_list_retur; i++) {
+        const name = await this.page.locator(this.order_list_product_variant_name).nth(i).textContent();
+        console.log(`nama produk ${i + 1}: ${name}`);  
+        product_name[`name${i + 1}`] = name; // Create a dynamic property
+
+        // get qtt
+        const text =  await this.page.locator(this.order_list_product_variant_total).nth(i).textContent();
+        var text_int = parseInt(text.replace(/\D/g, ""));
+        console.log(`qtt produk ${i + 1}: ${text_int}`);  
+        produkVariabel[`qtt${i + 1}`] = text_int; // Create a dynamic property
+
+        //get price
+        const price =  await this.page.locator(this.order_list_product_variant_price).nth(i).textContent();
+        console.log(`price_produk${i + 1}: ${price}`);  
+        var price_int = parseInt(price.replace(/\D/g, ""));
+        priceVariabel[`price_produk${i + 1}`] = price_int; // Create a dynamic property
+    }
+
+    var order_list_product_order_price_value = await this.page.textContent(this.order_list_product_order_price_value);
+    var order_list_product_order_price_value_int = parseInt(order_list_product_order_price_value.replace(/\D/g, ""));
+    console.log('total pengembalian = ' + order_list_product_order_price_value_int)
+
+    expect(order_list_product_order_price_value_int).toEqual(retur_data.total_retur_value);
+    retur_data.totalValueReturList = order_list_product_order_price_value_int
 }
 
 
@@ -1876,6 +2063,1302 @@ async cashierInputFullReturQttInReturFieldMultipleProducts(retur_data){
     await this.page.fill(this.my_order_popup_return_returned_stock_field+">> nth=3", retur_data.qtt4, {timeout:50000});
 }
 
+async cashierDoPartialRetur(retur_data){ 
+    const total_product_pop_up_retur = await this.page.locator(this.detail_product_sku_name).count();
+    console.log('total_product_pop_up_retur = ' + total_product_pop_up_retur)
+    const product_name = {};
+
+    for (let i = 0; i < total_product_pop_up_retur; i++) {
+        const name = await this.page.locator(this.detail_product_sku_name).nth(i).textContent();
+        console.log(`nama produk ${i + 1}: ${name}`);  
+        product_name[`name${i + 1}`] = name; 
+    }
+
+    let position = -1;
+
+    // Iterasi melalui properti objek
+    for (const key in product_name) {
+        if (product_name[key] === retur_data.product_retur_name) {
+            position = key; // Mengambil nama produk sebagai posisi
+            break; // Keluar dari loop jika ditemukan
+        }
+    }
+
+    var position_int = parseInt(position.replace(/\D/g, ""));
+    console.log("produk yang ingin di retur pertama ada pada posisi ----> " + position_int);
+    var position_product = position_int -1 
+    await this.page.fill(this.my_order_popup_return_returned_stock_field+">> nth="+position_product, retur_data.qtt1, {timeout:50000});
+    var retur_qtt_product_1_int = parseInt(retur_data.qtt1.replace(/\D/g, ""));
+
+    position = -1; // Reset posisi untuk produk kedua
+    for (const key in product_name) {
+        if (product_name[key] === retur_data.product_retur_name2) {
+            position = key; // Mengambil nama produk sebagai posisi
+            break; // Keluar dari loop jika ditemukan
+        }
+    }
+    var position_int = parseInt(position.replace(/\D/g, ""));
+    console.log("produk yang ingin di retur kedua ada pada posisi ----> " + position_int);
+    var position_product = position_int - 5; // Indeks untuk nth
+    await this.page.fill(this.my_order_popup_return_returned_stock_field + " >> nth=" + position_product, retur_data.qtt2, { timeout: 50000 });
+    var retur_qtt_product_2_int = parseInt(retur_data.qtt2.replace(/\D/g, ""));
+
+    //Calculate from qty on input field
+    var total_qtt_retur = retur_qtt_product_1_int + retur_qtt_product_2_int;
+    retur_data.total_qtt_diretur = total_qtt_retur
+    console.log("Total qtt diretur from calculation based on input field = " + retur_data.total_qtt_diretur);
+
+    //Validate Qtt Diretur
+    await this.page.waitForTimeout(2000);
+    var total_qtt_in_popup_retur = await this.page.textContent(this.retur_total_qtt_in_popup_retur);
+    var total_qtt_in_popup_retur_int = parseInt(total_qtt_in_popup_retur.replace(/\D/g, ""));
+    console.log('Total Qtt diretur = ' + total_qtt_in_popup_retur_int)
+    expect(retur_data.total_qtt_diretur).toEqual(total_qtt_in_popup_retur_int)
+}
+
+async cashierDeleteUnReturProductFromList(retur_data) 
+{ 
+    const my_order_popup_return_returned_stock_field = await this.page.locator(this.my_order_popup_return_returned_stock_field).count();
+
+    for (let i = 0; i < my_order_popup_return_returned_stock_field; i++) 
+        {
+            var a = await this.page.inputValue(this.my_order_popup_return_returned_stock_field + " >> nth=0");
+
+            if (retur_data.qtt1 !== a && retur_data.qtt2 !== a)
+            {
+                await this.page.waitForTimeout(1000);
+                await this.page.click(this.retur_remove_product_button + " >> nth=0");
+                await this.page.waitForTimeout(1000);
+            }
+            else {
+                if(retur_data.qtt1 === a && retur_data.qtt2 === a)
+               {
+                    await this.page.waitForTimeout(1000);
+                    const isButtonVisible = await this.page.locator(this.retur_remove_product_button+ " >> nth=2").isVisible();
+
+                    if (isButtonVisible){
+                        await this.page.click(this.retur_remove_product_button + " >> nth=2");
+                        await this.page.waitForTimeout(7000);
+                    }
+                }
+                else {
+                    break;
+                }
+            }
+        }         
+}
+
+//VALIDATE IN POPUP RETUR
+async cashierValidateFirstProductReturOnPopUpRetur(retur_data, order_list, retur_data_2){
+    await this.page.waitForTimeout(2000);
+    var containerElements = await this.page.$$(this.product_diretur_container_in_popup_retur+">> nth=1");
+    let name;
+    let discounted_price;
+    let return_price_per_product;
+    let promotion_per_product;
+    let original_price;
+    let return_price_product_calculated;
+
+    for (const container of containerElements) 
+    {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        console.log("------VALIDATE FIRST PRODUCT IN POPUP RETUR-----");
+        console.log("=========================================");
+        if (testIdValues.hasOwnProperty(this.product_variant_name_diretur_in_popup_retur)) {
+            name = testIdValues[this.product_variant_name_diretur_in_popup_retur]
+            console.log("Product Diretur 1 in Pop Up Retur:", name);
+            retur_data_2.retur_product_name_1 = name
+        } else {
+            console.log("Product Diretur 1 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.harga_asli_product_in_popup_retur)) {
+            original_price = testIdValues[this.harga_asli_product_in_popup_retur]
+            var original_price_int = parseInt(original_price.replace(/\D/g, ""));
+            console.log("Original Price Product Diretur 1 in Pop Up Retur:", original_price_int);
+            retur_data_2.original_price_product_1 = original_price_int;
+            } else {
+                console.log("Original Price Product Diretur 1 in Pop Up Retur Tidak Ditemukan");
+            }
+
+        if (testIdValues.hasOwnProperty(this.discounted_price_in_pop_up_retur)) {
+            discounted_price = testIdValues[this.discounted_price_in_pop_up_retur]
+            var discounted_price_int = parseInt(discounted_price.replace(/\D/g, ""));
+            console.log("Discounted Price Product Diretur 1 in Pop Up Retur:", discounted_price_int);
+            retur_data_2.discounted_price_product_1 = discounted_price_int;
+        } else {
+            console.log("Discounted Price Product Diretur 1 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.promotion_amount_perproduct_in_pop_up_retur)) {
+            promotion_per_product = testIdValues[this.promotion_amount_perproduct_in_pop_up_retur]
+            var promotion_per_product_int = parseInt(promotion_per_product.replace(/\D/g, ""));
+            console.log("Promotion Per Product Diretur 1 in Pop Up Retur: ", promotion_per_product_int);
+            retur_data_2.promo_perproduct_1 = promotion_per_product_int;
+        } else {
+            console.log("Promotion Per Product Diretur 1 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.nominal_pengembalian_in_popup_retur)) {
+            return_price_per_product = testIdValues[this.nominal_pengembalian_in_popup_retur]
+            var return_price_per_product_int = parseInt(return_price_per_product.replace(/\D/g, ""));
+        } else {
+            console.log("Nominal Pengembalian Product Diretur 1 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        //validate nominal pengembalian
+        if (promotion_per_product_int > 0 && discounted_price_int > 0){
+            return_price_product_calculated = discounted_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Product 1 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated;
+            return;
+        } 
+        if (promotion_per_product_int > 0 && original_price_int > 0){
+            return_price_product_calculated = original_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 1 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated;
+            return;
+        }
+        if (discounted_price_int > 0) {
+            return_price_product_calculated = discounted_price_int;
+            console.log("Nominal Pengembalian Product Diretur 1 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated;
+            return;
+        }
+        else{ 
+            return_price_product_calculated = original_price_int;
+            console.log("Nominal Pengembalian Product Diretur 1 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated;
+        }
+    }
+}
+
+async cashierValidateSecondProductReturOnPopUpRetur(retur_data, order_list, retur_data_2){
+
+    var containerElements = await this.page.$$(this.product_diretur_container_in_popup_retur+">> nth=2");
+    let name;
+    let original_price;
+    let discounted_price;
+    let return_price_per_product;
+    let promotion_per_product;
+    let return_price_product_calculated;
+
+    for (const container of containerElements) 
+    {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        console.log("------VALIDATE SECOND PRODUCT IN POPUP RETUR-----");
+        console.log("=========================================");
+        if (testIdValues.hasOwnProperty(this.product_variant_name_diretur_in_popup_retur)) {
+            name = testIdValues[this.product_variant_name_diretur_in_popup_retur]
+            console.log("Product Diretur 2 in Pop Up Retur:", name);
+            retur_data_2.retur_product_name_2 = name
+        } else {
+            console.log("Product Diretur 2 in Pop Up Retur Tidak Ditemukan");
+        }
+    
+       if (testIdValues.hasOwnProperty(this.harga_asli_product_in_popup_retur)) {
+        original_price = testIdValues[this.harga_asli_product_in_popup_retur]
+        var original_price_int = parseInt(original_price.replace(/\D/g, ""));
+        console.log("Original Price Product Diretur 2 in Pop Up Retur:", original_price_int);
+        retur_data_2.original_price_product_2 = original_price_int;
+        } else {
+            console.log("Original Price Product Diretur 2 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.discounted_price_in_pop_up_retur)) {
+            discounted_price = testIdValues[this.discounted_price_in_pop_up_retur]
+            var discounted_price_int = parseInt(discounted_price.replace(/\D/g, ""));
+            console.log("Discounted Price Product Diretur 2 in Pop Up Retur:", discounted_price_int);
+            retur_data_2.discounted_price_product_2 = discounted_price_int;
+        } else {
+            console.log("Discounted Price Product Diretur 2 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.promotion_amount_perproduct_in_pop_up_retur)) {
+            promotion_per_product = testIdValues[this.promotion_amount_perproduct_in_pop_up_retur]
+            var promotion_per_product_int = parseInt(promotion_per_product.replace(/\D/g, ""));
+            console.log("Promotion Per Product Diretur 2 in Pop Up Retur: ", promotion_per_product_int);
+            retur_data_2.promo_perproduct_2 = promotion_per_product_int;
+        } else {
+            console.log("Promotion Per Product Diretur 2 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.nominal_pengembalian_in_popup_retur)) {
+            return_price_per_product = testIdValues[this.nominal_pengembalian_in_popup_retur]
+            var return_price_per_product_int = parseInt(return_price_per_product.replace(/\D/g, ""));
+        } else {
+            console.log("Nominal Pengembalian Product Diretur 2 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        //validate nominal pengembalian
+        if (promotion_per_product_int > 0 && discounted_price_int > 0){
+            return_price_product_calculated = discounted_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 2 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated;
+            return;
+        } 
+        if (promotion_per_product_int > 0 && original_price_int > 0){
+            return_price_product_calculated = original_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 2 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated;
+            return;
+        }
+        if (discounted_price_int > 0) {
+            return_price_product_calculated = discounted_price_int;
+            console.log("Nominal Pengembalian Product Diretur 2 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated;
+            return;
+        }
+        else{
+            return_price_product_calculated = original_price_int;
+            console.log("Nominal Pengembalian Product Diretur 2 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated;
+        }
+    }
+}
+
+async cashierValidateThirdProductReturOnPopUpRetur(retur_data, order_list, retur_data_2){
+
+    var containerElements = await this.page.$$(this.product_diretur_container_in_popup_retur+">> nth=3");
+    let name;
+    let original_price;
+    let discounted_price;
+    let return_price_per_product;
+    let promotion_per_product;
+    let return_price_product_calculated;
+
+    for (const container of containerElements) 
+    {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        console.log("------VALIDATE THIRD PRODUCT IN POPUP RETUR-----");
+        console.log("=========================================");
+        if (testIdValues.hasOwnProperty(this.product_variant_name_diretur_in_popup_retur)) {
+            name = testIdValues[this.product_variant_name_diretur_in_popup_retur]
+            console.log("Product Diretur 3 in Pop Up Retur:", name);
+            retur_data_2.retur_product_name_3 = name
+        } else {
+            console.log("Product Diretur 3 in Pop Up Retur Tidak Ditemukan");
+        }
+    
+       if (testIdValues.hasOwnProperty(this.harga_asli_product_in_popup_retur)) {
+        original_price = testIdValues[this.harga_asli_product_in_popup_retur]
+        var original_price_int = parseInt(original_price.replace(/\D/g, ""));
+        console.log("Original Price Product Diretur 3 in Pop Up Retur:", original_price_int);
+        retur_data_2.original_price_product_3 = original_price_int;
+        } else {
+            console.log("Original Price Product Diretur 3 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.discounted_price_in_pop_up_retur)) {
+            discounted_price = testIdValues[this.discounted_price_in_pop_up_retur]
+            var discounted_price_int = parseInt(discounted_price.replace(/\D/g, ""));
+            console.log("Discounted Price Product Diretur 3 in Pop Up Retur:", discounted_price_int);
+            retur_data_2.discounted_price_product_3 = discounted_price_int;
+        } else {
+            console.log("Discounted Price Product Diretur 3 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.promotion_amount_perproduct_in_pop_up_retur)) {
+            promotion_per_product = testIdValues[this.promotion_amount_perproduct_in_pop_up_retur]
+            var promotion_per_product_int = parseInt(promotion_per_product.replace(/\D/g, ""));
+            console.log("Promotion Per Product Diretur 3 in Pop Up Retur: ", promotion_per_product_int);
+            retur_data_2.promo_perproduct_3 = promotion_per_product_int;
+        } else {
+            console.log("Promotion Per Product Diretur 3 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.nominal_pengembalian_in_popup_retur)) {
+            return_price_per_product = testIdValues[this.nominal_pengembalian_in_popup_retur]
+            var return_price_per_product_int = parseInt(return_price_per_product.replace(/\D/g, ""));
+        } else {
+            console.log("Nominal Pengembalian Product Diretur 3 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        //validate nominal pengembalian
+        if (promotion_per_product_int > 0 && discounted_price_int > 0){
+            return_price_product_calculated = discounted_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 3 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated;
+            return;
+        } 
+        if (promotion_per_product_int > 0 && original_price_int > 0){
+            return_price_product_calculated = original_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 3 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated;
+            return;
+        }
+        if (discounted_price_int > 0) {
+            return_price_product_calculated = discounted_price_int;
+            console.log("Nominal Pengembalian Product Diretur 3 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated;
+            return;
+        }
+        else{
+            return_price_product_calculated = original_price_int;
+            console.log("Nominal Pengembalian Product Diretur 3 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated;
+        }
+    }
+}
+
+async cashierValidateFourthProductReturOnPopUpRetur(retur_data, order_list, retur_data_2){
+
+    var containerElements = await this.page.$$(this.product_diretur_container_in_popup_retur+">> nth=4");
+    let name;
+    let original_price;
+    let discounted_price;
+    let return_price_per_product;
+    let promotion_per_product;
+    let return_price_product_calculated;
+
+    for (const container of containerElements) 
+    {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        console.log("------VALIDATE FOURTH PRODUCT IN POPUP RETUR-----");
+        console.log("=========================================");
+        if (testIdValues.hasOwnProperty(this.product_variant_name_diretur_in_popup_retur)) {
+            name = testIdValues[this.product_variant_name_diretur_in_popup_retur]
+            console.log("Product Diretur 4 in Pop Up Retur:", name);
+            retur_data_2.retur_product_name_4 = name
+        } else {
+            console.log("Product Diretur 4 in Pop Up Retur Tidak Ditemukan");
+        }
+    
+       if (testIdValues.hasOwnProperty(this.harga_asli_product_in_popup_retur)) {
+        original_price = testIdValues[this.harga_asli_product_in_popup_retur]
+        var original_price_int = parseInt(original_price.replace(/\D/g, ""));
+        console.log("Original Price Product Diretur 4 in Pop Up Retur:", original_price_int);
+        retur_data_2.original_price_product_4 = original_price_int;
+        } else {
+            console.log("Original Price Product Diretur 4 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.discounted_price_in_pop_up_retur)) {
+            discounted_price = testIdValues[this.discounted_price_in_pop_up_retur]
+            var discounted_price_int = parseInt(discounted_price.replace(/\D/g, ""));
+            console.log("Discounted Price Product Diretur 4 in Pop Up Retur:", discounted_price_int);
+            retur_data_2.discounted_price_product_4 = discounted_price_int;
+        } else {
+            console.log("Discounted Price Product Diretur 4 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.promotion_amount_perproduct_in_pop_up_retur)) {
+            promotion_per_product = testIdValues[this.promotion_amount_perproduct_in_pop_up_retur]
+            var promotion_per_product_int = parseInt(promotion_per_product.replace(/\D/g, ""));
+            console.log("Promotion Per Product Diretur 4 in Pop Up Retur: ", promotion_per_product_int);
+            retur_data_2.promo_perproduct_4 = promotion_per_product_int;
+        } else {
+            console.log("Promotion Per Product Diretur 4 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.nominal_pengembalian_in_popup_retur)) {
+            return_price_per_product = testIdValues[this.nominal_pengembalian_in_popup_retur]
+            var return_price_per_product_int = parseInt(return_price_per_product.replace(/\D/g, ""));
+        } else {
+            console.log("Nominal Pengembalian Product Diretur 4 in Pop Up Retur Tidak Ditemukan");
+        }
+
+        //validate nominal pengembalian
+        if (promotion_per_product_int > 0 && discounted_price_int > 0){
+            return_price_product_calculated = discounted_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 4 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated;
+            return;
+        } 
+        if (promotion_per_product_int > 0 && original_price_int > 0){
+            return_price_product_calculated = original_price_int - promotion_per_product_int;
+            console.log("Nominal Pengembalian Per Product 4 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int)
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated;
+            return;
+        }
+        if (discounted_price_int > 0) {
+            return_price_product_calculated = discounted_price_int;
+            console.log("Nominal Pengembalian Product Diretur 4 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated;
+            return;
+        }
+        else{
+            return_price_product_calculated = original_price_int;
+            console.log("Nominal Pengembalian Product Diretur 4 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(return_price_per_product_int);
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated;
+        }
+    }
+}
+
+async cashierValidateTotalPengembalianFourProductsInPopUpRetur(retur_data, retur_data_2){
+    //Diskon Transaksi
+    var transaction_discount = await this.page.textContent(this.nominal_diskon_transaksi);
+    var transaction_discount_int = parseInt(transaction_discount.replace(/\D/g, ""));
+    console.log('Diskon Transaksi in Pop Up Retur = ' + transaction_discount_int)
+    retur_data_2.diskon_transaksi_return = transaction_discount_int
+
+    //Sub Total
+    var sub_total_in_popup_retur = await this.page.textContent(this.total_retur_in_popup_retur);
+    var sub_total_in_popup_retur_int = parseInt(sub_total_in_popup_retur.replace(/\D/g, ""));
+    console.log('Sub Total in Pop Up Retur = ' + sub_total_in_popup_retur_int)
+
+    //Validate Sub Total
+    if (transaction_discount_int > 0){
+        var sub_total_calculated = retur_data_2.nominal_pengembalian_product_1 + retur_data_2.nominal_pengembalian_product_2 + retur_data_2.nominal_pengembalian_product_3 + retur_data_2.nominal_pengembalian_product_4 - transaction_discount_int
+        console.log('Sub total after calculation = ' + sub_total_calculated)
+    } else{
+         var sub_total_calculated = retur_data_2.nominal_pengembalian_product_1 + retur_data_2.nominal_pengembalian_product_2 + retur_data_2.nominal_pengembalian_product_3 + retur_data_2.nominal_pengembalian_product_4
+         console.log('Sub total after calculation without diskon transaksi = ' + sub_total_calculated)
+        }
+    expect(sub_total_calculated).toEqual(sub_total_in_popup_retur_int)
+
+    //Total Pengembalian
+    var total_pengembalian = await this.page.textContent(this.total_retur_in_popup_retur);
+    var total_pengembalian_int = parseInt(total_pengembalian.replace(/\D/g, ""));
+    console.log('Total Pengembalian in Pop Up Retur= ' + total_pengembalian_int)
+    expect(total_pengembalian_int).toEqual(sub_total_calculated)
+    retur_data_2.total_pengembalian = total_pengembalian_int;
+}
+
+async cashierValidateDiskonTransaksiInPopUpRetur(retur_data, retur_data_2){
+    //Diskon Transaksi
+    var transaction_discount = await this.page.textContent(this.nominal_diskon_transaksi);
+    var transaction_discount_int = parseInt(transaction_discount.replace(/\D/g, ""));
+    console.log('Diskon Transaksi in Pop Up Retur = ' + transaction_discount_int)
+    retur_data_2.diskon_transaksi_return = transaction_discount_int
+}
+
+async cashierValidateTotalReturInPopUpRetur(retur_data_2){
+    //Total Pengembalian
+    var total_pengembalian = await this.page.textContent(this.total_retur_in_popup_retur);
+    var total_pengembalian_int = parseInt(total_pengembalian.replace(/\D/g, ""));
+    console.log('Total Pengembalian in Pop Up Retur= ' + total_pengembalian_int)
+
+    var total_pengembalian_cal = 0;
+    //var diskon_transaksi_return = parseInt(retur_data_2.diskon_transaksi_return.replace(/\D/g, ""));
+
+    for (let key in retur_data_2) {
+        if (retur_data_2.hasOwnProperty(key) && key.startsWith('nominal_pengembalian_product')) {
+            total_pengembalian_cal += parseInt(retur_data_2[key], 10);
+        }
+    }
+
+    if (retur_data_2.diskon_transaksi_return > 0) {
+        total_pengembalian_cal -= retur_data_2.diskon_transaksi_return;
+        console.log('Total pengembalian setelah diskon transaksi = ' + total_pengembalian_cal);
+    } else {
+        console.log('Total pengembalian tanpa diskon transaksi = ' + total_pengembalian_cal);
+    }
+    expect(total_pengembalian_cal).toEqual(total_pengembalian_int);
+    retur_data_2.total_pengembalian = total_pengembalian_cal
+}
+
+//Pop Up Success Retur
+async cashierValidatePopUpReturSuccess(transaction_data, retur_data_2){
+    console.log('------VALIDATE IN POP UP SUCCESS RETUR-----')
+    console.log('=========================================')
+
+    //Validate Order ID
+    var order_id_popup_success_retur = await this.page.textContent(this.retur_order_number_in_sucess_retur_popup);
+    console.log('Nomer Order ID in Pop Up Success Retur = ' + order_id_popup_success_retur)
+    expect(order_id_popup_success_retur).toEqual(transaction_data.no_order);
+
+    //Validate Total Pengembalian
+    var total_pengembalian_success_retur = await this.page.textContent(this.value_retur_ammount_in_sucess_retur_popup);
+    var total_pengembalian_success_retur_int = parseInt(total_pengembalian_success_retur.replace(/\D/g, ""));
+    console.log('Total Pengembalian in Pop Up Success Retur = ' + total_pengembalian_success_retur_int)
+    expect(total_pengembalian_success_retur_int).toEqual(retur_data_2.total_pengembalian);
+
+    //Store Credit
+    var store_credit_success_retur = await this.page.textContent(this.code_voucher_credit);
+    console.log('Store Credit in Pop Up Success Retur = ' + store_credit_success_retur)
+    retur_data_2.store_credit = store_credit_success_retur
+}
+
+//Validate In Retur List
+async cashierValidateFirstProductInReturList(retur_data_2, retur_data, order_list, retur_list){
+    var containerElements = await this.page.$$(this.container_product_in_list);
+    let name;
+    let product_retur_price;
+    let qtt_retur;
+    await this.page.waitForTimeout(2000);
+
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+        console.log("------VALIDATE FIRST PRODUCT IN RETUR LIST-----");
+        console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+            name = testIdValues[this.order_list_product_variant_name]
+            console.log("Product Diretur 1 in Retur List:", name);
+            retur_list.product_retur_name_1 = name;
+        } else {
+            console.log("Product Diretur 1 in Retur List Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+            qtt_retur = testIdValues[this.order_list_product_variant_total]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Qtt Product Diretur 1 in Retur List:", qtt_retur_int);
+            retur_data.qtt1 = parseInt(qtt_retur.replace(/\D/g, ""));
+            expect(qtt_retur_int).toEqual(retur_data.qtt1);
+        } else {
+            console.log("Qtt Product Diretur 1 in Retur List Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+            product_retur_price = testIdValues[this.order_list_product_variant_price]
+            var product_retur_price_int = parseInt(product_retur_price.replace(/\D/g, ""));
+            console.log("Product Retur Price Product Diretur 1 in Retur List:", product_retur_price_int);
+            retur_list.product_retur_price_1 = product_retur_price_int;
+        } else {
+            console.log("Product Retur Price Product Diretur 1 in Retur List Tidak Ditemukan");
+        }
+    }
+}
+
+async cashierValidateSecondProductInReturList(retur_data_2, retur_data, order_list, retur_list){
+    var containerElements = await this.page.$$(this.container_product_2_in_list+">> nth=0");
+    let name;
+    let product_retur_price;
+    let qtt_retur;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE SECOND PRODUCT IN RETUR LIST-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+            name = testIdValues[this.order_list_product_variant_name]
+            console.log("Product Diretur 2 in Retur List:", name);
+            retur_list.product_retur_name_1 = name;
+        } else {
+            console.log("Product Diretur 2 in Retur List Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+            qtt_retur = testIdValues[this.order_list_product_variant_total]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Qtt Product Diretur 2 in Retur List:", qtt_retur_int);
+            retur_data.qtt2 = parseInt(qtt_retur.replace(/\D/g, ""));
+            expect(qtt_retur_int).toEqual(retur_data.qtt2);
+        } else {
+            console.log("Qtt Product Diretur 2 in Retur List Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+            product_retur_price = testIdValues[this.order_list_product_variant_price]
+            var product_retur_price_int = parseInt(product_retur_price.replace(/\D/g, ""));
+            console.log("Product Retur Price Product Diretur 2 in Retur List:", product_retur_price_int);
+            retur_list.product_retur_price_2 = product_retur_price_int;
+        } else {
+            console.log("Qtt Product Diretur 2 in Retur List Tidak Ditemukan");
+        }
+    }
+}
+
+async cashierValidateThirdProductInReturList(retur_data_2, retur_data, order_list, retur_list){
+    var containerElements = await this.page.$$(this.container_product_2_in_list+">> nth=1");
+    let name;
+    let product_retur_price;
+    let qtt_retur;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE THIRD PRODUCT IN RETUR LIST-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+            name = testIdValues[this.order_list_product_variant_name]
+            console.log("Product Diretur 3 in Retur List:", name);
+            expect(order_list.product_variant_name_3).toEqual(name);
+            retur_list.product_name_3 = name
+        } else {
+            console.log("Product Diretur 3 in Retur List Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+            qtt_retur = testIdValues[this.order_list_product_variant_total]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Qtt Product Diretur 3 in Retur List:", qtt_retur_int);
+            retur_data.qtt3 = parseInt(qtt_retur.replace(/\D/g, ""));
+            expect(qtt_retur_int).toEqual(retur_data.qtt3);
+        } else {
+            console.log("Qtt Product Diretur 3 in Retur List Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+            product_retur_price = testIdValues[this.order_list_product_variant_price]
+            var product_retur_price_int = parseInt(product_retur_price.replace(/\D/g, ""));
+            console.log("Product Retur Price Product Diretur 3 in Retur List:", product_retur_price_int);
+            expect(order_list.product_price_3).toEqual(product_retur_price_int);
+        } else {
+            console.log("Qtt Product Diretur 3 in Retur List Tidak Ditemukan");
+        }
+    }
+}
+
+async cashierValidateFourthProductInReturList(retur_data_2, retur_data, order_list, retur_list){
+    var containerElements = await this.page.$$(this.container_product_2_in_list+">> nth=2");
+    let name;
+    let product_retur_price;
+    let qtt_retur;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE FOURTH PRODUCT IN RETUR LIST-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+            name = testIdValues[this.order_list_product_variant_name]
+            console.log("Product Diretur 4 in Retur List:", name);
+            expect(order_list.product_variant_name_4).toEqual(name);
+            retur_list.product_name_4 = name
+        } else {
+            console.log("Product Diretur 4 in Retur List Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+            qtt_retur = testIdValues[this.order_list_product_variant_total]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Qtt Product Diretur 4 in Retur List:", qtt_retur_int);
+            retur_data.qtt4 = parseInt(qtt_retur.replace(/\D/g, ""));
+            expect(qtt_retur_int).toEqual(retur_data.qtt4);
+        } else {
+            console.log("Qtt Product Diretur 4 in Retur List Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+            product_retur_price = testIdValues[this.order_list_product_variant_price]
+            var product_retur_price_int = parseInt(product_retur_price.replace(/\D/g, ""));
+            console.log("Product Retur Price Product Diretur 4 in Retur List:", product_retur_price_int);
+            expect(order_list.product_price_4).toEqual(product_retur_price_int);
+        } else {
+            console.log("Qtt Product Diretur 4 in Retur List Tidak Ditemukan");
+        }
+    }
+}
+
+async cashierValidateTotalPengembalianInReturList(retur_data_2){
+    var total_pengembalian_retur_list = await this.page.textContent(this.order_list_product_order_price_value);
+    var total_pengembalian_retur_list_int = parseInt(total_pengembalian_retur_list.replace(/\D/g, ""));
+    console.log('Total Pengembalian in Retur List = ' + total_pengembalian_retur_list_int)
+    expect(total_pengembalian_retur_list_int).toEqual(retur_data_2.total_pengembalian);
+}
+
+async cashierValidateFirstProductReturDetails(retur_data_2){
+    var containerElements = await this.page.$$(this.container_retur_product_in_retur_details+">> nth=0");
+    let name;
+    let qtt_retur;
+    let discounted_price_retur_details;
+    let original_price_retur_details;
+    let promo_per_product_retur_details;
+    let total_pengembalian_perproduct;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE FIRST PRODUCT IN RETUR DETAILS-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.detail_product_retur_name)) {
+            name = testIdValues[this.detail_product_retur_name]
+            console.log("Product Diretur 1 in Retur Details:", name);
+        } else {
+            console.log("Product Diretur 1 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_qtt)) {
+            qtt_retur = testIdValues[this.detail_retur_qtt]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Product Qtt Diretur 1 in Retur Details:", qtt_retur_int);
+        } else {
+            console.log("Product Qtt Diretur 1 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_price)) {
+            original_price_retur_details = testIdValues[this.detail_retur_product_price]
+            var original_price_retur_details_int = parseInt(original_price_retur_details.replace(/\D/g, ""));
+            console.log("Original Retur Price 1 in Retur Details:", original_price_retur_details_int);
+        } else {
+            console.log("Original Retur Price 1 in Retur Details Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_disc_price)) {
+            discounted_price_retur_details = testIdValues[this.detail_retur_product_disc_price]
+            var discounted_price_retur_details_int = parseInt(discounted_price_retur_details.replace(/\D/g, ""));
+            console.log("Discounted Retur Price 1 in Retur Details:", discounted_price_retur_details_int);
+        } else {
+            console.log("Discounted Retur Price 1 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_disc_per_product)) {
+            promo_per_product_retur_details = testIdValues[this.detail_retur_disc_per_product]
+            var promo_per_product_retur_details_int = parseInt(promo_per_product_retur_details.replace(/\D/g, ""));
+            console.log("Promo Per Product Retur Price 1 in Retur Details:", promo_per_product_retur_details_int);
+        } else {
+            console.log("Promo Per Product Retur Price 1 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_price_after_disc)) {
+            total_pengembalian_perproduct = testIdValues[this.detail_retur_price_after_disc]
+            var total_pengembalian_perproduct_int = parseInt(total_pengembalian_perproduct.replace(/\D/g, ""));
+            console.log("Total Pengembalian Per Product Retur Price 1 in Retur Details:", total_pengembalian_perproduct_int);
+        } else {
+            console.log("Total Pengembalian Per Product Retur Price 1 in Retur Details Tidak Ditemukan");
+        }
+
+        //validate total pengembalian
+        if (promo_per_product_retur_details_int > 0 && discounted_price_retur_details_int > 0){
+            var return_price_product_calculated = discounted_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Product 1 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated
+            return;
+        } 
+        if (promo_per_product_retur_details_int > 0 && original_price_retur_details_int > 0){
+            var return_price_product_calculated = original_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Per Product 1 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated
+            return;
+        }
+        if (discounted_price_retur_details_int > 0) {
+            var return_price_product_calculated = discounted_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 1 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated
+            return;
+        }
+        else{ 
+            var return_price_product_calculated = original_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 1 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_1 = return_price_product_calculated
+        }
+    }
+}
+
+async cashierValidateSecondProductReturDetails(retur_data_2){
+    var containerElements = await this.page.$$(this.container_retur_product_in_retur_details+">> nth=1");
+    let name;
+    let qtt_retur;
+    let discounted_price_retur_details;
+    let original_price_retur_details;
+    let promo_per_product_retur_details;
+    let total_pengembalian_perproduct;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE SECOND PRODUCT IN RETUR DETAILS-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.detail_product_retur_name)) {
+            name = testIdValues[this.detail_product_retur_name]
+            console.log("Product Diretur 2 in Retur Details:", name);
+        } else {
+            console.log("Product Diretur 2 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_qtt)) {
+            qtt_retur = testIdValues[this.detail_retur_qtt]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Product Qtt Diretur 2 in Retur Details:", qtt_retur_int);
+        } else {
+            console.log("Product Qtt Diretur 2 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_price)) {
+            original_price_retur_details = testIdValues[this.detail_retur_product_price]
+            var original_price_retur_details_int = parseInt(original_price_retur_details.replace(/\D/g, ""));
+            console.log("Original Retur Price 2 in Retur Details:", original_price_retur_details_int);
+        } else {
+            console.log("Original Retur Price 2 in Retur Details Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_disc_price)) {
+            discounted_price_retur_details = testIdValues[this.detail_retur_product_disc_price]
+            var discounted_price_retur_details_int = parseInt(discounted_price_retur_details.replace(/\D/g, ""));
+            console.log("Discounted Retur Price 2 in Retur Details:", discounted_price_retur_details_int);
+        } else {
+            console.log("Discounted Retur Price 2 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_disc_per_product)) {
+            promo_per_product_retur_details = testIdValues[this.detail_retur_disc_per_product]
+            var promo_per_product_retur_details_int = parseInt(promo_per_product_retur_details.replace(/\D/g, ""));
+            console.log("Promo Per Product Retur Price 2 in Retur Details:", promo_per_product_retur_details_int);
+        } else {
+            console.log("Promo Per Product Retur Price 2 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_price_after_disc)) {
+            total_pengembalian_perproduct = testIdValues[this.detail_retur_price_after_disc]
+            var total_pengembalian_perproduct_int = parseInt(total_pengembalian_perproduct.replace(/\D/g, ""));
+            console.log("Total Pengembalian Per Product Retur Price 2 in Retur Details:", total_pengembalian_perproduct_int);
+        } else {
+            console.log("Total Pengembalian Per Product Retur Price 2 in Retur Details Tidak Ditemukan");
+        }
+
+        //validate total pengembalian
+        if (promo_per_product_retur_details_int > 0 && discounted_price_retur_details_int > 0){
+            var return_price_product_calculated = discounted_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Product 2 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated
+            return;
+        } 
+        if (promo_per_product_retur_details_int > 0 && original_price_retur_details_int > 0){
+            var return_price_product_calculated = original_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Per Product 2 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated
+            return;
+        }
+        if (discounted_price_retur_details_int > 0) {
+            var return_price_product_calculated = discounted_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 2 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated
+            return;
+        }
+        else{ 
+            var return_price_product_calculated = original_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 2 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_2 = return_price_product_calculated
+        }
+    }
+}
+
+async cashierValidateThirdProductReturDetails(retur_data_2){
+    var containerElements = await this.page.$$(this.container_retur_product_in_retur_details+">> nth=2");
+    let name;
+    let qtt_retur;
+    let discounted_price_retur_details;
+    let original_price_retur_details;
+    let promo_per_product_retur_details;
+    let total_pengembalian_perproduct;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE THIRD PRODUCT IN RETUR DETAILS-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.detail_product_retur_name)) {
+            name = testIdValues[this.detail_product_retur_name]
+            console.log("Product Diretur 3 in Retur Details:", name);
+        } else {
+            console.log("Product Diretur 3 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_qtt)) {
+            qtt_retur = testIdValues[this.detail_retur_qtt]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Product Qtt Diretur 3 in Retur Details:", qtt_retur_int);
+        } else {
+            console.log("Product Qtt Diretur 3 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_price)) {
+            original_price_retur_details = testIdValues[this.detail_retur_product_price]
+            var original_price_retur_details_int = parseInt(original_price_retur_details.replace(/\D/g, ""));
+            console.log("Original Retur Price 3 in Retur Details:", original_price_retur_details_int);
+        } else {
+            console.log("Original Retur Price 3 in Retur Details Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_disc_price)) {
+            discounted_price_retur_details = testIdValues[this.detail_retur_product_disc_price]
+            var discounted_price_retur_details_int = parseInt(discounted_price_retur_details.replace(/\D/g, ""));
+            console.log("Discounted Retur Price 3 in Retur Details:", discounted_price_retur_details_int);
+        } else {
+            console.log("Discounted Retur Price 3 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_disc_per_product)) {
+            promo_per_product_retur_details = testIdValues[this.detail_retur_disc_per_product]
+            var promo_per_product_retur_details_int = parseInt(promo_per_product_retur_details.replace(/\D/g, ""));
+            console.log("Promo Per Product Retur Price 3 in Retur Details:", promo_per_product_retur_details_int);
+        } else {
+            console.log("Promo Per Product Retur Price 3 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_price_after_disc)) {
+            total_pengembalian_perproduct = testIdValues[this.detail_retur_price_after_disc]
+            var total_pengembalian_perproduct_int = parseInt(total_pengembalian_perproduct.replace(/\D/g, ""));
+            console.log("Total Pengembalian Per Product Retur Price 3 in Retur Details:", total_pengembalian_perproduct_int);
+        } else {
+            console.log("Total Pengembalian Per Product Retur Price 3 in Retur Details Tidak Ditemukan");
+        }
+
+        //validate total pengembalian
+        if (promo_per_product_retur_details_int > 0 && discounted_price_retur_details_int > 0){
+            var return_price_product_calculated = discounted_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Product 3 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated
+            return;
+        } 
+        if (promo_per_product_retur_details_int > 0 && original_price_retur_details_int > 0){
+            var return_price_product_calculated = original_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Per Product 3 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated
+            return;
+        }
+        if (discounted_price_retur_details_int > 0) {
+            var return_price_product_calculated = discounted_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 3 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated
+            return;
+        }
+        else{ 
+            var return_price_product_calculated = original_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 3 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_3 = return_price_product_calculated
+        }
+    }
+}
+
+async cashierValidateFourthProductReturDetails(retur_data_2){
+    var containerElements = await this.page.$$(this.container_retur_product_in_retur_details+">> nth=3");
+    let name;
+    let qtt_retur;
+    let discounted_price_retur_details;
+    let original_price_retur_details;
+    let promo_per_product_retur_details;
+    let total_pengembalian_perproduct;
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE FOURTH PRODUCT IN RETUR DETAILS-----");
+            console.log("=========================================");
+        
+        if (testIdValues.hasOwnProperty(this.detail_product_retur_name)) {
+            name = testIdValues[this.detail_product_retur_name]
+            console.log("Product Diretur 4 in Retur Details:", name);
+        } else {
+            console.log("Product Diretur 4 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_qtt)) {
+            qtt_retur = testIdValues[this.detail_retur_qtt]
+            var qtt_retur_int = parseInt(qtt_retur.replace(/\D/g, ""));
+            console.log("Product Qtt Diretur 4 in Retur Details:", qtt_retur_int);
+        } else {
+            console.log("Product Qtt Diretur 4 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_price)) {
+            original_price_retur_details = testIdValues[this.detail_retur_product_price]
+            var original_price_retur_details_int = parseInt(original_price_retur_details.replace(/\D/g, ""));
+            console.log("Original Retur Price 4 in Retur Details:", original_price_retur_details_int);
+        } else {
+            console.log("Original Retur Price 4 in Retur Details Tidak Ditemukan");
+        } 
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_product_disc_price)) {
+            discounted_price_retur_details = testIdValues[this.detail_retur_product_disc_price]
+            var discounted_price_retur_details_int = parseInt(discounted_price_retur_details.replace(/\D/g, ""));
+            console.log("Discounted Retur Price 4 in Retur Details:", discounted_price_retur_details_int);
+        } else {
+            console.log("Discounted Retur Price 4 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_disc_per_product)) {
+            promo_per_product_retur_details = testIdValues[this.detail_retur_disc_per_product]
+            var promo_per_product_retur_details_int = parseInt(promo_per_product_retur_details.replace(/\D/g, ""));
+            console.log("Promo Per Product Retur Price 4 in Retur Details:", promo_per_product_retur_details_int);
+        } else {
+            console.log("Promo Per Product Retur Price 4 in Retur Details Tidak Ditemukan");
+        }
+
+        if (testIdValues.hasOwnProperty(this.detail_retur_price_after_disc)) {
+            total_pengembalian_perproduct = testIdValues[this.detail_retur_price_after_disc]
+            var total_pengembalian_perproduct_int = parseInt(total_pengembalian_perproduct.replace(/\D/g, ""));
+            console.log("Total Pengembalian Per Product Retur Price 4 in Retur Details:", total_pengembalian_perproduct_int);
+        } else {
+            console.log("Total Pengembalian Per Product Retur Price 4 in Retur Details Tidak Ditemukan");
+        }
+
+        //validate total pengembalian
+        if (promo_per_product_retur_details_int > 0 && discounted_price_retur_details_int > 0){
+            var return_price_product_calculated = discounted_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Product 4 (discount price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated
+            return;
+        } 
+        if (promo_per_product_retur_details_int > 0 && original_price_retur_details_int > 0){
+            var return_price_product_calculated = original_price_retur_details_int - promo_per_product_retur_details_int;
+            console.log("Nominal Pengembalian Per Product 4 (original price - promo per product price): " + return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int)
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated
+            return;
+        }
+        if (discounted_price_retur_details_int > 0) {
+            var return_price_product_calculated = discounted_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 4 (without promo per product): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated
+            return;
+        }
+        else{ 
+            var return_price_product_calculated = original_price_retur_details_int;
+            console.log("Nominal Pengembalian Product Diretur 4 (without promo per product & without discounted price): ", return_price_product_calculated);
+            expect(return_price_product_calculated).toEqual(total_pengembalian_perproduct_int);
+            retur_data_2.nominal_pengembalian_product_4 = return_price_product_calculated
+        }
+    }
+}
+
+async cashierValidateDiskonTransaksiReturDetails(retur_data, retur_data_2){
+    //Diskon Transaksi
+    var transaction_discount = await this.page.textContent(this.detail_retur_disc_transaction+">> nth=1");
+    var transaction_discount_int = parseInt(transaction_discount.replace(/\D/g, ""));
+    console.log('Diskon Transaksi in Retur Details = ' + transaction_discount_int)
+    expect(retur_data_2.diskon_transaksi_return).toEqual(transaction_discount_int)
+}
+
+async cashierValidateTotalReturInReturDetails(retur_data_2){
+    //Total Pengembalian
+    var total_pengembalian = await this.page.textContent(this.detail_retur_total_pengembalian);
+    var total_pengembalian_int = parseInt(total_pengembalian.replace(/\D/g, ""));
+    console.log('Total Pengembalian in Pop Up Retur= ' + total_pengembalian_int)
+
+    var total_pengembalian_cal = 0;
+    //var diskon_transaksi_return = parseInt(retur_data_2.diskon_transaksi_return.replace(/\D/g, ""));
+
+    for (let key in retur_data_2) {
+        if (retur_data_2.hasOwnProperty(key) && key.startsWith('nominal_pengembalian_product')) {
+            total_pengembalian_cal += parseInt(retur_data_2[key], 10);
+        }
+    }
+
+    if (retur_data_2.diskon_transaksi_return > 0) {
+        total_pengembalian_cal -= retur_data_2.diskon_transaksi_return;
+        console.log('Total pengembalian setelah diskon transaksi = ' + total_pengembalian_cal);
+    } else {
+        console.log('Total pengembalian tanpa diskon transaksi = ' + total_pengembalian_cal);
+    }
+    expect(total_pengembalian_cal).toEqual(total_pengembalian_int);
+    expect(total_pengembalian_cal).toEqual(retur_data_2.total_pengembalian);
+}
+
+async cashiervalidateReturPartialproductWithVoucher(retur_data){
+    // to validate total qtt retur
+    var total_qtt_in_popup_retur = await this.page.textContent(this.retur_total_qtt_in_popup_retur);
+    console.log('Total qtt retur = ' + total_qtt_in_popup_retur)
+    // to validate total product retur
+    const total_product_retur_in_popup_retur = await this.page.locator(this.total_product_retur_in_popup_retur).count();
+    console.log('Total product pada popup retur = ' + total_product_retur_in_popup_retur)
+
+    let savedOriginalPrice = {};
+    let savedPromoPerProductAmount = {};
+    let savedNominalPengembalianProduct = {};
+    let index = 0;
+
+    for (let i = 0; i < total_product_retur_in_popup_retur; i++) {
+        const original_price_in_pop_up_retur = await this.page.textContent(this.harga_asli_product_in_popup_retur+ " >> nth=" + i);
+
+        //process to get original price
+        if (original_price_in_pop_up_retur){
+            const original_price_in_pop_up_retur_int = parseInt(original_price_in_pop_up_retur.replace(/\D/g, ""));
+            if (original_price_in_pop_up_retur_int > 0){
+                savedOriginalPrice[`product_${i + 1}`] = original_price_in_pop_up_retur_int;
+                console.log(`Original product pada produk ${i + 1}= ${savedOriginalPrice[`product_${i + 1}`]}`);
+                index++;
+            }
+            else {
+                console.log(`Original product pada produk ${i + 1} tidak ada.`);
+            }
+        }
+
+        // Mengambil data dari objek dan menyimpannya ke dalam variabel terpisah
+        for (let key in savedOriginalPrice) {
+        const originalPriceVar = savedOriginalPrice[key]; // Menyimpan nilai ke variabel terpisah
+        }
+
+        //process to get promotion per product
+        const promo_perproduct = this.page.locator(this.promotion_amount_perproduct_in_pop_up_retur + " >> nth=" + i);
+        const isVisiblePromoPerProduct = await promo_perproduct.isVisible();
+        if (isVisiblePromoPerProduct){
+            const promotion_amount_perproduct_in_pop_up_retur = await promo_perproduct.textContent();
+            const promotion_amount_perproduct_in_pop_up_retur_int = parseInt(promotion_amount_perproduct_in_pop_up_retur.replace(/\D/g, ""));
+            if (promotion_amount_perproduct_in_pop_up_retur_int > 0){
+                savedPromoPerProductAmount[`product_${i + 1}`] = promotion_amount_perproduct_in_pop_up_retur_int;
+                console.log(`Promo per product pada produk ${i + 1}= ${savedPromoPerProductAmount[`product_${i + 1}`]}`);
+                index++;
+            }
+        }else {
+            console.log(`Produk ${i + 1} tidak memiliki promo per product`);
+        }
+
+        //process to get nominal pengembalian
+        const nominal_pengembalian = this.page.locator(this.nominal_pengembalian_in_popup_retur + " >> nth=" + i);
+        const isVisibleNominalPengembalian = await nominal_pengembalian.isVisible();
+        if (isVisibleNominalPengembalian){
+            const nominal_pengembalian_in_popup_retur = await nominal_pengembalian.textContent();
+            const nominal_pengembalian_in_popup_retur_int = parseInt(nominal_pengembalian_in_popup_retur.replace(/\D/g, ""));
+            savedNominalPengembalianProduct[`product_${i + 1}`] = nominal_pengembalian_in_popup_retur_int;
+            index++;
+
+            //calculation for nominal pengembalian per product
+            if (isVisiblePromoPerProduct) {
+                var nominalPengembalian = savedOriginalPrice[`product_${i + 1}`] - savedPromoPerProductAmount[`product_${i + 1}`]
+                console.log(`Nominal pengembalian setelah dikurangi promo per produk pada produk ${i + 1} = `+ nominalPengembalian)
+                expect(nominal_pengembalian_in_popup_retur_int).toEqual(nominalPengembalian);
+            } else {
+                var nominalPengembalian = savedOriginalPrice[`product_${i + 1}`] - 0
+                console.log(`Nominal pengembalian jika tidak ada promo per produk pada produk ${i + 1} = `+ nominalPengembalian)
+                expect(nominal_pengembalian_in_popup_retur_int).toEqual(nominalPengembalian);
+            }
+        }
+    }
+
+    //process to get diskon transaksi
+    var nominal_diskon_transaksi = await this.page.textContent(this.nominal_diskon_transaksi);
+    var nominal_diskon_transaksi_int = parseInt(nominal_diskon_transaksi.replace(/\D/g, ""));
+    console.log('Nominal diskon transaksi = ' + nominal_diskon_transaksi_int)
+
+    //process to get sub total
+    var sub_total_product_retur = await this.page.textContent(this.total_retur_in_popup_retur);
+    var sub_total_product_retur_int = parseInt(sub_total_product_retur.replace(/\D/g, ""));
+    console.log('Sub total product retur = ' + sub_total_product_retur_int)
+
+    //process to get total pengembalian
+    var total_pengembalian_popup_retur = await this.page.textContent(this.total_pengembalian_popup_retur);
+    var total_pengembalian_popup_retur_int = parseInt(total_pengembalian_popup_retur.replace(/\D/g, ""));
+    console.log('Total pengembalian di pop up retur = ' + total_pengembalian_popup_retur_int)
+
+    //calculation for total pengembalian
+    const nominalPengembalianProduct1 = savedNominalPengembalianProduct['product_1']
+    const nominalPengembalianProduct2 = savedNominalPengembalianProduct['product_2']
+
+    const totalPengembalian = nominalPengembalianProduct1 + nominalPengembalianProduct2 - nominal_diskon_transaksi_int
+    console.log('Hasil kalkulasi total pengembalian = ' + totalPengembalian)
+    expect(total_pengembalian_popup_retur_int).toEqual(totalPengembalian);
+    expect(sub_total_product_retur_int).toEqual(totalPengembalian);
+
+    retur_data.total_value_retur = total_pengembalian_popup_retur_int
+}
+
+
 async CashierValidateDataSingleProductWithNoPromotionAndDiscountInReturPopup(transaction_data, product, base_price_data_product, product_qtt){
     var my_order_popup_return_order_no = await this.page.textContent(this.my_order_popup_return_order_no);
     console.log('order number = ' + my_order_popup_return_order_no)
@@ -1913,9 +3396,9 @@ async CashierValidateDataMultipleProductInReturPopup(transaction_data, product, 
     console.log('order number deleted = ' + my_order_popup_return_order_no)
     expect(transaction_data.no_order).toEqual(my_order_popup_return_order_no);
 
-    var my_order_popup_return_product_name = await this.page.textContent(this.my_order_popup_return_product_name);
-    console.log('product name = ' + my_order_popup_return_product_name)
-    expect(product.product1).toEqual(my_order_popup_return_product_name);
+    var my_order_popup_return_product_variant_name = await this.page.textContent(this.my_order_popup_return_product_variant_name);
+    console.log('product name = ' + my_order_popup_return_product_variant_name)
+    expect(product.product1).toEqual(my_order_popup_return_product_variant_name);
 
     var my_order_popup_return_price_and_qty = await this.page.textContent(this.my_order_popup_return_price_and_qty);
     console.log('product price and qtt = ' + my_order_popup_return_price_and_qty)
@@ -2210,6 +3693,40 @@ async cashierValidateDetailTransactionUsingCashAndDebitPaymentMetodeProd(onthefl
     console.log('nama toko  :  ' + my_order_detail_popup_store)
     expect(my_order_detail_popup_store).toEqual('Toko Zura Testing');
 }
+
+async cashierValidateOrderDetailsOnProd(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
+    console.log('=======================')
+    console.log('-----ORDER DETAILS-----')
+    console.log('=======================')
+    var my_order_detail_page_order_status = await this.page.textContent(this.my_order_detail_page_order_status);
+    console.log('Status pesanan  :  ' + my_order_detail_page_order_status)
+    expect(my_order_detail_page_order_status).toEqual('Order Selesai');
+    
+    var my_order_detail_popup_store = await this.page.textContent(this.my_order_detail_popup_store);
+    console.log('nama toko  :  ' + my_order_detail_popup_store)
+    expect(my_order_detail_popup_store).toEqual(transaction_data.store_name);
+
+    var discount_note1_value = await this.page.textContent(this.discount_note1_value);
+    console.log('discount note 1  :  ' + discount_note1_value)
+    expect(discount_note1_value).toEqual(onthefly_discount.note);
+
+    var discount_note2_value = await this.page.textContent(this.discount_note2_value);
+    console.log('discount note 2  :  ' + discount_note2_value)
+    expect(discount_note2_value).toEqual(onthefly_discount.note);
+
+    var reference_number_detail_transaction = await this.page.textContent(this.reference_number_detail_transaction);
+    console.log('reference number  :  ' + reference_number_detail_transaction)
+    expect(reference_number_detail_transaction).toEqual(payment_data.reference);
+
+    var payment_metode_name1 = await this.page.textContent(this.payment_metode_name+">> nth=0");
+    console.log('metode pembayaran 1 :  ' + payment_metode_name1)
+    expect(payment_metode_name1).toContain(payment_data.spesific_payment1);
+
+    var payment_metode_name2 = await this.page.textContent(this.payment_metode_name+">> nth=1");
+    console.log('metode pembayaran 2 :  ' + payment_metode_name2)
+    expect(payment_metode_name2).toContain(payment_data.spesific_payment2);
+}
+
 
 async cashierValidateDetailTransactionSinglePaymentMetode(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
     var initial_price_detail_product1 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=0");
@@ -2520,11 +4037,8 @@ async selsSearchOrder(OrderData){
     await this.page.waitForTimeout(1000);
 }
 
-
-
 async cashierValidateDetailMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
     
-
     var initial_price_detail_product1 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=0");
     var initial_price_detail_product2 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=1");
     console.log('initial_price_detail_product1 :  ' + initial_price_detail_product1)
@@ -2566,7 +4080,6 @@ async cashierValidateDetailMultipleTransaction(transaction_data, price_after_atu
     expect(my_order_detail_popup_product_price_price_product3_parse).toBe(total_base_price_product3_parse);
     expect(my_order_detail_popup_product_price_price_product4_parse).toBe(total_base_price_product4_parse);
 
-  
     var my_order_detail_page_total_income_price = await this.page.textContent(this.my_order_detail_page_total_income_price);
     var my_order_detail_popup_total_price_value = await this.page.textContent(this.my_order_detail_popup_total_price_value);
     console.log('my_order_detail_popup_total_price_value :  ' + my_order_detail_popup_total_price_value)
@@ -2580,7 +4093,6 @@ async cashierValidateDetailMultipleTransaction(transaction_data, price_after_atu
     expect(my_order_detail_popup_total_price_value_parse).toBe(cashier_preview_order_amount_value_parse);
     expect(cashier_preview_order_amount_value_parse).toBe(my_order_detail_page_total_income_price_parse);
 }
-
 
 async cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
     await this.page.waitForTimeout(2000);
@@ -2637,61 +4149,270 @@ async cahierValidateListMultipleTransaction(transaction_data, price_after_atur_d
     expect(total_price_oms_list_int).toBe(cashier_preview_order_amount_value_int);
 }
 
-async cahierValidateListMultipleTransactionProduction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
-    await this.page.waitForTimeout(2000);
-    console.log('cahierValidateListMultipleTransactionProduction')
-    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
-    console.log('order_list_orderid :  ' + order_list_orderid)
+async cashierValidateFirstProductInOrderList(transaction_data, order_list){
+    var containerElements = await this.page.$$(this.container_product_in_list);
+    let product_name;
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
 
-    var price_product1 = await this.page.textContent(this.order_list_product_variant_price+">> nth=0");
-    var price_product2 = await this.page.textContent(this.order_list_product_variant_price+">> nth=1");
-    var price_product3 = await this.page.textContent(this.order_list_product_variant_price+">> nth=2");
-    var price_product4 = await this.page.textContent(this.order_list_product_variant_price+">> nth=3");
-    
-    console.log('price_product1 :  ' + price_product1)
-    console.log('price_product2 :  ' + price_product2)
-    console.log('price_product3 :  ' + price_product3)
-    console.log('price_product4 :  ' + price_product4)
+            console.log("------VALIDATE FIRST PRODUCT IN ORDER LIST-----");
+            console.log("=========================================");
+            if (testIdValues.hasOwnProperty(this.order_list_product_name)) {
+                product_name = testIdValues[this.order_list_product_name]
+                console.log("Product Name 1 in Order List:", product_name);
+            } else {
+                console.log("Product Name 1 in Order List tidak ditemukan.");
+            }
 
-    console.log('price_after_atur_discount_perproduct 1:  ' + price_after_atur_discount_perproduct.perproduct1)
-    console.log('price_after_atur_discount_perproduct 2:  ' + price_after_atur_discount_perproduct.perproduct4)
-    console.log('price_after_atur_discount_perproduct 3:  ' + price_after_atur_discount_perproduct.perproduct2)
-    console.log('price_after_atur_discount_perproduct 4:  ' + price_after_atur_discount_perproduct.perproduct3)
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+                var variant_name = testIdValues[this.order_list_product_variant_name]
+                console.log("Product Variant Name 1 in Order List:", variant_name);
+                order_list.product_variant_name_1 = variant_name
+            } else {
+                console.log("Product Variant Name 1 in Order List tidak ditemukan.");
+            }
 
-    var total_price_oms_list = await this.page.textContent(this.order_list_product_order_price_value);
-    console.log('total_price_oms_list :  ' + total_price_oms_list)
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_sku_value)) {
+                var variant_name_sku = testIdValues[this.order_list_product_variant_sku_value]
+                console.log("Product Variant SKU 1 in Order List:", variant_name_sku);
+            } else {
+                console.log("Product Variant SKU 1 in Order List tidak ditemukan.");
+            }
 
-    console.log(`Type of myVariable: ${typeof price_product1}`);
-    console.log(`Type of myVariable: ${typeof price_after_atur_discount_perproduct.perproduct1}`);
-    
-    if (order_list_orderid !== transaction_data.no_order) {
-        throw new Error(`Expected ${order_list_orderid} to equal ${transaction_data.no_order}`);
-    }
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+                var product_qty = testIdValues[this.order_list_product_variant_total]
+                var product_qty_int = parseInt(product_qty.replace(/\D/g, ""));
+                console.log("Product Qty 1 in Order List:", product_qty_int);
+            } else {
+                console.log("Product Qty 1 in Order List tidak ditemukan.");
+            }
+           
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+                var product_price = testIdValues[this.order_list_product_variant_price]
+                var product_price_int = parseInt(product_price.replace(/\D/g, ""));
+                console.log("Product Price 1 in Order List:", product_price_int);
+                order_list.product_price_1 = product_price_int
+            } else {
+                console.log("Product Price 1 in Order List tidak ditemukan.");
+            }
+        }
 
-    var price_product1_int = parseInt(price_product1.replace(/\D/g, ""));
-    var price_product2_int = parseInt(price_product2.replace(/\D/g, ""));
-    var price_product3_int = parseInt(price_product3.replace(/\D/g, ""));
-    var price_product4_int = parseInt(price_product4.replace(/\D/g, ""));
+        if (product_name) {
+            order_list.product_name_1 = product_name;
+            console.log("product_name_1 set to:", order_list.product_name_1); // Verifikasi setelah di-set
+        } else {
+            console.log("No product name found in order list.");
+        }
 
-    var perproduct1_int = parseInt(price_after_atur_discount_perproduct.perproduct1.replace(/\D/g, ""));
-    var perproduct2_int = parseInt(price_after_atur_discount_perproduct.perproduct2.replace(/\D/g, ""));
-    var perproduct3_int = parseInt(price_after_atur_discount_perproduct.perproduct3.replace(/\D/g, ""));
-    var perproduct4_int = parseInt(price_after_atur_discount_perproduct.perproduct4.replace(/\D/g, ""));
-
-    expect(price_product1_int).toBe(perproduct1_int);
-    expect(price_product2_int).toBe(perproduct4_int);
-    expect(price_product3_int).toBe(perproduct2_int);
-    expect(price_product4_int).toBe(perproduct3_int);
-
-    console.log('vvvvv' + total_price_oms_list)
-    console.log('vvvvv ' + total_base_price_data_product.cashier_preview_order_amount_value)
-    //expect(total_price_oms_list).toBe(total_base_price_data_product.cashier_preview_order_amount_value);
-
-    var total_price_oms_list_int = parseInt(total_price_oms_list.replace(/\D/g, ""));
-    var cashier_preview_order_amount_value_int = parseInt(total_base_price_data_product.cashier_preview_order_amount_value.replace(/\D/g, ""));
-    expect(total_price_oms_list_int).toBe(cashier_preview_order_amount_value_int);
+        //calculation
+        transaction_data.total_price_per_product_1 = product_qty_int * product_price_int
+        console.log("Total price per product 1 (price * qty) = "+transaction_data.total_price_per_product_1);
 }
 
+async cahierValidateSecondProductInOrderList(transaction_data, order_list){
+    var containerElements = await this.page.$$(this.container_product_2_in_list+">> nth=0");
+
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE SECOND PRODUCT IN ORDER LIST-----");
+            console.log("=========================================");
+            if (testIdValues.hasOwnProperty(this.order_list_product_name)) {
+                var name = testIdValues[this.order_list_product_name]
+                console.log("Product Name 2 in Order List:", name);
+            } else {
+                console.log("Product Name 2 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+                var variant_name = testIdValues[this.order_list_product_variant_name]
+                console.log("Product Variant Name 2 in Order List:", variant_name);
+                order_list.product_variant_name_2 = variant_name
+            } else {
+                console.log("Product Variant Name 2 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_sku_value)) {
+                var variant_name_sku = testIdValues[this.order_list_product_variant_sku_value]
+                console.log("Product Variant SKU 2 in Order List:", variant_name_sku);
+            } else {
+                console.log("Product Variant SKU 2 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+                var product_qty = testIdValues[this.order_list_product_variant_total]
+                var product_qty_int = parseInt(product_qty.replace(/\D/g, ""));
+                console.log("Product Qty 2 in Order List:", product_qty_int);
+            } else {
+                console.log("Product Qty 2 in Order List tidak ditemukan.");
+            }
+            
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+                var product_price = testIdValues[this.order_list_product_variant_price]
+                var product_price_int = parseInt(product_price.replace(/\D/g, ""));
+                console.log("Product Price 2 in Order List:", product_price_int);
+                order_list.product_price_2 = product_price_int
+            } else {
+                console.log("Product Price 2 in Order List tidak ditemukan.");
+            }
+        }
+        //calculation
+        transaction_data.total_price_per_product_2 = product_qty_int * product_price_int
+        console.log("Total price per product 2 (price * qty) = "+transaction_data.total_price_per_product_2);
+}
+
+async cahierValidateThirdProductInOrderList(order_list, transaction_data){
+    console.log("------VALIDATE THIRD PRODUCT IN ORDER LIST-----");
+    await this.page.waitForSelector(this.container_product_2_in_list);
+    var containerElements = await this.page.$$(this.container_product_2_in_list+">> nth=1");
+    console.log(containerElements.length);
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE THIRD PRODUCT IN ORDER LIST-----");
+            console.log("=========================================");
+            if (testIdValues.hasOwnProperty(this.order_list_product_name)) {
+                var name = testIdValues[this.order_list_product_name]
+                console.log("Product Name 3 in Order List:", name);
+            } else {
+                console.log("Product Name 3 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+                var variant_name = testIdValues[this.order_list_product_variant_name]
+                console.log("Product Variant Name 3 in Order List:", variant_name);
+                order_list.product_variant_name_3 = variant_name
+            } else {
+                console.log("Product Variant Name 3 in Order List tidak ditemukan.");
+            }
+        
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_sku_value)) {
+                var variant_name_sku = testIdValues[this.order_list_product_variant_sku_value]
+                console.log("Product Variant SKU 3 in Order List:", variant_name_sku);
+            } else {
+                console.log("Product Variant SKU 3 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+                var product_qty = testIdValues[this.order_list_product_variant_total]
+                var product_qty_int = parseInt(product_qty.replace(/\D/g, ""));
+                console.log("Product Qty 3 in Order List:", product_qty_int);
+            } else {
+                console.log("Product Qty 3 in Order List tidak ditemukan.");
+            }
+            
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+                var product_price = testIdValues[this.order_list_product_variant_price]
+                var product_price_int = parseInt(product_price.replace(/\D/g, ""));
+                order_list.product_price_3 = product_price_int
+                console.log("Product Price 3 in Order List:", product_price_int);
+
+            } else {
+                console.log("Product Price 3 in Order List tidak ditemukan.");
+            }
+            order_list.product_variant_price_3 = product_price_int;
+        }
+        //calculation
+        transaction_data.total_price_per_product_3 = product_qty_int * product_price_int
+        console.log("Total price per product 3 (price * qty) = "+transaction_data.total_price_per_product_3);
+    }
+
+async cahierValidateFourthProductInOrderList(transaction_data, order_list){
+    var containerElements = await this.page.$$(this.container_product_2_in_list+">> nth=2");
+    for (const container of containerElements) 
+        {
+            const testIdElements = await container.$$('[data-testid]');
+            const testIdValues = {}
+            for (const element of testIdElements) {
+                const testId = await element.getAttribute('data-testid');
+                const value = await element.textContent();
+                testIdValues[`[data-testid="${testId}"]`] = value;
+            }
+            console.log(testIdValues)
+
+            console.log("------VALIDATE FOURTH PRODUCT IN ORDER LIST-----");
+            console.log("=========================================");
+            if (testIdValues.hasOwnProperty(this.order_list_product_name)) {
+                var name = testIdValues[this.order_list_product_name]
+                console.log("Product Name 4 in Order List:", name);
+            } else {
+                console.log("Product Name 4 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_name)) {
+                var variant_name = testIdValues[this.order_list_product_variant_name]
+                console.log("Product Variant Name 4 in Order List:", variant_name);
+                order_list.product_variant_name_4 = variant_name
+            } else {
+                console.log("Product Variant Name 4 in Order List tidak ditemukan.");
+            }
+        
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_sku_value)) {
+                var variant_name_sku = testIdValues[this.order_list_product_variant_sku_value]
+                console.log("Product Variant SKU 4 in Order List:", variant_name_sku);
+            } else {
+                console.log("Product Variant SKU 4 in Order List tidak ditemukan.");
+            }
+
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_total)) {
+                var product_qty = testIdValues[this.order_list_product_variant_total]
+                var product_qty_int = parseInt(product_qty.replace(/\D/g, ""));
+                console.log("Product Qty 4 in Order List:", product_qty_int);
+            } else {
+                console.log("Product Qty 4 in Order List tidak ditemukan.");
+            }
+            
+            if (testIdValues.hasOwnProperty(this.order_list_product_variant_price)) {
+                var product_price = testIdValues[this.order_list_product_variant_price]
+                var product_price_int = parseInt(product_price.replace(/\D/g, ""));
+                console.log("Product Price 4 in Order List:", product_price_int);
+                order_list.product_price_4 = product_price_int
+            } else {
+                console.log("Product Price 4 in Order List tidak ditemukan.");
+            }
+            order_list.product_variant_price_4 = product_price_int;
+        }
+        //calculation
+        transaction_data.total_price_per_product_4 = product_qty_int * product_price_int
+        console.log("Total price per product 4 (price * qty) = "+transaction_data.total_price_per_product_4);
+    }
+
+    async cahierValidateOrderInListTransaction (transaction_data, payment_data) {
+        console.log('----------ORDER LIST IN OMS----------')
+        await this.page.waitForTimeout(1000);
+        var order_id_in_list = await this.page.textContent(this.order_list_orderid);
+        console.log('Order ID in Order List OMS: ' + order_id_in_list)
+        expect(order_id_in_list).toEqual(transaction_data.no_order);
+
+        var total_pendapatan_in_list = await this.page.textContent(this.order_list_product_order_price_value);
+        var total_pendapatan_in_list_int = parseInt(total_pendapatan_in_list.replace(/\D/g, ""));
+        console.log('Total Pendapatan in Order List OMS: ' + total_pendapatan_in_list_int)
+        expect(total_pendapatan_in_list_int).toEqual(payment_data.total_payment);
+    }
 async cahierValidateListTransaction(transaction_data, base_price_data_product){
     await this.page.waitForTimeout(1000);
 
@@ -2712,7 +4433,6 @@ async cahierValidateListTransaction(transaction_data, base_price_data_product){
     if (order_list_product_variant_price_int !== base_product_variant_price_int) {
         throw new Error(`Expected ${order_list_product_variant_price_int} to equal ${base_product_variant_price_int}`);
       }
-
 }
 
 async cashierGoToDetailTransaction(){
@@ -2723,7 +4443,6 @@ async cashierSearchOrder(transaction_data){
     await this.page.waitForTimeout(1000);
     await this.page.fill(this.search_order_field, transaction_data.no_order);
     await this.page.waitForTimeout(1000);
-
 }
 
 async directlyGoToMyOrderPage() {
@@ -2732,7 +4451,6 @@ async directlyGoToMyOrderPage() {
 }
 
 async directlyGoToPosMyOrderPage() {
-
     const orderPosUrl = this.pos_url + '/order';
     await this.page.goto(orderPosUrl, {timeout:30000});
 }

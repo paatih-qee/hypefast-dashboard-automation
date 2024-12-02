@@ -567,12 +567,12 @@ async cashierValidatemultiPayment(payment_data){
 
     var total_tagihan_pilih_pembayaran_popup = await this.page.textContent(this.total_tagihan_pilih_pembayaran_popup);
     var total_tagihan_pilih_pembayaran_popup_int = parseInt(total_tagihan_pilih_pembayaran_popup.replace(/\D/g, ""));
-    console.log('total taihan di popup = ' + total_tagihan_pilih_pembayaran_popup_int)
+    console.log('total tagihan di popup = ' + total_tagihan_pilih_pembayaran_popup_int)
+    payment_data.total_payment = total_tagihan_pilih_pembayaran_popup_int
 
     var total_pembayaran_debit = await this.page.textContent(this.total_pembayaran_debit);
     var total_pembayaran_debit_int = parseInt(total_pembayaran_debit.replace(/\D/g, ""));
     console.log('yang udah di ayar oleh debit= ' + total_pembayaran_debit_int)
-
 
     var total_pembayaran_tunai = await this.page.textContent(this.total_pembayaran_tunai);
     var total_pembayaran_tunai_int = parseInt(total_pembayaran_tunai.replace(/\D/g, ""));
@@ -1069,7 +1069,7 @@ async cashierValidateTotalBelanjaInTotalBelanjaPopup(total_base_price_data_produ
 }
 
 async cashierValidatePromotionAndDiscount(){
-    await this.page.waitForTimeout(1500);
+    await this.page.waitForTimeout(10000);
 
     var promotion_amount_1 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=0");
     var promotion_amount_2 = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=1");
@@ -1528,6 +1528,7 @@ async openCashier(open_cashier_balance) {
     await this.page.click(this.cashier_product_list_open_cashier_popup_save_and_open_cashier_button, {timeout:20000});
     // Validate success open cashier snackbar
     await expect(this.page.locator(this.cashier_product_list_open_cashier_popup_success_open_cashier_snackbar, {timeout:20000})).toBeVisible();
+    // await this.page.waitForTimeout(7000);
 }
 
 async validateDefaultProductList() {
