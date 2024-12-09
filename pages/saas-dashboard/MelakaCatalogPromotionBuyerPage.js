@@ -432,12 +432,16 @@ async BuyerClickCheckoutButton(){
 async buyerValidateTotalPembayaran(OrderData, price_perproduct){
     console.log("")
     console.log(" --------------- ada ada di step : buyerValidateTotalPembayaran -----------------")
+    await this.page.waitForTimeout(1000); 
 
     var total_Pembayaran = await this.page.textContent(this.promotion_melaka_catalog_buyer_total_price_text)
     console.log('total pembayaran di list catalog = ' + total_Pembayaran)
     var total_Pembayaran_int = parseInt(total_Pembayaran.replace(/\D/g, ""));
 
     const price_calculation = Object.values(price_perproduct).reduce((total, current) => total + current, 0);
+    console.log(price_perproduct.product1)
+    console.log(price_perproduct.product2)
+
     console.log('totalHarga kalkulasi dari prodak yang di tambahkan = ' + price_calculation)
     expect(price_calculation).toEqual(total_Pembayaran_int); 
 
@@ -691,7 +695,7 @@ async buyerAddQttVarian2(ProductData, price_perproduct){
         const harga_product_count = await this.page.locator(this.promotion_melaka_catalog_buyer_strike_price_text).count()
         console.log("harga_product_count >>>>>> " , harga_product_count)
         if (harga_product_count > 0) {
-           var harga_product2 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_variant_product_price_text+">> nth=0")
+           var harga_product2 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_variant_product_price_text+">> nth="+a)
            var harga_product2_int = parseInt(harga_product2.replace(/\D/g, ""));
             ProductData.initial_price_product2 = harga_product2_int
             price_perproduct.product2 = harga_product2_int
@@ -701,7 +705,7 @@ async buyerAddQttVarian2(ProductData, price_perproduct){
 
         } 
         else {
-            var harga_product2 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text+">> nth=0")
+            var harga_product2 = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text+">> nth="+a)
             var harga_product2_int = parseInt(harga_product2.replace(/\D/g, ""));
             ProductData.initial_price_product2 = harga_product2_int
             price_perproduct.product2 = harga_product2_int

@@ -3674,7 +3674,7 @@ async inputDraftPopup (draft_Name, draft_Note, get_Value_Product_Popup_Draft, ge
     await this.page.fill(this.catatanOrderPopupDraft, draft_Note );
     console.log("-----------------<>---------------")
     await this.page.waitForTimeout(1000);
-    await this.page.click(this.simpanOrderPopupDraft, {timeout:20000});
+    await this.page.click(this.cashier_draft_popup_save_button, {timeout:20000});
 }
 
 async goToDraftListkKasirMenu (){

@@ -372,7 +372,6 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateTotalPaymentIncludeShipingFee(OrderData )
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     //choice payment page
@@ -382,6 +381,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -512,7 +512,6 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateTotalPaymentIncludeShipingFee(OrderData )
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     // //choice payment page
@@ -527,6 +526,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -656,7 +656,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateTotalPaymentIncludeShipingFee(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+    //await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     // //choice payment page
@@ -669,6 +669,9 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)

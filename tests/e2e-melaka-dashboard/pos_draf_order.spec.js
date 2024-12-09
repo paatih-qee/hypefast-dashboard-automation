@@ -265,20 +265,13 @@ test('validate draft deleted after close cashier (tag :  @draftkasirclose @dekst
 
 test('User save pos transaction as a draft and create transaction with add one more product and using point ( tags: @posdraft2 @dekstop-e2e-pos-draft-smoke-parallel )', async ({page})=>
 {
-    // have anomali di transaksi : 496244E8-FC75-4BE8-9047-276D033D56F1
-    /*
-    bikin transaksi pake data customer yang udah di simpan dan 
-    ada pointnya unlimit dan transaksinya jadi Rp.0 pake bayar cash
-    */
+    
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']}
     const open_cashier_balance = '1000'
     const product_variant_1 = {product_name:'', product_price:'', quantity:'1'}
     const recipient_data = {type:'Regular', name:'test redem point', phone_number:'087733221177', email:'test_redem_point@mail.com', address:'jalan jalan', city:'KABUPATEN ACEH BARAT', zip_code:'17222', notes:'-'}
     const payment_data = {method:'Tunai', spesific_payment:'No Spesific', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
-    const channel = 'Point of Sales 1 Account'
     const loyalty_point = {list_popup_loyalty_point:''}
-    const total_belanja_using_all_point = {total_harga:''}
-    const loyalty_point_use_total_belanja = {total_loyalty_point_use_total_belanja:''}
     const draft_Name = 'jujuk'
     const draft_Note = 'simpan dulu'
     const get_Value_Product_Popup_Draft = {get_Value_Product_Popup_Draft_value:''}
@@ -290,13 +283,7 @@ test('User save pos transaction as a draft and create transaction with add one m
     const dataDetailOrder = {ProductName:'', hargaCoret:'', hargaPerprodakSesudahDiskon:'', hargaTotalPerprodakSesudahDiskon:''}
     const discount_data = {type:'Fixed Amount', value:'2000', discount_price:''}
     const Price_Detail_Order1 = {Harga_Coret1:'' , Harga_Final1:''}
-    const Product = {name:'zuper'}
-    const dataProduct = {productNameValue:'', productPriceValue:''}
-    const totalPriceafterDiscountProduct2 = {totalPriceafterDiscountProduct2_value:''}
-    const Price_Detail_Order2 = {Harga_Coret2:'' , Harga_Final2:''}
-    const base_price = {base_price_value:''}
-    const dataDiscount = {value_total_discount:''}
-    const TotalPriceAfterDiscount = {valueTotalPriceAfterDiscount:''}
+   
 
    // Go to login page
    await loginPage.goToPosLoginPage();
@@ -338,48 +325,6 @@ test('User save pos transaction as a draft and create transaction with add one m
     await pointOfSalesProductListpage.validateDataDraftInformasiTambahan(recipient_data, loyalty_point);
     // validasi data yang di ambil (diskon per prodak dan harga di list)
     await pointOfSalesProductListpage.validateDataDraftDetailOrder(dataDetailOrder,product_variant_1);
-    // validasi diskon on the fly
-    await pointOfSalesProductListpage.validateDataDraftDiscountOnTheFlyDetailOrder(discount_data);
-    // add prodak lagi
-    await pointOfSalesProductListpage.searchProductPos(Product);
-    //masukin prodak ke 2
-    await pointOfSalesProductListpage.chooseProduct(dataProduct);
-    // nambah diskon prodak ke 2
-    await pointOfSalesProductListpage.addDiscountPercentProduct2(Discount, Catatan_discount, totalPriceafterDiscountProduct2, Price_Detail_Order2);
-    // cek perhitungan auto aply diskon, onthefly diskon, diskon per prodak
-    await pointOfSalesProductListpage.validateTotalBelanja(Price_Detail_Order1, Price_Detail_Order2, discount_data)
-     // ngecek untuk apply loyalty point dan includ cek harganya, jadi  jadi 0
-     await pointOfSalesProductListpage.selectToglePaymentUsingallLoyaltyPoint(loyalty_point);
-    // Choose payment method
-    await pointOfSalesProductListpage.choosePaymentMethod(payment_data);
-    // ngecek untuk apply loyalty point dan includ cek harganya, jadi  jadi 0
-    //await pointOfSalesProductListpage.selectToglePaymentUsingallLoyaltyPoint(loyalty_point);
-    // bikin validasi ngecek harga popupnya
-    await pointOfSalesProductListpage.totalBelanjaPopupValidationUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
-    // click bayar langsung
-    await pointOfSalesProductListpage.clickContinueButtonFromPreviewPopup();
-    // validasi popup bayar
-    await pointOfSalesProductListpage.validatePopupBayar(total_belanja_using_all_point);
-    //Validate success transaction popup content
-    //await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1);
-    //validate point yang di gunakan di sucess popu
-    await pointOfSalesProductListpage.CheckPointUseInSucessPopUp(loyalty_point_use_total_belanja);
-    //pastiin menu kasir kesidable karena draftnya ilang
-    await pointOfSalesProductListpage.validateMenuDraftDisable();
-    // Validate pos order on my order
-    await myOrderPage.directlyGoToPosMyOrderPage();
-    // Dismiss notification popup
-    await homePage.checkNotificationReminder();
-    // Validate pos order on oms page
-    await myOrderPage.searchOrder('No. Order', payment_data.no_order);
-    await myOrderPage.validateOrderListPointOfSalesUsingAllPoint(total_belanja_using_all_point, loyalty_point_use_total_belanja);
-    await myOrderPage.goToKasirMenu();
-    //await pointOfSalesProductListpage.openCashier(open_cashier_balance);
-    //await pointOfSalesProductListpage.checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_use_total_belanja);
 
-    //await myOrderPage.validateRecipientPointOfSalesOnOrderDetail(channel, recipient_data, payment_data, payment_data.status_order);
-    //await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1);
-    //await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1);
-    //await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
 });
 

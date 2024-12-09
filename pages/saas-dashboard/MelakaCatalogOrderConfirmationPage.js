@@ -126,7 +126,6 @@ constructor(page) {
     var voucher_label_apply =  await this.page.textContent(this.voucher_label_apply);
     console.log("voucher_label_apply = ", voucher_label_apply)
     expect(voucher_label_apply).toEqual(OrderData.voucherCode);
-  
   }
 
   async buyerinputCodePost(CustomerData){
@@ -955,6 +954,18 @@ async selsInputCustomerData(CustomerData){
   await this.page.waitForTimeout(1000); 
   await this.page.click(this.result_post_code)
   
+  await this.page.fill(this.informasi_pesanan_field,CustomerData.informasi_pesanan)
+}
+
+async SelesInputCustomerData(CustomerData){
+  await this.page.fill(this.nama_penerima_field,CustomerData.name)
+  await this.page.fill(this.phone_number_field,CustomerData.no_tlp)
+
+  await this.page.click(this.email_field)
+  const textToInput = CustomerData.email;
+  for (const char of textToInput) {
+  await this.page.keyboard.type(char);
+  }
   await this.page.fill(this.informasi_pesanan_field,CustomerData.informasi_pesanan)
 }
 

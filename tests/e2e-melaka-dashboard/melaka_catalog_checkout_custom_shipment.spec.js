@@ -1209,3 +1209,122 @@ test('Salesperson update price and buy product(tags: @count)', async({page})=>{
     // 
     await melakaCatalogPromotionBuyerPage.itung()
 })
+
+test('Buyer buy product in catalog and sels person change price in promotion product (tags: @manual1)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7507-test-catalog-offline', name:'service fee by seller online', serviceFee:'Gratis!'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const ProductData = 
+    {
+        haga_coret_int2:'',
+        haga_coret_int1:'', 
+        discount_perproduct1:'', 
+        discount_perproduct2:'',
+        iconValue1 : '',
+        base_price_product_1 : '',
+        base_price_product_2 : '',
+        initial_price_product1:'',
+        initial_price_product2:'' ,
+        product_name1:'Kopi Pait',
+        varian_product_name1 : 'Kopi Pait',
+        product_sku1:'', 
+        quantity1:'1',
+        product_name2:'Test Product Varian',
+        varian_product_name2 : 'kuning',
+        product_sku2:'',
+        quantity2:'1'
+    }
+    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'catalog1_a',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const PaymentMetode = {type:'Virtual Account', payment_partner : 'BCA'}
+    const OrderData = {
+        voucherCode : 'VOUCHER10', 
+        awb :'', 
+        VoucherPercentage : '10',  
+        VoucherCalculation : '',
+        Total_Pendapatan : '', 
+        paymenIncludeCoureerFee : '', 
+        serviceFee : '' , 
+        coureer_fee : '' , 
+        courier : 'JNE OKE', 
+        Order_id :'', 
+        shiping_cost : '', 
+        total_price : '', 
+        va_number : '', 
+        promo_product2 : '', 
+        service_fee : ''
+    }
+    const account = {email:'catalog1_a@gmail.com', password:'Testingdev123!'}
+    const price_perproduct = {product1 : '', product2 : ''}
+    const princeConfirmationPopup = {product1 : '', product2 : ''}
+    const priceUpdate= {product1:'5000', product2:''}
+    const sales = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123', name: 'test catalog offline'}
+    
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+
+    await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+
+    await melakaCatalogPromotionBuyerPage.buyerSearchScondProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.selsChooiceVarian()
+    await melakaCatalogPromotionBuyerPage.buyerAddQttVarian2(ProductData, price_perproduct)
+
+    await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(OrderData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+
+    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
+
+    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    
+    await myOrderPage.syncdata(ProductData)
+
+    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup)
+
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    await melakaCatalogOrderConfirmationPage.SelesInputCustomerData(CustomerData)
+
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+
+    //choice payment page
+    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
+    await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
+
+    //await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData)
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData)
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
+
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+
+    await myOrderPage.selsSearchOrder(OrderData);
+    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+
+    await myOrderPage.selsGoToDetailTransaction()
+    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData)
+    await myOrderPage.selsValidateOngkosKirim(OrderData)
+    await myOrderPage.selsValidateServiceFee(OrderData)
+    await myOrderPage.selsValidateTotalPayment(OrderData)
+    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
+    await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
+});

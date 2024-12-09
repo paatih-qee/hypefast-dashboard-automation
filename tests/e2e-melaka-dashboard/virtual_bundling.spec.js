@@ -21,7 +21,6 @@ test.beforeEach(async({page}, testInfo)=>
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage();
     virtualBundling_EditPage = saaSDashboard.getVirtualBundling_EditPage();
 
-
     env = process.env.ENV;
 });
 
@@ -37,7 +36,6 @@ test('validate create bundling page using same Name (tags: @namebundlingsame)', 
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToVirtualBundlingMenu();
     await virtualBundlingPage.goToCreateBundle();
-
     // tbc
 })
 

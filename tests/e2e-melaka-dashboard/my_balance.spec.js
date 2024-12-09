@@ -14,7 +14,6 @@ test.describe.configure({ mode: 'parallel' });
 //staging only
 //tag : @my_balance_dekstop_staging_paralel
 
-
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -68,7 +67,7 @@ test('Verified user access my balance menu when no data ( tags: @melaka-my-balan
     await myBalancePage.validateNoMutationBalanceData();
 });
 
-test('Validate success add new bank account ( tags: @my_balance_dekstop_staging_paralel @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
+test('Validate success add new bank account ( tags: @bal1 @my_balance_dekstop_staging_paralel @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
 {
     // gagal biasanya di rerun aja
     /* Test Cases Link :
