@@ -2605,6 +2605,24 @@ pipelines:
         - step: *promosi-perprodak-e2e-dekstop-serial
         - step: *end-check
       #--------------------------------
+      # test automation in pipeline ---------------------------------------------------------------
+    test automation in pipeline:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=smoke_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *trigger-watch-pipeline
+        - step: *e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
+        - step: *end-check
+      #--------------------------------
     for-deployment-melaka-smoke-test:
       - variables:
         - name: JIRA_ISSUE_KEY

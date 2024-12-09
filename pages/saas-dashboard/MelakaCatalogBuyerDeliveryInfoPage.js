@@ -74,7 +74,7 @@ constructor(page) {
     this.product_name_in_cart = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_name"]'
     this.total_price_per_product_in_atc = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_item"]'
     this.Subtotal_Harga_Produk = '[data-testid="catalog-melaka-promotion_buyer_checkout__product_subtotal_order"]'
-    this.TnC_button = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[2]/label'
+    this.TnC_button = '[data-testid="catalog-buyer-shipping-info__tnc"]'
     this.total_discount_and_promotion = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/button/div/span[2]'
     this.discount_and_promotion_detail = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[1]/div[3]/div[3]/div/div/span'
     this.total_pembayaran = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
