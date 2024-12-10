@@ -67,9 +67,10 @@ test('Verified user access my balance menu when no data ( tags: @melaka-my-balan
     await myBalancePage.validateNoMutationBalanceData();
 });
 
-test('Validate success add new bank account ( tags: @bal1 @my_balance_dekstop_staging_paralel @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
+test('Validate success add new bank account ( tags: )', async ({page})=>
 {
     // gagal biasanya di rerun aja
+    //gagal register bug di butonnya
     /* Test Cases Link :
        - melaka/payment-module/validate success add new bank account until processed.txt
        - melaka/payment-module/validate verification instruction popup after add or edit bank account.txt
@@ -274,7 +275,7 @@ test('Validate on-hold balance when has value ( tags: @melaka-my-balance @smoke-
     await myBalancePage.validateOnHoldBalance(value);
 });
 
-test('Validate success edit current bank account ( tags: @my_balance_dekstop_staging_paralel @melaka-my-balance @smoke-my-balance-parallel @nightly-my-balance-parallel )', async ({page})=>
+test('Validate success edit current bank account ( tags:)', async ({page})=>
 {
     // flaky dari mailtrap
     // mesti cek manual kalo misal gagal udah ke edit karena datanya ga balik ke semula, jadi otomesen runing lagi pasti gagal

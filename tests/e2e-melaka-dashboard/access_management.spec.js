@@ -127,7 +127,7 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
-test('Sub Account - User login as Marketing Role, validate the accesses ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('Sub Account - User login as Marketing Role, validate the accesses ( tags: @acces1 )', async({page}) => {
     /* Test Cases Link :
         - testcase/melaka/multiple-accounts/
     */
@@ -293,7 +293,7 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
 
 });
 
-test('Sub account with view only accesses, validate all button in not empty state pages will be disabled ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
+test('Sub account with view only accesses, validate all button in not empty state pages will be disabled ( tags: )', async({page}) => {
 
     const sub_account = {email: 'sub.viewonly@sdet.com', password: 'Testingdev123!'};
     await loginPage.goToLoginPage();

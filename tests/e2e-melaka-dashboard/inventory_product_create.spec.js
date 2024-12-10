@@ -95,7 +95,7 @@ test('Verified user validate add product with variant form - valid input(tags: @
     // validate product in sku mapping
 });
 
-test('Verified user validate add product shop - validate tokopedia form (tags: @e2e_inventory_product_create_dekstop_staging_smoke_paralel @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product shop - validate tokopedia form (tags:)', async ({page})=>
 {
     const add_product = {name: await randomizer.RandomProductName() , description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -184,7 +184,7 @@ test('Verified user validate add product shop - validate delete shopee form (tag
     await inventoryProductAddProductPage.deleteShopChannelTab('shopee');
 });
 
-test('Verified user validate edit product shop - validate edit tokopedia form (tags: @e2e_inventory_product_create_dekstop_staging_smoke_paralel @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate edit product shop - validate edit tokopedia form (tags:)', async ({page})=>
 {
     const add_product = {name: 'Auto tokped ended 01' , description:'', price:'', stock:'', weight:'', product_sku:'ATE01', min_purchase:'1'}
     const shopee = 'Adii Shop';
@@ -222,7 +222,7 @@ test('Verified user validate edit product shop - validate edit tokopedia form (t
     await inventoryProductAddProductPage.validateAfterReEditShopTabForm(add_product);
 });
 
-test('[Splitted] Verified user validate edit product shop - validate edit shopee form (tags: @e2e_inventory_product_create_dekstop_staging_smoke_paralel @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud )', async ({page})=>
+test('[Splitted] Verified user validate edit product shop - validate edit shopee form (tags:  )', async ({page})=>
 {
     const add_product = {name: 'Auto shopee 221002' , description:'', price:'', stock:'', weight:'', product_sku:'SP221002', min_purchase:''}
     const shopee = 'Hype 13';

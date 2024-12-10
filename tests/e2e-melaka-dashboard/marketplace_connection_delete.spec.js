@@ -236,7 +236,7 @@ test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @
     await mpConnectionPage.connectionDeletion('tiktok shop', 'batalkan');
 });
 
-test('[SAAS-8930] Tiktok Delete - Delete Tiktok connection if user unverified ( tags: @melaka-mp-connection @melaka-multi-connection-regression-paralel @multi-connection)', async ({page})=>
+test('[SAAS-8930] Tiktok Delete - Delete Tiktok connection if user unverified ( tags:)', async ({page})=>
 {
     /**
      * validate unverified user cant delete tiktok

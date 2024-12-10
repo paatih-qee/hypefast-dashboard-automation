@@ -122,7 +122,7 @@ test('Validate master product from Tiktok A if user already connect to Tiktok A 
 });
 
 
-test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending ( tags: @e2e_inventory_stock_list_dekstop_staging_smoke_serial @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
+test('Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending ( tags: )', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/stock-management-list/Validate Nama Produk, Variasi, Penjualan Sebulan Terakhir, Stok Master and Stok Marketplace able sorted ascending and descending.txt

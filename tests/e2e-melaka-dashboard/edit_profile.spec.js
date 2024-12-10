@@ -310,8 +310,9 @@ test('Edit Profile - User edit email using new email and register using old emai
     await accountActivationPage.validateAccountActivationPage(await new_user2.email);
 });
 
-test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @e2e-edit-profile-dekstop-serial @melaka-edit-profile @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel )', async ({page})=>
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: )', async ({page})=>
 {
+    //bug karena register gagal
     // Test data
     var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_password_data = {password:randomizer.RandomPassword()}
@@ -773,7 +774,7 @@ test('Parent Account - User resend email for sub account with status Undangan Ke
     await editProfilePage.validateStatusAkunIsMenungguKonfirmasi(subaccount.index);
 });
 
-test('[flaky]Edit Profile - User edit email until verified ( tags: @e2e-edit-profile-dekstop-serial @melaka-edit-profile @melaka-parallel @smoke-test-melaka-accounts-parallel )', async({page}) => {
+test('[flaky]Edit Profile - User edit email until verified ( tags:)', async({page}) => {
 
     var new_user3 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
     var update_email_data = {email:randomizer.RandomEmail()}

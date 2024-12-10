@@ -35,7 +35,7 @@ test('Reauthorize expired Tiktok connection ( tags: @melaka-mp-connection @melak
 });
 
 // flaky because curently its not send any email expired cnnection in mailtrap
-test('[flaky] Tiktok expired email redirect login user to Melaka connection page ( tags: @e2e-conn @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection )', async ({page})=>
+test('[flaky] Tiktok expired email redirect login user to Melaka connection page ( tags: )', async ({page})=>
 {
     const account = {email:'akunc@mail.com', password:'Testingdev123!'};
     const tiktok = {name:'TikTok Shop', shop_name:'Hypetest013', url:'', connection_state:'expired'};
