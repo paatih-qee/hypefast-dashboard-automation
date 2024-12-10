@@ -61,6 +61,7 @@ class PromosiMelaka_Page{
     async NonaktifkanPromotion(){
         await this.page.click(this.togle_promotion_list+'>> nth=0', { timeout: 10000 });        
     }
+    
     async KonfirmationNonaktifPromotionInPopupConfirmatio(){
         await this.page.click(this.conforim_togle_action, { timeout: 10000 }); 
     }

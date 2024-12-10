@@ -145,6 +145,35 @@ constructor(page){
     this.popup_cancel_add_product_close = '[data-testid="melaka-add-product__icon__close"]';
     this.popup_cancel_add_product_cancel = '//*[contains(text(),"Kembali")]';
     this.popup_cancel_add_product_save = '//*[contains(text(),"Tetap Batalkan")]';
+
+    this.Bpom_field = '[data-testid="melaka-add-product__field__product-bpom-value"]'
+    this.Sni_field = '[data-testid="melaka-add-product__field__product-sni-value"]'
+    this.barcode_field = '[data-testid="melaka-add-product__field__barcode-value"]'
+    this.panjang_field = '[data-testid="melaka-add-product__field_product-dimension-width"]'
+    this.lebar_field = '[data-testid="melaka-add-product__field_product-dimension-length"]'
+    this.tinggi_field = '[data-testid="melaka-add-product__field_product-dimension-height"]'
+}
+
+async userSaveproduct(){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.save_button);
+    await this.page.waitForTimeout(2000);
+
+}
+async userInputUkuran(add_product){
+    await this.page.fill(this.panjang_field, add_product.panjang);
+    await this.page.fill(this.lebar_field, add_product.lebar);
+    await this.page.fill(this.tinggi_field, add_product.tinggi);
+}
+async userInputbarcode(add_product){
+    await this.page.fill(this.barcode_field, add_product.name);
+}
+
+async userInputBpom(add_product){
+    await this.page.fill(this.Bpom_field, add_product.bpom);
+}
+async userInputSNI(add_product){
+    await this.page.fill(this.Sni_field, add_product.sni);
 }
 
 async validateAddProductInitialState(){
@@ -170,8 +199,14 @@ async validateName(name){
     await expect(this.page.locator(this.product_name_value)).toHaveValue('Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#Test column fields nama add product 255 characters#');
 }
 
-async inputValidName(add_product){
+async inputValidName(add_product, promotion_data, product){
     await this.page.fill(this.product_name_value, await add_product.name);
+    console.log(add_product.name)
+    promotion_data.product1 = add_product.name
+    product.product1 = add_product.name
+    console.log(promotion_data.product1 )
+    console.log(product.product1 )
+
 }
 
 async validateDescription(add_product){
@@ -197,7 +232,7 @@ async inputValidDescription(add_product){
 async inputValidImage(){
     await this.page.setInputFiles(this.product_photo_add, './utils/source-files/add01.png');
     await this.page.waitForTimeout(5000);
-    //await expect(page.locator('#uploaded-files')).toContainText('evening.png') // the feature still on development
+    //await expect(page.locator('#uploaded-files')).toContainText('evening.png') // the feature still on development.
 }
 
 async clickGenerateSKU(add_product){

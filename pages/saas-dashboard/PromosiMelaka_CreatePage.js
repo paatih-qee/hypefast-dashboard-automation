@@ -63,9 +63,49 @@ class PromosiMelaka_CreatePage{
         this.sku_product_in_list_popup_add_produt = '[data-testid="__text__choose-sku-popup-product-sku"]';
         this.stock_product_in_list_popup_add_produt = '[data-testid="__text__choose-sku-popup-product-total-stock"]';
 
+        this.duplicate_product_error = '[data-testid="melaka-promo__fields__per-product__error__product-is-have-promo-related"]'
+        this.confirm_delete_product_popup = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[2]/button[2]/span'
+        this.calendar_endate_icon = 'xpath=/html/body/div/div/div[3]/main/div/div[4]/div/form/div[1]/div[3]/div[2]/div[2]/div/div[1]/div[2]/div/div/div/button'
+    }
+
+    async setEndDate(){
+        await this.page.click(this.calendar_endate_icon, { timeout: 10000 });
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('2'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('2'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('2'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('2'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('2'); // Simulates pressing the "Enter" key
+        await this.page.click(this.calendar_endate_icon, { timeout: 10000 });
+
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+        await this.page.keyboard.press('1'); // Simulates pressing the "Enter" key
+
 
 
     }
+
+    async checkErrorDuplicateProductPromotion (){
+        await this.page.waitForTimeout(1000);
+        var error_duplicate = await this.page.textContent(this.duplicate_product_error);
+        console.log(error_duplicate)
+        await expect(this.page.locator(this.duplicate_product_error)).toHaveText('Produk sudah digunakan di promosi lainnya, silakan hapus produk & pilih produk lainnya.');
+    }
+
+    async deleteScondProduct(){
+        await this.page.click(this.checkbox_product_list_in_promosi_perproduct+'>> nth=1', { timeout: 10000 });   
+        await this.page.waitForTimeout(2000);     
+        await this.page.click(this.pilih_product_button_in_promosi_perproduct+'>> nth=1', { timeout: 10000 });
+        await this.page.click(this.confirm_delete_product_popup, { timeout: 10000 });
+
+        
+    }
+
     async setPromoProduct1UsingPercent(promotion_data){
         await this.page.click(this.diskon_persen_field_list_in_promosi_perproduct+'>> nth=0', { timeout: 10000 });        
         await this.page.fill(this.diskon_persen_field_list_in_promosi_perproduct+'>> nth=0', promotion_data.percent);

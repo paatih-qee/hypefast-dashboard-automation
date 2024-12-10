@@ -11,6 +11,10 @@ class ProductListPage {
     // page title
     this.product_list_title = '[data-testid="product-list__text__title"]';
     this.product_list_subtitle = '[data-testid="product-list__text__subtitle"]';
+    this.add_new_product = '[data-testid="product-list__button__add-product"]';
+    this.add_manual_product_radio_button = '[data-testid="add-product-modal__radio-button-tambah-manual"]'
+    this.create_button_add_product_popup = '[data-testid="add-product-modal__button__submit"]'
+    
     // filter product list section
     this.toko_online_dropdown = '[data-testid="product-list__dropdown__online-shop"]';
     this.toko_online_semua_dropdown_list = '[data-testid="product-list__dropdownlist__all-online-shop"]';
@@ -169,6 +173,16 @@ class ProductListPage {
     this.popup_marketplace_connection_content = '[data-testid="marketplace-connection-popup__text__content"]';
     this.popup_marketplace_connection_kembali_button = '[data-testid="marketplace-connection-popup__button__back"]';
     this.popup_marketplace_connection_koneksikan_toko_button = '[data-testid="marketplace-connection-popup__button__connect-marketplace"]';
+}
+
+async userGoToCreateManualProduct(){
+    await this.page.waitForTimeout(2000);
+    await this.page.click(this.add_new_product);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.add_manual_product_radio_button);
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.create_button_add_product_popup);
+    await this.page.waitForTimeout(1000);
 }
 
 async verifyProductListPage(){

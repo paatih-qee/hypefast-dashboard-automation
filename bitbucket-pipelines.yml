@@ -2620,7 +2620,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *trigger-watch-pipeline
-        - step: *e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
+        - step: *promosi-perprodak-e2e-dekstop-serial
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:

@@ -256,6 +256,13 @@ class HomePage {
     this.promosi_melaka_menu = '[data-testid="home__menu__promotion-melaka"]';
   }
 
+  async userGoToProductSubMenu(){
+    await this.page.waitForTimeout(1000);
+    await this.page.click(this.manajemen_inventory_product_list_submenu);
+    await this.page.waitForTimeout(1000);
+    
+  }
+
   async userGoToPromosiMelakaMenu(){
     await this.page.waitForTimeout(1000);
     await this.page.click(this.promosi_saya_menu);
@@ -1151,6 +1158,7 @@ class HomePage {
     await this.page.waitForSelector(this.my_store_menu);
     await this.page.click(this.my_store_menu);
     await this.page.click(this.kasir_submenu);
+    
   }
 
   async clickCashierMenuAndCloseTokoSayaMenu(){
