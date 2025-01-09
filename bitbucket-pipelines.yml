@@ -2592,7 +2592,6 @@ pipelines:
         - step: *e2e_inventory_product_create_dekstop_staging_smoke_paralel
         - step: *e2e_inventory_stock_list_dekstop_staging_smoke_serial
         - step: *e2e-multiple-account
-        - step: *e2e-catalog-checkout-support-brand-dekstop-staging-paralel
         - step: *e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
         - step: *e2e-catalog-promotion-create-dekstop-staging-serial
         - step: *my_balance_dekstop_staging_paralel

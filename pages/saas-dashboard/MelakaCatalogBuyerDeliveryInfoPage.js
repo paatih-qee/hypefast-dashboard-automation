@@ -94,7 +94,7 @@ async buyerChooseShipingCourier(OrderData)
 {
     console.log("")
     console.log(" --------------- ada ada di step : buyerChooseShipingCourier -----------------")
-    await this.page.waitForTimeout(1000); 
+    await this.page.waitForTimeout(2000); 
     console.log('anda memilih kurir = ', OrderData.courier)
 
     if(OrderData.courier == 'JNE OKE'){
@@ -119,10 +119,10 @@ async buyerChooseShipingCourier(OrderData)
         var JnT_shippint_fee_int = parseInt(JnT_shippint_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = JnT_shippint_fee_int
     }
-    if(OrderData.courier=='Ninja CARGO'){
+    if(OrderData.courier=='Ninja Express Reguler'){
         await this.page.click(this.shipping_NinjaExpressReguler)
         var ninja_cargo_service_fee =  await this.page.textContent(this.ninja_cargo_service_fee);
-        console.log(' JnT_shippint_fee : ' + ninja_cargo_service_fee )
+        console.log(' shipping_NinjaExpressReguler_fee : ' + ninja_cargo_service_fee )
         var ninja_cargo_service_fee_int = parseInt(ninja_cargo_service_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = ninja_cargo_service_fee_int
     }
@@ -279,6 +279,8 @@ async buyerClickLanjutkanButton(){
 
     await this.page.waitForTimeout(2000); 
     await this.page.click(this.catalog_buyer_delivery_info_continue_button)
+    await this.page.waitForTimeout(2000); 
+
 
 }
 

@@ -35,7 +35,7 @@ constructor(page) {
 
     
     // Catalog Detail Product
-    this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="catalog-detail__text__product-name"]'; //existing
+    this.promotion_melaka_catalog_buyer_list_product_name_text= '[data-testid="catalog-detail__text__product-title"]'; //existing
     this.promotion_melaka_catalog_buyer_list_product_sku_text= '[data-testid="catalog-detail__text__product-sku"]'; //existing
     this.promotion_melaka_catalog_buyer_list_product_stock_text= '[data-testid="catalog-detail__text__product-stock"]'; //existing
     this.promotion_melaka_catalog_buyer_list_product_price_text= '[data-testid="catalog-detail__text__product-updated-price"]'; //existing
@@ -121,7 +121,185 @@ constructor(page) {
     this.icon_discount_value_in_list = '[data-testid="catalog-detail__text__product-percentage"]'
     this.icon_value_in_popup_konfirmasi = '[data-testid="__text__product-percentage"]'
     this.data_in_checkout_confirmation = '[class="px-4 py-3"]'
+    this.catalog_product = '[data-testid="catalog-detail__image__product"]'
+    this.pilih_varian_button = '[data-testid="catalog-product-detail__button__add-product-variant"]'
+    this.varian = '[data-testid="catalog-product-detail__button__select-product-variant__attribute-value"]'
+    this.varian_qtt = '[data-testid="catalog-product-detail__input__select-product-variant__item-quantity"]'
+    this.tambahkan_button_popup_varian = '[data-testid="catalog-product-detail__button__checkout"]'
+    this.lanjut_belanja_button = '[data-testid="catalog-product-detail__button__success-atc__continue-shopping"]'
+    this.close_popup_varian = '[data-testid="catalog-product-detail__close"]'
+    this.back_from_pdp = '[data-testid="catalog-melaka-promotion_buyer_checkout__button__back"]'
+    this.price_product = '[data-testid="catalog-product-detail__text__total-price"]'
+
+    this.b2b_product_name_list = '[data-testid="catalog-detail__text__product-name"]'
+    this.base_price_product = '[data-testid="catalog-product-detail__text__select-product-variant__item-original-price"]'
+
 }
+
+async sellerSearchFirstProduct(ProductData){
+    console.log("")
+    console.log ("------------ anda sedang berada di langkah : buyerSearchFirstProduct -----------------")
+
+    await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name1)
+    await this.page.waitForTimeout(2000);
+    var product_search_result = await this.page.textContent(this.b2b_product_name_list);
+    var product_search_result_trim = product_search_result.trim()
+    console.log("buyerSearchFirstProduct = " + product_search_result_trim);
+    expect(product_search_result_trim).toEqual(ProductData.product_name1);  
+}
+
+async sellerSearchFScondProduct(ProductData){
+    console.log("")
+    console.log ("------------ anda sedang berada di langkah : buyerSearchFirstProduct -----------------")
+
+    await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name2)
+    await this.page.waitForTimeout(2000);
+    var product_search_result = await this.page.textContent(this.b2b_product_name_list);
+    var product_search_result_trim = product_search_result.trim()
+    console.log("buyerSearchFirstProduct = " + product_search_result_trim);
+    expect(product_search_result_trim).toEqual(ProductData.product_name2);  
+}
+
+async buyerGoToProductListFromPopupChooseVarian(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerGoToProductListFromPopupChooseVarian -----------------")
+    console.log("")
+    
+    await this.page.click(this.close_popup_varian)
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.back_from_pdp)
+    await this.page.waitForTimeout(1000); 
+}
+
+async buyerLanjutSearchAnotherProduct(){
+    console.log("")
+    console.log(" --------------- ada ada di step : BuyerLanjutSearchAnotherProduct -----------------")
+    console.log("")
+    
+    await this.page.click(this.lanjut_belanja_button)
+    await this.page.waitForTimeout(2000); 
+}
+
+async buyerAddVarianProduct(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerAddVarianProduct -----------------")
+    console.log("")
+    
+    await this.page.click(this.tambahkan_button_popup_varian)
+    await this.page.waitForTimeout(2000); 
+}
+
+async buyerChooseVarian2(ProductData){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerChooseVarian1 -----------------")
+    console.log("")
+
+    const sizeCount = await this.page.locator(this.varian).count();
+    for (let i = 0; i < sizeCount; i++) {
+        const sizeText = await this.page.locator(this.varian+">> nth="+i).textContent();
+        if (sizeText.trim() === ProductData.varian_product_name2) {
+            await this.page.click(this.varian+">> nth="+i, {timeout:20000});
+            console.log(sizeText);
+            break;
+        }
+    }
+}
+
+async buyerInputQttVarian2(ProductData, price_perproduct){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerInputQttVarian1 -----------------")
+    console.log("")
+
+    await this.page.waitForTimeout(2000); 
+
+    await this.page.fill(this.varian_qtt,ProductData.quantity2)
+
+    var price_product = await this.page.textContent(this.price_product);
+    console.log("price_product = ",price_product)
+    var price_product_int = parseInt(price_product.replace(/\D/g, ""));
+    price_perproduct.product2 = price_product_int
+    ProductData.initial_price_product2 = price_product_int
+
+    if (await this.page.locator(this.base_price_product).isVisible()) {
+        var base_price_product = await this.page.textContent(this.base_price_product);
+        console.log("base_price_product = ", base_price_product)
+        var base_price_product_int = parseInt(base_price_product.replace(/\D/g, ""));
+
+        ProductData.base_price_product_2 = base_price_product_int
+    }
+    else{
+        ProductData.base_price_product_2 = price_product_int
+    }
+
+}
+
+async buyerChooseVarian1(ProductData){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerChooseVarian1 -----------------")
+    console.log("")
+
+    const sizeCount = await this.page.locator(this.varian).count();
+    for (let i = 0; i < sizeCount; i++) {
+        const sizeText = await this.page.locator(this.varian+">> nth="+i).textContent();
+        if (sizeText.trim() === ProductData.varian_product_name1) {
+            await this.page.click(this.varian+">> nth="+i, {timeout:20000});
+            console.log(sizeText);
+            break;
+        }
+    }
+}
+
+async buyerInputQttVarian1(ProductData, price_perproduct){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerInputQttVarian1 -----------------")
+    console.log("")
+
+    await this.page.waitForTimeout(2000); 
+
+
+    await this.page.fill(this.varian_qtt,ProductData.quantity1)
+
+    var price_product = await this.page.textContent(this.price_product);
+    console.log("price_product = ", price_product)
+    var price_product_int = parseInt(price_product.replace(/\D/g, ""));
+
+    price_perproduct.product1 = price_product_int
+    ProductData.initial_price_product1 = price_product_int
+
+
+    if (await this.page.locator(this.base_price_product).isVisible()) {
+        var base_price_product = await this.page.textContent(this.base_price_product);
+        console.log("base_price_product = ", base_price_product)
+        var base_price_product_int = parseInt(base_price_product.replace(/\D/g, ""));
+
+        ProductData.base_price_product_1 = base_price_product_int
+
+    }
+    else {
+        ProductData.base_price_product_1 = price_product_int
+        console.log("base_price_product_1 = ", price_product_int)
+
+    }
+}
+
+async buyerGoToChooseVarianPopup(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerGoToChooseVarianPopup -----------------")
+    console.log("")
+    
+    await this.page.click(this.pilih_varian_button)
+    await this.page.waitForTimeout(2000); 
+}
+
+async buyerGoToDetailProduct(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerGoToDetailProduct -----------------")
+    console.log("")
+    
+    await this.page.click(this.catalog_product)
+    await this.page.waitForTimeout(2000); 
+}
+
 async BuyervalidateDataInKonfirmasiCheckout(ProductData)
 {
     console.log("")
@@ -329,10 +507,12 @@ async buyerlanjutkanCheckout(){
     await this.page.waitForTimeout(2000); 
 
 }
+
 async selslanjutkanCheckout(){
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button+">> nth=1")
 }
+
 async validateFirstProductVarianDataInKonfirmasiCheckout(ProductData, single_product_a){
     await this.page.waitForTimeout(1000); 
 
@@ -364,6 +544,7 @@ async validateFirstProductVarianDataInKonfirmasiCheckout(ProductData, single_pro
 
 
 }
+
 async validateFirstProductDataInKonfirmasiCheckout(single_product_a){
     await this.page.waitForTimeout(1000); 
 
@@ -391,6 +572,7 @@ async validateFirstProductDataInKonfirmasiCheckout(single_product_a){
 
 
 }
+
 async validateScondProductDataInKonfirmasiCheckout(single_product_b){
     await this.page.waitForTimeout(1000); 
 
@@ -421,14 +603,17 @@ async validateScondProductDataInKonfirmasiCheckout(single_product_b){
     expect(qtt_product_in_konfirmasi_checkout).toEqual(single_product_b.quantity);  
 
 }
+
 async BuyerConfirmHargaBaru(){
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.lanjut_dengan_harga_baru_button)
 }
+
 async BuyerClickCheckoutButton(){
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button)
 }
+
 async buyerValidateTotalPembayaran(OrderData, price_perproduct){
     console.log("")
     console.log(" --------------- ada ada di step : buyerValidateTotalPembayaran -----------------")
@@ -457,8 +642,10 @@ async buyerSearchFirstProduct(ProductData){
     await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name1)
     await this.page.waitForTimeout(2000);
     var product_search_result = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_name_text);
-    console.log("buyerSearchFirstProduct = " + product_search_result);
-    
+    var product_search_result_trim = product_search_result.trim()
+    console.log("buyerSearchFirstProduct = " + product_search_result_trim);
+    expect(product_search_result_trim).toEqual(ProductData.product_name1);  
+
 }
 
 async buyerAddQttProduct1(ProductData, price_perproduct){
@@ -817,6 +1004,7 @@ async selsSearch2ndProduct(ProductData){
     var product_search_result = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_name_text);
     console.log(product_search_result);
 }
+
 async selsChooiceVarian(){
     await this.page.click(this.promotion_melaka_catalog_buyer_list_see_variant_button+">> nth=0")
 }
@@ -852,6 +1040,7 @@ async salesChangePriceProduct2(DiscountPrice,ProductData){
     console.log('nama varian : ' +varian)
     ProductData.varian_product_name2 = varian
 }
+
 async salesAddQttProduct2(ProductData){
     await this.page.waitForTimeout(600);
     for (let i = 0; i < ProductData.quantity2; i++) 
@@ -1462,7 +1651,6 @@ async validateSearchWithNoResult() {
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_search_no_result + ' + p')).toHaveText('Ubah pencarian untuk menampilkan produk.')
 }
 
-
 async validateDescription(){
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_description_title)).toHaveText("Detail Produk")
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_description_image)).toBeVisible()
@@ -1545,6 +1733,7 @@ async fillQuantityProduct(qty) {
     await this.page.fill(this.promotion_melaka_catalog_buyer_list_total_quantity_text, qty);
     await this.page.click(this.promotion_melaka_catalog_buyer_list_product_name_text);
 }
+
 async fillQuantityVariantProduct(variants, qty) {
     const all_variant_product = await this.getProductVariantList()
     for(let i = 0; i<all_variant_product.length; i++){

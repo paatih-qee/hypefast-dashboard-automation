@@ -42,15 +42,12 @@ constructor(page) {
     this.va_account_name = '[data-testid="va-account-name"]'
     //this.total_ammount = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
     this.total_ammount = '[data-testid="total-due"]'
-
-    
 }
 
 async clickCOnfirmPayment(){
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.button_confirm_payment_checkout_xendit)
     await this.page.waitForTimeout(1000); 
-
     try {
         await Promise.all([
             this.page.waitForNavigation({timeout:60000}),
@@ -70,15 +67,14 @@ async clickCOnfirmPayment(){
             console.error(`Unexpected URL: ${this.page.url()}`);
         }
     }
-
 }
 
 async BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData){
 
     console.log("")
-    console.log(" --------------- ada ada di step : buyerValideteIncludepaymentFee -----------------")
+    console.log(" --------------- ada ada di step : BuyerValidatePriceInPaymentCheckoutConfirmation -----------------")
 
-    await this.page.waitForTimeout(3000); 
+    await this.page.waitForTimeout(6000); 
 
     var total_ammount= await this.page.textContent(this.total_ammount);
     var total_ammount_int = parseInt(total_ammount.replace(/\D/g, ""));

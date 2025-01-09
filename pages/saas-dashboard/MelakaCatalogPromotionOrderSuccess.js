@@ -27,6 +27,24 @@ constructor(page) {
     this.order_product_container = '[data-testid="catalog-buyer-order-tracking__container"]'
     this.order_product2_container = 'xpath=/html/body/div/div/div[3]/div[2]/div[1]/div[5]/div[2]/div[1]/div[2]'
     this.varian_name_product = '[data-testid="catalog-buyer-order-tracking__products-variant-name__text"]'
+    this.awb_number = '[data-testid="catalog-buyer-order-tracking__text__delivery-provider__awb-value"]'
+    this.shipping_partner = '[data-testid="catalog-buyer-order-tracking__text__delivery-provider__provider-value"]'
+}
+
+async BuyyerValidateAWB(OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : BuyyerValidateAWB -----------------")
+    console.log("")
+
+    var awb = await this.page.textContent(this.awb_number);
+    var shipping_partner = await this.page.textContent(this.shipping_partner);
+
+    expect(shipping_partner).toEqual(OrderData.courier); 
+
+    OrderData.awb = awb
+    console.log(awb)
+    console.log(shipping_partner)
+    
 }
 
 async BuyerValidateFirstDetailOrderInSucessPage(ProductData){
@@ -251,7 +269,6 @@ async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
     console.log('total pembayaran : ' + total_pembayaran)
 }
 
-
 async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
     await this.page.waitForSelector(this.order_id,{timeout:30000});
     var order_id = await this.page.textContent(this.order_id);
@@ -334,7 +351,6 @@ async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
     console.log('total qttpembelian  prodak  : ' + total_product)
 
 }
-
 
 async BuyerValidateOrderWithVarianInSuccessPage(OrderData, ProductData, CustomerData){
 
@@ -429,10 +445,6 @@ async BuyerValidateOrderWithVarianInSuccessPage(OrderData, ProductData, Customer
 
 }
 
-
-
-
-
 async selsValidateOrderUsingTransferInSuccessPage(OrderData,DiscountPrice, ProductData)
 {
 
@@ -480,7 +492,6 @@ async selsValidateOrderUsingTransferInSuccessPage(OrderData,DiscountPrice, Produ
     console.log('qtt prodak 1 : ' + product_qtt_list_detail_pesanan1_char)
     console.log('qtt prodak 2 : ' + product_qtt_list_detail_pesanan2_char)
 }
-
 
 async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData)
 {

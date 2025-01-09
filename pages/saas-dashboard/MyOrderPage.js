@@ -1389,11 +1389,21 @@ async selsValidateOrderDataInOrderList(OrderData, CustomerData){
     {
         var order_list_awb_field = await this.page.textContent(this.order_list_awb_field);
         console.log('order_list_awb_field = ' + order_list_awb_field)
-        OrderData.awb = order_list_awb_field
+        console.log('OrderData.awb = ' + OrderData.awb)
+
+        expect(order_list_awb_field).toEqual(OrderData.awb);
     }
     else
     {
         expect(order_list_status).toEqual("Sudah Dibayar");
+
+        var my_order_awb_status = await this.page.textContent(this.my_order_awb_status);
+        console.log('my_order_awb_status = ' + my_order_awb_status)
+        console.log('OrderData.awb = ' + OrderData.awb)
+
+        expect(OrderData.awb).toEqual("Belum tersedia");
+        expect(my_order_awb_status).toEqual("Menunggu Aturan Pengiriman");
+        
     }
 
     var order_list_orderid = await this.page.textContent(this.order_list_orderid);

@@ -53,13 +53,32 @@ constructor(page) {
 
 }
 
+async sellerChoosePaymentMetode(PaymentMetode){
+    console.log("")
+    console.log(" --------------- ada ada di step : sellerChoosePaymentMetode -----------------")
+    console.log("")
+
+    console.log(PaymentMetode.type)
+
+
+    if (PaymentMetode.type === 'Tunai'){
+        await this.page.waitForTimeout(900)
+        await this.page.click(this.cash_radio_button)
+        await this.page.waitForTimeout(3000)
+    }
+    if (PaymentMetode.type === 'Tempo'){
+        
+        await this.page.waitForTimeout(900)
+        await this.page.click(this.pembayaran_tempo_radio_button)
+        await this.page.waitForTimeout(3000)
+    }
+}
+
 async buyerValideteIncludepaymentFee(OrderData){
     await this.page.waitForTimeout(2000); 
 
     console.log("")
     console.log(" --------------- ada ada di step : buyerValideteIncludepaymentFee -----------------")
-
-
 
     await this.page.waitForTimeout(1000); 
 
@@ -96,7 +115,6 @@ async buyerValideteIncludepaymentFee(OrderData){
 
     }
 }
-
 
 async buyerValidatePriceDibayarOlehBuyer(OrderData){
     await this.page.waitForTimeout(1000); 
@@ -203,7 +221,7 @@ async buyerClickTnC(){
 async buyerClickConfirmationOrder(){
     await this.page.waitForTimeout(900)
     await this.page.click(this.bayar_sekarang_button)
-    await this.page.waitForTimeout(3000)
+    await this.page.waitForTimeout(4000)
 
 
 }

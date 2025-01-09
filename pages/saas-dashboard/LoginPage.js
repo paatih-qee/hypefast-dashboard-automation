@@ -313,6 +313,7 @@ async loginViaCatalogBuyerPage(email, password, url){
     await this.page.fill(this.email_text_field, await email);
     await this.page.click(this.kata_sandi_text_field);
     await this.page.fill(this.kata_sandi_text_field, await password);
+    await this.page.waitForTimeout(2000)
     try {
         await expect(this.page.locator(this.login_button)).toBeDisabled();
         console.log('Login button is disable')
