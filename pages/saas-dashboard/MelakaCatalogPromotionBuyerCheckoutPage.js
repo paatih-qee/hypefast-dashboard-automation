@@ -42,6 +42,7 @@ constructor(page) {
     this.va_account_name = '[data-testid="va-account-name"]'
     //this.total_ammount = '[data-testid="catalog-melaka-promotion_buyer_checkout__total_payment"]'
     this.total_ammount = '[data-testid="total-due"]'
+    this.order_id_xendit = 'xpath=//*[@id="root"]/main/aside/div/div/div[2]/ul/li[1]/p[2]'
 }
 
 async clickCOnfirmPayment(){
@@ -86,6 +87,12 @@ async BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData){
     console.log('virtual account number  : ' + va_id )
 
     OrderData.va_number = va_id
+
+    var order_id= await this.page.textContent(this.order_id_xendit);
+    console.log('order id xendit  : ' + order_id )
+    var order_id = order_id.replace(/.*Order ID:\s*/, '');
+    console.log('order id  : ' + order_id )
+    OrderData.Order_id = order_id
 }
 async selsValidateOrderInSuccessPage(){
 

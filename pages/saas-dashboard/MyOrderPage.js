@@ -205,6 +205,7 @@ constructor(page) {
     this.no_search_result_found_title = '[data-testid="my-order__text__no_search-result-found-text"]';
     this.no_search_result_found_highlight = '[data-testid="my-order__text__no_search-result-found-highlight"]';
     this.reset_search_icon = '[data-testid="my-order__icon__reset-search"]';
+    this.label_kirim_info_harga = '[data-testid="my-order__text__catalog-order-unpaid-info"]';
     this.my_order_awb_status = '[data-testid="my-order__text__awb-status"]';
     this.my_order_awb_notification_first = '[data-testid="my-order__text__awb-notification"]>span>span:nth-child(1)';
     this.my_order_awb_notification_second = '[data-testid="my-order__text__awb-notification"]>span>span:nth-child(3)';
@@ -1393,6 +1394,11 @@ async selsValidateOrderDataInOrderList(OrderData, CustomerData){
 
         expect(order_list_awb_field).toEqual(OrderData.awb);
     }
+    else if (order_list_status === 'Menunggu Pembayaran')
+        {
+            var label_kirim_info_harga = await this.page.textContent(this.label_kirim_info_harga);
+            expect(label_kirim_info_harga).toEqual("Kirim Info Harga Produk & Pengiriman");
+        }
     else
     {
         expect(order_list_status).toEqual("Sudah Dibayar");

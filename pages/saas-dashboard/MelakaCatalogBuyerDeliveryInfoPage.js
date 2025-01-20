@@ -84,6 +84,8 @@ constructor(page) {
     this.sicepat_shipping_fee = '[data-testid="catalog-buyer-shipping-info__SiCepatReguler-fee"]'
     this.JnT_shippint_fee = '[data-testid="catalog-buyer-shipping-info__J&TExpressEZ-fee"]'
     this.ninja_cargo_service_fee = '[data-testid="catalog-buyer-shipping-info__NinjaExpressReguler-fee"]'
+    this.Kurir_JNE_Reguler = '[data-testid="catalog-buyer-shipping-info__reg-jne"]'
+    this.JNE_Reguler_fee = '[data-testid="catalog-buyer-shipping-info__JNEReguler-fee"]'
 
     this.promotion_amount = '.body-b3.text-he.whitespace-nowrap'
 
@@ -100,7 +102,7 @@ async buyerChooseShipingCourier(OrderData)
     if(OrderData.courier == 'JNE OKE'){
         await this.page.click(this.Kurir_JnE_OKE)
         var JnE_OKE_fee =  await this.page.textContent(this.JnE_OKE_fee);
-        console.log(' sicepat_shipping_fee : ' + JnE_OKE_fee )
+        console.log(' JNE_OKE_shipping_fee : ' + JnE_OKE_fee )
         var JnE_OKE_fee_int = parseInt(JnE_OKE_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = JnE_OKE_fee_int
     }
@@ -115,7 +117,7 @@ async buyerChooseShipingCourier(OrderData)
     if(OrderData.courier=='J&T Express EZ'){
         await this.page.click(this.shipping_JnT_reg)
         var JnT_shippint_fee =  await this.page.textContent(this.JnT_shippint_fee);
-        console.log(' JnT_shippint_fee : ' + JnT_shippint_fee )
+        console.log(' JnT_shipping_fee : ' + JnT_shippint_fee )
         var JnT_shippint_fee_int = parseInt(JnT_shippint_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = JnT_shippint_fee_int
     }
@@ -125,6 +127,13 @@ async buyerChooseShipingCourier(OrderData)
         console.log(' shipping_NinjaExpressReguler_fee : ' + ninja_cargo_service_fee )
         var ninja_cargo_service_fee_int = parseInt(ninja_cargo_service_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = ninja_cargo_service_fee_int
+    }
+    if(OrderData.courier == 'JNE Reguler'){
+        await this.page.click(this.Kurir_JNE_Reguler)
+        var JNE_Reguler_fee =  await this.page.textContent(this.JNE_Reguler_fee);
+        console.log(' JNE_Reguler_shipping_fee : ' + JNE_Reguler_fee )
+        var JNE_Reguler_fee_int = parseInt(JNE_Reguler_fee.replace(/\D/g, ""));
+        OrderData.coureer_fee = JNE_Reguler_fee_int
     }
     console.log(' >>>>>>>>>. ga ada yang di pilih <<<<<<<<<<< ' )
 
