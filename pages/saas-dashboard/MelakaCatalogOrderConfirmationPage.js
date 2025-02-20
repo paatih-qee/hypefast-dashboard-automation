@@ -76,6 +76,52 @@ constructor(page) {
     this.promotion_name = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div/div[3]/div[4]/div/div/div/span[1]'
     this.promotion_amount = '.body-b3.text-he.whitespace-nowrap'
     this.container_product_list = '[class="grid grow gap-1"]'
+    this.promotionAutoApply = '[data-testid="catalog-melaka-promotion_buyer_checkout__promotion-amount__text"]'
+
+  }
+
+  async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
+   console.log("-------------------------------------------------------------------------")
+   console.log("--------------- ada ada di step : calculatetotalDiscount -----------------")
+   console.log("-------------------------------------------------------------------------")
+
+    var biaya_layanan =  await this.page.textContent(this.biaya_layanan);
+    console.log("biaya_layanan di checkout  =  ",biaya_layanan )
+
+    if (biaya_layanan === "Gratis!" && PaymentMetode.payment_partner === "BCA") {
+      OrderData.serviceFee = '4440';
+      console.log("OrderData.serviceFee checkout  =  ",biaya_layanan )
+
+  }
+    var voucher_amount =  await this.page.textContent(this.voucher_amount);
+    var voucher_amount_int = parseInt(voucher_amount.replace(/\D/g, ""));
+    console.log("voucher_amount_int checkout  =  ",voucher_amount_int )
+    expect(voucher_amount_int).toEqual(VoucherData.voucher_amount);
+
+    var promotionAutoApply =  await this.page.textContent(this.promotionAutoApply);
+    var promotionAutoApply_int = parseInt(promotionAutoApply.replace(/\D/g, ""));
+    console.log("promotionAutoApply_int checkout  =  ",promotionAutoApply_int )
+    OrderData.promo_product = promotionAutoApply_int
+    
+    var total_pembayaran =  await this.page.textContent(this.total_pembayaran);
+    var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+    console.log("total_pembayaran_int checkout  =  ",total_pembayaran_int )
+
+    OrderData.Total_Pendapatan = total_pembayaran_int - promotionAutoApply_int - voucher_amount_int- OrderData.serviceFee
+    console.log("OrderData.Total_Pendapatan checkout  =  ",OrderData.Total_Pendapatan )
+  }
+
+  async buyerValidateVoucherAutoApply(OrderData, VoucherData){
+    console.log("")
+   console.log("--------------- ada ada di step : buyerValidateVoucherAutoApply -----------------")
+   await this.page.waitForTimeout(1000); 
+    var voucher_code =  await this.page.textContent(this.voucher_label_apply);
+    var voucher_amount =  await this.page.textContent(this.voucher_amount);
+    var voucher_amount_int = parseInt(voucher_amount.replace(/\D/g, ""));
+
+    expect(voucher_amount_int).toEqual(VoucherData.voucher_amount);
+    expect(voucher_code).toEqual(OrderData.voucherCode);
+
 
   }
 
@@ -664,7 +710,7 @@ async buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
   console.log("")
   console.log("----------- anda ada di step : buyervalidatingFirstProduct ------------")
   console.log("")
-
+  await this.page.waitForTimeout(2000); 
 
   var product_name_in_cart = await this.page.textContent(this.product_name_in_cart+">> nth=0");
 

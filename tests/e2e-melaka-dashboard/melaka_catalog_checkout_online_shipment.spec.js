@@ -16,9 +16,6 @@ melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingP
 //flakyless
 //@e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
 
-// test wahyu ada yang bisa di runing 
-// palarel
-// sama tahnya kaya puya bayu
 
 
 test.describe.configure({ mode: 'parallel' });
@@ -182,6 +179,8 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
@@ -204,7 +203,6 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -235,7 +233,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 });
 
 //CASE 2 STAGING
-test('PCI katalok buy product in catalog using promotion service fee dibayar oleh seller (tags: @catPCA @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog2staging)', async({page})=>{
+test('PCI katalok buy product in catalog using promotion service fee dibayar oleh seller (tags: @catPCAstg @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog2staging)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7506-integration-catalog', name:'integration catalog', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -331,6 +329,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
     await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
@@ -355,7 +354,6 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
-    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -397,7 +395,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
 });
 
 //CASE 3 STAGING
-test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee dibayar oleh seller (tags: @catJubelio @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog3staging)', async({page})=>{
+test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee dibayar oleh seller (tags: @catJubeliostg @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog3staging)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7508-test-catalog-online', name:'test catalog online', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -490,6 +488,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
     await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
@@ -515,8 +514,6 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
-
-    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 

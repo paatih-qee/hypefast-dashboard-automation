@@ -134,8 +134,23 @@ constructor(page) {
     this.b2b_product_name_list = '[data-testid="catalog-detail__text__product-name"]'
     this.base_price_product = '[data-testid="catalog-product-detail__text__select-product-variant__item-original-price"]'
 
+    this.user_name ='[data-testid="catalog-loyalty-details__text__user-name"]'
+    this.point_loyalty_user = '[data-testid="catalog-loyalty-details__text__loyalty-points"]'
+
 }
 
+async userGoToLoyaltyPage(){
+    await this.page.waitForTimeout(1000); 
+    await this.page.click(this.point_loyalty_user)
+}
+
+async userCheckOnLoginSession(CustomerData){
+    console.log("")
+    console.log ("------------ anda sedang berada di langkah : userCheckOnLoginSession -----------------")
+    await this.page.waitForTimeout(2000);
+    var user_name = await this.page.textContent(this.user_name);
+    expect(user_name).toEqual(CustomerData.name);  
+}
 async sellerSearchFirstProduct(ProductData){
     console.log("")
     console.log ("------------ anda sedang berada di langkah : buyerSearchFirstProduct -----------------")

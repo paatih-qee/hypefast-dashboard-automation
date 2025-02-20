@@ -89,6 +89,11 @@ constructor(page) {
 
     this.promotion_amount = '.body-b3.text-he.whitespace-nowrap'
 
+    this.discounted_shiping_fee_JNT_list = '[data-testid="catalog-buyer-shipping-info__J&TEZ-discounted-fee"]'
+    this.discounted_shiping_fee_Ninja_list ='[data-testid="catalog-buyer-shipping-info__NinjaExpressReguler-discounted-fee"]'
+    this.discounted_shiping_fee_JNE_list ='[data-testid="catalog-buyer-shipping-info__JNEOKE-discounted-fee"]'
+    this.fee_calculation_after_discount = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_discount"]'
+    this.discounted_shiping_fee_list = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div/div[1]/label/span[1]/span[2]/span[2]'
 }
 
 
@@ -105,6 +110,25 @@ async buyerChooseShipingCourier(OrderData)
         console.log(' JNE_OKE_shipping_fee : ' + JnE_OKE_fee )
         var JnE_OKE_fee_int = parseInt(JnE_OKE_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = JnE_OKE_fee_int
+
+        await this.page.waitForSelector(this.discounted_shiping_fee_JNE_list,{timeout: 5000 });
+        const discounted_shiping_fee_JNE_list = await this.page.locator(this.discounted_shiping_fee_JNE_list);
+        if (await discounted_shiping_fee_JNE_list.isVisible()) {
+            const discounted_shiping_fee_JNE_list =  await this.page.textContent(this.discounted_shiping_fee_JNE_list);
+            console.log(' discounted_shiping_fee_JNE_list xxxx : ' + discounted_shiping_fee_JNE_list )
+            if (discounted_shiping_fee_JNE_list === 'Gratis' ){
+                OrderData.shiping_cost = '0'
+                console.log("GRATIZZZ potongan harganya " , discounted_shiping_fee_JNE_list);
+            }
+            else {  
+                var discounted_shiping_fee_JNE_list_int = parseInt(discounted_shiping_fee_JNE_list.replace(/\D/g, ""));
+                OrderData.shiping_cost = discounted_shiping_fee_JNE_list_int
+                console.log("potongan harga bukan 0, tapi = " , discounted_shiping_fee_JNE_list_int);
+            }
+        } 
+        else {
+            console.log("Element tidak ditemukan. ga ada diskon harga cuy");
+        }
     }
 
     if(OrderData.courier=='SiCepat Ekspres REG'){
@@ -127,6 +151,28 @@ async buyerChooseShipingCourier(OrderData)
         console.log(' shipping_NinjaExpressReguler_fee : ' + ninja_cargo_service_fee )
         var ninja_cargo_service_fee_int = parseInt(ninja_cargo_service_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = ninja_cargo_service_fee_int
+
+        await this.page.waitForSelector(this.discounted_shiping_fee_Ninja_list,{timeout: 5000 });
+        const discounted_shiping_fee_Ninja_list = await this.page.locator(this.discounted_shiping_fee_Ninja_list);
+        if (await discounted_shiping_fee_Ninja_list.isVisible()) {
+            const discounted_shiping_fee_Ninja_list =  await this.page.textContent(this.discounted_shiping_fee_Ninja_list);
+            console.log(' discounted_shiping_fee_Ninja_list xxxx : ' + discounted_shiping_fee_Ninja_list )
+            if (discounted_shiping_fee_Ninja_list === 'Gratis' ){
+                OrderData.shiping_cost = '0'
+                console.log("GRATIZZZ potongan harganya " , discounted_shiping_fee_Ninja_list);
+                console.log("GOrderData.shiping_cost " , OrderData.shiping_cost);
+
+            }
+            else {  
+                var discounted_shiping_fee_Ninja_list_int = parseInt(discounted_shiping_fee_Ninja_list.replace(/\D/g, ""));
+                OrderData.shiping_cost = discounted_shiping_fee_Ninja_list_int
+                console.log("potongan harga bukan 0, tapi = " , discounted_shiping_fee_Ninja_list_int);
+            }
+        } 
+        else {
+            console.log("Element tidak ditemukan. ga ada diskon harga cuy");
+        }
+
     }
     if(OrderData.courier == 'JNE Reguler'){
         await this.page.click(this.Kurir_JNE_Reguler)
@@ -135,15 +181,34 @@ async buyerChooseShipingCourier(OrderData)
         var JNE_Reguler_fee_int = parseInt(JNE_Reguler_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = JNE_Reguler_fee_int
     }
-    console.log(' >>>>>>>>>. ga ada yang di pilih <<<<<<<<<<< ' )
+    else{
+        console.log(' >>>>>>>>>. ga ada yang di pilih <<<<<<<<<<< ' )
+    }
 
-    await this.page.waitForTimeout(1000); 
-    
-    var shipping_cost_in_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
-    var shipping_cost_in_detail_pesanan_int = parseInt(shipping_cost_in_detail_pesanan.replace(/\D/g, ""));
+    await this.page.waitForTimeout(2000); 
 
-    OrderData.shiping_cost = shipping_cost_in_detail_pesanan_int
-    console.log("OrderData.shiping_cost : " + OrderData.shiping_cost)
+    const fee_calculation_after_discount = await this.page.locator(this.fee_calculation_after_discount);
+    if (await fee_calculation_after_discount.count() > 0) {
+
+        if (OrderData.shiping_cost === '0'){
+            const fee_calculation_after_discount = await this.page.textContent(this.fee_calculation_after_discount);
+            expect(fee_calculation_after_discount).toEqual('Gratis');
+        }
+
+        else {
+            const fee_calculation_after_discount = await this.page.textContent(this.fee_calculation_after_discount);
+            var fee_calculation_after_discount_int = parseInt(fee_calculation_after_discount.replace(/\D/g, ""));
+            expect(OrderData.shiping_cost).toEqual(fee_calculation_after_discount_int);
+        }
+    }
+
+    else {  
+        const shipping_cost_in_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
+        var shipping_cost_in_detail_pesanan_int = parseInt(shipping_cost_in_detail_pesanan.replace(/\D/g, ""));
+        console.log("shipping_cost_in_detail_pesanan_int = " , shipping_cost_in_detail_pesanan_int);
+        expect(OrderData.shiping_cost).toEqual(shipping_cost_in_detail_pesanan_int);
+    }
+    //OrderData.coureer_fee = OrderData.shiping_cost
 
 }
 
@@ -158,7 +223,7 @@ async buyerValidateTotalPaymentIncludeShipingFee(OrderData){
     console.log(' total_pembayaran : ' + total_pembayaran )
     var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
 
-    var totalPayment = OrderData.coureer_fee + OrderData.total_price
+    var totalPayment = OrderData.shiping_cost + OrderData.total_price
     console.log(' OrderData.total_price : ' + OrderData.total_price )
     console.log(' OrderData.coureer_fee : ' + OrderData.coureer_fee )
     console.log(' totalPayment : ' + totalPayment )
@@ -218,6 +283,7 @@ async buyerValidateCustomerData(CustomerData){
     console.log('------------------ selamat anada ada di step selanjutnya : buyerValidateCustomerData --------------' )
     expect(title_page).toEqual('2Pengiriman');
 
+    await this.page.waitForTimeout(1000);
     var email_information = await this.page.textContent(this.email_information);
     expect(email_information).toEqual(CustomerData.email); 
 
@@ -275,10 +341,9 @@ async buyerValidatePrice(OrderData){
     var calculation = Subtotal_Harga_Produk_int + shipping_cost_int - total_discount_and_promotion_int
     expect(calculation).toEqual(total_pembayaran_int);
 
-    
-
 }
 async buyerClickTnC(){
+    await this.page.waitForTimeout(2000); 
     await this.page.click(this.TnC_button)
 
 }

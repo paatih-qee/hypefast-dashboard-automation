@@ -347,6 +347,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#@LoyaltySmokeTest
+  - step: &LoyaltySmokeTest
+      name: 'Loyalty Platform Smoke Test'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @LoyaltySmokeTest --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #@dekstop-e2e-pos-draft-smoke-parallel
   - step: &dekstop-e2e-pos-draft-smoke-parallel
       name: ' dekstop e2e pos draft smoke parallel'
@@ -2603,6 +2615,7 @@ pipelines:
         - step: *virtual_bundling_dekstop_smoke
         - step: *voucher_e2e_dekstop
         - step: *promosi-perprodak-e2e-dekstop-serial
+        - step: *LoyaltySmokeTest
         - step: *end-check
       #--------------------------------
       # test automation in pipeline ---------------------------------------------------------------

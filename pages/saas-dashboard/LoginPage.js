@@ -29,6 +29,25 @@ constructor(page) {
     this.register_text_link = '[data-testid="login_text-link__register"]';
     // melaka logo
     this.melaka_logo = '[data-testid="landing__logo__melaka"]';
+
+   // this.account_icon = '[data-testid="home__menu__my-account"]'
+    this.account_icon = 'xpath=/html/body/div/div/div[1]/div/div[3]/span/button'
+    this.logout_button = '[data-testid="home__dropdown-menu__keluar"]'
+}
+
+async ClearData(){
+
+    await this.page.evaluate(() => {
+        window.localStorage.clear();
+        window.sessionStorage.clear();
+    });
+}
+
+async UserLogout(){
+    await this.page.waitForTimeout(2000);
+    await this.page.click(this.account_icon);
+    await this.page.click(this.logout_button);
+    await this.page.waitForTimeout(2000);
 }
 
 async goToLoginPage() {

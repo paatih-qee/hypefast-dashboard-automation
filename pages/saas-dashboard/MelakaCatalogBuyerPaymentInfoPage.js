@@ -219,7 +219,7 @@ async buyerClickTnC(){
     await this.page.click(this.TnC_checkbox)
 }
 async buyerClickConfirmationOrder(){
-    await this.page.waitForTimeout(900)
+    await this.page.waitForTimeout(1000)
     await this.page.click(this.bayar_sekarang_button)
     await this.page.waitForTimeout(4000)
 
