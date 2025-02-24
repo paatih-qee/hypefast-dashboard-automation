@@ -66,6 +66,19 @@ class PromosiMelaka_CreatePage{
         this.duplicate_product_error = '[data-testid="melaka-promo__fields__per-product__error__product-is-have-promo-related"]'
         this.confirm_delete_product_popup = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[2]/button[2]/span'
         this.calendar_endate_icon = 'xpath=/html/body/div/div/div[3]/main/div/div[4]/div/form/div[1]/div[3]/div[2]/div[2]/div/div[1]/div[2]/div/div/div/button'
+    
+        this.katalog_options_in_droplist = '[data-testid="melaka-promo__field__promotion-location__field__option__catalog"]'
+        this.promosi_ongkir = '[data-testid="melaka-promo__option__shipping-discount"]'
+        this.min_nominal_order_shipping_field = '[data-testid="shipment-discount__input__minimum-order"]'
+        this.max_discount_shipping_field = '[data-testid="shipment-discount__input__max-discount"]'
+        this.popup_konfirmasi_create_promotion = '[data-testid="melaka-vocher__confirmation-modal"]'
+        this.popup_konfirmasi_promo_name = '[data-testid="melaka-vocher__confirmation-modal__promotion-name__text__value"]'
+        this.popup_konfirmasi_promo_location = '[data-testid="melaka-vocher__confirmation-modal__promotion_location__text__location-value-0"]'
+        this.popup_konfirmasi_promo_rules = '[data-testid="melaka-vocher__confirmation-modal__promotion-rule__text__value"]'
+        this.popup_konfirmasi_promo_aktivasi = '[data-testid="melaka-vocher__confirmation-modal__promotion-activation__text__value"]'
+        this.popup_konfirmasi_promo_min_order = '[data-testid="melaka-vocher__confirmation-modal__promotion-order-nominal__text__value"]'
+        this.popup_konfirmasi_promo_max_disc = '[data-testid="melaka-vocher__confirmation-modal__promotion-shipping-discount__text__value"]'
+        this.popup_konfirmasi_simpan_btn = 'xpath=//*[@data-testid="melaka-vocher__confirmation-modal"]//button/span[text()="Simpan"]'
     }
 
     async setEndDate(){
@@ -117,6 +130,9 @@ class PromosiMelaka_CreatePage{
     async clickAktifasiManualRadioButton(){
         await this.page.click(this.radio_button_aktifasi_manual, { timeout: 10000 });        
     }
+    async clickAktifasiOtomatisRadioButton(){
+        await this.page.click(this.radio_button_aktifasi_auto, { timeout: 10000 }); 
+    }
     async clickSimpanButton(){
         await this.page.click(this.simpan_button, { timeout: 10000 });
     }
@@ -129,7 +145,8 @@ class PromosiMelaka_CreatePage{
     }
 
     async pilihChannelPromotionDroplist(){
-        await this.page.click(this.lokasi_promosi_droplist, { timeout: 10000 });
+        await this.page.click(this.lokasi_promosi_droplist);
+        await this.page.waitForTimeout(5000);
     }
 
     async searchChannelInDroplistChannel(promotion_data){
@@ -138,6 +155,11 @@ class PromosiMelaka_CreatePage{
 
     async selectMelakaKasirInDroplist(){
         await this.page.click(this.kasir_in_lokasi_promosi_droplist, { timeout: 10000 });
+        await this.page.click(this.lokasi_promosi_droplist, { timeout: 10000 });
+    }
+
+    async selectCatalogInDroplist(){
+        await this.page.click(this.katalog_options_in_droplist, { timeout: 10000 });
         await this.page.click(this.lokasi_promosi_droplist, { timeout: 10000 });
     }
 
@@ -236,6 +258,53 @@ class PromosiMelaka_CreatePage{
         await this.page.click(this.pilih_dan_simpan_button_in_popup_pilih_sku_produk, { timeout: 10000 });
     }
 
+    async selectPromosiOngkir(promotion_create_data){
+        await this.page.click(this.aturan_promosi_droplist, { timeout: 10000 });
+        await this.page.click(this.promosi_ongkir, { timeout: 10000 });
+
+        await this.page.waitForTimeout(1000);
+        promotion_create_data.promotion_rules = 'Promo Ongkos Kirim';
+        console.log("Promosi rules = " + promotion_create_data.promotion_rules);
+    }
+
+    async inputMinNominalOrderShipping(promotion_create_data){
+        await this.page.fill(this.min_nominal_order_shipping_field, promotion_create_data.min_nominal_order);
+        console.log("Min nominal order: "+promotion_create_data.min_nominal_order);
+        
+    }
+
+    async inputMaxDiscountShipping(promotion_create_data) {
+        await this.page.fill(this.max_discount_shipping_field, promotion_create_data.max_discount);
+        console.log("Min nominal order: "+promotion_create_data.min_nominal_order);
+    }
+
+    async validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data) {
+        await this.page.textContent(this.popup_konfirmasi_create_promotion);
+
+        var popup_konfirmasi_promo_name = await this.page.textContent(this.popup_konfirmasi_promo_name);
+        expect(promotion_create_data.name).toEqual(popup_konfirmasi_promo_name);
+
+        var popup_konfirmasi_promo_location = await this.page.textContent(this.popup_konfirmasi_promo_location);
+        expect(popup_konfirmasi_promo_location).toContain(promotion_data.channel);
+
+        var popup_konfirmasi_promo_rules = await this.page.textContent(this.popup_konfirmasi_promo_rules);
+        expect(promotion_create_data.promotion_rules).toEqual(popup_konfirmasi_promo_rules);
+
+        var popup_konfirmasi_promo_aktivasi = await this.page.textContent(this.popup_konfirmasi_promo_aktivasi);
+        expect(promotion_create_data.aktivasi_promosi).toEqual(popup_konfirmasi_promo_aktivasi);
+        
+        var popup_konfirmasi_promo_min_order = await this.page.textContent(this.popup_konfirmasi_promo_min_order);
+        var popup_konfirmasi_promo_min_order_number = popup_konfirmasi_promo_min_order.replace(/[^\d]/g, '');
+        expect(promotion_create_data.min_nominal_order).toEqual(popup_konfirmasi_promo_min_order_number);
+
+        var popup_konfirmasi_promo_max_disc = await this.page.textContent(this.popup_konfirmasi_promo_max_disc);
+        var popup_konfirmasi_promo_max_disc_number = popup_konfirmasi_promo_max_disc.replace(/[^\d]/g, '');
+        expect(promotion_create_data.max_discount).toEqual(popup_konfirmasi_promo_max_disc_number);
+    }
+
+    async clickSimpanButtonOnPopupKonfirmasi(){
+        await this.page.click(this.popup_konfirmasi_simpan_btn);
+    }
 
 }
 module.exports = {PromosiMelaka_CreatePage};

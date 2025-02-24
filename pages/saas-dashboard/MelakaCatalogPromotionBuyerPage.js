@@ -134,9 +134,17 @@ constructor(page) {
     this.b2b_product_name_list = '[data-testid="catalog-detail__text__product-name"]'
     this.base_price_product = '[data-testid="catalog-product-detail__text__select-product-variant__item-original-price"]'
 
+    this.promotion_melaka_catalog_buyer_disc_promo_btn = '[data-testid="__button__discount-and-promotion"]'
+    this.promotion_melaka_catalog_buyer_disc_promo_modal = '[data-testid="voucher-and-promotion-modal"]'
+    this.promotion_name_promosi_ongkir = 'xpath=//*[@data-testid="promotion-card__text__title" and text()="Promosi Ongkir"]'
+    this.melaka_catalog_promo_ongkir_max_disc = '[data-testid="promotion-card__text__promo-reward"]'
+    this.min_order_promo_ongkir_in_promo_modal = '[data-testid="promotion-card__text__promo-requirement"]'
+    this.promotion_list_modal_close_btn = '[data-testid="voucher-and-promotion-modal__close"]'
+    this.promotion_melaka_catalog_buyer_cek_keranjang_btn = '[data-testid="catalog-product-detail__button__success-atc__open-cart"]'
+    this.promotion_shipping_applied = 'xpath=//*[text()="Promosi Ongkir"]/../../..//*[@data-testid="promotion-card__text__auto-applied"]'
+
     this.user_name ='[data-testid="catalog-loyalty-details__text__user-name"]'
     this.point_loyalty_user = '[data-testid="catalog-loyalty-details__text__loyalty-points"]'
-
 }
 
 async userGoToLoyaltyPage(){
@@ -1981,6 +1989,61 @@ async clickVariantButton(product){
     await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_list_see_variant_button);
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_list_see_variant_button)).toHaveText('Lihat Varian');
     await this.page.click(this.promotion_melaka_catalog_buyer_list_see_variant_button)
+}
+
+async buyerClickOnPromotionDiscBtnInHomepage(){
+    await this.page.click(this.promotion_melaka_catalog_buyer_disc_promo_btn)
+}
+
+async buyerValidatePromoOngkirAvailableInPopup(promotion_create_data){
+    console.log("---Validate Promosi Ongkir in Popup Promotion List---")
+
+    await this.page.locator(this.promotion_melaka_catalog_buyer_disc_promo_modal);
+    
+    var promotion_name_card = await this.page.textContent(this.promotion_name_promosi_ongkir)
+    expect(promotion_name_card).toEqual('Promosi Ongkir')
+    console.log("Promotion title= "+ promotion_name_card)
+
+    var max_disc_promo_ongkir_in_promo_modal = await this.page.textContent(this.melaka_catalog_promo_ongkir_max_disc);
+    var max_disc_promo_ongkir_in_promo_modal_number = max_disc_promo_ongkir_in_promo_modal.replace(/[^\d]/g, '');
+    expect(promotion_create_data.max_discount).toEqual(max_disc_promo_ongkir_in_promo_modal_number)
+    console.log("Maksimum potongan discount shipping= "+ max_disc_promo_ongkir_in_promo_modal_number)
+
+    var min_order_promo_ongkir_in_promo_modal = await this.page.textContent(this.min_order_promo_ongkir_in_promo_modal);
+    var min_order_promo_ongkir_in_promo_modal_number = min_order_promo_ongkir_in_promo_modal.replace(/[^\d]/g, '');
+    expect(promotion_create_data.min_nominal_order).toEqual(min_order_promo_ongkir_in_promo_modal_number)
+    console.log("Minimum nominal order = "+ min_order_promo_ongkir_in_promo_modal_number)
+}
+
+async goToPromosiMelakaDashboard(promotion_menu_url) {
+    await this.page.waitForTimeout(1000); 
+    console.log('Promotion url = '+promotion_menu_url.url)
+    await this.page.goto(promotion_menu_url.url, {timeout:60000});
+    await this.page.waitForTimeout(1000); 
+
+    console.log(`----------- Successfully open URL-------------`);
+}
+
+async buyerValidatePromoOngkirNotAvailable(){
+    await this.page.locator(this.promotion_melaka_catalog_buyer_disc_promo_modal);
+    const promosi_ongkir = this.page.locator(this.promotion_name_promosi_ongkir);
+    await expect(promosi_ongkir).not.toBeVisible();
+    console.log("---Promo Ongkir is not available in catalog---");
+}
+
+async buyerClickCekKeranjangBtn(){
+    await this.page.click(this.promotion_melaka_catalog_buyer_cek_keranjang_btn)
+    await this.page.waitForTimeout(1000); 
+}
+
+async buyerValidatePromoOngkirAppliedInPopup(){
+    await this.page.textContent(this.promotion_shipping_applied);
+    console.log("---Promo Ongkir has been applied in popup---")
+}
+
+async buyerClickOnCloseBtnInPromotionListModal(){
+    await this.page.click(this.promotion_list_modal_close_btn)
+    await this.page.waitForTimeout(1000); 
 }
 
 }

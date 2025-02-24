@@ -92,8 +92,10 @@ constructor(page) {
     this.discounted_shiping_fee_JNT_list = '[data-testid="catalog-buyer-shipping-info__J&TEZ-discounted-fee"]'
     this.discounted_shiping_fee_Ninja_list ='[data-testid="catalog-buyer-shipping-info__NinjaExpressReguler-discounted-fee"]'
     this.discounted_shiping_fee_JNE_list ='[data-testid="catalog-buyer-shipping-info__JNEOKE-discounted-fee"]'
+    this.discounted_shipping_fee_JNE_Reg_list = '[data-testid="catalog-buyer-shipping-info__JNEReguler-discounted-fee"]'
     this.fee_calculation_after_discount = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_discount"]'
     this.discounted_shiping_fee_list = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div/div[1]/label/span[1]/span[2]/span[2]'
+    this.promo_disc_selection_card = '[data-testid="voucher-and-promotion-selection-card"]'
 }
 
 
@@ -180,6 +182,26 @@ async buyerChooseShipingCourier(OrderData)
         console.log(' JNE_Reguler_shipping_fee : ' + JNE_Reguler_fee )
         var JNE_Reguler_fee_int = parseInt(JNE_Reguler_fee.replace(/\D/g, ""));
         OrderData.coureer_fee = JNE_Reguler_fee_int
+
+        await this.page.waitForSelector(this.discounted_shipping_fee_JNE_Reg_list,{timeout: 5000 });
+        const discounted_shipping_fee_JNE_Reg_list = await this.page.locator(this.discounted_shipping_fee_JNE_Reg_list);
+        if (await discounted_shipping_fee_JNE_Reg_list.isVisible()) {
+            const discounted_shipping_fee_JNE_Reg_list =  await this.page.textContent(this.discounted_shipping_fee_JNE_Reg_list);
+            console.log(' discounted_shipping_fee_JNE_Reg_list xxxx : ' + discounted_shipping_fee_JNE_Reg_list )
+            if (discounted_shipping_fee_JNE_Reg_list === 'Gratis' ){
+                OrderData.shiping_cost = '0'
+                console.log("GRATIZZZ potongan harganya " , discounted_shipping_fee_JNE_Reg_list);
+                console.log("OrderData.shiping_cost " , OrderData.shiping_cost);
+            }
+            else {  
+                var discounted_shipping_fee_JNE_Reg_list_int = parseInt(discounted_shipping_fee_JNE_Reg_list.replace(/\D/g, ""));
+                OrderData.shiping_cost = discounted_shipping_fee_JNE_Reg_list_int
+                console.log("potongan harga bukan 0, tapi = " , discounted_shipping_fee_JNE_Reg_list_int);
+            }
+        } 
+        else {
+            console.log("Element tidak ditemukan. ga ada diskon harga cuy");
+        }
     }
     else{
         console.log(' >>>>>>>>>. ga ada yang di pilih <<<<<<<<<<< ' )
@@ -255,6 +277,10 @@ async buyerValidateTotalPaymentIncludeShipingFee(OrderData){
         OrderData.paymenIncludeCoureerFee = calculate
         console.log(' OrderData.paymenIncludeCoureerFee = ', OrderData.paymenIncludeCoureerFee)
     }
+}
+
+async buyerClickPromotionDiscBtn(){
+    await this.page.click(this.promo_disc_selection_card)
 }
 
 async buyerVlidateEmailinCheckoutPage(CustomerData){

@@ -3,11 +3,12 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { ProductListPage } = require('../../pages/saas-dashboard/ProductListPage');
 
-let pointOfSalesProductListpage, managementInventoryAddMelakaProductPage, productListPage, saaSDashboard, landingPage, homePage, loginPage, env, promosiMelaka_CreatePage, promosiMelaka_Page
+let pointOfSalesProductListpage, managementInventoryAddMelakaProductPage, productListPage, saaSDashboard, landingPage, homePage, loginPage, env, promosiMelaka_CreatePage, promosiMelaka_Page, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, melakaCatalogBuyerDeliveryInfoPage
 
 test.describe.configure({ mode: 'parallel' });
 
 //tags @promosi-perprodak-e2e-dekstop-serial
+// tags @promosi-ongkir-e2e-dekstop-serial
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -22,6 +23,9 @@ test.beforeEach(async({page}, testInfo)=>
     productListPage = saaSDashboard.getProductListPage();
     managementInventoryAddMelakaProductPage = saaSDashboard.getManagementInventoryAddMelakaProductPage();
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage()
+    melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
+    melakaCatalogOrderConfirmationPage = saaSDashboard.getMelakaCatalogOrderConfirmationPage();
+    melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
     env = process.env.ENV;
 });
 
@@ -96,5 +100,223 @@ test('Create Promosi perprodak menggunakan persentase (tags: @promosiperprodak1 
     await promosiMelaka_Page.NonaktifkanPromotion()
     await promosiMelaka_Page.KonfirmationNonaktifPromotionInPopupConfirmatio()
 
+});
+
+//Shipping Promo Staging
+test('Create promosi ongkir and inactivate the promotion on staging (tags: @shippingpromotion-staging @promosi-ongkir-e2e-dekstop-serial)', async ({page})=> {
+    const account = {email:'super_royal@gmail.com', password:'Testing123!'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Catalog Nona Online'};
+    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7635-catalog-nona-online', name:'Catalog Nona Online'}
+    const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
+    const price_perproduct = {product1 : ''}
+    const ProductData = 
+    {
+        product_name1:'Nona Rara Batik 1', 
+        varian_product_name1 : 'Nona Rara Batik 1', 
+        product_sku1:'', 
+        quantity1:'1', 
+        product_name2:'Cessa Wangi', 
+        varian_product_name2 : 'Cessa Wangi', 
+    }
+    const CustomerData = 
+    {
+        post_code :'13420', 
+        city:'Jakarta Timur, DKI Jakarta', 
+        profinsi:'jakarta',
+        kecamatan : 'Jatinegara', 
+        addres:'jalan wibawamukti residence', 
+        name:'Jajang Nurjaman', 
+        no_tlp:'899798765787',
+        email:'kuntoro@mail.com',
+        sels_name:'Zura Testing',
+        informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'
+    }
+    const OrderData = 
+    {
+        Total_Pendapatan : '', 
+        paymenIncludeCoureerFee : '', 
+        serviceFee : '' , 
+        coureer_fee : '' , 
+        courier : 'JNE Reguler', 
+        Order_id :'', 
+        shiping_cost : '', 
+        total_price : '', 
+        service_fee : '',
+    }
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    //Create promosi ongkir
+    await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
+    await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
+    await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
+    await promosiMelaka_CreatePage.searchChannelInDroplistChannel(promotion_data);
+    await promosiMelaka_CreatePage.selectCatalogInDroplist(promotion_data);
+    await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
+    await promosiMelaka_CreatePage.setEndDate()
+    await promosiMelaka_CreatePage.getEndDate(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
+    await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
+    await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromosiOngkir(promotion_create_data)
+    await promosiMelaka_CreatePage.inputMinNominalOrderShipping(promotion_create_data)
+    await promosiMelaka_CreatePage.inputMaxDiscountShipping(promotion_create_data)
+    await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
+    await promosiMelaka_CreatePage.clickSimpanButton()
+    
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+
+    await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
+    await promosiMelaka_Page.validateLocationCatalogPromotionInList(promotion_data)
+    await promosiMelaka_Page.validateAturanPromosiPromotionInList(promotion_create_data)
+    await promosiMelaka_Page.checkStatusPromotionActive()
+    await promosiMelaka_Page.clickLihatDetailPromotionInList()
+    await promosiMelaka_Page.validatePromosiOngkirInDetailPromotion(promotion_create_data)
+
+    //Validate promosi ongkir displayed in catalog promotion list
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnPromotionDiscBtnInHomepage()
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirAvailableInPopup(promotion_create_data)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnCloseBtnInPromotionListModal()
+    // add to cart product
+    await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerGoToDetailProduct()
+    await melakaCatalogPromotionBuyerPage.buyerGoToChooseVarianPopup()
+    await melakaCatalogPromotionBuyerPage.buyerInputQttVarian1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerAddVarianProduct()
+    
+    await melakaCatalogPromotionBuyerPage.buyerClickCekKeranjangBtn() 
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingCourier(OrderData)
+    //Validate promosi ongkir displayed in popup on entry point from checkout page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickPromotionDiscBtn()
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirAvailableInPopup(promotion_create_data)
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirAppliedInPopup()
+
+    //Go to dashboard to inactive the promosi ongkir
+    await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
+    await promosiMelaka_Page.NonaktifkanPromotion();
+    //Validate promosi ongkir is not displayed in catalog promotion list
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnPromotionDiscBtnInHomepage()
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirNotAvailable()
+});
+
+//Shipping Promo Production
+test('Create promosi ongkir and inactivate the promotion on production (tags: @shippingpromotion-production @promosi-ongkir-e2e-dekstop-serial-production)', async ({page})=> {
+    const account = {email:'sdetproductionb@gmail.com', password:'Testingprod123!'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Katalog Shipping'};
+    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
+    const catalog_url = {url: 'https://c.market.melaka.app/296-katalog-shipping', name:'Katalog Shipping'}
+    const promotion_menu_url = {url: 'https://dashboard.melaka.app/promotion/store'}
+    const price_perproduct = {product1 : ''}
+    const ProductData = 
+    {
+        product_name1:'NRB Hijau', 
+        varian_product_name1 : 'NRB Hijau', 
+        product_sku1:'', 
+        quantity1:'1', 
+        product_name2:'Cessa Wangi', 
+        varian_product_name2 : 'Cessa Wangi', 
+        quantity2:'1',
+    }
+    const CustomerData = 
+    {
+        post_code :'13420', 
+        city:'Jakarta Timur, DKI Jakarta', 
+        profinsi:'jakarta',
+        kecamatan : 'Jatinegara', 
+        addres:'jalan wibawamukti residence', 
+        name:'Jajang Nurjaman', 
+        no_tlp:'899798765787',
+        email:'kuntoro@mail.com',
+        sels_name:'Zura Testing',
+        informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'
+    }
+    const OrderData = 
+    {
+        Total_Pendapatan : '', 
+        paymenIncludeCoureerFee : '', 
+        serviceFee : '' , 
+        coureer_fee : '' , 
+        courier : 'JNE Reguler', 
+        Order_id :'', 
+        shiping_cost : '', 
+        total_price : '', 
+        service_fee : '',
+    }
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    //Create promosi ongkir
+    await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
+    await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
+    await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
+    await promosiMelaka_CreatePage.searchChannelInDroplistChannel(promotion_data);
+    await promosiMelaka_CreatePage.selectCatalogInDroplist(promotion_data);
+    await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
+    await promosiMelaka_CreatePage.setEndDate()
+    await promosiMelaka_CreatePage.getEndDate(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
+    await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
+    await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromosiOngkir(promotion_create_data)
+    await promosiMelaka_CreatePage.inputMinNominalOrderShipping(promotion_create_data)
+    await promosiMelaka_CreatePage.inputMaxDiscountShipping(promotion_create_data)
+    await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
+    await promosiMelaka_CreatePage.clickSimpanButton()
+    
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+
+    await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
+    await promosiMelaka_Page.validateLocationCatalogPromotionInList(promotion_data)
+    await promosiMelaka_Page.validateAturanPromosiPromotionInList(promotion_create_data)
+    await promosiMelaka_Page.checkStatusPromotionActive()
+    await promosiMelaka_Page.clickLihatDetailPromotionInList()
+    await promosiMelaka_Page.validatePromosiOngkirInDetailPromotion(promotion_create_data)
+
+    //Validate promosi ongkir displayed in popup on entry point from homepage
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnPromotionDiscBtnInHomepage()
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirAvailableInPopup(promotion_create_data)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnCloseBtnInPromotionListModal()
+
+    // add to cart product
+    await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerGoToDetailProduct()
+    await melakaCatalogPromotionBuyerPage.buyerGoToChooseVarianPopup()
+    await melakaCatalogPromotionBuyerPage.buyerInputQttVarian1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerAddVarianProduct()
+
+    await melakaCatalogPromotionBuyerPage.buyerClickCekKeranjangBtn() 
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+    await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingCourier(OrderData)
+    //Validate promosi ongkir displayed in popup on entry point from checkout page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickPromotionDiscBtn()
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirAvailableInPopup(promotion_create_data)
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirAppliedInPopup()
+
+    //Go to dashboard to inactive the promosi ongkir
+    await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
+    await promosiMelaka_Page.NonaktifkanPromotion();
+    //Validate promosi ongkir is not displayed in catalog promotion list
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnPromotionDiscBtnInHomepage()
+    await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirNotAvailable()
 });
 

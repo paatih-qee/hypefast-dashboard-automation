@@ -21,8 +21,8 @@ constructor(page) {
     this.total_pembayaran_footer = '[data-testid="__text__total-price"]'
 
     this.nama_penerima_field = '[data-testid="catalog-melaka-promotion__field__recipient-name"]'
-    this.phone_number_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[2]/div/div[1]/input'
-    this.email_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[3]/div/input'
+    this.phone_number_field = '[data-testid="catalog-melaka-promotion__field__recipient-phone-number"]'
+    this.email_field = '[data-testid="catalog-melaka-promotion__field__recipient-email"]'
     this.check_box_email_samadengan_sels = '[data-testid="catalog-melaka-promotion__checkbox-sales-person"]'
     this.sels_name = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[5]/button/div/div/input'
     this.sels_name_search_field = '[data-testid="undefined__search__field"]'

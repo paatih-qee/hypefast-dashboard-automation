@@ -347,6 +347,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#@promosi-ongkir-e2e-dekstop-serial
+  - step: &promosi-ongkir-e2e-dekstop-serial
+      name: 'promosi-ongkir-e2e-dekstop-serial'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @promosi-ongkir-e2e-dekstop-serial --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #@LoyaltySmokeTest
   - step: &LoyaltySmokeTest
       name: 'Loyalty Platform Smoke Test'
@@ -2615,6 +2627,7 @@ pipelines:
         - step: *virtual_bundling_dekstop_smoke
         - step: *voucher_e2e_dekstop
         - step: *promosi-perprodak-e2e-dekstop-serial
+        - step: *promosi-ongkir-e2e-dekstop-serial
         - step: *LoyaltySmokeTest
         - step: *end-check
       #--------------------------------
