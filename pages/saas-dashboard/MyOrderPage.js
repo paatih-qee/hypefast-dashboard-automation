@@ -1323,11 +1323,23 @@ async selsValidateTotalPendapatan(OrderData, PaymentMetode){
                 var Total_Pendapatan = Total_Pendapatan - OrderData.VoucherCalculation
                 console.log('Total_Pendapatan pake diskon : ' + Total_Pendapatan)
             }
+
+        }
+        if (OrderData.shiping_cost === '0')
+            {
+                Total_Pendapatan = Total_Pendapatan - OrderData.coureer_fee
+                console.log('Total_Pendapatan shiping gratis: ' + Total_Pendapatan)
+            }
+        else {
+            Total_Pendapatan = Total_Pendapatan - (OrderData.coureer_fee - OrderData.shiping_cost)
+            console.log('Total_Pendapatan shiping ga gratis: ' + Total_Pendapatan)
+
+        }
+
             console.log('Total_Pendapatan : ' + Total_Pendapatan)
             expect(Total_Pendapatan).toEqual(order_list_product_order_price_value_int);
             OrderData.Total_Pendapatan = Total_Pendapatan
             OrderData.serviceFee = '4440'
-        }
     }
     
 }

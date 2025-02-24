@@ -209,7 +209,6 @@ async buyerChooseShipingCourier(OrderData)
         expect(OrderData.shiping_cost).toEqual(shipping_cost_in_detail_pesanan_int);
     }
     //OrderData.coureer_fee = OrderData.shiping_cost
-
 }
 
 

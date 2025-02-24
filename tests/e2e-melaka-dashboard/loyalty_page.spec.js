@@ -102,6 +102,7 @@ test('WIP Loyalty (tags: @Loyaltyxx)', async({page})=>{
     test.slow()
     await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
     await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+    await loyalty_MainPage.userLogOut()
     
     await loyalty_MainPage.UserUseVoucher(VoucherData, OrderData)
 

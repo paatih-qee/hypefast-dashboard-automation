@@ -17,16 +17,17 @@ constructor(page) {
     this.Back_icon_From_Riwayat_point = '[data-testid="loyalty-app__link"]'
     this.Go_To_catalog_for_use_voucher = '[data-testid="claimed-voucher-card__link__catalog-url"]'
     this.voucher_amount = '[data-testid="claimed-voucher-card__title"]'
-    this.account_page_button = 'xpath=/html/body/main/header/div/a'
+    this.account_page_button = '[data-testid="loyalty-app"]'
     this.logout_button = '[data-testid="loyalty-profile-settings__button__logout"]'
 }
 
 async userLogOut(){
     await this.page.waitForTimeout(1000); 
-    await this.page.click(this.account_page_button)
-
+    await this.page.click(this.account_page_button+">> nth=0")
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.logout_button)
+    await this.page.waitForTimeout(1000); 
+
 }
 
 async UserCheckRiwayatPointBeforeClaim(PointData){
