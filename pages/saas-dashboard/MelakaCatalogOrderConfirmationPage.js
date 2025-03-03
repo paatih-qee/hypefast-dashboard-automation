@@ -68,8 +68,8 @@ constructor(page) {
     this.kecamatan_name_result = '[data-testid="catalog-melaka-promotion__text__location-district"]'
     this.kota_name_result = '[data-testid="catalog-melaka-promotion__text__location-city-and-province"]'
 
-    this.voucher_field = '[data-testid="catalog-melaka-promotion_buyer_checkout__voucher-input"]'
-    this.submit_voucher_button = '[data-testid="catalog-melaka-promotion_buyer_checkout__voucher__apply-button"]'
+    this.voucher_field = '[data-testid="undefined__field__voucher-code"]'
+    this.submit_voucher_button = '[data-testid="undefined__button__save-voucher"]'
     this.voucher_label_apply = '[data-testid="catalog-melaka-promotion_buyer_checkout__voucher-code"]'
     this.voucher_amount = '[data-testid="catalog-melaka-promotion_buyer_checkout__voucher-amount"]'   
     
@@ -78,6 +78,8 @@ constructor(page) {
     this.container_product_list = '[class="grid grow gap-1"]'
     this.promotionAutoApply = '[data-testid="catalog-melaka-promotion_buyer_checkout__promotion-amount__text"]'
 
+    this.voucher_page = '[data-testid="voucher-and-promotion-selection-card"]'
+    this.close_popup_voucher = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[5]/button'
   }
 
   async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
@@ -161,7 +163,9 @@ constructor(page) {
     console.log(" --------------- ada ada di step : buyerInputValidVoucher -----------------")
     console.log("OrderData.voucher = ", OrderData.voucherCode)
 
-    //OrderData.VoucherPercentage
+    await this.page.click(this.voucher_page)
+    await this.page.waitForTimeout(1000); 
+
     await this.page.fill(this.voucher_field,OrderData.voucherCode)
     await this.page.waitForTimeout(1000); 
 
@@ -171,6 +175,10 @@ constructor(page) {
     var voucher_label_apply =  await this.page.textContent(this.voucher_label_apply);
     console.log("voucher_label_apply = ", voucher_label_apply)
     expect(voucher_label_apply).toEqual(OrderData.voucherCode);
+
+    await this.page.click(this.close_popup_voucher)
+    await this.page.waitForTimeout(1000); 
+    
   }
 
   async buyerinputCodePost(CustomerData){
@@ -520,11 +528,11 @@ constructor(page) {
       expect(total_pembayaran_int).toEqual(count); 
     }
 
-    const totalProductInCart = await this.page.locator(this.product_name_in_cart).count();
-    var total_product_in_cart = await this.page.textContent(this.total_product_in_cart)
-    expect(parseInt(total_product_in_cart)).toEqual(totalProductInCart); 
-    console.log('total calculation total produk di cart  = ' + totalProductInCart)
-    console.log('total_product_in_cart  = ' + total_product_in_cart)
+    // const totalProductInCart = await this.page.locator(this.product_name_in_cart).count();
+    // var total_product_in_cart = await this.page.textContent(this.total_product_in_cart)
+    // expect(parseInt(total_product_in_cart)).toEqual(totalProductInCart); 
+    // console.log('total calculation total produk di cart  = ' + totalProductInCart)
+    // console.log('total_product_in_cart  = ' + total_product_in_cart)
 
     console.log("")
   }

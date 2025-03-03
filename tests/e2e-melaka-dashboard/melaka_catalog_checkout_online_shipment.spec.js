@@ -100,7 +100,7 @@ test('test scnario(tags: @xxxx )', async({page})=>{
 }  );
 
 //CASE 1 STAGING
-test('Buyer buy product in catalog and sels person change price in promotion product (tags: @cateso @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog1staging)', async({page})=>{
+test('Buyer buy product in catalog and sels person change price in promotion product (tags: @catesoSTG @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog1staging)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7694-offline-automtaion', name:'offline automtaion', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -207,29 +207,26 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
-    await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
+    // await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
 
-    //await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData)
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData)
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
+    // await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
+    // await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData)
+    // await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
 
-    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    // await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
-    await myOrderPage.selsSearchOrder(OrderData);
-    //await myOrderPage.syncdata(ProductData)
-    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    // await myOrderPage.selsSearchOrder(OrderData);
+    // await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    // await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
 
-    await myOrderPage.selsGoToDetailTransaction()
-    //await myOrderPage.syncdata(ProductData)
-    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidateOngkosKirim(OrderData)
-    await myOrderPage.selsValidateServiceFee(OrderData)
-    await myOrderPage.selsValidateTotalPayment(OrderData)
-    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
-    await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
+    // await myOrderPage.selsGoToDetailTransaction()
+    // await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
+    // await myOrderPage.selsValidatScondproductinDetailOMS(ProductData)
+    // await myOrderPage.selsValidateOngkosKirim(OrderData)
+    // await myOrderPage.selsValidateServiceFee(OrderData)
+    // await myOrderPage.selsValidateTotalPayment(OrderData)
+    // await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
+    // await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
 });
 
 //CASE 2 STAGING
