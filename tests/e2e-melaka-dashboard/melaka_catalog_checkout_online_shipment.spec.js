@@ -439,7 +439,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
         paymenIncludeCoureerFee : '', 
         serviceFee : '' , 
         coureer_fee : '' , 
-        courier : 'JNE OKE', 
+        courier : 'JNE Reguler', 
         Order_id :'', 
         shiping_cost : '', 
         total_price : '', 
