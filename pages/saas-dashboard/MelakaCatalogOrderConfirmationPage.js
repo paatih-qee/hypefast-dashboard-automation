@@ -80,6 +80,10 @@ constructor(page) {
 
     this.voucher_page = '[data-testid="voucher-and-promotion-selection-card"]'
     this.close_popup_voucher = 'xpath=/html/body/div[2]/div/div/div/div/div[2]/div[2]/div[5]/button'
+
+    this.tambah_catatan_button = '[data-testid="catalog-melaka-promotion__button__notes"]'
+    this.tambah_catatan_popup_simpan_button = '[data-testid="catalog-melaka-promotion__button__save"]'
+    this.catatan_value = '[data-testid="catalog-melaka-promotion__text__notes-value"]'
   }
 
   async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
@@ -184,7 +188,7 @@ constructor(page) {
   async buyerinputCodePost(CustomerData){
     console.log("")
     console.log(" --------------- ada ada di step : buyerinputCodePost -----------------")
-    
+    await this.page.waitForTimeout(1000); 
     await this.page.fill(this.post_code_input_field,CustomerData.post_code)
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.search_pos_code_button)
@@ -1069,65 +1073,15 @@ async buyerInputCustomerData(CustomerData){
     await this.page.keyboard.type(char);
     }
 
-  // const count = await this.page.locator(this.sels_field).count()
-  // if (count > 0) {
-
-  // if (await this.page.locator(this.sels_field_non_login).isVisible()) {
-
-  //   await this.page.click(this.sels_field_non_login)
-  //   await this.page.fill(this.search_field_sels_droplist,CustomerData.sels_name)
-  //   await this.page.waitForTimeout(1000);  
-  //   var name =  await this.page.textContent(this.search_sels_result);
-  //   console.log(name)
-  //   await this.page.click(this.search_sels_result)
-  //   await this.page.waitForTimeout(1000);  
-  //  } 
-  
-  //   else {
-  //     await this.page.click(this.sels_field_non_login)
-  //     await this.page.fill(this.search_field_sels_droplist,CustomerData.sels_name)
-  //     await this.page.click(this.search_sels_result_login)
-  //     await this.page.waitForTimeout(1000);  
-  // }
-
     await this.page.fill(this.alamat_field,CustomerData.addres)
 
-    // await this.page.click(this.profinsi_field)
-    // const inputProvinceSelector = this.search_field_profinsi;
-    // const textToTypeProvince = CustomerData.profinsi;
-    // for (const charProvince of textToTypeProvince) {
-    //   await this.page.type(inputProvinceSelector, charProvince, { delay: 100 }); 
-    // }
-    // await this.page.waitForTimeout(1000); 
-    // await this.page.click(this.search_result_profinsi)
-    
-    // await this.page.click(this.kota_field)
-    // const inputKota_fielf = this.search_field_kota;
-    // const textToTypeKota_fielf= CustomerData.city;
-    // for (const charkecamatan_fielf of textToTypeKota_fielf) {
-    //   await this.page.type(inputKota_fielf, charkecamatan_fielf, { delay: 600 }); 
-    // }
-    // await this.page.waitForTimeout(1000); 
-    // await this.page.click(this.search_result_kota)
-
-    // await this.page.click(this.kecamatan_fielf)
-    // const inputkecamatan_fielf = this.search_field_kota;
-    // const textToTypekecamatan_fielf= CustomerData.kecamatan;
-    // for (const charkecamatan_fielf of textToTypekecamatan_fielf) {
-    //   await this.page.type(inputkecamatan_fielf, charkecamatan_fielf, { delay: 600 }); 
-    // }
-    // await this.page.waitForTimeout(1000); 
-    // await this.page.click(this.search_result_kecamatan)
-    
-    // await this.page.click(this.kode_post)
-    // const inputPost_codeSelector = this.sels_name_search_field;
-    // const textToTypePost_code= CustomerData.post_code;
-    // for (const charPost_code of textToTypePost_code) {
-    //   await this.page.type(inputPost_codeSelector, charPost_code, { delay: 600 }); 
-    // }
-    // await this.page.waitForTimeout(1000); 
-    // await this.page.click(this.result_post_code)
+    await this.page.click(this.tambah_catatan_button)
     await this.page.fill(this.informasi_pesanan_field,CustomerData.informasi_pesanan)
+    await this.page.click(this.tambah_catatan_popup_simpan_button)
+
+    var catatan_value = await this.page.textContent(this.catatan_value);
+    expect(catatan_value).toEqual(CustomerData.informasi_pesanan); 
+    
 }
 
 async buyerClickLanjutkanButton(){
