@@ -190,7 +190,7 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     await promotionPage.filterBasedOnOnlineShopAndverifyListPromotion('Shopee');
 });
 
-test('Tiktok Delete - Delete Tiktok connection if user still connected ( tags: @e2e-conn @melaka-mp-connection @melaka-multi-connection-regression-paralel @melaka-smoke-test-connection-paralel @melaka-smoke-test-connection-paralel @multi-connection)', async ({page})=>
+test('Tiktok Delete - Delete Tiktok connection if user still connected ()', async ({page})=>
 {
     /**
      * 

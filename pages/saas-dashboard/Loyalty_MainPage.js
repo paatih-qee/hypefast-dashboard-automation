@@ -140,9 +140,27 @@ async UserClaimVoucher(VoucherData){
     console.log("=========================================");
 
     await this.page.waitForTimeout(2000); 
-    await this.page.evaluate(() => {
-        window.scrollBy(0, 500);
-      });
+    // await this.page.evaluate(() => {
+    //     window.scrollBy(0, 5500);
+    //   });
+
+    await this.page.evaluate(async () => {
+        await new Promise((resolve) => {
+            let totalHeight = 0;
+            const distance = 100; // Jarak scroll per langkah (dalam piksel)
+            const timer = setInterval(() => {
+                const scrollHeight = document.body.scrollHeight;
+                window.scrollBy(0, distance); // Scroll ke bawah
+                totalHeight += distance;
+                // Jika sudah mencapai bagian bawah, hentikan scroll
+                if (totalHeight >= scrollHeight) {
+                    clearInterval(timer);
+                    resolve();
+                }
+            }, 100); // Interval waktu antara setiap scroll (dalam milidetik)
+        });
+    });
+    
       await this.page.waitForTimeout(2000); 
 
     const count = await this.page.locator(this.voucher_tersedia_name).count();
@@ -208,21 +226,19 @@ async UserCheckVoucherSucessClaim(VoucherData){
     await this.page.click(this.voucher_saya_tab);
 
     await this.page.waitForTimeout(2000); 
-    //await this.page.evaluate(() => {window.scrollBy(0, 500);});
     await this.page.evaluate(async () => {
         await new Promise((resolve) => {
             let totalHeight = 0;
-            const distance = 100; // Jarak scroll per langkah (dalam piksel)
+            const distance = 100; 
             const timer = setInterval(() => {
                 const scrollHeight = document.body.scrollHeight;
-                window.scrollBy(0, distance); // Scroll ke bawah
+                window.scrollBy(0, distance); 
                 totalHeight += distance;
-                // Jika sudah mencapai bagian bawah, hentikan scroll
                 if (totalHeight >= scrollHeight) {
                     clearInterval(timer);
                     resolve();
                 }
-            }, 100); // Interval waktu antara setiap scroll (dalam milidetik)
+            }, 100); 
         });
     });
 

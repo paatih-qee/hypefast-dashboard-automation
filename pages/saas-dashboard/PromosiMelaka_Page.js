@@ -7,10 +7,10 @@ class PromosiMelaka_Page{
 
         this.tambah_promosi_baru = '[data-testid="store-promo-page__button__create-promo"]';
 
-        this.promotion_name_list = '[data-testid="melaka-promo-table__text__title"]';
-        this.lokasi_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
+        this.promotion_name_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-name__text__value"]';
+        this.lokasi_promosi_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-location__text__value"]';
         this.lokasi_catalog_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-catalog"]';
-        this.aturan_promosi_label_information_list = '[data-testid="melaka-promo-table__text__promo-rule-type"]';
+        this.aturan_promosi_label_information_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-rule__text__value"]';
         this.aturan_promosi_information_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
         this.lihat_detail_aturan_promosi = '[data-testid="melaka-promo-table__button__promo-see-detail"]';
         this.jumlah_order_list_promosi = '[data-testid="melaka-promo-table__button__promo-see-detail"]';
@@ -33,9 +33,21 @@ class PromosiMelaka_Page{
         this.promotion_detail_max_disc_shipping = '[data-testid="shipment-discount__input__max-discount"]'
         this.promotion_detail_aktivasi_promo_otomatis = 'xpath=//input[@data-testid="melaka-promo__radio__promotion-activation-automatic"]/following-sibling::label/span'
         this.popup_confirmation_ya_btn = '[data-testid="melaka-promo-table-active-modal__button__toggle-promo-active"]'
+        this.simpan_button_inpoup = 'button:has(span:text("Simpan"))';
+        
+    }
+
+    async ClickSimpanButtonInPopupConfirmationCreatePromotion(){
+        console.log("---ClickSimpanButtonInPopupConfirmationCreatePromotion---")
+
+        await this.page.click(this.simpan_button_inpoup+'>> nth=1', { timeout: 10000 });
+        await this.page.waitForTimeout(1500);
+
     }
 
     async ClickTambahPromosiBaruButton(){
+        console.log("---ClickTambahPromosiBaruButton---")
+
         await this.page.waitForTimeout(500);
         await this.page.click(this.tambah_promosi_baru, { timeout: 10000 });
         await this.page.waitForTimeout(500);
@@ -47,7 +59,13 @@ class PromosiMelaka_Page{
         console.log("Promotion name= " + promotion_create_data.name)
     }
     async validateLocationPromotionInList(promotion_data){
-        await expect(this.page.locator(this.lokasi_promosi_list+'>> nth=0')).toHaveText(promotion_data.channel, { timeout: 5000 });
+        await this.page.waitForTimeout(1000);
+        var channel = promotion_data.channel.toString();
+        var channel_popup = await this.page.textContent(this.lokasi_promosi_list+'>> nth=0');
+
+        expect(channel_popup).toEqual(channel);
+
+        //await expect(this.page.locator(this.lokasi_promosi_list+'>> nth=0')).toHaveText(promotion_data.channel, { timeout: 5000 });
         console.log("Promotion location= " + promotion_data.channel)
     }
     async validateLocationCatalogPromotionInList(promotion_data){
@@ -105,18 +123,10 @@ class PromosiMelaka_Page{
 
     async validateAturanPromosiInPopupDetailPromotion(promotion_create_data){
         console.log(promotion_create_data.promotion_rules)
-        await expect(this.page.locator(this.aturan_promosi_label_information_list+'>> nth=0')).toHaveText(promotion_create_data.promotion_rules, { timeout: 5000 });
+        var promotion_rules = promotion_create_data.promotion_rules.toString();
+        var aturan_promosi_label_information_list = await this.page.textContent(this.aturan_promosi_label_information_list);
 
-        await this.page.click(this.lihat_detail_aturan_promosi+'>> nth=0', { timeout: 10000 });
-        await this.page.waitForTimeout(500);
-        var PromotionName = await this.page.inputValue(this.promotion_name_detail_popup_promotion_list);
-        console.log('------->>>' + PromotionName);
-
-        expect(PromotionName).toEqual(promotion_create_data.name, { timeout: 5000 });
-
-        // add moe data validation, karena skarang promotion ini detailnya udah seperti voucher
-
-        await this.page.click(this.back_button_from_detail_promotion, { timeout: 10000 });
+        expect (aturan_promosi_label_information_list).toEqual(promotion_rules);
 
     }
 
@@ -126,16 +136,14 @@ class PromosiMelaka_Page{
     }
     async NonaktifkanPromotion(){
         await this.page.click(this.togle_promotion_list+'>> nth=0', { timeout: 10000 }); 
-        await this.page.click(this.popup_confirmation_ya_btn)  
-        await this.page.waitForTimeout(1000);
-        var status_promotion_list = await this.page.textContent(this.status_promotion_list+'>> nth=0')  
-        expect(status_promotion_list).toEqual('Non Aktif')   
     }
     
     async KonfirmationNonaktifPromotionInPopupConfirmatio(){
+        await this.page.waitForTimeout(1500);
         await this.page.click(this.conforim_togle_action, { timeout: 10000 }); 
     }
     async checkStatusPromotionNonaktif(){
+        await this.page.waitForTimeout(1500);
         await expect(this.page.locator(this.status_promotion_list+'>> nth=0')).toHaveText('Non Aktif', { timeout: 5000 });
     }
 

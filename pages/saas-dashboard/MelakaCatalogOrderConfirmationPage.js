@@ -170,27 +170,26 @@ constructor(page) {
     console.log(" --------------- ada ada di step : buyerInputValidVoucher -----------------")
     console.log("OrderData.voucher = ", OrderData.voucherCode)
 
-    await this.page.fill(this.voucher_field_old,OrderData.voucherCode)
+    // await this.page.fill(this.voucher_field_old,OrderData.voucherCode)
+    // await this.page.waitForTimeout(1000); 
+    // await this.page.click(this.apply_voucher_button_old)
+    // await this.page.waitForTimeout(1000); 
+
+    await this.page.click(this.voucher_page)
     await this.page.waitForTimeout(1000); 
-    await this.page.click(this.apply_voucher_button_old)
+
+    await this.page.fill(this.voucher_field,OrderData.voucherCode)
     await this.page.waitForTimeout(1000); 
 
-    // disable dulu, di bawah ini code baru
-    // await this.page.click(this.voucher_page)
-    // await this.page.waitForTimeout(1000); 
+    await this.page.click(this.submit_voucher_button)
+    await this.page.waitForTimeout(2000); 
 
-    // await this.page.fill(this.voucher_field,OrderData.voucherCode)
-    // await this.page.waitForTimeout(1000); 
+    var voucher_label_apply =  await this.page.textContent(this.voucher_label_apply);
+    console.log("voucher_label_apply = ", voucher_label_apply)
+    expect(voucher_label_apply).toEqual(OrderData.voucherCode);
 
-    // await this.page.click(this.submit_voucher_button)
-    // await this.page.waitForTimeout(2000); 
-
-    // var voucher_label_apply =  await this.page.textContent(this.voucher_label_apply);
-    // console.log("voucher_label_apply = ", voucher_label_apply)
-    // expect(voucher_label_apply).toEqual(OrderData.voucherCode);
-
-    // await this.page.click(this.close_popup_voucher)
-    // await this.page.waitForTimeout(1000); 
+    await this.page.click(this.close_popup_voucher)
+    await this.page.waitForTimeout(1000); 
     
   }
 

@@ -29,9 +29,9 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Create Promosi perprodak menggunakan persentase (tags: @promosiperprodak1 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
+test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumnya (tags: @promosiperprodak1 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
-    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Melaka Kasir', product1 : '', product2:'Pisau Dapur', percent:'5', nominal:'1000'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Melaka kasir', product1 : '', product2:'Pisau Dapur', percent:'5', nominal:'1000'};
     const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: ' ', end_time:''}
     const create_data = {harga_product_1 :'' ,  sku_product_1:'', stock_product_1 : '', harga_product_2 :'' ,  sku_product_2:'', stock_product_2 : ''}
     const add_product = {panjang : '5', lebar:'5', tinggi : '5', weight : '100', sni : '1234',bpom:'1234',product_sku :'', stock :'1111', price : '10000',name : await randomizer.RandomPromotionName(), description : ' untuk promosi perprodak cuiiii '}
@@ -92,6 +92,7 @@ test('Create Promosi perprodak menggunakan persentase (tags: @promosiperprodak1 
     await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
     await promosiMelaka_Page.validateLocationPromotionInList(promotion_data)
     await promosiMelaka_Page.validateAturanPromosiInPopupDetailPromotion(promotion_create_data)
+    await promosiMelaka_Page.ClickSimpanButtonInPopupConfirmationCreatePromotion()
 
     await promosiMelaka_Page.checkStatusPromotionActive()
     await promosiMelaka_Page.NonaktifkanPromotion()
