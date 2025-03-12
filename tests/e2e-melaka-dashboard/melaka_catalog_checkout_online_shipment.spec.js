@@ -206,6 +206,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
+
     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
     // await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
 

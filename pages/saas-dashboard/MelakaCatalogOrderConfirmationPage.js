@@ -1071,6 +1071,18 @@ async SelesInputCustomerData(CustomerData){
   await this.page.fill(this.informasi_pesanan_field,CustomerData.informasi_pesanan)
 }
 
+async buyerLoyaltyInputAddress(CustomerData){
+  await this.page.fill(this.alamat_field,CustomerData.addres)
+
+  await this.page.click(this.tambah_catatan_button)
+  await this.page.fill(this.informasi_pesanan_field,CustomerData.informasi_pesanan)
+  await this.page.click(this.tambah_catatan_popup_simpan_button)
+
+  var catatan_value = await this.page.textContent(this.catatan_value);
+  expect(catatan_value).toEqual(CustomerData.informasi_pesanan); 
+  
+}
+
 async buyerInputCustomerData(CustomerData){
     await this.page.fill(this.nama_penerima_field,CustomerData.name)
     await this.page.fill(this.phone_number_field,CustomerData.no_tlp)

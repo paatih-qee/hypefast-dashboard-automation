@@ -180,7 +180,7 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
         addres:'jalan wibawamukti residence', 
         name:'Loyalty Auto', 
         no_tlp:'899798765787',
-        email:'kuntoro@mail.com',
+        email:'loyaltyauto@gmail.com',
         sels_name:'Budi Sales',
         informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'
     }
@@ -247,7 +247,7 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
 
-    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerLoyaltyInputAddress(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 

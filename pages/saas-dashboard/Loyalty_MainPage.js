@@ -22,8 +22,8 @@ constructor(page) {
 }
 
 async userLogOut(){
-    await this.page.waitForTimeout(1000); 
-    await this.page.click(this.account_page_button+">> nth=0")
+    await this.page.waitForTimeout(2000); 
+    await this.page.click(this.account_page_button)
     await this.page.waitForTimeout(1000); 
     await this.page.click(this.logout_button)
     await this.page.waitForTimeout(1000); 
@@ -214,6 +214,7 @@ async UserCheckPointAfterClaim(PointData, VoucherData){
 
     var remaining_point = PointData.initial_point - VoucherData.required_point
     console.log('remaining_point = ', remaining_point)
+    await this.page.waitForTimeout(1000); 
 
     expect(remaining_point).toEqual(PointData.after_claim_point)
 }
