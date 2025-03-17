@@ -10,7 +10,7 @@ class PromosiMelaka_Page{
         this.promotion_name_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-name__text__value"]';
         this.lokasi_promosi_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-location__text__value"]';
         this.lokasi_catalog_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-catalog"]';
-        this.aturan_promosi_label_information_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-rule__text__value"]';
+        this.aturan_promosi_label_information_list = '[data-testid="melaka-promo-table__text__promo-rule-type"]';
         this.aturan_promosi_information_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
         this.lihat_detail_aturan_promosi = '[data-testid="melaka-promo-table__button__promo-see-detail"]';
         this.jumlah_order_list_promosi = '[data-testid="melaka-promo-table__button__promo-see-detail"]';
