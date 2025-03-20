@@ -3624,7 +3624,7 @@ async cashierValidateDetailTransactionUsingCashAndDebitPaymentMetode(onthefly_di
 }
 
 async cashierValidateDetailTransactionUsingCashAndDebitPaymentMetodeProd(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
-    
+    console.log("VALIDATE DETAIL TRANSACTION")
     var initial_price_detail_product1 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=0");
     var initial_price_detail_product3 = await this.page.textContent(this.base_price_before_discount_perproduct+">> nth=2");
     console.log('initial_price_detail_product1 :  ' + initial_price_detail_product1)

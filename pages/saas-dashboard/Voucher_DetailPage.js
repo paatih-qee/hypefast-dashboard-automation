@@ -9,10 +9,13 @@ class Voucher_DetailPage{
         this.location_voucher_detail_page =  '[data-testid="melaka-voucher-details__dropdown-channel"]';
         this.name_voucher_detail_page = '[data-testid="melaka-voucher-details__info__input-name__text-field"]';
         this.description_voucher_detail_page = '[data-testid="melaka-voucher-details__info__input-description__text-field"]';
-        this.percentage_value_voucher_detail = '[data-testid="melaka-voucher-details__value__input-percentage__input"]'
-        this.nominal_voucher_amount_detail_page = '[data-testid="melaka-voucher-details__value__input-nominal__input"]';
-        this.start_date_detail_page = '[data-testid="melaka-voucher-details__value__input-duration-start__text-field"]';
-        this.end_date_detail_page = '[data-testid="melaka-voucher-details__value__input-duration-end__text-field"]';
+        this.percentage_value_voucher_detail = '[data-testid="melaka-voucher-details__input-type__input-order__value__input-percentage__input"]'
+        this.nominal_voucher_amount_detail_page = '[data-testid="melaka-voucher-details__input-type__input-order__value__input-nominal__input"]';
+        this.kode_awal_voucher_code_field = '[data-testid="melaka-voucher__field__settings__input-code-start__text-field"]'
+        this.voucher_diskon_produk_diskon_percentage_field = '[data-testid="melaka-voucher__fields__per-product__column__discount__text-field"]'
+        this.voucher_diskon_produk_diskon_nominal_field = '[data-testid="melaka-voucher__fields__per-product__column__discount-price__text-field"]'
+        this.start_date_detail_page = '[data-testid="melaka-voucher-details__input-duration__input-duration-start__text-field"]';
+        this.end_date_detail_page = '[data-testid="melaka-voucher-details__input-duration__input-duration-end__text-field"]';
         this.minimum_Pembelian_value_detail_page = '[data-testid="melaka-voucher__field__settings__input-schema-min-amount__text-field"]';
         this.quota_voucher_detail_page = '[data-testid="melaka-voucher__field__settings__input-quota__text-field"]';
         this.voucher_code_detail_page = '[data-testid="melaka-voucher__field__settings__input-codes__text-field"]';
@@ -20,19 +23,19 @@ class Voucher_DetailPage{
         this.voucher_code_Unic_1_detail_page = '[data-testid="melaka-voucher__field__settings__input-codes__text-field_0"]';
         this.voucher_code_Unic_2_detail_page = '[data-testid="melaka-voucher__field__settings__input-codes__text-field_1"]';
         this.voucher_code_Unic_3_detail_page = '[data-testid="melaka-voucher__field__settings__input-codes__text-field_2"]';
+        this.voucher_loyalty_min_point_field = '[data-testid="melaka-voucher__field__settings__loyalty-point__field__points-required"]'
     }
 
-    async validateFirstVoucherCode(data_create){
+    async validateFirstVoucherCode(data_create, OrderData){
         var voucher_code_Unic_1_detail_page = await this.page.inputValue(this.voucher_code_Unic_1_detail_page);
-        console.log(voucher_code_Unic_1_detail_page);
-        console.log(data_create.first_uniq_voucher);
+        console.log("Voucher Code 1" + voucher_code_Unic_1_detail_page);
         voucher_code_Unic_1_detail_page = data_create.first_uniq_voucher;
+        OrderData.voucherCode = voucher_code_Unic_1_detail_page
     }
 
     async validateSecondVoucherCode(data_create){
         var voucher_code_Unic_2_detail_page = await this.page.inputValue(this.voucher_code_Unic_2_detail_page);
-        console.log(voucher_code_Unic_2_detail_page);
-        console.log(data_create.second_uniq_voucher);
+        console.log("Voucher Code 2 = "+ voucher_code_Unic_2_detail_page);
         voucher_code_Unic_2_detail_page = data_create.second_uniq_voucher;
     }
 
@@ -47,7 +50,7 @@ class Voucher_DetailPage{
         await this.page.waitForTimeout(1000);
         var status_voucher_detail_page = await this.page.textContent(this.status_voucher_detail_page);
         status_voucher_detail_page = 'Aktif';
-        console.log(status_voucher_detail_page);
+        console.log("Status Voucher In Voucher Details = " + status_voucher_detail_page);
     }
 
     async validateLocationVoucher(voucher_data){
@@ -59,58 +62,95 @@ class Voucher_DetailPage{
 
     async validateVoucherName(data_create){
         var name_voucher_detail_page = await this.page.inputValue(this.name_voucher_detail_page);
-        name_voucher_detail_page = data_create.name_voucher;
-        console.log(name_voucher_detail_page);
-        console.log(data_create.name_voucher);
+        console.log("Voucher Name in Voucher Details = " + name_voucher_detail_page);
+        expect(name_voucher_detail_page).toEqual(data_create.name_voucher)
     }
 
     async validateVoucherDescription(data_create){
         var description_voucher_detail_page = await this.page.inputValue(this.description_voucher_detail_page);
         description_voucher_detail_page = data_create.description;
-        console.log(description_voucher_detail_page);
-        console.log(data_create.description);
+        console.log("Voucher Description = "+ description_voucher_detail_page);
+    }
+
+    async validateVoucherNominalPercentageDiskonProduk1(voucher_data){
+        var nominal_percentage_product1 = await this.page.inputValue(this.voucher_diskon_produk_diskon_percentage_field + ">> nth=0");
+        console.log("Nominal voucher percentage in Product 1 = " + nominal_percentage_product1)
+        expect(nominal_percentage_product1).toEqual(voucher_data.discount_product1)
+    }
+
+    async validateVoucherNominalDiskonProduk2(voucher_data){
+        var nominal_diskon_product2 = await this.page.inputValue(this.voucher_diskon_produk_diskon_nominal_field + ">> nth=1");
+        console.log("Nominal voucher diskon in Product 2 = " + nominal_diskon_product2)
+        expect(nominal_diskon_product2).toEqual(voucher_data.discount_product2)
     }
 
     async validateVouchervaluePercentage(data_create){
         var percentage_value_voucher_detail = await this.page.inputValue(this.percentage_value_voucher_detail);
         percentage_value_voucher_detail = data_create.percentage_value;
-        console.log(percentage_value_voucher_detail);
-        console.log(data_create.percentage_value);
+        console.log("Voucher Percentage Value= "+ percentage_value_voucher_detail);
     }
 
     async validateVoucherStartDate(data_create){
         var start_date_detail_page = await this.page.inputValue(this.start_date_detail_page);
         start_date_detail_page = data_create.start_date;
-        console.log(start_date_detail_page);
-        console.log(data_create.start_date);
+        console.log("Voucher start date = "+ start_date_detail_page);
     }
 
     async validateVoucherEndDate(data_create){
         var end_date_detail_page = await this.page.inputValue(this.start_date_detail_page);
         end_date_detail_page = data_create.end_date;
-        console.log(end_date_detail_page);
-        console.log(data_create.end_date);
+        console.log("Voucher end date = "+ end_date_detail_page);
     }
 
     async validateMinimumPembelian(data_create){
         var minimum_Pembelian_value_detail_page = await this.page.inputValue(this.minimum_Pembelian_value_detail_page);
         minimum_Pembelian_value_detail_page = data_create.minimum_pembelian;
-        console.log(minimum_Pembelian_value_detail_page);
-        console.log(data_create.minimum_pembelian);
+        console.log("Voucher minimum pembelian = "+ minimum_Pembelian_value_detail_page);
     }
     
-    async validateQuotaVoucher(data_create){
-        var quota_voucher_detail_page = await this.page.inputValue(this.quota_voucher_detail_page);
-        quota_voucher_detail_page = data_create.voucher_quota;
-        console.log(quota_voucher_detail_page);
-        console.log(data_create.voucher_quota);
+    async validateQuotaVoucher(voucher_data){
+        if (voucher_data.voucher_quota === 'Tidak Terbatas'){
+            await this.page.locator(this.quota_voucher_detail_page);
+            const quota_voucher_field = this.page.locator(this.quota_voucher_detail_page);
+            await expect(quota_voucher_field).not.toBeVisible();
+            console.log("This voucher is unlimited");
+        }else{
+            var quota_voucher_detail_page = await this.page.inputValue(this.quota_voucher_detail_page);
+            quota_voucher_detail_page = voucher_data.voucher_quota;
+            console.log("Voucher quota = " + quota_voucher_detail_page)
+        }
     }
-    
+
+    async validateVoucherNominal(voucher_data){
+        var nominal_value_voucher_detail = await this.page.inputValue(this.nominal_voucher_amount_detail_page);
+        var nominal_value_voucher_detail_number = nominal_value_voucher_detail.replace(/\D/g, '');
+        console.log("Voucher Nominal = " + nominal_value_voucher_detail_number)
+        expect(nominal_value_voucher_detail_number).toEqual(voucher_data.value)
+    }
+
+    async validateKodeAwalVoucher(voucher_data){
+        var kode_awal_voucher_code = await this.page.inputValue(this.kode_awal_voucher_code_field);
+        console.log("Voucher Kode Awal = " + kode_awal_voucher_code)
+        expect(kode_awal_voucher_code).toEqual(voucher_data.voucher_code_uniq)
+    }
+
     async validateVoucherCode(data_create){
         var voucher_code_detail_page = await this.page.inputValue(this.voucher_code_detail_page);
         voucher_code_detail_page = data_create.voucher_code;
-        console.log(voucher_code_detail_page);
-        console.log(data_create.voucher_code);
+        console.log("Voucher Code = "+ voucher_code_detail_page);
+    }
+
+    async validateLoyaltyPoint(voucher_data){
+        if (voucher_data.loyalty === 'true'){
+            const voucher_loyalty_min_point_field = await this.page.inputValue(this.voucher_loyalty_min_point_field);
+            expect(voucher_loyalty_min_point_field).toEqual(voucher_data.loyalty_min_point)
+            console.log("Min Poin Loyalty = "+ voucher_loyalty_min_point_field);
+        } else{
+            await this.page.locator(this.voucher_loyalty_min_point_field);
+            const loyalty_min_point = this.page.locator(this.voucher_loyalty_min_point_field);
+            await expect(loyalty_min_point).not.toBeVisible();
+            console.log("This voucher is not a loyalty voucher")
+        }
     }
 
     async backToList(){

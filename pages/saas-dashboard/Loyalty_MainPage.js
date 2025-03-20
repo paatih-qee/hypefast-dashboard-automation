@@ -17,6 +17,7 @@ constructor(page) {
     this.Back_icon_From_Riwayat_point = '[data-testid="loyalty-app__link"]'
     this.Go_To_catalog_for_use_voucher = '[data-testid="claimed-voucher-card__link__catalog-url"]'
     this.voucher_amount = '[data-testid="claimed-voucher-card__title"]'
+    this.voucher_loyalty_min_order = '[data-testid="claimed-voucher-card__text__minimum-amount"]'
     this.account_page_button = '[data-testid="loyalty-app"]'
     this.logout_button = '[data-testid="loyalty-profile-settings__button__logout"]'
 }
@@ -119,6 +120,7 @@ async UserGoToVoucherTersediaTab(){
     console.log("------ANDA BERADA DI STEP UserGoToVoucherTersediaTab-----");
     console.log("=========================================");
     await this.page.click(this.voucher_tersedia_tab);
+    await this.page.waitForTimeout(2000); 
 }
 
 async UserCheckInitialPointThatTheyHave(PointData){
@@ -314,5 +316,67 @@ async UserCheckVoucherSayaBeforeClaim(VoucherData){
     VoucherData.total_initial_voucher = VoucherCount
 }
 
+async UserValidateLoyaltyVoucherDisplayed(VoucherData, voucher_data) {
+    console.log("=========================================")
+    console.log("--------ANDA BERADA DI STEP UserValidateLoyaltyVoucherDisplayed--------")
+    console.log("=========================================")
+    await this.page.waitForTimeout(2000);
+
+    const voucherLocator = await this.page.locator(this.voucher_tersedia_name);
+    const voucherElement = await voucherLocator.locator(`text=${VoucherData.voucher_name}`);
+
+    //Scroll until voucherElement found
+    let isVoucherVisible = await voucherElement.isVisible();
+    while (!isVoucherVisible) {
+        //Scroll down
+        await this.page.evaluate(() => {
+            window.scrollBy(0, window.innerHeight); // Scroll ke bawah sejauh tinggi viewport
+        });
+        await this.page.waitForTimeout(1000);
+        isVoucherVisible = await voucherElement.isVisible();
+    }
+        console.log(`Voucher ${VoucherData.voucher_name} ditemukan!`);
+
+        const voucherAmountElement = await voucherElement.locator('../following-sibling::div/span[@data-testid="claimed-voucher-card__title"]');
+        const voucher_loyalty_discount = await voucherAmountElement.textContent();
+        const voucher_loyalty_discount_number = voucher_loyalty_discount.replace(/\D/g, "");
+        console.log("Voucher loyalty discount = " + voucher_loyalty_discount_number);
+        expect(voucher_data.value).toEqual(voucher_loyalty_discount_number)
+
+        var voucherMinOrderElement = await voucherElement.locator('../following-sibling::div[2]/span[@data-testid="claimed-voucher-card__text__minimum-amount"]');
+        const voucher_loyalty_min_order = await voucherMinOrderElement.textContent();
+        const voucher_loyalty_min_order_number = voucher_loyalty_min_order.replace(/\D/g, "");
+        console.log("Voucher loyalty min order = " + voucher_loyalty_min_order_number);
+        expect(voucher_data.minimum_pembelian_value).toEqual(voucher_loyalty_min_order_number)
+
+        var voucherPointElement = await voucherElement.locator('../../../following-sibling::div/div/div/span[@data-testid="claimed-voucher-card__text__required-points"]');
+        const voucher_point = await voucherPointElement.textContent();
+        const voucher_point_number = voucher_point.replace(/\D/g, "");
+        console.log("Voucher loyalty point = " + voucher_point_number);
+        expect(voucher_data.loyalty_min_point).toEqual(voucher_point_number)
+
+        var voucherRemainingDayElement = await voucherElement.locator('../../../following-sibling::div/div/div[2]/span[@data-testid="claimed-voucher-card__text__validity"]');
+        const voucher_remaining_day = await voucherRemainingDayElement.textContent();
+        const voucher_remaining_day_int = parseInt(voucher_remaining_day.replace(/\D/g, "")); 
+        console.log("Voucher loyalty remaining day = " + voucher_remaining_day_int);
+        expect(voucher_data.total_days).toEqual(voucher_remaining_day_int);
+
+        var voucherRemainingQuotaElement = await voucherElement.locator('../../../div/following-sibling::div/span[@data-testid="claimed-voucher-card__text__quota"]');
+        const voucher_remaining_quota = await voucherRemainingQuotaElement.textContent();
+        const voucher_remaining_quota_number = voucher_remaining_quota.replace(/\D/g, "");
+        console.log("Voucher loyalty remaining quota = " + voucher_remaining_quota_number);
+        expect(voucher_data.voucher_quota).toEqual(voucher_remaining_quota_number);
+    }
+
+    async goToVoucherMenuDashboard(voucher_menu_url) {
+        await this.page.waitForTimeout(1000); 
+        console.log('Voucher url = '+voucher_menu_url.url)
+        await this.page.goto(voucher_menu_url.url, {timeout:60000});
+        await this.page.waitForTimeout(1000); 
+    
+        console.log(`----------- Successfully open Voucher Menu URL-------------`);
+    }
 }
+
+
 module.exports = {Loyalty_MainPage};

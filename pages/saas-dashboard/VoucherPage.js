@@ -23,6 +23,10 @@ class VoucherPage{
         this.durasi_voucher_list = '[data-testid="melaka-voucher-list__column-duration__text"]';
         this.togle_status_voucher_list = '//*[@id="__next"]/div/div[3]/main/div/div[4]/div/div[2]/div[2]/table/tbody/tr[1]/td[6]/span/div/div';
         this.voucher_status_voucher_list = '[data-testid="melaka-voucher-list__text_promo-active-status-label"]';
+        this.tipe_voucher_list_diskon_order = '[data-testid="melaka-voucher-list__column-name__text" and text()="Diskon Order"]'
+        this.tipe_voucher_list_diskon_product = '[data-testid="melaka-voucher-list__column-name__text" and text()="Diskon Produk"]'
+        this.is_voucher_loyalty = '[data-testid="melaka-voucher-list__column__is-loyalty-voucher__true"]'
+        this.is_not_voucher_loyalty = '[data-testid="melaka-voucher-list__column__is-loyalty-voucher__false"]'
 
         this.go_to_detail_voucher = '[data-testid="melaka-voucher-list__button__view-detail"]';
 
@@ -35,13 +39,15 @@ class VoucherPage{
     async goToCreatVoucher() {
         await this.page.waitForTimeout(1000);
         await this.page.click(this.add_voucher_button, { timeout: 10000 });
+        console.log("-----Voucher Form-----")
     }
 
     async validateVoucherCreateName(data_create){
+        await this.page.waitForTimeout(1000);
+        console.log("-----Voucher Lists-----")
         var nama_voucher_list = await this.page.textContent(this.nama_voucher_list+">> nth=0");
         nama_voucher_list = data_create.name_voucher;
-        console.log(nama_voucher_list);
-        console.log(data_create.name_voucher);
+        console.log("Voucher Name = "+ nama_voucher_list);
     }
     
     async vaidateDescriptionVoucherCreate(data_create){
@@ -52,21 +58,23 @@ class VoucherPage{
     }
 
     async validateQuotaVouchercreate(data_create){
+        await this.page.waitForTimeout(500);
         var total_quota_voucher_list = await this.page.textContent(this.total_quota_voucher_list+">> nth=0");
-        total_quota_voucher_list = data_create.voucher_quota;
-        console.log(total_quota_voucher_list);
-        console.log(data_create.voucher_quota);
+        expect(total_quota_voucher_list).toEqual(data_create.voucher_quota)
+        console.log("Quota Voucher in Voucher List = " + total_quota_voucher_list)
     }
 
     async validateQuotaVoucherunlimited(){
+        await this.page.waitForTimeout(500);
         var total_quota_voucher_list = await this.page.textContent(this.total_quota_voucher_list+">> nth=0");
         total_quota_voucher_list = '0';
         console.log(total_quota_voucher_list);
     }
 
     async validateTerpakaiVoucher(){
+        await this.page.waitForTimeout(500);
         var voucher_terpakai_voucher_list = await this.page.textContent(this.voucher_terpakai_voucher_list+">> nth=0");
-        console.log(voucher_terpakai_voucher_list);
+        console.log("Voucher Terpakai = " + voucher_terpakai_voucher_list);
         voucher_terpakai_voucher_list = '0';
     }
 
@@ -77,22 +85,36 @@ class VoucherPage{
         console.log(data_create.percentage_value);
     }
     
-    async validateDurationVoucher(data_create){
+    async validateDurationVoucher(voucher_data){
         var durasi_voucher_list = await this.page.textContent(this.durasi_voucher_list+">> nth=0");
-        console.log(durasi_voucher_list);
-        console.log(data_create.start_date);
-        console.log(data_create.end_date);
+        console.log("Voucher duration = "+ durasi_voucher_list);
+
+        // Memisahkan tanggal dari string yang diambil
+        const [startDateStr, endDateStr] = durasi_voucher_list.split(' - ');
+        // Mengubah string menjadi objek Date
+        const startDate = new Date(startDateStr);
+        const endDate = new Date(endDateStr);
+        // Menghitung selisih dalam milidetik
+        const differenceInTime = endDate.getTime() - startDate.getTime();
+        // Mengubah milidetik menjadi hari
+        const total_hari = differenceInTime / (1000 * 3600 * 24);
+
+        console.log(`Total duration days = ${total_hari}`);
+
+        voucher_data.total_days = total_hari
     }
 
     async validateStatusVoucherCreate(data_create){
         var voucher_status_voucher_list = await this.page.textContent(this.voucher_status_voucher_list+">> nth=0");
-        console.log(voucher_status_voucher_list);
+        console.log("Voucher status = " + voucher_status_voucher_list);
         voucher_status_voucher_list = 'Aktif';
     }
 
     async goToDetailVoucher() {
-        await this.page.click(this.go_to_detail_voucher, { timeout: 10000 });
         await this.page.waitForTimeout(1000);
+        await this.page.click(this.go_to_detail_voucher + ">> nth=0", { timeout: 10000 });
+        await this.page.waitForTimeout(1000);
+        console.log("-----Voucher Details-----");
     }
 
     async setVoucherNonAktif(){
@@ -134,5 +156,25 @@ class VoucherPage{
         console.log(data_create.name_voucher);
     }
 
+    async validateTipeVoucherInVoucherList(voucher_data){
+        if (voucher_data.tipe_voucher === 'Diskon Order'){
+            await this.page.locator(this.tipe_voucher_list_diskon_order+">> nth=0");
+            console.log("Tipe Voucher in Voucher List is Diskon Order")
+        } else{
+            await this.page.locator(this.tipe_voucher_list_diskon_product+">> nth=0");
+            console.log("Tipe Voucher in Voucher List is Diskon Produk")
+        }
+    }
+
+    async validateLoyaltyInVoucherList(voucher_data, VoucherData){
+        if (voucher_data.loyalty === 'true'){
+            await this.page.locator(this.is_voucher_loyalty+">> nth=0");
+            console.log("This is a loyalty voucher")
+            VoucherData.voucher_name = voucher_data.name 
+        } else{
+            await this.page.locator(this.is_not_voucher_loyalty+">> nth=0");
+            console.log("This voucher is not a loyalty voucher")
+        }
+    }
 }
 module.exports = {VoucherPage};

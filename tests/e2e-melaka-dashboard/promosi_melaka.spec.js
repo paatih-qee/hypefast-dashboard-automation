@@ -212,7 +212,7 @@ test('Create promosi ongkir and inactivate the promotion on staging (tags: @ship
 });
 
 //Shipping Promo Production
-test('Create promosi ongkir and inactivate the promotion on production (tags: @shippingpromotion-production @promosi-ongkir-e2e-dekstop-serial-production)', async ({page})=> {
+test('Create promosi ongkir and inactivate the promotion on production (tags: @production-shipping-promotion @production-promosi-ongkir-e2e-dekstop-serial)', async ({page})=> {
     const account = {email:'sdetproductionb@gmail.com', password:'Testingprod123!'};
     const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Katalog Shipping'};
     const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
