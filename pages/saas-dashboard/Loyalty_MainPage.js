@@ -100,6 +100,27 @@ async UserCheckRiwayatPointAfterClaim(VoucherData){
     console.log("=========================================");
     console.log("------ANDA BERADA DI STEP UserCheckRiwayatPointAfterClaim-----");
     console.log("=========================================");
+    await this.page.click(this.voucher_saya_tab);
+
+    await this.page.waitForTimeout(2000); 
+    await this.page.evaluate(async () => {
+        await new Promise((resolve) => {
+            let totalHeight = 0;
+            const distance = 100; 
+            const timer = setInterval(() => {
+                const scrollHeight = document.body.scrollHeight;
+                window.scrollBy(0, -distance); 
+                totalHeight += distance;
+                if (totalHeight >= scrollHeight) {
+                    clearInterval(timer);
+                    resolve();
+                }
+            }, 100); 
+        });
+    });
+
+    await this.page.waitForTimeout(1000); 
+
     await this.page.click(this.goTo_riwayatPoint);
     await this.page.waitForTimeout(2000); 
     var point_value_usage =  await this.page.textContent(this.point_value_usage);
