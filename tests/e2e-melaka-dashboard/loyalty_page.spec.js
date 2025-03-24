@@ -134,7 +134,7 @@ test('WIP Loyalty (tags: @Loyaltyxx)', async({page})=>{
     // //await myOrderPage.resetData(ProductData)
     
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData)
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
     await myOrderPage.selsValidateTotalPayment(OrderData)
@@ -297,7 +297,7 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     await myOrderPage.selsGoToDetailTransaction()
     
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData)
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
     await myOrderPage.selsValidateTotalPayment(OrderData)

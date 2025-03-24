@@ -1284,21 +1284,21 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     
     await myOrderPage.syncdata(ProductData)
 
-    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData)
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.SelesInputCustomerData(CustomerData)
 
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
-    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
 
     //choice payment page
-    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
@@ -1321,7 +1321,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await myOrderPage.selsGoToDetailTransaction()
     //await myOrderPage.syncdata(ProductData)
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData)
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
     await myOrderPage.selsValidateTotalPayment(OrderData)

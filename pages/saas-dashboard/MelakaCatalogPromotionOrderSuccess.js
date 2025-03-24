@@ -29,6 +29,8 @@ constructor(page) {
     this.varian_name_product = '[data-testid="catalog-buyer-order-tracking__products-variant-name__text"]'
     this.awb_number = '[data-testid="catalog-buyer-order-tracking__text__delivery-provider__awb-value"]'
     this.shipping_partner = '[data-testid="catalog-buyer-order-tracking__text__delivery-provider__provider-value"]'
+    this.voucher_product_amount = '[data-testid="catalog-buyer-order-tracking__voucher-price__text"]'
+    this.voucher_product_code = '[data-testid="catalog-buyer-order-tracking__voucher-name__text"]'
 }
 
 async BuyyerValidateAWB(OrderData){
@@ -135,6 +137,23 @@ async BuyerValidateFirstDetailOrderInSucessPage(ProductData){
         console.log("promotion_ammount_int tidak ditemukan.");
     }
 
+    if (testIdValues.hasOwnProperty(this.voucher_product_code)) {
+        const voucher_product_code = testIdValues[this.voucher_product_code]
+        console.log("voucher_product_code :", voucher_product_code);
+        expect(voucher_product_code).toContain(OrderData.voucherCode);
+    } else {
+        console.log("voucher_product_code tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
+        const voucher_product_amount = testIdValues[this.voucher_product_amount]
+        const voucher_product_amount_int = parseInt(voucher_product_amount.replace(/\D/g, ""));
+        console.log("voucher_product_amount :", voucher_product_amount_int);
+        expect(voucher_product_amount_int.toString()).toEqual(OrderData.voucherAmount);//dibikin string karena order.voucherAmount string
+    } else {
+        console.log("voucher_product_amount_int tidak ditemukan.");
+    }
+
     if (testIdValues.hasOwnProperty(this.total_price_product)) {
         const total_price_product = testIdValues[this.total_price_product]
         var total_price_product_int = parseInt(total_price_product.replace(/\D/g, ""));
@@ -146,7 +165,7 @@ async BuyerValidateFirstDetailOrderInSucessPage(ProductData){
     }
 }
 
-async BuyerValidateScondfDetailOrderInSucessPage(ProductData){
+async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData){
     console.log("")
     console.log(ProductData.discount_perproduct1)
     console.log(ProductData.discount_perproduct2)
@@ -234,6 +253,23 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData){
         expect(promotion_ammount_int).toEqual(ProductData.discount_perproduct2);
     } else {
         console.log("promotion_ammount_int tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.voucher_product_code)) {
+        const voucher_product_code = testIdValues[this.voucher_product_code]
+        console.log("voucher_product_code :", voucher_product_code);
+        expect(voucher_product_code).toContain(OrderData.voucherCode);
+    } else {
+        console.log("voucher_product_code tidak ditemukan.");
+    }
+
+    if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
+        const voucher_product_amount = testIdValues[this.voucher_product_amount]
+        const voucher_product_amount_int = parseInt(voucher_product_amount.replace(/\D/g, ""));
+        console.log("voucher_product_amount :", voucher_product_amount_int);
+        expect(voucher_product_amount_int.toString()).toEqual(OrderData.voucherAmount);//dibikin string karena order.voucherAmount string
+    } else {
+        console.log("voucher_product_amount_int tidak ditemukan.");
     }
 
     if (testIdValues.hasOwnProperty(this.total_price_product)) {

@@ -1018,7 +1018,7 @@ async syncdata(ProductData){
 
   }
 
-async selsValidatScondproductinDetailOMS(ProductData){
+async selsValidatScondproductinDetailOMS(ProductData, OrderData){
     console.log("")
     console.log(" --------------- ada ada di step : selsValidatScondproductinDetailOMS -----------------")
  
@@ -1080,7 +1080,14 @@ async selsValidatScondproductinDetailOMS(ProductData){
         const discountPerproduct = testIdValues[this.discount_perproduct]
         console.log("diskon value per prodak :", discountPerproduct);
         var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
-        expect (discountPerproduct_int).toEqual(ProductData.discount_perproduct2);
+    
+        if (discountPerproduct_int === ProductData.discount_perproduct2) {
+            console.log("Ini promo per produk, harga promo sudah sesuai");
+        } else{
+            // Jika bukan promo per produk, maka ini voucher diskon produk, periksa harga diskonnya
+            expect(discountPerproduct_int.toString()).toEqual(OrderData.voucherAmount);
+            console.log("Ini voucher diskon produk, harga diskon sudah sesuai");
+        }
     } else {
         console.log("diskon value per prodak  tidak ditemukan.");
     }
