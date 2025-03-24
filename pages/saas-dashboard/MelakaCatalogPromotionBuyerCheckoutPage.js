@@ -90,7 +90,7 @@ async BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData){
 
     var order_id= await this.page.textContent(this.order_id_xendit);
     console.log('order id xendit  : ' + order_id )
-    var order_id = order_id.replace(/.*Order ID:\s*/, '');
+    var order_id = order_id.replace(/.*nomor order\s*(\d+).*/, '$1');
     console.log('order id  : ' + order_id )
     OrderData.Order_id = order_id
 }

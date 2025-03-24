@@ -646,8 +646,7 @@ test('Create loyalty voucher, using kode uniq otomatis, voucher terbatas (tags: 
     await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
     //validate voucher in loyalty page
     await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
-    await loyalty_MainPage.UserGoToVoucherTersediaTab(VoucherData)
-    await loyalty_MainPage.UserValidateLoyaltyVoucherDisplayed(VoucherData, voucher_data)
+    await loyalty_MainPage.UserCheckVoucherTersediaBeforeClaim(VoucherData, voucher_data)
     await loyalty_MainPage.goToVoucherMenuDashboard(voucher_menu_url)
     //inactive voucher
     await voucherPage.setVoucherNonAktif();
