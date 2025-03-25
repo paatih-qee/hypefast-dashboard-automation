@@ -124,7 +124,7 @@ test('validate create bundling page (tags: @virtual_bundling_dekstop_smoke @edit
 
     await homePage.goToVirtualBundlingMenu();
 
-    await virtualBundlingPage.searchBundling(bundle_data);
+    await virtualBundlingPage.searchBundling(bundle_data,bundle_data_edit);
     await virtualBundlingPage.goToEditPage();
 
     await virtualBundling_EditPage.validateVirtualBundlingEditPageWithExistingData(bundle_data);
@@ -139,6 +139,7 @@ test('validate create bundling page (tags: @virtual_bundling_dekstop_smoke @edit
     await virtualBundlingPage.goToEditPage();
 
     await virtualBundling_EditPage.validateVirtualBundlingEditPageWithEditedData(bundle_data_edit,bundle_data);
+    console.log('Sudah masuk disini')
     await virtualBundling_EditPage.resetDataEdit(bundle_data);
     await virtualBundling_EditPage.clickSimpan();
 

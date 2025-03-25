@@ -1,9 +1,11 @@
 const { expect } = require("@playwright/test");
+const { VirtualBundling_EditPage } = require('./VirtualBundling_EditPage');
 
 class VirtualBundlingPage{
     constructor(page){
         this.page = page;
         this.env = process.env.ENV;
+        this.virtualBundlingEditPage = new VirtualBundling_EditPage(page);
 
         this.Virtual_Bundling_Menu_Button = '[data-id="home__submenu__inventory_virtual_bundling"]';
 
@@ -69,9 +71,31 @@ class VirtualBundlingPage{
         await this.page.waitForTimeout(1000); 
     }
 
-    async searchBundling(bundle_data){
+    async searchBundling(bundle_data, bundle_data_edit){
+        console.log('Bundle data name =', bundle_data.name)
+
         await this.page.fill(this.search_bundling_page, bundle_data.name);
-        await this.page.waitForTimeout(1000); 
+        await this.page.waitForTimeout(1000);
+
+        const isVisible = await this.page.isVisible(this.bundling_list);
+        
+        if(isVisible){
+            await this.page.waitForTimeout(1000); 
+            const listText = await this.page.textContent(this.bundling_list);
+            console.log('Text dari bundling list:', listText);
+        }else{
+            console.log('Bundling list tidak ditemukan pada pencarian pertama');
+            console.log('Pencarian ulang dengan bundle_data_edit.name');
+            await this.page.fill(this.search_bundling_page, bundle_data_edit.name);
+            await this.page.waitForTimeout(1000); 
+
+            await this.goToEditPage();
+            await this.virtualBundlingEditPage.resetDataEdit(bundle_data);
+            await this.virtualBundlingEditPage.clickSimpan();
+            await this.page.fill(this.search_bundling_page, bundle_data.name);
+            console.log('SEHARUSNYA CLICK EDIT');
+            await this.page.waitForTimeout(5000);
+        }
     }
 
     async searchEditBundling(bundle_data_edit){

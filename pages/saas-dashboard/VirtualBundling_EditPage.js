@@ -287,7 +287,7 @@ class VirtualBundling_EditPage{
         const prdk2 = bundle_data.Product2.toString();
         let Prdk2 = prdk2.split(" - ")[0];
         await this.page.fill(this.search_field_popup_add_product_bundle, Prdk2);
-        await this.page.waitForTimeout(2000);
+        await this.page.waitForTimeout(5000);
         await this.page.click(this.checkbox_product_popup_add_product_bundle, { timeout: 1000});
         //validate
         //get data product 2
@@ -306,6 +306,7 @@ class VirtualBundling_EditPage{
         //console.log('---------')
 
         // save product to bundle
+        await this.page.waitForTimeout(3000);
         await this.page.click(this.pilih_dan_simpan_popup_add_product_bundle, { timeout: 1000});
         await this.page.waitForTimeout(3000);
 
