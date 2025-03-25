@@ -106,12 +106,14 @@ const {PromosiMelaka_CreatePage} = require('./PromosiMelaka_CreatePage');
 const {MelakaCatalogOrderConfirmationPage} = require('./MelakaCatalogOrderConfirmationPage');
 const {MelakaCatalogPromotionOrderSuccess} = require('./MelakaCatalogPromotionOrderSuccess');
 
+const {Loyalty_Register} = require('./Loyalty_Register');
 const {Loyalty_Login} = require('./Loyalty_Login');
 const {Loyalty_MainPage} = require('./Loyalty_MainPage');
 
 class SaaSDashboard {
   constructor(page) {
     this.page = page;
+    this.loyalty_Register = new Loyalty_Register(this.page)
     this.loyalty_Login = new Loyalty_Login(this.page);
     this.loyalty_MainPage = new Loyalty_MainPage(this.page);
     this.melakaCatalogPromotionOrderSuccess = new MelakaCatalogPromotionOrderSuccess(this.page);
@@ -216,6 +218,10 @@ class SaaSDashboard {
     this.melakaLoyaltyPointCreatePage = new MelakaLoyaltyPointCreatePage(this.page);
     this.accountActivationPage = new AccountActivationPage(this.page);
     this.businessInformationPage = new BusinessInformationPage(this.page);
+  }
+
+  getLoyalty_Register(){
+    return this.loyalty_Register;
   }
 
   getLoyalty_Login(){

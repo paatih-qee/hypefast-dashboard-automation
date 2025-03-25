@@ -171,4 +171,14 @@ const RandomNewPhoneNumber = async ()  => {
     return phone_number;
 }
 
-module.exports = {phonNumber, RandomVoucherName, RandomVirtualProductBundlingname, RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat, RandomBusinessName, RandomNewPhoneNumber};
+const generateRandomPhoneNumber = async () => {
+    const prefix = '0899'; 
+    let phoneNumber = prefix;
+
+    for (let i = 0; i < 8; i++) {
+        phoneNumber += Math.floor(Math.random() * 10);
+    }
+    return phoneNumber; 
+};
+
+module.exports = {phonNumber, RandomVoucherName, RandomVirtualProductBundlingname, RegisterRandomName, RandomPhoneNumber, RandomEmail, RandomPassword, RandomName, RandomShopVoucherName, RandomProductVoucherName, RandomVoucherCode, RandomDiscountName, RandomChar, RandomNIK, RandomNIB, RandomCatalogName, RandomRecipientPhone, RandomSku, RandomProductName, RandomPromotionName, RandomChat, RandomBusinessName, RandomNewPhoneNumber, generateRandomPhoneNumber};

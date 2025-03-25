@@ -23,6 +23,18 @@ constructor(page) {
     this.voucher_name = '[`xpath=//*[text()="${VoucherData.voucher_name}"]`]'
     this.voucher_remaining_day = '[data-testid="claimed-voucher-card__text__validity"]'
     this.voucher_remaining_quota = '[data-testid="claimed-voucher-card__text__quota"]'
+    this.account_redirect_link = '[data-testid="loyalty-app__text__redirect"]';
+    this.verify_phone_button = '[data-testid="loyalty-profile-settings__button_phone-verify"]';
+    this.verify_title = '[data-testid="whatsapp-verification-code__title"]';
+    this.change_phone_number_button = '[data-testid="whatsapp-verification-code__button__change-phone"]';
+    this.resend_code_button = '[data-testid="whatsapp-verification-code__button__request-code"]';
+    this.otp_code = '[data-testid="whatsapp-verification-code__input__otp-code"]';
+    this.error_message_otp = '[data-testid="whatsapp-verification-code__text__error-message"]';
+    this.succes_message_otp = '[data-testid="loyalty-profile-settings__text__phone__hint"]';
+    this.username = '[data-testid="loyalty-profile-settings__text__namevalue"]';
+    this.email = '[data-testid="loyalty-profile-settings__text__emailvalue"]';
+    this.phoneNumber = '[data-testid="loyalty-profile-settings__text__phonevalue"]';
+    this.dateBirth = '[data-testid="loyalty-profile-settings__text__birthdatevalue"]';
 }
 
 async userLogOut(){
@@ -338,6 +350,76 @@ async UserCheckVoucherSayaBeforeClaim(VoucherData){
     }
     console.log("Jumlah AUTO VOUCHER:", VoucherCount);
     VoucherData.total_initial_voucher = VoucherCount
+}
+
+async userVerifyPhoneNumberFromAccountRedirectLink(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP UserVerfikasiNomorTelepon-----");
+    console.log("=========================================");
+
+    await this.page.waitForTimeout(2000);
+    await this.page.click(this.account_redirect_link);
+
+    await this.page.waitForSelector(this.verify_phone_button);
+    await this.page.click(this.verify_phone_button);
+    await this.page.waitForTimeout(1000);
+}
+
+async userInputVerificationCode(userData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP UserInputVerifikasiNomorTelfon-----");
+    console.log("=========================================");
+
+    await expect(this.page.locator(this.verify_title)).toContainText('Verifikasi Nomor');
+    
+    await this.page.locator(this.change_phone_number_button).isVisible();
+    await this.page.locator(this.resend_code_button).isVisible();
+    
+    const otpCodeInput = await this.page.$$(this.otp_code);
+    
+    if (otpCodeInput.length !== userData.otpCode.length) {
+        throw new Error('Jumlah input OTP tidak sesuai dengan jumlah digit OTP yang diberikan');
+    }
+
+    for(let i = 0; i < userData.otpCode.length; i++){
+        await otpCodeInput[i].fill(userData.otpCode[i]);
+        await this.page.waitForTimeout(500);
+    }
+}
+
+async verifySuccesMessageOtp(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP UserVerifikasiSuksesMessage-----");
+    console.log("=========================================");
+    await expect(this.page.locator(this.succes_message_otp)).toContainText('Nomor telepon sudah terverifikasi.');
+}
+
+
+async verifyDataUser(userData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP UserVerifikasiDataUser-----");
+    console.log("=========================================");
+    
+    const usernameText = await this.page.locator(this.username).textContent();
+    console.log('name = ', usernameText.trim(), 'userData name = ', userData.name);
+
+    const emailText = await this.page.locator(this.email).textContent();
+    console.log('email = ', emailText.trim(), 'userData email = ', userData.email);
+
+    const phoneNumberText = await this.page.locator(this.phoneNumber).textContent();
+    const formattedPhoneNumber = phoneNumberText.replace(/^\+62/, '0');
+    console.log('formattedPhoneNumber = ', formattedPhoneNumber, 'userData phoneNumber = ', userData.phoneNumber);
+
+    const dateString = await this.page.locator(this.dateBirth).textContent();
+    const date = new Date(dateString);
+    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    const formattedDate = localDate.toISOString().split('T')[0];
+    console.log('formattedDate = ', formattedDate, 'userDataDateOfBirth = ', userData.dateOfBirth);
+
+    await expect(usernameText.trim()).toBe(userData.name);
+    await expect(emailText.trim()).toBe(userData.email);
+    await expect(formattedPhoneNumber).toBe(userData.phoneNumber);
+    await expect(formattedDate).toBe(userData.dateOfBirth);
 }
 
     async UserCheckVoucherTersediaBeforeClaim(VoucherData, voucher_data){

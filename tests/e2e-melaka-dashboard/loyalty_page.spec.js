@@ -1,8 +1,8 @@
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const {test, request} = require('@playwright/test');
+const randomizer = require('../../helper/randomizer_user_saas');
 
-
-let saaSDashboard, loginPage,homePage, loyalty_Login, loyalty_MainPage, melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
+let saaSDashboard, loginPage,homePage, loyalty_Login, loyalty_MainPage, melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, loyalty_Register,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
 melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess, melakaCatalogBuyerPaymentInfoPage
 
@@ -14,6 +14,7 @@ test.beforeEach(async({page}, testInfo)=>
     saaSDashboard = new SaaSDashboard(page);
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
+    loyalty_Register = saaSDashboard.getLoyalty_Register();
     loyalty_Login = saaSDashboard.getLoyalty_Login();
     loyalty_MainPage = saaSDashboard.getLoyalty_MainPage();
     melakaCatalogPromotionPage = saaSDashboard.getMelakaCatalogPromotionPage();
@@ -306,3 +307,37 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
 
 });
+
+test('User Register Loyalty (tags: @LoyaltyRegister @LoyaltySmokeTest)', async({page})=>{
+
+    const loyalty_url = { register:'https://luxcrime.loyalty.staging.melaka.io/register'}
+
+    const userData = 
+    {
+        name : await randomizer.RandomName(),
+        email :  await randomizer.RandomEmail(),
+        password : 'masuk123',
+        confirmPassword : 'masuk123',
+        phoneNumber : await randomizer.generateRandomPhoneNumber(),
+        dateOfBirth : '1990-03-19',
+        otpCode : '777777'
+
+    }
+
+    test.slow()
+    await loyalty_Register.buyerGoToLoyaltyRegisterPage(loyalty_url)
+    await loyalty_Register.userInputNameField(userData)
+    await loyalty_Register.userInputEmailField(userData)
+    await loyalty_Register.userInputPasswordField(userData)
+    await loyalty_Register.userInputConfirmPasswordField(userData)
+    await loyalty_Register.userInputPhoneNumberField(userData)
+    await loyalty_Register.userInputDateOfBirthField(userData)
+    await loyalty_Register.userClickCheckBoxRegister()
+    await loyalty_Register.userClickRegisterButton()
+    await loyalty_Register.userClickContinueLoginButton()
+    await loyalty_MainPage.userVerifyPhoneNumberFromAccountRedirectLink()
+    await loyalty_MainPage.userInputVerificationCode(userData)
+    await loyalty_MainPage.verifySuccesMessageOtp()
+    await loyalty_MainPage.verifyDataUser(userData)
+
+});   
