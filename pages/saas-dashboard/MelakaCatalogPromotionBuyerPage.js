@@ -145,6 +145,10 @@ constructor(page) {
 
     this.user_name ='[data-testid="catalog-loyalty-details__text__user-name"]'
     this.point_loyalty_user = '[data-testid="catalog-loyalty-details__text__loyalty-points"]'
+    this.voucher_name_in_voucher_list = '[data-testid="voucher-and-promotion-modal__text__title"]'
+    this.entry_point_loyalty_btn = 'xpath=//div[@class="flex w-full flex-row justify-between"]'
+    this.entry_point_login_b2c = '[data-testid="__button__b2c-login"]'
+    this.total_voucher_digunakan = '[data-testid="catalog-loyalty-details__text__claimed-vouchers"]'
 }
 
 async userGoToLoyaltyPage(){
@@ -2015,6 +2019,45 @@ async buyerValidatePromoOngkirAvailableInPopup(promotion_create_data){
     console.log("Minimum nominal order = "+ min_order_promo_ongkir_in_promo_modal_number)
 }
 
+async buyerValidateVoucherInVoucherList(VoucherData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP buyerValidateVoucherInVoucherList-----");
+    console.log("=========================================");
+
+    await this.page.waitForTimeout(1000); 
+
+    const count = await this.page.locator(this.voucher_name_in_voucher_list).count();
+    console.log("Total seluruh voucher di catalog voucher list : ", count) //total voucher yang sudah diclaim untuk katalog tersebut
+   
+    const voucherNames = [];
+    for (let a = 0; a < count; a++) 
+    {
+        const text =  await this.page.locator(this.voucher_name_in_voucher_list).nth(a).textContent();
+        voucherNames.push(text);
+    }
+
+    const voucherCount = {};
+    //Menghitung kemunculan setiap voucher
+    voucherNames.forEach(voucher => {
+        if (!voucherCount[voucher]) {
+            voucherCount[voucher] = 1;
+        } else {
+            voucherCount[voucher] += 1;
+        }
+    });
+
+    console.log("Jumlah setiap voucher: ", voucherCount);
+    VoucherData.voucher_count_in_list = voucherCount;
+    return voucherCount;
+}
+
+async buyerCheckTotalVoucherDigunakan(VoucherData){
+    var total_voucher_digunakan = await this.page.textContent(this.total_voucher_digunakan);
+    var total_voucher_digunakan_int = parseInt(total_voucher_digunakan.replace(/\D/g, ""));
+    console.log("Total voucher digunakan di entry point loyalty: ", total_voucher_digunakan_int); //total seluruh voucher yang bisa digunakan di loyalty page
+    VoucherData.total_voucher_digunakan = total_voucher_digunakan_int
+}
+
 async goToPromosiMelakaDashboard(promotion_menu_url) {
     await this.page.waitForTimeout(1000); 
     console.log('Promotion url = '+promotion_menu_url.url)
@@ -2044,6 +2087,11 @@ async buyerValidatePromoOngkirAppliedInPopup(){
 async buyerClickOnCloseBtnInPromotionListModal(){
     await this.page.click(this.promotion_list_modal_close_btn)
     await this.page.waitForTimeout(1000); 
+}
+
+async buyerGoToLoginPage(){
+    await this.page.click(this.entry_point_login_b2c)
+    await this.page.waitForTimeout(2000); 
 }
 
 }

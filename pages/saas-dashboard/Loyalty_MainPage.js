@@ -159,6 +159,14 @@ async UserGoToVoucherTersediaTab(){
     await this.page.waitForTimeout(2000); 
 }
 
+async UserGoToVoucherSayaTab(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP UserGoToVoucherSayaTab-----");
+    console.log("=========================================");
+    await this.page.click(this.voucher_saya_tab);
+    await this.page.waitForTimeout(2000); 
+}
+
 async UserCheckInitialPointThatTheyHave(PointData){
     console.log("=========================================");
     console.log("------ANDA BERADA DI STEP UserCheckInitialPointThatTheyHave-----");
@@ -510,6 +518,73 @@ async verifyDataUser(userData){
         await this.page.waitForTimeout(1000); 
     
         console.log(`----------- Successfully open Voucher Menu URL-------------`);
+    }
+
+    async buyerValidateVoucherInVoucherSaya(VoucherData) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP buyerValidateVoucherInVoucherSaya-----");
+        console.log("=========================================");
+        
+        await this.page.waitForTimeout(1000); 
+
+        const count = await this.page.locator(this.voucher_tersedia_name).count();
+        console.log("Total seluruh voucher di loyalty voucher saya : ", count)//total seluruh voucher yang ada di voucher saya
+
+        const voucherNames = [];
+        for (let a = 0; a < count; a++) 
+        {
+            const voucher_name = await this.page.locator(this.voucher_tersedia_name).nth(a).textContent();
+            const gunakan_voucher_button = await this.page.locator(this.gunakan_voucher_button).nth(a).isVisible();
+            
+            if (gunakan_voucher_button) {
+                voucherNames.push(voucher_name);
+            }
+        }
+
+        const voucherCount = {};
+        //Menghitung kemunculan setiap voucher
+        voucherNames.forEach(voucher => {
+            if (!voucherCount[voucher]) {
+                voucherCount[voucher] = 1;
+            } else {
+                voucherCount[voucher] += 1;
+            }
+        });
+        console.log("Jumlah setiap voucher saya yang enable atau dapat digunakan: ", voucherCount);
+        VoucherData.voucher_count_in_loyalty = voucherCount;
+
+        //Menghitung jumlah voucher yang enable atau dapat digunakan
+        let totalVoucherEnableCount = 0;
+        for (let voucher in voucherCount) {
+            totalVoucherEnableCount += voucherCount[voucher];
+        }
+        console.log("Total voucher yang enable atau dapat digunakan: ", totalVoucherEnableCount); //total voucher yang bisa digunakan di voucher saya
+        expect(totalVoucherEnableCount).toEqual(VoucherData.total_voucher_digunakan)
+
+        return voucherCount;
+    }
+
+    async validateVoucherCounts(VoucherData) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP validateVoucherCounts-----");
+        console.log("=========================================");
+
+        const loyaltyVoucherCount = VoucherData.voucher_count_in_loyalty;
+        const listVoucherCount = VoucherData.voucher_count_in_list;
+
+        for (const voucher in loyaltyVoucherCount) {
+            // Memastikan voucher yang sama juga ada di voucher_count_in_list
+            if (listVoucherCount.hasOwnProperty(voucher)) {
+                //Bandingkan jumlah voucher
+                const loyaltyCount = loyaltyVoucherCount[voucher];
+                const listCount = listVoucherCount[voucher];
+    
+                if (loyaltyCount !== listCount) {
+                    throw new Error(`Voucher '${voucher}': memiliki jumlah di loyalty ${loyaltyCount}, dan di catalog list ${listCount}`);
+                }
+            } 
+        }
+        console.log(">>>>Total voucher yang ada di voucher saya dan di voucher list catalog tersebut sudah sesuai<<<<");
     }
 }
 

@@ -341,3 +341,23 @@ test('User Register Loyalty (tags: @LoyaltyRegister @LoyaltySmokeTest)', async({
     await loyalty_MainPage.verifyDataUser(userData)
 
 });   
+
+
+test('Validate total loyalty voucher between voucher saya and catalog list (tags: @Loyalty2 @LoyaltySmokeTest)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7753-katalog-automation-voucher', name:'Katalog automation voucher', serviceFee:'Gratis!'}
+    const loyalty_url = { login:'https://luxcrime.loyalty.staging.melaka.io/login'}
+    const VoucherData = { voucher_name : 'Voucher Automation Bank', required_point : '', total_initial_voucher : '', total_voucher : '', voucher_amount : '', total_voucher : '', voucher_count_in_list: '', voucher_count_in_loyalty: '', total_voucher_digunakan: ''}
+    const account = {email:'loyaltyauto2@gmail.com', password:'masuk123'}
+
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url) 
+    await melakaCatalogPromotionBuyerPage.buyerGoToLoginPage(catalog_url.url)
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await melakaCatalogPromotionBuyerPage.buyerClickOnPromotionDiscBtnInHomepage()
+    await melakaCatalogPromotionBuyerPage.buyerValidateVoucherInVoucherList(VoucherData)
+    await melakaCatalogPromotionBuyerPage.buyerClickOnCloseBtnInPromotionListModal()
+    await melakaCatalogPromotionBuyerPage.buyerCheckTotalVoucherDigunakan(VoucherData)
+    await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+    await loyalty_MainPage.UserGoToVoucherSayaTab()
+    await loyalty_MainPage.buyerValidateVoucherInVoucherSaya(VoucherData)
+    await loyalty_MainPage.validateVoucherCounts(VoucherData)
+});
