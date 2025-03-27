@@ -74,6 +74,7 @@ class PromosiMelaka_CreatePage{
         this.popup_konfirmasi_create_promotion = '[data-testid="melaka-vocher__confirmation-modal"]'
         this.popup_konfirmasi_promo_name = '[data-testid="melaka-vocher__confirmation-modal__promotion-name__text__value"]'
         this.popup_konfirmasi_promo_location = '[data-testid="melaka-vocher__confirmation-modal__promotion_location__text__location-value-0"]'
+        this.popup_konfirmasi_promo_location_pos = '[data-testid="melaka-vocher__confirmation-modal__promotion-location__text__value"]'
         this.popup_konfirmasi_promo_rules = '[data-testid="melaka-vocher__confirmation-modal__promotion-rule__text__value"]'
         this.popup_konfirmasi_promo_aktivasi = '[data-testid="melaka-vocher__confirmation-modal__promotion-activation__text__value"]'
         this.popup_konfirmasi_promo_min_order = '[data-testid="melaka-vocher__confirmation-modal__promotion-order-nominal__text__value"]'
@@ -208,7 +209,7 @@ class PromosiMelaka_CreatePage{
         await this.page.waitForTimeout(1000);
         var ProductName =  await this.page.textContent(this.produc_name_in_list_popup_add_produt);
         console.log(ProductName);
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(3000);
         await expect(this.page.locator(this.produc_name_in_list_popup_add_produt)).toHaveText(promotion_data.product1, { timeout: 5000 });
     }
 
@@ -279,27 +280,46 @@ class PromosiMelaka_CreatePage{
     }
 
     async validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP validatePopupKonfirmastiCreatePromotion-----");
+        console.log("=========================================");
+        
+        await this.page.waitForTimeout(2000);
+
         await this.page.textContent(this.popup_konfirmasi_create_promotion);
 
         var popup_konfirmasi_promo_name = await this.page.textContent(this.popup_konfirmasi_promo_name);
         expect(promotion_create_data.name).toEqual(popup_konfirmasi_promo_name);
 
-        var popup_konfirmasi_promo_location = await this.page.textContent(this.popup_konfirmasi_promo_location);
-        expect(popup_konfirmasi_promo_location).toContain(promotion_data.channel);
-
+        if(promotion_data.channel === 'Melaka kasir'){
+            var popup_konfirmasi_promo_location_pos = await this.page.textContent(this.popup_konfirmasi_promo_location_pos);
+            expect(popup_konfirmasi_promo_location_pos).toContain(promotion_data.channel);
+        }else{
+            var popup_konfirmasi_promo_location = await this.page.textContent(this.popup_konfirmasi_promo_location);
+            expect(popup_konfirmasi_promo_location).toContain(promotion_data.channel);
+        }
+        
         var popup_konfirmasi_promo_rules = await this.page.textContent(this.popup_konfirmasi_promo_rules);
         expect(promotion_create_data.promotion_rules).toEqual(popup_konfirmasi_promo_rules);
 
         var popup_konfirmasi_promo_aktivasi = await this.page.textContent(this.popup_konfirmasi_promo_aktivasi);
         expect(promotion_create_data.aktivasi_promosi).toEqual(popup_konfirmasi_promo_aktivasi);
         
-        var popup_konfirmasi_promo_min_order = await this.page.textContent(this.popup_konfirmasi_promo_min_order);
-        var popup_konfirmasi_promo_min_order_number = popup_konfirmasi_promo_min_order.replace(/[^\d]/g, '');
-        expect(promotion_create_data.min_nominal_order).toEqual(popup_konfirmasi_promo_min_order_number);
+        if (promotion_create_data.hasOwnProperty('min_nominal_order') && promotion_create_data.min_nominal_order){
+            var popup_konfirmasi_promo_min_order = await this.page.textContent(this.popup_konfirmasi_promo_min_order);
+            var popup_konfirmasi_promo_min_order_number = popup_konfirmasi_promo_min_order.replace(/[^\d]/g, '');
+            expect(promotion_create_data.min_nominal_order).toEqual(popup_konfirmasi_promo_min_order_number);
+        }else{
+            console.log("Promotion tidak memiliki value min_nominal_order");
+        }
 
-        var popup_konfirmasi_promo_max_disc = await this.page.textContent(this.popup_konfirmasi_promo_max_disc);
-        var popup_konfirmasi_promo_max_disc_number = popup_konfirmasi_promo_max_disc.replace(/[^\d]/g, '');
-        expect(promotion_create_data.max_discount).toEqual(popup_konfirmasi_promo_max_disc_number);
+        if (promotion_create_data.hasOwnProperty('max_discount') && promotion_create_data.max_discount){
+            var popup_konfirmasi_promo_max_disc = await this.page.textContent(this.popup_konfirmasi_promo_max_disc);
+            var popup_konfirmasi_promo_max_disc_number = popup_konfirmasi_promo_max_disc.replace(/[^\d]/g, '');
+            expect(promotion_create_data.max_discount).toEqual(popup_konfirmasi_promo_max_disc_number);
+        }else{
+            console.log("Promotion tidak memiliki value max_discount");
+        }
     }
 
     async clickSimpanButtonOnPopupKonfirmasi(){

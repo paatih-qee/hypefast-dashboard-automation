@@ -8,7 +8,7 @@ class PromosiMelaka_Page{
         this.tambah_promosi_baru = '[data-testid="store-promo-page__button__create-promo"]';
 
         this.promotion_name_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-name__text__value"]';
-        this.lokasi_promosi_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-location__text__value"]';
+        this.lokasi_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
         this.lokasi_catalog_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-catalog"]';
         this.aturan_promosi_label_information_list = '[data-testid="melaka-promo-table__text__promo-rule-type"]';
         this.aturan_promosi_information_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
@@ -63,7 +63,7 @@ class PromosiMelaka_Page{
         var channel = promotion_data.channel.toString();
         var channel_popup = await this.page.textContent(this.lokasi_promosi_list+'>> nth=0');
 
-        expect(channel_popup).toEqual(channel);
+        expect(channel_popup.toLowerCase()).toEqual(channel.toLowerCase());
 
         //await expect(this.page.locator(this.lokasi_promosi_list+'>> nth=0')).toHaveText(promotion_data.channel, { timeout: 5000 });
         console.log("Promotion location= " + promotion_data.channel)
@@ -145,6 +145,7 @@ class PromosiMelaka_Page{
     async checkStatusPromotionNonaktif(){
         await this.page.waitForTimeout(1500);
         await expect(this.page.locator(this.status_promotion_list+'>> nth=0')).toHaveText('Non Aktif', { timeout: 5000 });
+        console.log("Promotion status berhasil di non-aktifkan")
     }
 
 

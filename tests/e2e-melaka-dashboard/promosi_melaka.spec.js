@@ -32,11 +32,11 @@ test.beforeEach(async({page}, testInfo)=>
 test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumnya (tags: @promosiperprodak1 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Melaka kasir', product1 : '', product2:'Pisau Dapur', percent:'5', nominal:'1000'};
-    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: ' ', end_time:''}
+    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Manual'}
     const create_data = {harga_product_1 :'' ,  sku_product_1:'', stock_product_1 : '', harga_product_2 :'' ,  sku_product_2:'', stock_product_2 : ''}
     const add_product = {panjang : '5', lebar:'5', tinggi : '5', weight : '100', sni : '1234',bpom:'1234',product_sku :'', stock :'1111', price : '10000',name : await randomizer.RandomPromotionName(), description : ' untuk promosi perprodak cuiiii '}
     const product = {product1:'', product2:'z POS DisVou', product3:'depan lx', product4:'belakang gts'}
-
+    const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -89,18 +89,21 @@ test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumn
     await promosiMelaka_CreatePage.clickAktifasiManualRadioButton()
     await promosiMelaka_CreatePage.clickSimpanButton()
 
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+
     await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
     await promosiMelaka_Page.validateLocationPromotionInList(promotion_data)
-    await promosiMelaka_Page.validateAturanPromosiInPopupDetailPromotion(promotion_create_data)
-    await promosiMelaka_Page.ClickSimpanButtonInPopupConfirmationCreatePromotion()
-
+    await promosiMelaka_Page.validateAturanPromosiPromotionInList(promotion_create_data)
     await promosiMelaka_Page.checkStatusPromotionActive()
+    await promosiMelaka_Page.clickLihatDetailPromotionInList()
+    await promosiMelaka_Page.validateAturanPromosiInPopupDetailPromotion(promotion_create_data)
+    
+    await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
+
     await promosiMelaka_Page.NonaktifkanPromotion()
     await promosiMelaka_Page.KonfirmationNonaktifPromotionInPopupConfirmatio()
     await promosiMelaka_Page.checkStatusPromotionNonaktif()
-    await promosiMelaka_Page.NonaktifkanPromotion()
-    await promosiMelaka_Page.KonfirmationNonaktifPromotionInPopupConfirmatio()
-
 });
 
 //Shipping Promo Staging
