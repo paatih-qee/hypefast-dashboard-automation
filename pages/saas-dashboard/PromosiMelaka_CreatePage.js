@@ -9,7 +9,7 @@ class PromosiMelaka_CreatePage{
         this.nama_promosi_field = '[data-testid="melaka-promo__field__promotion-name"]';
         this.lokasi_promosi_droplist = '[data-testid="melaka-promo__field__promotion-location"]';
         this.search_field_in_promosi_droplist = '[data-testid="melaka-promo__field__promotion-location__input__search-field"]';  
-        this.kasir_in_lokasi_promosi_droplist = '[data-testid="melaka-promo__field__promotion-location__field__option__melaka-cashier"]';
+        this.promo_pos_radio_btn = '[data-testid="melaka-promo__field__radio__promotion-location__melaka-pos"]';
         this.start_date_durasi_promosi = '[data-testid="melaka-promo__field__duration__input-start-date__text-field"]';
         this.end_date_durasi_promosi = '[data-testid="melaka-promo__field__duration__input-end-date__text-field"]';
         this.semua_hari_checkbox = '[data-testid="melaka-promo__field__duration__input-days__all__checkbox"]';
@@ -154,9 +154,8 @@ class PromosiMelaka_CreatePage{
         await this.page.fill(this.search_field_in_promosi_droplist, promotion_data.channel);
     }
 
-    async selectMelakaKasirInDroplist(){
-        await this.page.click(this.kasir_in_lokasi_promosi_droplist, { timeout: 10000 });
-        await this.page.click(this.lokasi_promosi_droplist, { timeout: 10000 });
+    async selectMelakaKasirInRadioBtn(){
+        await this.page.click(this.promo_pos_radio_btn, { timeout: 10000 });
     }
 
     async selectCatalogInDroplist(){

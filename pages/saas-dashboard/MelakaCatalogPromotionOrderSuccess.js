@@ -31,6 +31,7 @@ constructor(page) {
     this.shipping_partner = '[data-testid="catalog-buyer-order-tracking__text__delivery-provider__provider-value"]'
     this.voucher_product_amount = '[data-testid="catalog-buyer-order-tracking__voucher-price__text"]'
     this.voucher_product_code = '[data-testid="catalog-buyer-order-tracking__voucher-name__text"]'
+    this.buat_pesanan_baru_btn = 'xpath=//button/span[text()="Buat Pesanan Baru"]'
 }
 
 async BuyyerValidateAWB(OrderData){
@@ -584,6 +585,11 @@ async selsGoToOrderList(OMS_url) {
 
     console.log(`----------- Successfully open URL-------------`);
     //await this.home.checkNotificationReminder();
+}
+
+async buyerClickOnBuatPesananBaruBtn(){
+    await this.page.click(this.buat_pesanan_baru_btn)
+    await this.page.waitForTimeout(1000); 
 }
 
 }

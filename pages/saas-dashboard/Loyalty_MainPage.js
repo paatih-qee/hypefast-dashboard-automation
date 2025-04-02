@@ -20,7 +20,6 @@ constructor(page) {
     this.voucher_loyalty_min_order = '[data-testid="claimed-voucher-card__text__minimum-amount"]'
     this.account_page_button = '[data-testid="loyalty-app"]'
     this.logout_button = '[data-testid="loyalty-profile-settings__button__logout"]'
-    this.voucher_name = '[`xpath=//*[text()="${VoucherData.voucher_name}"]`]'
     this.voucher_remaining_day = '[data-testid="claimed-voucher-card__text__validity"]'
     this.voucher_remaining_quota = '[data-testid="claimed-voucher-card__text__quota"]'
     this.account_redirect_link = '[data-testid="loyalty-app__text__redirect"]';

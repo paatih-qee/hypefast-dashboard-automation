@@ -64,7 +64,7 @@ test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumn
     await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
     await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
     await promosiMelaka_CreatePage.searchChannelInDroplistChannel(promotion_data);
-    await promosiMelaka_CreatePage.selectMelakaKasirInDroplist();
+    await promosiMelaka_CreatePage.selectMelakaKasirInRadioBtn();
     await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
     await promosiMelaka_CreatePage.setEndDate()
     await promosiMelaka_CreatePage.getEndDate(promotion_create_data)

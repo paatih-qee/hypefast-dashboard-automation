@@ -94,6 +94,14 @@ constructor(page) {
     this.voucher_product_code = '[data-testid="catalog-melaka-promotion_buyer_checkout__product-voucher__label"]'
     this.voucher_product_amount = '[data-testid="catalog-melaka-promotion_buyer_checkout__product-voucher__value"]'
     this.sub_total_per_product = '[data-testid="catalog-melaka-promotion_buyer_checkout__product__subtotal-item"]'
+  
+    this.pilih_penerima_btn = '[data-testid="catalog-melaka-promotion__button__select-customer"]'
+    this.search_customer_field = '[data-testid="catalog-select-customer-modal__buyer__searchbar"]'
+    this.customer_data_name = '[data-testid="catalog-select-customer-modal__text__customer-name"]'
+    this.customer_data_phone_number = '[data-testid="catalog-select-customer-modal__text__customer-phone"]'
+    this.customer_data_address = '[data-testid="catalog-select-customer-modal__text__customer-address"]'
+    this.customer_data_container = '[data-testid="catalog-select-customer-modal__container__customer-card"]'
+    this.simpan_penerima_btn = '[data-testid="catalog-select-customer-modal__button__modal__confirm"]'
   }
 
   async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
@@ -1203,6 +1211,58 @@ async buyerInputCustomerData(CustomerData){
     var catatan_value = await this.page.textContent(this.catatan_value);
     expect(catatan_value).toEqual(CustomerData.informasi_pesanan); 
     
+}
+
+async buyerChoosePenerima(CustomerData){
+  await this.page.click(this.pilih_penerima_btn)
+  await this.page.waitForTimeout(1000); 
+
+  await this.page.fill(this.search_customer_field, CustomerData.name)
+  await this.page.waitForTimeout(5000);
+  
+  console.log("=============================================")
+  console.log("Anda berada di step buyerChoosePenerima")
+  console.log("=============================================")
+
+  var customer_data_name = await this.page.textContent(this.customer_data_name);
+  console.log("Customer name : " + customer_data_name)
+  if (customer_data_name === CustomerData.name){
+    var customerPhoneNumber = await this.page.textContent(this.customer_data_phone_number)
+    var phoneNumberWithoutContryCode = customerPhoneNumber.replace("+62", "");
+    console.log("Customer phone number : " + phoneNumberWithoutContryCode)
+    expect(phoneNumberWithoutContryCode).toEqual(CustomerData.no_tlp)
+
+    var customerAddress = await this.page.textContent(this.customer_data_address)
+    console.log("Customer address : " + customerAddress)
+    expect(customerAddress).toContain(CustomerData.addres)
+
+    await this.page.click(this.customer_data_container)
+    await this.page.waitForTimeout(500);
+    await this.page.click(this.simpan_penerima_btn)
+    await this.page.waitForTimeout(2000);
+  }else{
+    throw new Error("Data customer baru tidak ditemukan!");
+  }
+}
+
+async buyerValidateDataAfterChooseCustomer(CustomerData){
+  await this.page.waitForTimeout(1000);
+
+  console.log("=========================================================")
+  console.log("Anda berada di step buyerValidateDataAfterChooseCustomer")
+  console.log("=========================================================")
+  
+  var customer_name_field = await this.page.inputValue(this.nama_penerima_field)
+  console.log("Name on input field : " + customer_name_field)
+  expect(customer_name_field).toBe(CustomerData.name)
+
+  var phone_number_field = await this.page.inputValue(this.phone_number_field)
+  console.log("Phone number on input field : " + phone_number_field)
+  expect(phone_number_field).toBe(CustomerData.no_tlp)
+  
+  var address_field = await this.page.inputValue(this.alamat_field)
+  console.log("Address on input field : " + address_field)
+  expect(address_field).toBe(CustomerData.addres)
 }
 
 async buyerClickLanjutkanButton(){
