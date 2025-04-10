@@ -71,7 +71,7 @@ class EditAkunTambahanPage {
         this.catatan_keuangan_text = '[data-testid="ubah-akun-tambahan__text__catatan-keuangan"]';
         this.keuangan_akses_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__accounting_journal:all-access"]';
         this.piutang_text = '[data-testid="ubah-akun-tambahan__text__access-menu-title"]';
-        this.piutang_akes_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__term_of_payment:all-access"]';
+        this.piutang_akes_penuh_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__piutang_akses_penuh-access"]';
         // laporan
         this.laporan_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__laporan-access"]';
         this.laporan_expand_icon = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-laporan"]';
@@ -108,8 +108,8 @@ class EditAkunTambahanPage {
         // tim sales 
         this.tim_sales_checkbox = '[data-testid="ubah-akun-tambahan__checkbox__tim sales-access"]';
         this.tim_sales_text = '[data-testid="ubah-akun-tambahan__checkbox__tim sales-access__text"]';
-        this.tim_sales_expand = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-tim sales"]';
-        this.tim_sales_all_access = '[data-testid="ubah-akun-tambahan__checkbox__salesperson:all-access"]';
+        this.tim_sales_expand = '[data-testid="ubah-akun-tambahan__button__accesses-menu-toggle-tim_sales"]';
+        this.tim_sales_all_access = '[data-testid="ubah-akun-tambahan__checkbox__tim_sales_akses_penuh-access"]';
         // button
         this.kembali_button = '[data-testid="ubah-akun-tambahan__button__cancel"]';
         this.simpan_button = '[data-testid="ubah-akun-tambahan__button__save"]';

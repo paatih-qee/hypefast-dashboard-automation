@@ -224,7 +224,7 @@ class PromosiMelaka_CreatePage{
         }
 
         await this.page.fill(this.nama_promosi_field, promotion_data.product2);
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(3000);
         await expect(this.page.locator(this.produc_name_in_list_popup_add_produt)).toHaveText(promotion_data.product2, { timeout: 5000 });
     }
 

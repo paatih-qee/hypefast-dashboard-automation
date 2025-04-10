@@ -357,9 +357,9 @@ async assertSkuSelected(total_sku) {
     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_counter)).toHaveText(total_sku);
 }
 async chooseProductNonVarianinPopupAddProduct(product){
-    await this.page.waitForTimeout(1000); 
+    await this.page.waitForTimeout(2000); 
     await this.page.fill(this.promotion_melaka_catalog_choose_sku_popup_search_field, product.product_name)
-    await this.page.waitForTimeout(1000); 
+    await this.page.waitForTimeout(3000); 
     await this.page.click(this.promotion_melaka_catalog_choose_sku_popup_product_checkbox);
 }
 async chooseProductWithVarianinPopupAddProduct(product){

@@ -57,7 +57,7 @@ class ProductCollection_EditPage{
     async validateDataBeforeEditPage(collectionData) {
         await this.page.waitForTimeout(1000); 
         const textFieldHandle = await this.page.$(this.collection_name_field);
-        const textFieldValue = await textFieldHandle.inputValue();
+        const textFieldValue = await this.page.inputValue(this.collection_name_field)
         console.log('mamamama' + textFieldHandle);
         console.log('ibububububu' + textFieldValue);
 

@@ -297,9 +297,9 @@ class EditProfilePage {
     await expect(this.page.locator(this.akun_tambahan_title)).toHaveText('Akun Tambahan');
     await this.page.locator(this.email_akun_text).first().waitFor();
     const count = await this.page.locator(this.email_akun_text).count();
-    await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText(count + '/5 akun ditemukan');
+    await expect(this.page.locator(this.akun_tambahan_text_counter)).toHaveText(count + '/50 akun ditemukan');
     await expect(this.page.locator(this.lihat_log_aktivitas_button)).toBeEnabled();
-    if (count === 5) {
+    if (count === 50) {
       await expect(this.page.locator(this.tambah_akun_button)).toBeDisabled();
     } else {
       await expect(this.page.locator(this.tambah_akun_button)).toBeEnabled();
