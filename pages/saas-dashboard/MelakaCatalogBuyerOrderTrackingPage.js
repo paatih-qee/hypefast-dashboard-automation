@@ -109,6 +109,9 @@ constructor(page) {
     // notes input
     this.buyer_notes_title = '[data-testid="catalog-buyer-order-tracking__notes__title__text"]'
     this.buyer_notes_text = '[data-testid="catalog-buyer-order-tracking__notes__value__text"]'
+    this.loyaltySuccessMessage = '[data-testid="undefined__text__content"]';
+    this.loyaltyCTALink = '[data-testid="undefined__text__link"]';
+    this.loyaltyPointAmount = '[data-testid="undefined__text__points-amount"]';
 }
 
 async validateOrderTrackingPageDisplayed(){
@@ -249,6 +252,74 @@ async getUrlOrderTrackingPage(){
     return currentURL
 
 }
+
+async verifyLoyaltyRewardMessage() {
+    console.log("----------- Step: verifyLoyaltyRewardMessage ------------");
+  
+    // Verifikasi teks yang muncul
+    await expect(this.page.locator(this.loyaltySuccessMessage)).toHaveText(
+      'Daftarkan akunmu di Program Loyalti luxcrime dan dapatkan poin untuk ditukar dengan voucher belanja.'
+    );
+
+    const text = await this.page.textContent(this.loyaltySuccessMessage);
+    console.log('text: ',text)
+  
+    // Verifikasi teks CTA
+    await expect(this.page.locator(this.loyaltyCTALink)).toHaveText('Daftar Program Loyalti luxcrime');
+  
+    // Klik CTA
+    await this.page.click(this.loyaltyCTALink);
+  
+    // Verifikasi redirect URL
+    await expect(this.page).toHaveURL('https://luxcrime.loyalty.staging.melaka.io/register');
+}
+
+async verifyLoyaltyPointsReceivedMessage(OrderPointData) {
+    console.log("----------- Step: verifyLoyaltyPointsReceivedMessage ------------");
+  
+    // Verifikasi message
+    await expect(this.page.locator(this.loyaltySuccessMessage)).toContainText('Selamat! Kamu dapat');
+    await expect(this.page.locator(this.loyaltySuccessMessage)).toContainText('Poin aktif setelah konfirmasi terima produk via email');
+    await expect(this.page.locator(this.loyaltySuccessMessage)).toContainText('tukar poin dengan voucher di Program Loyalti');
+  
+    // Ambil jumlah poin dari message
+    const pointText =parseInt((await this.page.textContent(this.loyaltyPointAmount)).split(" ")[0], 10);
+    OrderPointData.pointEarned = pointText;
+
+    // Ambil Order ID
+    const orderId = await this.page.textContent(this.catalog_buyer_order_tracking_order_id_value);
+    OrderPointData.orderId = orderId;
+    console.log('Loyalty Point:', pointText);
+    console.log('Order ID:', orderId);
+
+    // Hitung poin loyalti yang seharusnya didapat
+    const totalPaymentText = await this.page.textContent(this.catalog_buyer_order_tracking_total_payment_value);
+    const totalPayment = parseInt(totalPaymentText.replace(/\D/g, ""));
+    const expectedPoints = Math.floor(totalPayment / 200000 * 20);
+
+    // Verifikasi poin yang diterima sesuai dengan perhitungan
+    expect(expectedPoints).toEqual(OrderPointData.pointEarned);
+    console.log('Loyalty Point yang diperoleh:', expectedPoints);
+
+
+    // Verifikasi teks CTA
+    await expect(this.page.locator(this.loyaltyCTALink)).toHaveText('Ke Program Loyalti luxcrime');
+  
+    // Klik CTA
+    await this.page.click(this.loyaltyCTALink);
+  
+    // Verifikasi redirect URL
+    await expect(this.page).toHaveURL('https://luxcrime.loyalty.staging.melaka.io/');
+}
+
+async verifyLoyaltyRewardMessageNotPresent() {
+    console.log("----------- Step: verifyLoyaltyRewardMessageNotPresent ------------");
+
+    await expect(this.page.locator(this.loyaltySuccessMessage)).toHaveCount(0);
+
+}
+
+
 }
 
 module.exports = {MelakaCatalogBuyerOrderTrackingPage};

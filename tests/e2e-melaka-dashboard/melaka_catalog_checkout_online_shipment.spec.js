@@ -7,7 +7,7 @@ const randomizer = require('../../helper/randomizer_user_saas')
 let apiContext1, login1, apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
-melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess, melakaCatalogBuyerPaymentInfoPage
+melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess, melakaCatalogBuyerPaymentInfoPage, loyaltyLogin, loyaltyMainPage
 
 //paralel
 //staging only
@@ -40,6 +40,8 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogBuyerPaymentInfoPage = saaSDashboard.getMelakaCatalogBuyerPaymentInfoPage()
     myOrderPage = saaSDashboard.getMyOrderPage();
     xenditPage = saaSDashboard.getXenditPage();
+    loyaltyLogin = saaSDashboard.getLoyalty_Login();
+    loyaltyMainPage = saaSDashboard.getLoyalty_MainPage();
     env = process.env.ENV;
 });
 
@@ -365,6 +367,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
     await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
 
+    await melakaCatalogBuyerOrderTrackingPage.verifyLoyaltyRewardMessage();
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
@@ -821,7 +824,144 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogOrderConfirmationPage.buyerValidateDataAfterChooseCustomer(CustomerData)
 });
 
+//CASE 6 STAGING
+test('Buyer validate potential points info on catalog and loyalty page (tags: @catPCAstg @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog6staging)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7506-integration-catalog', name:'integration catalog', serviceFee:'Gratis!'}
+    const UserData = {email : 'loyaltyauto@gmail.com', Password : 'masuk123'}
+    const ProductData = 
+    {
+        discount_perproduct1:'',
+        discount_perproduct2:'',
+        iconValue1 : '',
+        base_price_product_1 : '',
+        base_price_product_2 : '',
+        initial_price_product1:'', 
+        initial_price_product2:'' ,
+        product_name1:'NONA RARA - Slavia Encim', 
+        varian_product_name1 : 'M',
+        product_name_include_varian1:'NONA RARA - Slavia Encim  - M', 
+        product_sku1:'', 
+        quantity1:'1', 
+        product_name2:'NONA RARA - Fogia Dobi', 
+        varian_product_name2 : 'S', 
+        product_name_include_varian2:'NONA RARA - Fogia Dobi - S',
+        product_sku2:'', 
+        quantity2:'1'
+    }
+    const CustomerData = 
+    {
+        post_code :'13420', 
+        city:'Jakarta Timur, DKI Jakarta', 
+        profinsi:'jakarta',
+        kecamatan : 'Jatinegara', 
+        addres:'jalan wibawamukti residence', 
+        name:'Jajang Nurjaman', 
+        no_tlp:'899798765787',
+        email:'',
+        sels_name:'Budi Sales',
+        informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'
+    }
+    const PaymentMetode = {type:'Virtual Account', payment_partner : 'BCA'}
+    const OrderData = 
+    {
+        voucherCode : 'SER10', 
+        VoucherPercentage : '10',  
+        VoucherCalculation : '',
+        Total_Pendapatan : '', 
+        paymenIncludeCoureerFee : '', 
+        serviceFee : '' , 
+        coureer_fee : '' , 
+        courier : 'Ninja Express Reguler', 
+        Order_id :'', 
+        shiping_cost : '', 
+        total_price : '', 
+        va_number : '', 
+        promo_product2 : '', 
+        service_fee : '',
+        awb :'',
+        order_status : 'Menunggu Dikirim'
+    }
+    const price_perproduct = {product1 : '', product2 : ''}
+    const princeConfirmationPopup = {product1 : '', product2 : ''}
+    const OrderPointData = {pointEarned : '', orderId : ''}
 
+    test.slow()
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.buyerGoToLoginPage();
+    await loyaltyLogin.buyerLoginUsingValidEmail(UserData)
+
+    //search product 1
+    await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerGoToDetailProduct()
+    await melakaCatalogPromotionBuyerPage.buyerGoToChooseVarianPopup()
+    await melakaCatalogPromotionBuyerPage.buyerChooseVarian1(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerInputQttVarian1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerAddVarianProduct()
+    await melakaCatalogPromotionBuyerPage.buyerLanjutSearchAnotherProduct()
+    await melakaCatalogPromotionBuyerPage.buyerGoToProductListFromPopupChooseVarian()
+    // search product 2
+    await melakaCatalogPromotionBuyerPage.buyerSearchScondProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerGoToDetailProduct()
+    await melakaCatalogPromotionBuyerPage.buyerGoToChooseVarianPopup()
+    await melakaCatalogPromotionBuyerPage.buyerChooseVarian2(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerInputQttVarian2(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerAddVarianProduct()
+    await melakaCatalogPromotionBuyerPage.buyerLanjutSearchAnotherProduct()
+    await melakaCatalogPromotionBuyerPage.buyerGoToProductListFromPopupChooseVarian()
+
+    await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(OrderData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+
+    // await myOrderPage.resetData(ProductData)
+    //await myOrderPage.syncdata(ProductData)
+
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+  
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData) 
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData) 
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+
+    // //shipping page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingCourier(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidateTotalPaymentIncludeShipingFee(OrderData )
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
+
+    // //choice payment page
+    await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    
+
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData) 
+    await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
+    await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
+
+    //await myOrderPage.syncdata(ProductData)
+
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData)
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
+    await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
+
+    await melakaCatalogBuyerOrderTrackingPage.verifyLoyaltyPointsReceivedMessage(OrderPointData);
+    await loyaltyMainPage.goToRiwayatPoint()
+    await loyaltyMainPage.verifyPointValue(OrderPointData);
+
+});
 
 //PRODUCTION
 //CASE 1 PRODUCTION

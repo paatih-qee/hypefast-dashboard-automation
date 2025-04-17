@@ -282,6 +282,8 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
     await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
 
+    await melakaCatalogBuyerOrderTrackingPage.verifyLoyaltyRewardMessageNotPresent();
+
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
     await loyalty_MainPage.userLogOut()
 

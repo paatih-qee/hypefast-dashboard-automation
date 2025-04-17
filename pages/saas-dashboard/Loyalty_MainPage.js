@@ -34,6 +34,9 @@ constructor(page) {
     this.email = '[data-testid="loyalty-profile-settings__text__emailvalue"]';
     this.phoneNumber = '[data-testid="loyalty-profile-settings__text__phonevalue"]';
     this.dateBirth = '[data-testid="loyalty-profile-settings__text__birthdatevalue"]';
+    this.invoiceId = '[data-testid="point-history__value__invoice-id"]';
+    this.pointInfoText= '[data-testid="point-history__title"]>> nth=0';
+    this.point_value = '[data-testid="point-history__value__points"]>> nth=0';
 }
 
 async userLogOut(){
@@ -585,6 +588,38 @@ async verifyDataUser(userData){
         }
         console.log(">>>>Total voucher yang ada di voucher saya dan di voucher list catalog tersebut sudah sesuai<<<<");
     }
+
+    async goToRiwayatPoint() {
+        console.log("----------- Step: goToRiwayatPoint ------------");
+      
+        await this.page.click(this.goTo_riwayatPoint);
+        console.log("Navigated to Riwayat Poin.");
+    }
+
+    async verifyPointValue(OrderPointData) {
+        console.log("----------- Step: verifyPointValue -------------");
+      
+        const pointText = await this.page.textContent(this.point_value);
+        const pointInHistory = parseInt(pointText.replace(/\D/g, ""), 10);
+      
+        console.log("Point shown in history:", pointInHistory);
+        console.log("Expected point from OrderPointData :", OrderPointData.pointEarned);
+      
+        // Assert that the point matches the expected value
+        expect(pointInHistory).toEqual(OrderPointData.pointEarned);
+
+        // Get order ID (invoice ID) from point history
+        const invoiceIdText = (await this.page.textContent(this.invoiceId)).trim(); 
+
+        console.log("Order ID shown in history:", invoiceIdText);
+        console.log("Expected Order ID from OrderPointData:", OrderPointData.orderId);
+
+        // Assert order ID matches
+        expect(invoiceIdText).toEqual(OrderPointData.orderId);
+
+        await expect(this.page.locator(this.pointInfoText)).toContainText('Poin aktif & otomatis bertambah setelah konfirmasi penerimaan produk via email. Cek email kamu secara berkala ya!');
+    }
+
 }
 
 
