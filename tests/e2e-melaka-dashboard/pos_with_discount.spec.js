@@ -614,7 +614,7 @@ test('POS USING CONBINATION ALL (tags :  @POSDIS5)', async ({page})=>
 
     await pointOfSalesProductListpage.cashierbayarLangsung();
 
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
 
     await pointOfSalesProductListpage.cashierGoToOrderList();
    
@@ -676,7 +676,7 @@ test('POS USING CONBINATION ALL (tags :  @POSDIS5)', async ({page})=>
 
     await pointOfSalesProductListpage.cashierbayarLangsung();
 
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
 
     await pointOfSalesProductListpage.cashierGoToOrderList();
    
@@ -759,7 +759,7 @@ test('POS USING CONBINATION ALL (tags :  @POSDIS5)', async ({page})=>
     await pointOfSalesProductListpage.cashierInputReference(payment_data)
     await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
 
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await (transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
     await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
@@ -845,7 +845,7 @@ test('POS USING CONBINATION ALL (tags :  @POSDIS5)', async ({page})=>
    await pointOfSalesProductListpage.cashierInputReference(payment_data)
    await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
    
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
     await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)

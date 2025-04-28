@@ -426,6 +426,8 @@ constructor(page) {
     this.credit_in_rincian_payment = '[data-testid="cashier-split-payment__info__payment-method__label__store-credit"]'
     this.credit_value_in_rincian_payment = '[data-testid="cashier-split-payment__info__payment-method__value__store-credit"]'
     this.cash_in_rincian_payment = '[data-testid="cashier-split-payment__info__payment-method__label__cash"]'
+    this.account_menu = '[data-testid="home__menu__my-account"]'
+    this.logout_button = '[data-testid="home__dropdown-menu__keluar"]'
 }
 
 
@@ -788,11 +790,12 @@ async CashierValidateTotalPembayaranInPopupPilihPembayaran(atc_data){
 }
 
 async cashierGoToOrderList(){
+    await this.page.waitForTimeout(2000);
     await this.page.click(this.order_menu, {timeout:20000}); 
     await this.page.waitForTimeout(1000);
 }
 
-async cashierSeeSuccessTransactionPopup(transaction_data){
+async cashierSeeSuccessTransactionPopup(transaction_data, recipient_data){
     var cashier_transaction_sucess_no_order_value = await this.page.textContent(this.cashier_transaction_sucess_no_order_value);
     console.log(cashier_transaction_sucess_no_order_value)
     transaction_data.no_order = cashier_transaction_sucess_no_order_value;
@@ -801,9 +804,16 @@ async cashierSeeSuccessTransactionPopup(transaction_data){
     console.log(cashier_transaction_sucess_payment_status_value)
     transaction_data.payment_metode = cashier_transaction_sucess_payment_status_value;
 
-    var cashier_transaction_sucess_general_recipient = await this.page.textContent(this.cashier_transaction_sucess_general_recipient);
-    console.log(cashier_transaction_sucess_general_recipient)
-    transaction_data.recipient =  cashier_transaction_sucess_general_recipient
+    //Validate the transaction is for customer or not (pelanggan umum)
+    if (await this.page.isVisible(this.cashier_transaction_sucess_regular_recipient_name)) {
+        const recipient_name_in_popup_success = await this.page.textContent(this.cashier_transaction_sucess_regular_recipient_name);
+        console.log('Customer name = ' + recipient_name_in_popup_success);
+        expect(recipient_data.name).toEqual(recipient_name_in_popup_success);
+    } else {
+        var cashier_transaction_sucess_general_recipient = await this.page.textContent(this.cashier_transaction_sucess_general_recipient);
+        console.log(cashier_transaction_sucess_general_recipient)
+        transaction_data.recipient =  cashier_transaction_sucess_general_recipient
+    }
 
     var cashier_transaction_sucess_total_product_ordered = await this.page.textContent(this.cashier_transaction_sucess_total_product_ordered);
     console.log(cashier_transaction_sucess_total_product_ordered)
@@ -3455,7 +3465,7 @@ async chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipien
 
     var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup, {timeout:20000});
     loyalty_point.list_popup_loyalty_point = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
-    console.log(loyalty_point.list_popup_loyalty_point);
+    console.log("Loyalty point customer in POS= " + loyalty_point.list_popup_loyalty_point);
     console.log("1"),
     // di bawah ini buat klik user milih dari list yang keluar dr search
     await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
@@ -3594,16 +3604,17 @@ async checkPointAfterTransaction(recipient_data, loyalty_point, loyalty_point_us
     console.log(final_point);
 }
 
-async getpoinValidateSucessPopup(get_loyalty_point){
+async getpoinValidateSucessPopup(loyalty_point){
+    await this.page.waitForTimeout(3000);
     var Value_Poin_Yang_Didapatkan_sucess_Popup = await this.page.textContent(this.Poin_Yang_Didapatkan_sucess_Popup);
     var Value_Poin_Yang_Didapatkan_sucess_Popup_int = parseInt(Value_Poin_Yang_Didapatkan_sucess_Popup.replace(/\D/g, ""));
 
-    get_loyalty_point.get_loyalty_point_value = parseInt(Value_Poin_Yang_Didapatkan_sucess_Popup.replace(/\D/g, ""));
+    loyalty_point.get_loyalty_point_value = parseInt(Value_Poin_Yang_Didapatkan_sucess_Popup.replace(/\D/g, ""));
 
-    console.log(Value_Poin_Yang_Didapatkan_sucess_Popup_int);
+    console.log("Customer mendapatkan point = " + Value_Poin_Yang_Didapatkan_sucess_Popup_int);
 }
 
-async checkgetPoinInRecipientList (get_loyalty_point, buyer_name_detail){
+async checkgetPoinInRecipientList (loyalty_point, buyer_name_detail){
      // funcion buat add customer dan mengambil pointnya buat transaksi di potong pake point
     // Click other info
     await this.page.click(this.cashier_preview_additional_info_button, {timeout:20000});
@@ -3620,9 +3631,9 @@ async checkgetPoinInRecipientList (get_loyalty_point, buyer_name_detail){
     var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup);
     var loyalty_point_list_customer_popup_value_int = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
 
-    loyalty_point_list_customer_popup_value_int == get_loyalty_point.get_loyalty_point_value;
+    loyalty_point_list_customer_popup_value_int == loyalty_point.get_loyalty_point_value;
 
-    console.log(get_loyalty_point.get_loyalty_point_value);
+    console.log(loyalty_point.get_loyalty_point_value);
     console.log(buyer_name_detail.recipient_name_detail);
 }
 
@@ -4184,6 +4195,78 @@ async searchBundlingProductInPosDelete(name_bundle_create){
 
     var empty_state = await this.page.textContent(this.cashier_product_list_no_product_found_empty_state_title);
     await expect(empty_state).toEqual('Maaf, tidak ada hasil sesuai pencarian.');
+}
+
+async cashierLogout(){
+    await this.page.click(this.account_menu, {timeout:20000} );
+    await this.page.click(this.logout_button, {timeout:20000} );
+    await this.page.waitForTimeout(3000);
+}
+
+async cashierGetTotalHarusBayarInPopupPayment(payment_data){
+    var total_payment_in_popup = await this.page.textContent(this.total_pembayaran_in_popup_payment);
+    var total_payment_in_popup_int = parseInt(total_payment_in_popup.replace(/\D/g, ""));
+    console.log('Total payment transaksi yang harus dibayar = ' + total_payment_in_popup_int)
+    payment_data.total_harus_bayar = total_payment_in_popup_int
+}
+
+async validateCalculationOfPoint(payment_data, loyalty_point){
+    // total payment/nominal order to get point*point (the setting is on loyalty point menu dashboard)
+    var pointCalculation = Math.floor(payment_data.total_harus_bayar/200000*20) 
+    console.log("Hasil perhitungan point = " + pointCalculation)
+    expect(pointCalculation).toBe(loyalty_point.get_loyalty_point_value)
+    console.log("-----Hasil perhitungan point sudah benar-----")
+}
+
+async cashierValidateTotalPointCustomer(recipient_data, loyalty_point){
+    await this.page.waitForTimeout(3000);
+    await this.goToOtherInfoPopupOnDesktop();
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name, {timeout:20000});
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+
+    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup, {timeout:20000});
+    var loyalty_point_list_customer_popup_value_int = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
+    //Calculation of point
+    var CalculationTotalPointAfterTransaction = loyalty_point.list_popup_loyalty_point + loyalty_point.get_loyalty_point_value
+    console.log(`Point Sebelumnya ${loyalty_point.list_popup_loyalty_point} + Point Dari Transaksi ${loyalty_point.get_loyalty_point_value}, Total point setelah transaksi = ${CalculationTotalPointAfterTransaction}`);
+
+    loyalty_point.total_point_after_transaction = CalculationTotalPointAfterTransaction
+    expect(loyalty_point_list_customer_popup_value_int).toBe(loyalty_point.total_point_after_transaction)
+    console.log("-----Hasil penambahan point ke customer sudah benar-----")
+}
+
+async cashierChooseCustomer(){
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+}
+
+async cashierClickInfoTambahan(){
+    await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async cashierValidateTotalPointCustomerAfterFullRetur(recipient_data, loyalty_point){
+    await this.goToOtherInfoPopupOnDesktop();
+    await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name, {timeout:20000});
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);
+
+    //Validate customer point
+    var loyalty_point_list_customer_popup_value = await this.page.textContent(this.loyalty_point_list_customer_popup, {timeout:20000});
+    var loyalty_point_list_customer_popup_value_int = parseInt(loyalty_point_list_customer_popup_value.replace(/\D/g, ""));
+    
+    //Calculation of customer's point
+    var CalculationTotalPointAfterRetur = loyalty_point.total_point_after_transaction - loyalty_point.get_loyalty_point_value //current point - earned point
+    console.log(`Point Saat Ini ${loyalty_point.total_point_after_transaction} - Point Dari Transaksi ${loyalty_point.get_loyalty_point_value}, Total point setelah retur = ${CalculationTotalPointAfterRetur}`);
+    loyalty_point.total_point_after_retur = CalculationTotalPointAfterRetur
+    expect(loyalty_point_list_customer_popup_value_int).toBe(loyalty_point.total_point_after_retur)
+    console.log("-----Hasil pengurangan point customer setelah full retur sudah benar-----")
+
+    await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
+    await this.page.click(this.cashier_other_info_recipient_save_button);
 }
 
 }

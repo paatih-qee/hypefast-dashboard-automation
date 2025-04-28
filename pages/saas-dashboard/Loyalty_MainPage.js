@@ -34,6 +34,9 @@ constructor(page) {
     this.email = '[data-testid="loyalty-profile-settings__text__emailvalue"]';
     this.phoneNumber = '[data-testid="loyalty-profile-settings__text__phonevalue"]';
     this.dateBirth = '[data-testid="loyalty-profile-settings__text__birthdatevalue"]';
+    this.pos_text_transaction_riwayat_point = '[data-testid="point-history__title"]';
+    this.pos_transaction_point = '[data-testid="point-history__value__points"]';
+    this.pos_order_id_in_riwayat_poin = '[data-testid="point-history__value__invoice-id"]';
     this.invoiceId = '[data-testid="point-history__value__invoice-id"]';
     this.pointInfoText= '[data-testid="point-history__title"]>> nth=0';
     this.point_value = '[data-testid="point-history__value__points"]>> nth=0';
@@ -589,6 +592,78 @@ async verifyDataUser(userData){
         console.log(">>>>Total voucher yang ada di voucher saya dan di voucher list catalog tersebut sudah sesuai<<<<");
     }
 
+    async buyerValidateTotalPointInLoyaltyPageAfterPosTransaction(loyalty_point){
+        console.log("==============================================================");
+        console.log("ANDA BERADA DI STEP buyerValidateTotalPointAfterPosTransaction");
+        console.log("==============================================================");
+
+        console.log("=============Loyalty Page=============")
+
+        await this.page.waitForTimeout(5000); 
+        var total_point =  await this.page.textContent(this.user_point);
+        var total_point_int = parseInt(total_point.replace(/\D/g, ""))
+        console.log("Total point setelah transaksi POS = " + total_point_int)
+        expect(total_point_int).toBe(loyalty_point.total_point_after_transaction)
+        console.log("Total point customer di loyalty sudah sesuai dengan yang di POS")
+    }
+
+    async buyerValidateRiwayatPointAfterPosTransaction(transaction_data, loyalty_point){
+        console.log("==============================================================");
+        console.log("ANDA BERADA DI STEP buyerValidateRiwayatPointAfterPosTransaction");
+        console.log("==============================================================");
+
+        console.log("=============Riwayat Point Page=============")
+
+        await this.page.waitForTimeout(2000);
+        await expect(this.page.locator(this.pos_text_transaction_riwayat_point+">> nth=0")).toHaveText('Selamat! Kamu dapat poin untuk pembelian di Melaka PoS');
+        
+        const pos_order_id =  await this.page.textContent(this.pos_order_id_in_riwayat_poin+">> nth=0");
+        const pos_order_id_text = pos_order_id.replace(/\s+/g, '');
+        console.log("POS Order ID = " + pos_order_id_text)
+        expect(pos_order_id_text).toBe(transaction_data.no_order)
+
+        const user_get_point_pos_transaction =  await this.page.textContent(this.pos_transaction_point+">> nth=0");
+        const user_get_point_pos_transaction_int = parseInt(user_get_point_pos_transaction.replace(/\D/g, ""))
+        console.log("Poin dari transaksi POS = " + user_get_point_pos_transaction_int)
+        expect(user_get_point_pos_transaction_int).toBe(loyalty_point.get_loyalty_point_value) 
+    }
+
+    async buyerClickBackButtonFromRiwayatPoint(){
+        await this.page.click(this.Back_icon_From_Riwayat_point);
+        await this.page.waitForTimeout(2000); 
+    }
+
+    async buyerValidateTotalPointAfterPosFullReturn(loyalty_point, transaction_data){
+        console.log("==============================================================");
+        console.log("ANDA BERADA DI STEP buyerValidateTotalPointAfterPosReturn");
+        console.log("==============================================================");
+
+        console.log("=============Loyalty Page=============")
+
+        await this.page.waitForTimeout(3000); 
+        var total_point =  await this.page.textContent(this.user_point);
+        var total_point_int = parseInt(total_point.replace(/\D/g, ""))
+        console.log("Total point setelah retur POS = " + total_point_int)
+        expect(total_point_int).toBe(loyalty_point.total_point_after_retur)
+        console.log("Total point customer di loyalty sudah sesuai dengan yang di POS")
+
+        await this.page.click(this.goTo_riwayatPoint);
+        await this.page.waitForTimeout(3000); 
+
+        console.log("=============Riwayat Point Page=============")
+
+        await expect(this.page.locator(this.pos_text_transaction_riwayat_point+">> nth=0")).toHaveText('Oops! Poin kamu berkurang karena adanya pengembalian di Melaka PoS');
+        
+        const pos_order_id =  await this.page.textContent(this.pos_order_id_in_riwayat_poin+">> nth=0");
+        const pos_order_id_text = pos_order_id.replace(/\s+/g, '');
+        console.log("POS Order ID = " + pos_order_id_text)
+        expect(pos_order_id_text).toBe(transaction_data.no_order)
+
+        const pos_retur_point =  await this.page.textContent(this.pos_transaction_point+">> nth=0");
+        const pos_retur_point_int = parseInt(pos_retur_point.replace(/\D/g, ""))
+        console.log("Poin yang dikurangi dari retur POS = " + pos_retur_point_int)
+        expect(pos_retur_point_int).toBe(loyalty_point.get_loyalty_point_value)
+    }
     async goToRiwayatPoint() {
         console.log("----------- Step: goToRiwayatPoint ------------");
       

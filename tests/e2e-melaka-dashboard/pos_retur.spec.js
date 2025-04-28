@@ -5,7 +5,7 @@ const {OrderAPI} = require('../../utils/api/api-marketing-promotion/order_list')
 const randomizer = require('../../helper/randomizer_user_saas')
 
 let apiContext1, login1, apiContext2, login2, apiContext3, login3, order
-let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, myOrderPage, env
+let saaSDashboard, loginPage, homePage, pointOfSalesProductListpage, registerPage, editProfilePage, mailtrapPage, myOrderPage, loyalty_Login, loyalty_MainPage, loyaltyMainPage, env
 
 test.describe.configure({ mode: 'parallel' });
 // tag @dekstop-e2e-pos-discount_prroduct-smoke-parallel
@@ -23,6 +23,9 @@ test.beforeEach(async({page}, testInfo)=>
     mailtrapPage = saaSDashboard.getMailtrapPage();
     pointOfSalesProductListpage = saaSDashboard.getPointOfSalesProductListPage();
     myOrderPage = saaSDashboard.getMyOrderPage();
+    loyalty_Login = saaSDashboard.getLoyalty_Login();
+    loyalty_MainPage = saaSDashboard.getLoyalty_MainPage();
+    loyaltyMainPage = saaSDashboard.getLoyalty_MainPage();
     env = process.env.ENV;
 });
     test('POS retur buy 1 product and retur 1  product using promotion pembelian minimum  single payment cash (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos_retur_payment @posretur1 @posretur1staging)', async ({page})=>
@@ -42,7 +45,7 @@ test.beforeEach(async({page}, testInfo)=>
     const sels_data = {name:'kuncoro'}
     const order_note = {note:''}
     const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
-    const payment_data = {reference :'1234567890', method:'Tunai', spesific_payment1:'', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+    const payment_data = {reference :'1234567890', method:'Tunai', spesific_payment1:'', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', total_harus_bayar: ''}
     const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
     const retur_data = {qtt:'1', total_value_retur : '', retur_code : ''}
     const split_payment_data = {Credit_retur:'', Tunai:''}
@@ -70,7 +73,7 @@ test.beforeEach(async({page}, testInfo)=>
     await pointOfSalesProductListpage.cashierInputReference(payment_data)
     await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
 
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
 
@@ -118,7 +121,7 @@ test.beforeEach(async({page}, testInfo)=>
     await pointOfSalesProductListpage.cashierInputReference(payment_data)
     await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
 
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
 
@@ -207,7 +210,7 @@ test.beforeEach(async({page}, testInfo)=>
    await pointOfSalesProductListpage.cashierInputReference(payment_data)
    await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
    
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
     await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
@@ -312,7 +315,7 @@ test.beforeEach(async({page}, testInfo)=>
    await pointOfSalesProductListpage.cashierInputReference(payment_data)
    await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
    
-    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+    await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
     await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
@@ -336,6 +339,101 @@ test.beforeEach(async({page}, testInfo)=>
     await myOrderPage.cashierClosePopupRetur()
 });
 
+test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_prroduct-smoke-parallel @pos_loyalty_point @posretur4 @posretur4staging)', async ({page})=>
+    {
+        const account = {email:'melakapca@gmail.com', password:'masuk123'};
+        const loyalty_url = { login:'https://luxcrime.loyalty.staging.melaka.io/login'}
+        const UserData = {email : 'loyaltyautotiga@gmail.com', Password : 'masuk123'}
+        const open_cashier_balance = '1000'
+        const product = {product1:'Nona Rara Atasan Hijau'}
+        const product_qtt = {product1:'1'}
+       
+        const PointData = {initial_point : '', after_claim_point : '', point_use : ''}
+        const loyalty_point = {list_popup_loyalty_point:'', get_loyalty_point_value:'', total_point_after_transaction: '', total_point_after_retur: ''}
+        const recipient_data = {type:'Regular', name:'loyalty auto tiga', phone_number:'+6289982101000', email:'loyaltyautotiga@gmail.com', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+        const payment_data = {sisa_pembayaran:'',scond_amount :'',first_amount :'1000000',reference :'1234567890', method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment1:'BCA', spesific_payment2:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', total_harus_bayar: ''}
+        const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+        
+        const retur_data = {product_retur_name:'Nona Rara Atasan Hijau', qtt: '1', total_value_retur1 : '', retur_code1 : '', product_retur_name2:'belakang gts', qtt2:'1', total_value_retur2 : '', retur_code2 : '', qtt3:'1', total_value_retur3 : '', retur_code3 : '', qtt4:'1', total_value_retur4 : '', retur_code4 : '', total_value_retur : '', totalValuePopUpRetur : '', total_retur_value : ''}
+        test.slow();
+
+        await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+        await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+        await loyalty_MainPage.UserCheckInitialPointThatTheyHave(PointData)
+        await loyalty_MainPage.userLogOut()
+
+        // Go to login page
+        await loginPage.goToPosLoginPage();
+        // Login to POS
+        await loginPage.loginWithValidEmailToPos(account.email, account.password);
+        // Open cashier menu
+        await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+        // serarch product and add product and set qtt
+        await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+        await pointOfSalesProductListpage.addQttProduct1(product_qtt);
+        //Choose customer POS and do the transaction
+        await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
+        await pointOfSalesProductListpage.cashierClickPilihPembayaran();
+        await pointOfSalesProductListpage.cashierGetTotalHarusBayarInPopupPayment(payment_data);
+        await pointOfSalesProductListpage.cashierChooicePaymentUsingCash(payment_data);
+        await pointOfSalesProductListpage.cashierInputSinglePaymentTunaiUsingClickUangPasButton(payment_data);
+        await pointOfSalesProductListpage.cashierClickSimpanButton(payment_data);
+        await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
+        await pointOfSalesProductListpage.getpoinValidateSucessPopup(loyalty_point);
+        //Validate calculation of points earned by customers
+        await pointOfSalesProductListpage.validateCalculationOfPoint(payment_data, loyalty_point);
+        
+        await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
+        
+        await pointOfSalesProductListpage.cashierGoToOrderList();
+        await myOrderPage.cashierSearchOrder(transaction_data);
+        await myOrderPage.cashierGoToDetailTransaction();
+        //Validate customer's point displayed in OMS
+        await myOrderPage.cashierValidatePointInOMS(loyalty_point)
+        
+        await myOrderPage.cashierCloseDetailPopupOrder();
+        await myOrderPage.goToKasirMenu();
+        //Validate current total customer's point after transaction
+        await pointOfSalesProductListpage.cashierValidateTotalPointCustomer(recipient_data, loyalty_point); 
+        await pointOfSalesProductListpage.cashierChooseCustomer();
+        await pointOfSalesProductListpage.cashierClickInfoTambahan();
+        await pointOfSalesProductListpage.cashierLogout();
+
+        //Go to loyalty page to validate current total customer's point after transaction in loyalty main page and riwayat point page
+        await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+        await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+        await loyalty_MainPage.buyerValidateTotalPointInLoyaltyPageAfterPosTransaction(loyalty_point)
+        await loyaltyMainPage.goToRiwayatPoint()
+        await loyalty_MainPage.buyerValidateRiwayatPointAfterPosTransaction(transaction_data, loyalty_point)
+        await loyalty_MainPage.buyerClickBackButtonFromRiwayatPoint()
+
+        await loyalty_MainPage.userLogOut()
+        
+        //Retur process
+        // Go to login page
+        await loginPage.goToPosLoginPage();
+        // Login to POS
+        await loginPage.loginWithValidEmailToPos(account.email, account.password);
+        await pointOfSalesProductListpage.cashierGoToOrderList();
+        await myOrderPage.cashierSearchOrder(transaction_data);
+        await myOrderPage.cashierClickReturButton();
+
+        await myOrderPage.cashierInputPartialReturQttInReturFieldSingleProduct(retur_data);
+        await myOrderPage.cashierClickReturButtonInReturPopup();
+        await myOrderPage.cashierCloseReturSucessPopup();
+        
+        await myOrderPage.goToKasirMenu();
+        //Validate current total customer's point after return in POS
+        await pointOfSalesProductListpage.cashierValidateTotalPointCustomerAfterFullRetur(recipient_data, loyalty_point); 
+
+        await pointOfSalesProductListpage.cashierLogout();
+
+        //Go to loyalty page to validate current total customer's point after return in loyalty main page and riwayat point page
+        await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+        await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+        await loyalty_MainPage.buyerValidateTotalPointAfterPosFullReturn(loyalty_point, transaction_data)
+    });
+
 //POS Production
 //Case 1
     test('POS retur buy 1 product and retur 1  product using promotion pembelian minimum  single payment cash (tags : @e2e-production-pos-desktop @dekstop-e2e-pos-discount_prroduct-production-parallel @pos_retur_payment @posretur1 @posretur1prod)', async ({page})=>
@@ -355,7 +453,7 @@ test.beforeEach(async({page}, testInfo)=>
         const sels_data = {name:'kuncoro'}
         const order_note = {note:''}
         const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
-        const payment_data = {reference :'1234567890', method:'Tunai', spesific_payment1:'', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0'}
+        const payment_data = {reference :'1234567890', method:'Tunai', spesific_payment1:'', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', total_harus_bayar: ''}
         const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
         const retur_data = {qtt:'1', total_value_retur : '', retur_code : '', total_qtt_retur : ''}
         const split_payment_data = {Credit_retur:'', Tunai:''}
@@ -383,7 +481,7 @@ test.beforeEach(async({page}, testInfo)=>
         await pointOfSalesProductListpage.cashierInputReference(payment_data)
         await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
 
-        await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+        await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
         await pointOfSalesProductListpage.cashierGoToOrderList();
         await myOrderPage.cashierSearchOrder(transaction_data);
 
@@ -431,7 +529,7 @@ test.beforeEach(async({page}, testInfo)=>
         await pointOfSalesProductListpage.cashierInputReference(payment_data)
         await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
 
-        await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+        await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
         await pointOfSalesProductListpage.cashierGoToOrderList();
         await myOrderPage.cashierSearchOrder(transaction_data);
 
@@ -523,7 +621,7 @@ test.beforeEach(async({page}, testInfo)=>
             await pointOfSalesProductListpage.cashierInputReference(payment_data)
             await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
 
-            await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+            await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
             await pointOfSalesProductListpage.cashierGoToOrderList();
             await myOrderPage.cashierSearchOrder(transaction_data);
             await myOrderPage.cashierValidateFirstProductInOrderList(transaction_data, order_list);
@@ -644,7 +742,7 @@ test.beforeEach(async({page}, testInfo)=>
             await pointOfSalesProductListpage.cashierInputReference(payment_data)
             await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
             
-            await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data)
+            await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
             await pointOfSalesProductListpage.cashierGoToOrderList();
             await myOrderPage.cashierSearchOrder(transaction_data);
             await myOrderPage.cahierValidateOrderInListTransaction(transaction_data, payment_data);
@@ -679,6 +777,101 @@ test.beforeEach(async({page}, testInfo)=>
             await myOrderPage.cashierClosePopupRetur()
         });
 
+    test('Customer get point from POS transaction in production (tags : @dekstop-e2e-pos-discount_prroduct-production-parallel @pos_loyalty_point_prod @posretur4 @posretur4prod)', async ({page})=>
+        {
+            const account = {email:'sdet-production-a@hypefast.id', password:'Testingprod123!'}
+            const loyalty_url = { login:'https://tokosdet.loyalty.melaka.app/'}
+            const UserData = {email : 'loyaltyautoprod2@gmail.com', Password : 'masuk123'}
+            const open_cashier_balance = '1000'
+            const product = {product1:'Nona Orange'}
+            const product_qtt = {product1:'3'}
+            
+            const PointData = {initial_point : '', after_claim_point : '', point_use : ''}
+            const loyalty_point = {list_popup_loyalty_point:'', get_loyalty_point_value:'', total_point_after_transaction: '', total_point_after_retur: ''}
+            const recipient_data = {type:'Regular', name:'Loyalty Auto Prod 2', phone_number:'+6281410635349', email:'loyaltyautoprod2@gmail.com', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+            const payment_data = {sisa_pembayaran:'',scond_amount :'',first_amount :'1000000',reference :'1234567890', method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment1:'BCA', spesific_payment2:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', total_harus_bayar: ''}
+            const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
+            
+            const retur_data = {product_retur_name:'Nona Orange', qtt:'3', total_value_retur1 : '', retur_code1 : '', product_retur_name2:'belakang gts', qtt2:'1', total_value_retur2 : '', retur_code2 : '', qtt3:'1', total_value_retur3 : '', retur_code3 : '', qtt4:'1', total_value_retur4 : '', retur_code4 : '', total_value_retur : '', totalValuePopUpRetur : '', total_retur_value : ''}
+            test.slow();
+
+            await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+            await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+            await loyalty_MainPage.UserCheckInitialPointThatTheyHave(PointData)
+            await loyalty_MainPage.userLogOut()
+
+            // Go to login page
+            await loginPage.goToPosproductionLoginPage();
+            // Login to POS
+            await loginPage.loginWithValidEmailToPos(account.email, account.password);
+            // Open cashier menu
+            await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+            // serarch product and add product and set qtt
+            await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+            await pointOfSalesProductListpage.addQttProduct1(product_qtt);
+            //Choose customer POS and do the transaction
+            await pointOfSalesProductListpage.chooseExistingRegularCustomerAndUseForOrderOnDesktopThatHavePoint(recipient_data, loyalty_point);
+            await pointOfSalesProductListpage.cashierClickPilihPembayaran();
+            await pointOfSalesProductListpage.cashierGetTotalHarusBayarInPopupPayment(payment_data);
+            await pointOfSalesProductListpage.cashierChooicePaymentUsingCash(payment_data);
+            await pointOfSalesProductListpage.cashierInputSinglePaymentTunaiUsingClickUangPasButton(payment_data);
+            await pointOfSalesProductListpage.cashierClickSimpanButton(payment_data);
+            await pointOfSalesProductListpage.cashierClickSelesaikanTransaksi()
+            await pointOfSalesProductListpage.getpoinValidateSucessPopup(loyalty_point);
+            //Validate calculation of points earned by customers
+            await pointOfSalesProductListpage.validateCalculationOfPoint(payment_data, loyalty_point);
+            
+            await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
+            
+            await pointOfSalesProductListpage.cashierGoToOrderList();
+            await myOrderPage.cashierSearchOrder(transaction_data);
+            await myOrderPage.cashierGoToDetailTransaction();
+            //Validate customer's point displayed in OMS
+            await myOrderPage.cashierValidatePointInOMS(loyalty_point)
+            
+            await myOrderPage.cashierCloseDetailPopupOrder();
+            await myOrderPage.goToKasirMenu();
+            //Validate current total customer's point after transaction
+            await pointOfSalesProductListpage.cashierValidateTotalPointCustomer(recipient_data, loyalty_point); 
+            await pointOfSalesProductListpage.cashierChooseCustomer();
+            await pointOfSalesProductListpage.cashierClickInfoTambahan();
+            await pointOfSalesProductListpage.cashierLogout();
+
+            //Go to loyalty page to validate current total customer's point after transaction in loyalty main page and riwayat point page
+            await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+            await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+            await loyalty_MainPage.buyerValidateTotalPointInLoyaltyPageAfterPosTransaction(loyalty_point)
+            await loyaltyMainPage.goToRiwayatPoint()
+            await loyalty_MainPage.buyerValidateRiwayatPointAfterPosTransaction(transaction_data, loyalty_point)
+            await loyalty_MainPage.buyerClickBackButtonFromRiwayatPoint()
+
+            await loyalty_MainPage.userLogOut()
+        
+            //Retur process
+            // Go to login page
+            await loginPage.goToPosLoginPage();
+            // Login to POS
+            await loginPage.loginWithValidEmailToPos(account.email, account.password);
+            await pointOfSalesProductListpage.cashierGoToOrderList();
+            await myOrderPage.cashierSearchOrder(transaction_data);
+            await myOrderPage.cashierClickReturButton();
+    
+            await myOrderPage.cashierInputPartialReturQttInReturFieldSingleProduct(retur_data);
+            await myOrderPage.cashierClickReturButtonInReturPopup();
+            await myOrderPage.cashierCloseReturSucessPopup();
+            
+            await myOrderPage.goToKasirMenu();
+            //Validate current total customer's point after return in POS
+            await pointOfSalesProductListpage.cashierValidateTotalPointCustomerAfterFullRetur(recipient_data, loyalty_point); 
+    
+            await pointOfSalesProductListpage.cashierLogout();
+    
+            //Go to loyalty page to validate current total customer's point after return in loyalty main page and riwayat point page
+            await loyalty_Login.buyerGoToLoyaltyLoginPage(loyalty_url)
+            await loyalty_Login.buyerLoginUsingValidEmail(UserData)
+            await loyalty_MainPage.buyerValidateTotalPointAfterPosFullReturn(loyalty_point, transaction_data)
+        });
+            
 // Order
 test('test scenario(tags: @xxxx )', async({page})=>{
     const account = {email:'zurasyarifah@gmail.com', password:'zuratesting123!'};

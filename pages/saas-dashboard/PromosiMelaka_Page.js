@@ -77,11 +77,12 @@ class PromosiMelaka_Page{
         console.log("Shipping Promo Aturan Promosi= " + promotion_create_data.promotion_rules)
     }
     async clickLihatDetailPromotionInList(){
+        await this.page.waitForTimeout(2000);
         await this.page.click(this.lihat_detail_aturan_promosi, { timeout: 10000 });
     }
     async validatePromosiOngkirInDetailPromotion(promotion_create_data){
         console.log("---Validation in Detail Promotion---")
-        await this.page.waitForTimeout(3000);
+        await this.page.waitForTimeout(5000);
         var detail_promotion_promo_name = await this.page.inputValue(this.promotion_name_detail_popup_promotion_list);
         expect(promotion_create_data.name).toEqual(detail_promotion_promo_name);
         console.log("Promotion name= " + detail_promotion_promo_name)

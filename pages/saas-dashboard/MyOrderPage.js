@@ -1399,6 +1399,14 @@ async cashierValidateDetailTransactionUsingCreditAndCasPaymentMetodeSingleProduc
 
 }
 
+async cashierValidatePointInOMS(loyalty_point){
+    await this.page.waitForTimeout(1000); 
+    const get_poin_detail_order = await this.page.textContent(this.get_poin_detail_order);
+    const get_poin_detail_order_int = parseInt(get_poin_detail_order.replace(/\D/g, ""));
+    console.log('Customer point in OMS = ' + get_poin_detail_order_int);
+    expect(loyalty_point.get_loyalty_point_value).toEqual(get_poin_detail_order_int);
+}
+
 async selsValidateOrderDataInOrderList(OrderData, CustomerData){
     console.log("")
     console.log("--------------- ada ada di step : selsValidateOrderDataInOrderList -----------------")
@@ -8353,18 +8361,18 @@ async goToKasirMenu() {
     await this.page.click(this.kasir_menu, {timeout:20000});
 }
 
-async validategetpoin(get_loyalty_point, buyer_name_detail) {
+async validategetpoin(loyalty_point, buyer_name_detail) {
 // validasi point yang di dapat di detail checkout
 var value_poin_detail_order = await this.page.textContent(this.get_poin_detail_order);
 var value_poin_detail_order_int = parseInt(value_poin_detail_order.replace(/\D/g, ""));
 
-get_loyalty_point.get_loyalty_point_value == value_poin_detail_order_int ;
+loyalty_point.get_loyalty_point_value == value_poin_detail_order_int ;
 
 var recipient_name = await this.page.textContent(this.my_order_detail_popup_recipient_name);
 buyer_name_detail.recipient_name_detail = recipient_name ;
 
 console.log(recipient_name);
-console.log(get_loyalty_point.get_loyalty_point_value);
+console.log(loyalty_point.get_loyalty_point_value);
 console.log(value_poin_detail_order_int);
 }
 

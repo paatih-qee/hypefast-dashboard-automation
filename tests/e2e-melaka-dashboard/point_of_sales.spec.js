@@ -3396,7 +3396,7 @@ test('Validate successfully created order using invoice payment method and add n
     const channel = 'Toko ego !'
     const discount_data = {type:'', value:'', discount_price:''}
     const confirm_payment_method = 'Tunai'
-    const get_loyalty_point = {get_loyalty_point_value:''}
+    const loyalty_point = {get_loyalty_point_value:''}
     const buyer_name_detail = {recipient_name_detail:''}
 
     test.slow();
@@ -3421,7 +3421,7 @@ test('Validate successfully created order using invoice payment method and add n
     // Validate success transaction popup content
     await pointOfSalesProductListpage.validateSuccessTransactionPopupContent(recipient_data, payment_data, product_variant_1, product_variant_2);
     // validate poin yang di dapetin di popup sukses
-    await pointOfSalesProductListpage.getpoinValidateSucessPopup(get_loyalty_point);
+    await pointOfSalesProductListpage.getpoinValidateSucessPopup(loyalty_point);
     // Validate pos order on my order
     await myOrderPage.directlyGoToPosMyOrderPage();
     // Dismiss notification popup
@@ -3434,13 +3434,13 @@ test('Validate successfully created order using invoice payment method and add n
     await myOrderPage.validateOrderListPointOfSales(payment_data, product_variant_1, product_variant_2);
     await myOrderPage.validateRecipientPointOfSalesOnOrderDetailOnDesktop(channel, recipient_data, payment_data);
     await myOrderPage.validatePaymentMethodOnOrderDetail(payment_data.method)
-    await myOrderPage.validategetpoin(get_loyalty_point, buyer_name_detail);
+    await myOrderPage.validategetpoin(loyalty_point, buyer_name_detail);
     await myOrderPage.validateProductNamePointOfSalesOnOrderDetail(product_variant_1, product_variant_2);
     await myOrderPage.validateProductPricesPointOfSalesOnOrderDetail(discount_data, product_variant_1, product_variant_2);
     await myOrderPage.validateOrderHistoryPointOfSalesOnOrderDetail(payment_data.status_order);
     await myOrderPage.closeDetailPopuptransaction();
     await myOrderPage.goToKasirMenu();
-    await pointOfSalesProductListpage.checkgetPoinInRecipientList(get_loyalty_point, buyer_name_detail);
+    await pointOfSalesProductListpage.checkgetPoinInRecipientList(loyalty_point, buyer_name_detail);
 
     
     
