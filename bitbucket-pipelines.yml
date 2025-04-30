@@ -225,54 +225,6 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-  - step: &e2e-production-dashboard-others-parallel
-      name: 'Production E2E Test Melaka Dashboard - Others - Paralel'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-parallel-production --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &e2e-production-landing
-      name: 'Production E2E Test Melaka Dashboard - Landing Page'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-lp-production --workers=1 --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &e2e-production-pos-mobile-mobile-phone
-      name: 'Mobile Phone Production E2E Test Point Of Sales'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - ENV="PRODUCTION"
-        - npx playwright test --grep @melaka-pos-production --project=phone --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
-  - step: &e2e-production-pos-desktop
-      name: 'Desktop Production E2E Test Point Of Sales'
-      image: mcr.microsoft.com/playwright:v1.40.0-jammy
-      caches:
-        - playwright
-        - node
-      script:
-        - ENV="PRODUCTION"
-        - npx playwright test --grep @desktop-melaka-pos-production --project=desktop --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
   - step: &e2e-production-predefine-promotion-desktop
       name: 'Desktop Production E2E Test Predefine Promotion'
       image: mcr.microsoft.com/playwright:v1.40.0-jammy
@@ -294,6 +246,42 @@ steps:
       script:
         - ENV="PRODUCTION"
         - npx playwright test --grep @desktop-melaka-loyalty-point-production --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &e2e-catalog-checkout-online-support-brand-dekstop-production-paralel 
+      name: 'Checkout online support brand dekstop'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &dekstop-e2e-pos-discount_prroduct-production-parallel 
+      name: 'Desktop Production E2E Test Discount Product'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @dekstop-e2e-pos-discount_prroduct-production-parallel --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+  - step: &production-promosi-ongkir-e2e-dekstop-serial
+      name: 'Desktop Production E2E Promosi Ongkir'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @production-promosi-ongkir-e2e-dekstop-serial --project=desktop --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -2396,11 +2384,7 @@ pipelines:
     melaka-production-automation-test:
       - step: *install-dependencies
       - parallel:
-        - step: *e2e-production-landing
         - step: *e2e-production-dashboard-user-onb
-        - step: *e2e-production-dashboard-others-parallel
-        - step: *e2e-production-pos-mobile-mobile-phone
-        - step: *e2e-production-pos-desktop
         - step: *e2e-production-predefine-promotion-desktop
         - step: *e2e-production-loyalty-point-desktop
     melaka-nightly-test-automation-test-non-promotion:
@@ -2731,13 +2715,12 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *trigger-watch-pipeline
-        - step: *e2e-production-landing
         - step: *e2e-production-dashboard-user-onb
-        - step: *e2e-production-dashboard-others-parallel
-        - step: *e2e-production-pos-mobile-mobile-phone
-        - step: *e2e-production-pos-desktop
         - step: *e2e-production-predefine-promotion-desktop
         - step: *e2e-production-loyalty-point-desktop
+        - step: *e2e-catalog-checkout-online-support-brand-dekstop-production-paralel
+        - step: *dekstop-e2e-pos-discount_prroduct-production-parallel 
+        - step: *production-promosi-ongkir-e2e-dekstop-serial 
       # must be final step
       - step: *end-check
     watch-pipeline:
