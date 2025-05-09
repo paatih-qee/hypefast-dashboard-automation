@@ -298,6 +298,9 @@ class Voucher_CreatePage{
     }
 
     async chooseEndDate(voucher_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP chooseEndDate-----");
+        console.log("=========================================");
         await this.page.fill(this.callendar_end_date, voucher_data.end_date);
         console.log(voucher_data.end_date);
     }

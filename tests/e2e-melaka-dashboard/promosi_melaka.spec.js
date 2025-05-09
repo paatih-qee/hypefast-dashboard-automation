@@ -32,7 +32,7 @@ test.beforeEach(async({page}, testInfo)=>
 test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumnya (tags: @promosiperprodak1 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Melaka kasir', product1 : '', product2:'Pisau Dapur', percent:'5', nominal:'1000'};
-    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Manual'}
+    const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Manual'}
     const create_data = {harga_product_1 :'' ,  sku_product_1:'', stock_product_1 : '', harga_product_2 :'' ,  sku_product_2:'', stock_product_2 : ''}
     const add_product = {panjang : '5', lebar:'5', tinggi : '5', weight : '100', sni : '1234',bpom:'1234',product_sku :'', stock :'1111', price : '10000',name : await randomizer.RandomPromotionName(), description : ' untuk promosi perprodak cuiiii '}
     const product = {product1:'', product2:'z POS DisVou', product3:'depan lx', product4:'belakang gts'}
@@ -71,7 +71,7 @@ test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumn
     await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
     await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
     await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
-    await promosiMelaka_CreatePage.selectPromosiPerprodak(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
     await promosiMelaka_CreatePage.ClickPilihProductButton()
     await promosiMelaka_CreatePage.searchProduct1InPopupProduct(promotion_data)
     await promosiMelaka_CreatePage.getInfoProduct1(create_data)
@@ -110,7 +110,7 @@ test('Create Promosi perprodak menggunakan persentase dan create prodak sebelumn
 test('Create promosi ongkir and inactivate the promotion on staging (tags: @shippingpromotion-staging @promosi-ongkir-e2e-dekstop-serial)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
     const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Catalog Nona Online'};
-    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
+    const promotion_create_data = {promotion_rules: 'Promo Ongkos Kirim',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7635-catalog-nona-online', name:'Catalog Nona Online'}
     const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
     const price_perproduct = {product1 : ''}
@@ -164,7 +164,7 @@ test('Create promosi ongkir and inactivate the promotion on staging (tags: @ship
     await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
     await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
     await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
-    await promosiMelaka_CreatePage.selectPromosiOngkir(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
     await promosiMelaka_CreatePage.inputMinNominalOrderShipping(promotion_create_data)
     await promosiMelaka_CreatePage.inputMaxDiscountShipping(promotion_create_data)
     await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
@@ -218,7 +218,7 @@ test('Create promosi ongkir and inactivate the promotion on staging (tags: @ship
 test('Create promosi ongkir and inactivate the promotion on production (tags: @production-shipping-promotion @production-promosi-ongkir-e2e-dekstop-serial)', async ({page})=> {
     const account = {email:'sdetproductionb@gmail.com', password:'Testingprod123!'};
     const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Katalog Shipping'};
-    const promotion_create_data = {promotion_rules: '',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
+    const promotion_create_data = {promotion_rules: 'Promo Ongkos Kirim',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order: '10000', max_discount: '20000', aktivasi_promosi: 'Otomatis'};
     const catalog_url = {url: 'https://c.market.melaka.app/296-katalog-shipping', name:'Katalog Shipping'}
     const promotion_menu_url = {url: 'https://dashboard.melaka.app/promotion/store'}
     const price_perproduct = {product1 : ''}
@@ -273,7 +273,7 @@ test('Create promosi ongkir and inactivate the promotion on production (tags: @p
     await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
     await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
     await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
-    await promosiMelaka_CreatePage.selectPromosiOngkir(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
     await promosiMelaka_CreatePage.inputMinNominalOrderShipping(promotion_create_data)
     await promosiMelaka_CreatePage.inputMaxDiscountShipping(promotion_create_data)
     await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
@@ -324,3 +324,57 @@ test('Create promosi ongkir and inactivate the promotion on production (tags: @p
     await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirNotAvailable()
 });
 
+//Promotion Cashier Production
+test('Create a new promotion minimum order value with fixed amount discount single tier for cashier only (tags: @production-cashier-promotion @production-promotion-e2e-dekstop-serial @test-nih)', async ({page})=> {
+    const account = {email:'sdetproductionb@gmail.com', password:'Testingprod123!'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'Melaka kasir'};
+    const promotion_create_data = {promotion_rules: 'Nominal Pembelian Minimum',name:'',start_date : '', end_date : '', start_time: '', end_time:'', min_nominal_order_schema: '10000', aktivasi_promosi: 'Otomatis', discount_value: '1000'};
+    const product_qtt = {product1:'1'}
+    const open_cashier_balance = '1000'
+    const product = {product1:'NRB Hijau'}
+    const promotion_menu_url = {url: 'https://dashboard.melaka.app/promotion/store'}
+    
+    //await landingPage.goToHomePage()
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    //Create promosi ongkir
+    await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.ClickTambahPromosiBaruButton();   
+    await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
+    await promosiMelaka_CreatePage.selectMelakaKasirInRadioBtn();
+    await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
+    await promosiMelaka_CreatePage.setEndDate()
+    await promosiMelaka_CreatePage.getEndDate(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
+    await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
+    await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
+    await promosiMelaka_CreatePage.chooseNominalDiscount()
+    await promosiMelaka_CreatePage.inputNominalDiscount(promotion_create_data)
+    await promosiMelaka_CreatePage.inputMinPembelian(promotion_create_data)
+    await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
+    await promosiMelaka_CreatePage.clickSimpanButton()
+    
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+
+    await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
+    await promosiMelaka_Page.validateLocationCatalogPromotionInList(promotion_data)
+    await promosiMelaka_Page.validateAturanPromosiPromotionInList(promotion_create_data)
+    await promosiMelaka_Page.checkStatusPromotionActive()
+    await promosiMelaka_Page.clickLihatDetailPromotionInList()
+    await promosiMelaka_Page.validatePromosiNominalPembelianMinimum(promotion_create_data)
+
+    //Checking on POS
+    await loginPage.goToPosproductionLoginPage();
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+    await pointOfSalesProductListpage.cashierAddToCartProduct1(product);
+    await pointOfSalesProductListpage.addQttProduct1(product_qtt)
+    await pointOfSalesProductListpage.cashierValidateAutoPromotionApplied(promotion_create_data, promotion_data)
+
+    await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
+
+    await promosiMelaka_Page.NonaktifkanPromotion()
+    await promosiMelaka_Page.KonfirmationNonaktifPromotionInPopupConfirmatio()
+    await promosiMelaka_Page.checkStatusPromotionNonaktif()
+})

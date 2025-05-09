@@ -29,7 +29,7 @@ test.beforeEach(async({page}, testInfo)=>
 test('create Voucher using percentage,without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher1 @voucher_e2e_dekstop)', async ({page})=> {
     // not valid, because user create catalog with same name
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
-    const voucher_data = {location : 'kasir' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
+    const voucher_data = {location : 'kasir' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '2029-08-12', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
     const data_create ={status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
     const OrderData = {voucherCode : ''}
 
@@ -45,7 +45,7 @@ test('create Voucher using percentage,without max potongan Voucher, using code s
     await voucher_CreatePage.choicePercentageRadioButton();
     await voucher_CreatePage.inputPercentageValue(voucher_data, data_create);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.choiceCreateSameCode();
     await voucher_CreatePage.choiceLimitedVoucherQuota();
@@ -102,7 +102,7 @@ test('create Voucher using percentage,without max potongan Voucher, using code s
 test('create Voucher using percentage,with max potongan Voucher, using code serupa, and voucher tidak terbatas (tags: @voucher2 @voucher_e2e_dekstop)', async ({page})=> {
     // not valid, because user create catalog with same name
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
-    const voucher_data = {Maksimum_potongan : '10000', location : 'Kasir' ,voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
+    const voucher_data = {Maksimum_potongan : '10000', location : 'Kasir' ,voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '2029-09-01', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
     const data_create ={Maksimum_potongan : '', status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
     const OrderData = {voucherCode : ''}
 
@@ -120,7 +120,7 @@ test('create Voucher using percentage,with max potongan Voucher, using code seru
     await voucher_CreatePage.choiceMaxPotonganTogle();
     await voucher_CreatePage.setMaxPotongan(voucher_data, data_create);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.choiceCreateSameCode();
     await voucher_CreatePage.choiceUnlimitedVoucherQuota();
@@ -156,7 +156,7 @@ test('create Voucher using percentage,with max potongan Voucher, using code seru
 test('check using same voucher code for unic code multiple quota (tags: @voucher5 @voucher_e2e_dekstop)', async ({page})=> {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const voucher_data = {existing_name: 'voucher untuk duplicate',voucher_code_uniq : await randomizer.RandomVoucherCode(), Exis_code : 'duplicate', wrong_voucher_code : '1 2 3 4' , uniq_voucher : '111', third_uniq_voucher : '333', second_uniq_voucher : '222', first_uniq_voucher : '111', quota_voucher : '3', Maksimum_potongan : '10000', location : 'kasir' ,voucher_quota : '3', voucher_code : "duplicate", name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '', minimum_pembelian_value : '30000', tipe_voucher: 'Diskon Order', total_days: ''} ;
-    const data_create ={quota_voucher : '' , first_uniq_voucher :'' ,second_uniq_voucher : '', third_uniq_voucher : '333', Maksimum_potongan : '', status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
+    const data_create ={quota_voucher : '' , first_uniq_voucher :'' ,second_uniq_voucher : '', third_uniq_voucher : '333', Maksimum_potongan : '', status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '2029-12-30', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
     const OrderData = {voucherCode : ''}
 
     // Go to login page
@@ -173,7 +173,7 @@ test('check using same voucher code for unic code multiple quota (tags: @voucher
     await voucher_CreatePage.choiceMaxPotonganTogle();
     await voucher_CreatePage.setMaxPotongan(voucher_data, data_create);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
 
     await voucher_CreatePage.choiceUniqCodeManual();
@@ -222,7 +222,7 @@ test('check using same voucher code for unic code multiple quota (tags: @voucher
 
 test('check using same voucher code (tags: @voucher3 @voucher_e2e_dekstop)', async ({page})=> {
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
-    const voucher_data = {wrong_voucher_code : '1 2 3 4' , uniq_voucher : '111', third_uniq_voucher : '333', second_uniq_voucher : '222', first_uniq_voucher : '111', quota_voucher : '3', Maksimum_potongan : '10000', location : 'kasir' ,voucher_quota : '3', voucher_code : "duplicate", name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '', minimum_pembelian_value : '30000', tipe_voucher: 'Diskon Order', total_days: ''} ;
+    const voucher_data = {wrong_voucher_code : '1 2 3 4' , uniq_voucher : '111', third_uniq_voucher : '333', second_uniq_voucher : '222', first_uniq_voucher : '111', quota_voucher : '3', Maksimum_potongan : '10000', location : 'kasir' ,voucher_quota : '3', voucher_code : "duplicate", name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '30000', tipe_voucher: 'Diskon Order', total_days: ''} ;
     const data_create ={Maksimum_potongan : '', status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
     const OrderData = {voucherCode : ''}
 
@@ -240,7 +240,7 @@ test('check using same voucher code (tags: @voucher3 @voucher_e2e_dekstop)', asy
     await voucher_CreatePage.choiceMaxPotonganTogle();
     await voucher_CreatePage.setMaxPotongan(voucher_data, data_create);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
 
     await voucher_CreatePage.choiceCreateSameCode();
@@ -288,7 +288,7 @@ test('check using same voucher code for unic code multiple quota (tags: @voucher
 //Catalog voucher staging
 test('Create voucher diskon order, using percentage, without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher6 @voucher_e2e_dekstop @voucher_catalog_1)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
-    const voucher_data = {location : 'Catalog Nona Online' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '10', start_date : '', end_date : '', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
+    const voucher_data = {location : 'Catalog Nona Online' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '10', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
     const data_create ={status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : '', value : ''};
     const OrderData = {voucherCode : ''}
 
@@ -307,7 +307,7 @@ test('Create voucher diskon order, using percentage, without max potongan Vouche
 
 
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.choiceCreateSameCode();
     await voucher_CreatePage.choiceLimitedVoucherQuota();
@@ -342,7 +342,7 @@ test('Create voucher diskon order, using percentage, without max potongan Vouche
 
 test('Create voucher diskon order, using percentage,with max potongan voucher, using code serupa, and voucher tidak terbatas (tags: @voucher7 @voucher_e2e_dekstop @voucher_catalog_2)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
-    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online', voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '10', start_date : '', end_date : '', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
+    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online', voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '10', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : 'Unlimited', voucher_code : ''};
     const OrderData = {voucherCode : ''}
 
@@ -361,7 +361,7 @@ test('Create voucher diskon order, using percentage,with max potongan voucher, u
     await voucher_CreatePage.choiceMaxPotonganTogle();
     await voucher_CreatePage.setMaxPotongan(voucher_data, data_create);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.choiceCreateSameCode();
     await voucher_CreatePage.choiceUnlimitedVoucherQuota();
@@ -394,7 +394,7 @@ test('Create voucher diskon order, using percentage,with max potongan voucher, u
 
 test('Create voucher diskon order, using nominal, using code uniq manual (tags: @voucher8 @voucher_e2e_dekstop @voucher_catalog_3)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
-    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '2', voucher_code_uniq : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '1000', start_date : '', end_date : '', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
+    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '2', voucher_code_uniq : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '1000', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', first_uniq_voucher : '', second_uniq_voucher : ''};
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7635-catalog-nona-online', name:'Catalog Nona Online'}
     const price_perproduct = {product1 : ''}
@@ -433,7 +433,7 @@ test('Create voucher diskon order, using nominal, using code uniq manual (tags: 
     await voucher_CreatePage.chooseNominalRadioButton();
     await voucher_CreatePage.inputNominalDiskon(voucher_data);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.choiceUniqCodeManual() 
     await voucher_CreatePage.inputQuotaVoucherUniqCOde(voucher_data, data_create)
@@ -480,7 +480,7 @@ test('Create voucher diskon order, using nominal, using code uniq manual (tags: 
 
 test('Create voucher diskon order, using nominal, using code uniq otomatis (tags: @voucher9 @voucher_e2e_dekstop @voucher_catalog_4)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
-    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '1', voucher_code_uniq : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '1000', start_date : '', end_date : '', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
+    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '1', voucher_code_uniq : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '1000', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code_uniq : ''};
     const OrderData = {voucherCode : ''}
 
@@ -497,7 +497,7 @@ test('Create voucher diskon order, using nominal, using code uniq otomatis (tags
     await voucher_CreatePage.chooseNominalRadioButton();
     await voucher_CreatePage.inputNominalDiskon(voucher_data);
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.chooseUniqCodeOtomatis()
     await voucher_CreatePage.inputKodeAwalVoucher(voucher_data);
@@ -530,7 +530,7 @@ test('Create voucher diskon order, using nominal, using code uniq otomatis (tags
 
 test('Create voucher diskon product, using kode serupa, voucher terbatas (tags: @voucher10 @voucher_e2e_dekstop @voucher_catalog_5)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
-    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '2', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", discount_product1 : '10', discount_product2 : '1000', start_date : '', end_date : '', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Produk', product1: 'Nona Rara Batik 1', product2: 'Nona Rara Batik 1', product2: 'Nona Rara Batik Kuning', loyalty : 'false', total_days: ''} ;
+    const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '2', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", discount_product1 : '10', discount_product2 : '1000', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Produk', product1: 'Nona Rara Batik 1', product2: 'Nona Rara Batik 1', product2: 'Nona Rara Batik Kuning', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', discount_product1 :'', discount_product2 :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : ''};
     const OrderData = {voucherCode : ''}
 
@@ -557,7 +557,7 @@ test('Create voucher diskon product, using kode serupa, voucher terbatas (tags: 
     await voucher_CreatePage.inputNominalDiskonInProduct2(voucher_data);
 
     await voucher_CreatePage.getStartDate(voucher_data, data_create);
-    await voucher_CreatePage.getEndDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
     await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
     await voucher_CreatePage.choiceCreateSameCode();
     await voucher_CreatePage.choiceLimitedVoucherQuota();

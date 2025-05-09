@@ -10,6 +10,7 @@ class PromosiMelaka_Page{
         this.promotion_name_list = '[data-testid="melaka-vocher__confirmation-modal__promotion-name__text__value"]';
         this.lokasi_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
         this.lokasi_catalog_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-catalog"]';
+        this.lokasi_cashier_promosi_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]'
         this.aturan_promosi_label_information_list = '[data-testid="melaka-promo-table__text__promo-rule-type"]';
         this.aturan_promosi_information_list = '[data-testid="melaka-promo-table__text__promo-location-channel-kasir"]';
         this.lihat_detail_aturan_promosi = '[data-testid="melaka-promo-table__button__promo-see-detail"]';
@@ -32,6 +33,7 @@ class PromosiMelaka_Page{
         this.promotion_detail_min_order_shipping = '[data-testid="shipment-discount__input__minimum-order"]'
         this.promotion_detail_max_disc_shipping = '[data-testid="shipment-discount__input__max-discount"]'
         this.promotion_detail_aktivasi_promo_otomatis = 'xpath=//input[@data-testid="melaka-promo__radio__promotion-activation-automatic"]/following-sibling::label/span'
+        this.promotion_detail_min_order_schema = '[data-testid="melaka-promo__input__min-order-amount"]'
         this.popup_confirmation_ya_btn = '[data-testid="melaka-promo-table-active-modal__button__toggle-promo-active"]'
         this.simpan_button_inpoup = 'button:has(span:text("Simpan"))';
         
@@ -50,7 +52,7 @@ class PromosiMelaka_Page{
 
         await this.page.waitForTimeout(500);
         await this.page.click(this.tambah_promosi_baru, { timeout: 10000 });
-        await this.page.waitForTimeout(500);
+        await this.page.waitForTimeout(3000);
     }
 
     async validateNamePromotionInList(promotion_create_data){
@@ -69,8 +71,15 @@ class PromosiMelaka_Page{
         console.log("Promotion location= " + promotion_data.channel)
     }
     async validateLocationCatalogPromotionInList(promotion_data){
-        await expect(this.page.locator(this.lokasi_catalog_promosi_list+'>> nth=0')).toHaveText(promotion_data.channel, { timeout: 5000 });
-        console.log("Shipping Promo Location= " + promotion_data.channel)
+        if (promotion_data.channel === 'Melaka kasir'){
+            const channelText = (await this.page.locator(this.lokasi_cashier_promosi_list + '>> nth=0').textContent()).toLowerCase();
+            
+            expect(channelText).toEqual(promotion_data.channel.toLowerCase(), { timeout: 5000 });
+            console.log("Cashier Promo Location= " + promotion_data.channel)
+        } else{
+            await expect(this.page.locator(this.lokasi_catalog_promosi_list+'>> nth=0')).toHaveText(promotion_data.channel, { timeout: 5000 });
+            console.log("Catalog Promo Location= " + promotion_data.channel)
+        }
     }
     async validateAturanPromosiPromotionInList(promotion_create_data){
         await expect(this.page.locator(this.aturan_promosi_label_information_list+'>> nth=0')).toHaveText(promotion_create_data.promotion_rules, { timeout: 5000 });
@@ -116,6 +125,43 @@ class PromosiMelaka_Page{
         var promotion_detail_max_disc_shipping_number = promotion_detail_max_disc_shipping.replace(/[^\d]/g, '');
         expect(promotion_create_data.max_discount).toEqual(promotion_detail_max_disc_shipping_number)
         console.log("Promotion max discount= " + promotion_detail_max_disc_shipping_number)
+
+        var promotion_detail_aktivasi_promo_otomatis = await this.page.textContent(this.promotion_detail_aktivasi_promo_otomatis);
+        expect(promotion_create_data.aktivasi_promosi).toEqual(promotion_detail_aktivasi_promo_otomatis)
+        console.log("Promotion activation= " + promotion_detail_aktivasi_promo_otomatis)
+    }
+
+    async validatePromosiNominalPembelianMinimum(promotion_create_data){
+        console.log("---Validation in Detail Promotion---")
+        await this.page.waitForTimeout(5000);
+        var detail_promotion_promo_name = await this.page.inputValue(this.promotion_name_detail_popup_promotion_list);
+        expect(promotion_create_data.name).toEqual(detail_promotion_promo_name);
+        console.log("Promotion name= " + detail_promotion_promo_name)
+
+        var promotion_detail_start_date = await this.page.inputValue(this.promotion_detail_start_date);
+        expect(promotion_create_data.start_date).toEqual(promotion_detail_start_date);
+        console.log("Promotion start date= " + promotion_detail_start_date)
+
+        var promotion_detail_end_date = await this.page.inputValue(this.promotion_detail_end_date);
+        expect(promotion_create_data.end_date).toEqual(promotion_detail_end_date);
+        console.log("Promotion end date= " + promotion_detail_end_date)
+        
+        var promotion_detail_start_time = await this.page.inputValue(this.promotion_detail_start_time);
+        expect(promotion_create_data.start_time).toEqual(promotion_detail_start_time)
+        console.log("Promotion start time= " + promotion_detail_start_time)
+
+        var promotion_detail_end_time = await this.page.inputValue(this.promotion_detail_end_time);
+        expect(promotion_create_data.end_time).toEqual(promotion_detail_end_time)
+        console.log("Promotion end time= " + promotion_detail_end_time)
+
+        var promotion_detail_promo_rules = await this.page.inputValue(this.promotion_detail_promo_rules);
+        expect(promotion_create_data.promotion_rules).toEqual(promotion_detail_promo_rules)
+        console.log("Promotion rules= " + promotion_detail_promo_rules)
+
+        var promotion_detail_min_order_schema= await this.page.inputValue(this.promotion_detail_min_order_schema);
+        var promotion_detail_min_order_schema_number = promotion_detail_min_order_schema.replace(/[^\d]/g, '');
+        expect(promotion_create_data.min_nominal_order_schema).toEqual(promotion_detail_min_order_schema_number)
+        console.log("Promotion min nominal order= " + promotion_detail_min_order_schema_number)
 
         var promotion_detail_aktivasi_promo_otomatis = await this.page.textContent(this.promotion_detail_aktivasi_promo_otomatis);
         expect(promotion_create_data.aktivasi_promosi).toEqual(promotion_detail_aktivasi_promo_otomatis)

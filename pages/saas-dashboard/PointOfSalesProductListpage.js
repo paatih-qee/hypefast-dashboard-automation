@@ -63,6 +63,9 @@ constructor(page) {
     this.cashier_preview_continue_button = '[data-testid="order-cashier__button__preview-continue"]';
     this.cashier_preview_save_discount_button = '[data-testid="cashier-discount-form__button__submit-discount"]';
     this.cashier_preview_price_detail_close_button = '[data-testid="order-cashier-pricing__close"]';
+    this.cashier_preview_promo_auto_applied_label = '[data-testid="order-cashier__text__preview-promo-applied-label"]'
+    this.cashier_preview_promo_auto_applied_name = 'xpath=//h5[contains(@class, "body-b2")]';
+    this.cashier_preview_promo_min_pembelian = '[data-testid="__text__promo-requirement"]'
     // Other info popup
     this.cashier_other_info_notes_label = '[data-testid="order-cashier__text__other-info-recipient-notes-label"]';
     this.cashier_other_info_notes_field = '[data-testid="order-cashier__field__other-info-note"]';
@@ -796,6 +799,7 @@ async cashierGoToOrderList(){
 }
 
 async cashierSeeSuccessTransactionPopup(transaction_data, recipient_data){
+    await this.page.waitForTimeout(5000);
     var cashier_transaction_sucess_no_order_value = await this.page.textContent(this.cashier_transaction_sucess_no_order_value);
     console.log(cashier_transaction_sucess_no_order_value)
     transaction_data.no_order = cashier_transaction_sucess_no_order_value;
@@ -829,6 +833,23 @@ async cashierbayarLangsung(){
     await this.page.waitForTimeout(1000);
     await this.page.click(this.cashier_product_list_pay_now_button, {timeout:20000}); 
     await this.page.waitForTimeout(3000);
+}
+
+async cashierValidateAutoPromotionApplied(promotion_create_data, promotion_data){
+    await this.page.textContent(this.cashier_preview_promo_auto_applied_label);
+    await this.page.click(this.cashier_preview_promo_auto_applied_label, {timeout:20000}); 
+
+    var promotion_name = await this.page.textContent(this.cashier_preview_promo_auto_applied_name+">> nth=0");
+    expect(promotion_name).toBe(promotion_data.name)
+
+    var discount_value = await this.page.textContent(this.discount_value_auto_apply_on_popup_promosi_diskon+">> nth=0");
+    var discount_value_int = discount_value.replace(/[^\d]/g, '')
+    expect(discount_value_int).toBe(promotion_create_data.discount_value)
+
+    var promotion_min_pembelian = await this.page.textContent(this.cashier_preview_promo_min_pembelian+">> nth=0");
+    var promotion_min_pembelian_number = promotion_min_pembelian.replace(/[^\d]/g, '')
+    expect(promotion_min_pembelian_number).toBe(promotion_create_data.min_nominal_order_schema)
+
 }
 
 async cashierClosePopupPromosi(){
@@ -4219,7 +4240,7 @@ async validateCalculationOfPoint(payment_data, loyalty_point){
 }
 
 async cashierValidateTotalPointCustomer(recipient_data, loyalty_point){
-    await this.page.waitForTimeout(3000);
+    await this.page.waitForTimeout(5000);
     await this.goToOtherInfoPopupOnDesktop();
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});

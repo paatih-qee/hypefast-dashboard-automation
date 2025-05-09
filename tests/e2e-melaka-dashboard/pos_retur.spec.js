@@ -460,7 +460,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
 
 
         // Go to login page
-        await loginPage.goToPosLoginPage();
+        await loginPage.goToPosproductionLoginPage();
         // Login to POS
         await loginPage.loginWithValidEmailToPos(account.email, account.password);
         // Open cashier menu
@@ -566,7 +566,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
             test.slow();
             
             // Go to login page
-            await loginPage.goToPosLoginPage();
+            await loginPage.goToPosproductionLoginPage();
             // Login to POS
             await loginPage.loginWithValidEmailToPos(account.email, account.password);
             // Open cashier menu
@@ -687,7 +687,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
             test.slow();
         
             // Go to login page
-            await loginPage.goToPosLoginPage();
+            await loginPage.goToPosproductionLoginPage();
             // Login to POS
             await loginPage.loginWithValidEmailToPos(account.email, account.password);
             // Open cashier menu

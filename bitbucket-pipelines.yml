@@ -285,6 +285,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &production-cashier-promotion
+      name: 'Desktop Cashier Promotion'
+      image: mcr.microsoft.com/playwright:v1.40.0-jammy
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @production-cashier-promotion --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
 # e2e smoke test
 #@dekstop-e2e-pos-discount_prroduct-smoke-parallel
@@ -2716,11 +2728,11 @@ pipelines:
       - parallel:
         - step: *trigger-watch-pipeline
         - step: *e2e-production-dashboard-user-onb
-        - step: *e2e-production-predefine-promotion-desktop
         - step: *e2e-production-loyalty-point-desktop
         - step: *e2e-catalog-checkout-online-support-brand-dekstop-production-paralel
         - step: *dekstop-e2e-pos-discount_prroduct-production-parallel 
-        - step: *production-promosi-ongkir-e2e-dekstop-serial 
+        - step: *production-promosi-ongkir-e2e-dekstop-serial
+        - step: *production-cashier-promotion
       # must be final step
       - step: *end-check
     watch-pipeline:
