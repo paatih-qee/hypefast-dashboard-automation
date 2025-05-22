@@ -2094,5 +2094,37 @@ async buyerGoToLoginPage(){
     await this.page.waitForTimeout(2000); 
 }
 
+async verifyB2cCatalog(catalog_data, account, ProductData){
+    await this.page.waitForTimeout(2000);
+    console.log("--------User Sees B2C Catalog--------")
+    await this.page.isVisible(this.point_loyalty_user);
+
+    const catalogName = await this.page.locator(this.promotion_melaka_catalog_buyer_catalog_name_text);
+    await expect(catalogName).toHaveText(catalog_data.catalog_name);
+    console.log("B2C Catalog Name = " + catalog_data.catalog_name)
+
+    const productName = await this.page.locator(this.promotion_melaka_catalog_buyer_list_product_name_text).allTextContents();
+    expect(productName).toContain(ProductData.product_name1);
+    console.log("Product Name = " + productName)
+
+    const userName = this.page.locator(this.user_name);
+    await expect(userName).toHaveText(account.user_name);
+    console.log("User Name = " + account.user_name)
+}
+
+async verifyB2bCatalog(catalog_data, ProductData){
+    await this.page.waitForTimeout(2000);
+    console.log("--------User Sees B2B Catalog--------")
+    await this.page.isVisible(this.promotion_melaka_catalog_buyer_salesperson_login_button);
+
+    const catalogName = await this.page.locator(this.promotion_melaka_catalog_buyer_catalog_name_text);
+    await expect(catalogName).toHaveText(catalog_data.catalog_name);
+    console.log("B2B Catalog Name = " + catalog_data.catalog_name)
+
+    const productName = await this.page.locator(this.b2b_product_name_list).allTextContents();
+    expect(productName).toContain(ProductData.product_name1);
+    console.log("Product Name = " + productName)
+}
+
 }
 module.exports = {MelakaCatalogPromotionBuyerPage};

@@ -1388,6 +1388,24 @@ async selsValidatePrice(DiscountPrice,ProductData){
 
 }
 
+async verifySalesNameField(catalog_data){
+  await this.page.waitForTimeout(3000);
+  const locator = this.page.locator(this.sels_field_non_login);
+
+  if (catalog_data.catalog_type === 'B2B') {
+      const isVisible = await locator.isVisible();
+      if (!isVisible) {
+          throw new Error("Sales name field should be visible for B2B catalog");
+      }
+      console.log('Expected, sales name field is visible on B2B checkout page')
+  } else {
+      const isVisible = await locator.isVisible();
+      if (isVisible) {
+          throw new Error("Sales name field should not be visible for B2C catalog");
+      }
+      console.log('Expected, sales name field is not visible on B2C checkout page')
+  }
+}
 
 }
 module.exports = {MelakaCatalogOrderConfirmationPage};

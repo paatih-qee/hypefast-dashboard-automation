@@ -83,6 +83,17 @@ constructor(page) {
     this.bank_transfer_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__bank_transfer__label"]';
     this.top_payment_checkbox_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__manual-payment__term_of_payment__label"]';
 
+    // create catalog
+    this.create_catalog_choose_b2b_type = '[data-testid="create-catalog-melaka-promotion__input__catalog-type__b2b"]';
+    this.create_catalog_choose_b2c_type = '[data-testid="create-catalog-melaka-promotion__input__catalog-type__b2c"]';
+    this.create_catalog_type_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-type"]';
+    this.copy_link_catalog_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__copy-link"]';
+    this.catalog_name_on_card = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-name"]'
+
+    // delete catalog
+    this.see_more_button_catalog_card = 'xpath=//span[@data-testid="catalog-melaka-promotion__catalog-card__button__see-more-button"]/ancestor::button[1]';
+    this.delete_button_catalog_card = '[data-testid="catalog-melaka-promotion__catalog-card__button__delete-catalog"]'
+
     // pickup handling
     this.pickup_radio_button = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__pick-up"]'
     this.dropoff_radio_button = '[data-testid="create-catalog-melaka-promotion__input__online-delivery-type__drop-off"]'
@@ -239,6 +250,32 @@ async checkEmptyStockLabelOnMasterSkuPopup(product) {
     await this.page.waitForTimeout(2000);
     // Assert empty stock label
     await expect(this.page.locator(this.promotion_melaka_catalog_choose_sku_popup_need_restock_label_text)).toHaveText(empty_stock_product_label);
+}
+
+async chooseCatalogType(catalog_data) {
+    if (catalog_data.catalog_type === 'B2B'){
+        await this.page.click(this.create_catalog_choose_b2b_type);
+    } else{
+        await this.page.click(this.create_catalog_choose_b2c_type);
+    }
+}
+
+async verifyCatalogTypeLabelOnCard(catalog_data) {
+    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.create_catalog_type_label+">> nth=0")).toHaveText(catalog_data.catalog_type);
+    console.log('Catalog type = '+ catalog_data.catalog_type)
+}
+
+async openNewCatalogByCopyLink() {
+    await this.page.click(this.copy_link_catalog_button + ">> nth=0");
+    await this.page.waitForTimeout(2000);
+    const copiedCatalogLink = await this.page.evaluate(async () => {
+        return await navigator.clipboard.readText();
+    });
+    console.log('Link catalog yang disalin:', copiedCatalogLink);
+    
+    await this.page.goto(copiedCatalogLink);
+    await this.page.waitForTimeout(3000);
 }
 
 async inputCatalogName(catalog_name) {
@@ -503,6 +540,7 @@ async selectShipmentOption(option){
     switch (option) {
         case ('Online'):
             await this.page.locator(this.online_shipment_radio_button).click();
+            console.log("ONLINE")
             break;
         case ('Custom'):
             await this.page.locator(this.custom_shipment_radio_button).click();
@@ -551,6 +589,7 @@ async selectOnlinePayment(){
     await expect(this.page.getByLabel('Pembayaran Manual')).toBeDisabled();
     // selecting online payment
     await this.page.getByLabel('Pembayaran Online (Verifikasi Otomatis)').check();
+    console.log("ONLINE PAYMENT")
 }
 
 async selectManualPayment(){
@@ -640,7 +679,7 @@ async selectShippingProviderOption(shipping_provider){
 
     if (shipping_provider === 'Pilih Semua'){
         await this.page.getByLabel('Pilih Semua').check();
-        await expect(this.page.locator(this.shipping_provider_dropdown)).toHaveAttribute('value','8 jasa pengiriman terpilih');
+        await expect(this.page.locator(this.shipping_provider_dropdown)).toHaveAttribute('value','17 jasa pengiriman terpilih');
     } else {
         await this.checkShippingProvider(shipping_provider);
     }
@@ -937,6 +976,20 @@ async validateProductSKUEmpty(){
     await expect(this.page.locator(this.promotion_melaka_catalog_sku_product_list_empty_product_state)).toHaveText('Belum ada SKU terpilih');
     await expect(this.page.locator(this.promotion_melaka_catalog_choose_product_sku_button)).toBeEnabled();
     await expect(this.page.locator(this.promotion_melaka_catalog_save_catalog_button)).toBeDisabled();
+}
+
+async deleteCatalog(catalog_data){
+    await this.page.waitForTimeout(1000);
+    const catalogLocator = this.page.locator(this.catalog_name_on_card).first();
+    await expect(catalogLocator).toHaveText(catalog_data.catalog_name);
+    
+    await this.page.waitForSelector(this.see_more_button_catalog_card, {timeout: 1000})
+    await this.page.locator(this.see_more_button_catalog_card).first().click();
+    await this.page.click(this.delete_button_catalog_card);
+    await this.page.waitForTimeout(3000);
+    
+    await expect(catalogLocator).not.toHaveText(catalog_data.catalog_name);
+    console.log("Catalog successfully deleted!")
 }
 
 }
