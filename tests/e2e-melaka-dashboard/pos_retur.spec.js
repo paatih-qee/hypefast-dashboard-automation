@@ -146,6 +146,8 @@ test.beforeEach(async({page}, testInfo)=>
     const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
     const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
     const promotion_and_discount_apply = {}
+    const promotion_perproduct = {promo_perproduct_value_1: '100', promo_perproduct_value_2: '0', promo_perproduct_value_3: '1000', promo_perproduct_value_4: '0'}
+    const final_price_per_product = {final_price_product_1: '', final_price_product_2: '', final_price_product_3: '', final_price_product_4: ''}
     const sels_data = {name:'kuncoro'}
     const order_note = {note:''}
     const recipient_data = {type:'Regular', name:'Adi Wibowo', phone_number:'+6281281337228', email:'adi@hypefast.id', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
@@ -182,7 +184,7 @@ test.beforeEach(async({page}, testInfo)=>
     await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
     await pointOfSalesProductListpage.CashierSetDiscountProduct();
     
-    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct, promotion_perproduct, product_qtt)
     
     await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
     await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
@@ -213,13 +215,13 @@ test.beforeEach(async({page}, testInfo)=>
     await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
-    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
+    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product, promotion_perproduct, final_price_per_product)
     await myOrderPage.cashierGoToDetailTransaction();
     await myOrderPage.cashierValidateDetailTransactionUsingCashAndDebitPaymentMetode(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product);
     await myOrderPage.cashierCloseDetailPopupOrder();
     //RETUR
     await myOrderPage.cashierClickReturButton();
-    await myOrderPage.CashierValidateDataMultipleProductInReturPopup(transaction_data, product, price_after_atur_discount_perproduct, product_qtt);
+    await myOrderPage.CashierValidateDataMultipleProductInReturPopup(transaction_data, product, price_after_atur_discount_perproduct, product_qtt, final_price_per_product);
 
     await myOrderPage.cashierInputFullReturQttInReturFieldMultipleProducts(retur_data);
 
@@ -249,6 +251,8 @@ test.beforeEach(async({page}, testInfo)=>
     const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:'', perproduct1:'', perproduct2:'', perproduct3:'', perproduct4:'',  total_belanja_after_add_qtt_and_discount_perproduct:''}
     const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN'}
     const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+    const promotion_perproduct = {promo_perproduct_value_1: '100', promo_perproduct_value_2: '0', promo_perproduct_value_3: '1000', promo_perproduct_value_4: '0'}
+    const final_price_per_product = {final_price_product_1: '', final_price_product_2: '', final_price_product_3: '', final_price_product_4: ''}
     const promotion_and_discount_apply = {}
     const sels_data = {name:'kuncoro'}
     const order_note = {note:''}
@@ -287,7 +291,7 @@ test.beforeEach(async({page}, testInfo)=>
     await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
     await pointOfSalesProductListpage.CashierSetDiscountProduct();
     
-    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+    await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct, promotion_perproduct, product_qtt)
     
     await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
     await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
@@ -318,7 +322,7 @@ test.beforeEach(async({page}, testInfo)=>
     await pointOfSalesProductListpage.cashierSeeSuccessTransactionPopup(transaction_data, recipient_data)
     await pointOfSalesProductListpage.cashierGoToOrderList();
     await myOrderPage.cashierSearchOrder(transaction_data);
-    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product)
+    await myOrderPage.cahierValidateListMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product, promotion_perproduct, final_price_per_product)
     await myOrderPage.cashierGoToDetailTransaction(transaction_data);
     await myOrderPage.cashierValidateDetailTransactionUsingCashAndDebitPaymentMetode(onthefly_discount, payment_data, transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product);
     await myOrderPage.cashierCloseDetailPopupOrder();
@@ -553,6 +557,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
             const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:'', perproduct1:'', perproduct2:'', perproduct3:'', perproduct4:'',  total_belanja_after_add_qtt_and_discount_perproduct:''}
             const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN1'}
             const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+            const promotion_perproduct = {promo_perproduct_value_1: '100', promo_perproduct_value_2: '0', promo_perproduct_value_3: '5000', promo_perproduct_value_4: '0'}
             const promotion_and_discount_apply = {}
             const sels_data = {name:'kuncoro'}
             const order_note = {note:''}
@@ -593,7 +598,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
             await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
             await pointOfSalesProductListpage.CashierSetDiscountProduct();
 
-            await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+            await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct, promotion_perproduct, product_qtt)
 
             await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
             await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);
@@ -674,6 +679,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
             const price_after_atur_discount_perproduct = {product1:'', product2:'', product3:'', product4:'', perproduct1:'', perproduct2:'', perproduct3:'', perproduct4:'',  total_belanja_after_add_qtt_and_discount_perproduct:''}
             const voucher = {voucher1 : 'NOMINALAUTO', voucher2:'AUTOPERSEN1'}
             const onthefly_discount = {percent:'5', nominal :'10000', note: ' cek onthefly '}
+            const promotion_perproduct = {promo_perproduct_value_1: '100', promo_perproduct_value_2: '0', promo_perproduct_value_3: '1000', promo_perproduct_value_4: '0'}
             const promotion_and_discount_apply = {}
             const sels_data = {name:'kuncoro'}
             const order_note = {note:''}
@@ -714,7 +720,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
             await pointOfSalesProductListpage.cashierInputNoteInAddDiscountProduct(atur_discount_product);
             await pointOfSalesProductListpage.CashierSetDiscountProduct();
             
-            await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct)
+            await pointOfSalesProductListpage.cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct, promotion_perproduct, product_qtt)
             
             await pointOfSalesProductListpage.cashierChoicePromotiontPerproductManualApply();
             await pointOfSalesProductListpage.cashierAdd2Voucher(voucher);

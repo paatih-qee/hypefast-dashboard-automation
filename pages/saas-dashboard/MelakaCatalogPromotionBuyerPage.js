@@ -441,6 +441,16 @@ async selsChangeFirstProductPrice(priceUpdate){
     await this.page.waitForTimeout(2000); 
 }
 
+async selsChangeSecondProductPrice(priceUpdate){
+    console.log('')
+    console.log('------ anda ada di step  = selsChangeSecondProductPrice --------')
+    console.log('')
+    await this.page.click(this.promotion_melaka_catalog_buyer_list_edit_price_button)
+    await this.page.fill(this.promotion_melaka_catalog_buyer_list_product_price_input,priceUpdate.product2)
+    await this.page.click(this.promotion_melaka_catalog_buyer_list_product_save_button)
+    await this.page.waitForTimeout(2000); 
+}
+
 async BuyervalidateDataInKonfirmasiCheckoutxx(OrderData, ProductData){
     console.log('')
     console.log('------ anda ada di step  = BuyervalidateDataInKonfirmasiCheckout --------')

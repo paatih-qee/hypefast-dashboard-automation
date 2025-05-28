@@ -1176,10 +1176,10 @@ async cashierChoicePromotiontPerproductManualApply(){
 }
 
 
-async cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct){
+async cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perproduct, promotion_perproduct, product_qtt){
     //get final pprice
     
-    var product1_perproduct_price_after_discount_product = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=0");
+    var product1_perproduct_price_after_discount_product = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=0");//ini harga sebelum dikurangi promo per produk
     var product2_perproduct_price_after_discount_product = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=1");
     var product3_perproduct_price_after_discount_product = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=2");
     var product4_perproduct_price_after_discount_product = await this.page.textContent(this.harga_perprodak_after_diskon_perprodak+">> nth=3");
@@ -1218,14 +1218,19 @@ async cashierCheckPriceAfterAturDiscountProduct(price_after_atur_discount_perpro
     var product3_price_after_discount_product_int = parseInt(product3_price_after_discount_product.replace(/\D/g, ""));
     var product4_price_after_discount_product_int = parseInt(product4_price_after_discount_product.replace(/\D/g, ""));
     
-    console.log(product1_price_after_discount_product_int)
-    console.log(product2_price_after_discount_product_int)
-    console.log(product3_price_after_discount_product_int)
-    console.log(product4_price_after_discount_product_int)
+    var product1_price_after_disc_and_promo_product = product1_price_after_discount_product_int - (promotion_perproduct.promo_perproduct_value_1*product_qtt.product1)
+    var product2_price_after_disc_and_promo_product = product2_price_after_discount_product_int - (promotion_perproduct.promo_perproduct_value_2*product_qtt.product2)
+    var product3_price_after_disc_and_promo_product = product3_price_after_discount_product_int - (promotion_perproduct.promo_perproduct_value_3*product_qtt.product3)
+    var product4_price_after_disc_and_promo_product = product4_price_after_discount_product_int - (promotion_perproduct.promo_perproduct_value_4*product_qtt.product4)
 
-
-    var total_belanja_after_add_qtt_and_discount_perproduct = product1_price_after_discount_product_int+product2_price_after_discount_product_int+product3_price_after_discount_product_int+product4_price_after_discount_product_int
-    console.log("total_belanja_after_add_qtt_and_discount_perproduct >>> " + total_belanja_after_add_qtt_and_discount_perproduct)
+    console.log('Harga udah di diskon prodak oleh kasir dan sudah dikurangi promo per product di kali qtt')
+    console.log(product1_price_after_disc_and_promo_product)
+    console.log(product2_price_after_disc_and_promo_product)
+    console.log(product3_price_after_disc_and_promo_product)
+    console.log(product4_price_after_disc_and_promo_product)
+    
+    var total_belanja_after_add_qtt_and_discount_perproduct = product1_price_after_disc_and_promo_product+product2_price_after_disc_and_promo_product+product3_price_after_disc_and_promo_product+product4_price_after_disc_and_promo_product
+    console.log("total_belanja_after_add_qtt_and_discount_and_promo_perproduct >>> " + total_belanja_after_add_qtt_and_discount_perproduct)
     price_after_atur_discount_perproduct.total_belanja_after_add_qtt_and_discount_perproduct = total_belanja_after_add_qtt_and_discount_perproduct
 
 }

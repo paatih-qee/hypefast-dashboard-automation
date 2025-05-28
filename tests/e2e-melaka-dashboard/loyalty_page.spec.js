@@ -134,8 +134,8 @@ test('WIP Loyalty (tags: @Loyaltyxx)', async({page})=>{
 
     // //await myOrderPage.resetData(ProductData)
     
-    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData)
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData,priceUpdate)
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
     await myOrderPage.selsValidateTotalPayment(OrderData)
@@ -278,8 +278,8 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     //await myOrderPage.syncdata(ProductData)
 
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData)
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData)
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+    await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
 
     await melakaCatalogBuyerOrderTrackingPage.verifyLoyaltyRewardMessageNotPresent();
@@ -299,8 +299,8 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     await myOrderPage.selsValidateTotalPendapatan(OrderData, PaymentMetode)
     await myOrderPage.selsGoToDetailTransaction()
     
-    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData)
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData,priceUpdate)
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
     await myOrderPage.selsValidateTotalPayment(OrderData)
