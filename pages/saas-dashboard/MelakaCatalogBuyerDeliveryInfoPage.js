@@ -96,6 +96,9 @@ constructor(page) {
     this.fee_calculation_after_discount = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_discount"]'
     this.discounted_shiping_fee_list = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div/div[1]/label/span[1]/span[2]/span[2]'
     this.promo_disc_selection_card = '[data-testid="voucher-and-promotion-selection-card"]'
+
+    //b2b delivery fee
+    this.ongkos_kirim_on_metode_pengiriman = '[data-testid="catalog-buyer-shipping-info__fee"]'
 }
 
 
@@ -769,6 +772,19 @@ async validateNotesIsMax() {
     await this.page.getByLabel('Catatan').fill('');
 }
 
+async salesValidateOngkosKirim(){
+    await this.page.waitForTimeout(1000); 
+    console.log("")
+    console.log(" --------------- ada ada di step : salesValidateOngkosKirim -----------------")
+    const ongkos_kirim_on_metode_pengiriman = await this.page.textContent(this.ongkos_kirim_on_metode_pengiriman);
+    var ongkos_kirim_on_metode_pengiriman_int = parseInt(ongkos_kirim_on_metode_pengiriman.replace(/\D/g, ""));
+    console.log('Ongkos Kirim : ' + ongkos_kirim_on_metode_pengiriman_int )
+    expect(ongkos_kirim_on_metode_pengiriman_int).toBe(OrderData.coureer_fee)
+    const total_ongkos_kirim_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
+    var total_ongkos_kirim_detail_pesanan_int = parseInt(total_ongkos_kirim_detail_pesanan.replace(/\D/g, ""));
+    console.log("Total ongkos kirim detail pesanan : " , total_ongkos_kirim_detail_pesanan_int);
+    expect(total_ongkos_kirim_detail_pesanan_int).toBe(OrderData.coureer_fee)
+}
 
 }
 

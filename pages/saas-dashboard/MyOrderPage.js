@@ -829,9 +829,16 @@ async selsValidateOngkosKirim(OrderData){
     console.log(" --------------- ada ada di step : selsValidateOngkosKirim -----------------")
     console.log(" ")
     var my_order_detail_popup_delivery_fee_value = await this.page.textContent(this.my_order_detail_popup_delivery_fee_value)
-    var my_order_detail_popup_delivery_fee_value_int= parseInt(my_order_detail_popup_delivery_fee_value.replace(/\D/g, ""));
-    console.log("my_order_detail_popup_delivery_fee_value = " + my_order_detail_popup_delivery_fee_value_int)
-    expect(my_order_detail_popup_delivery_fee_value_int).toEqual(OrderData.coureer_fee);
+    console.log("my_order_detail_popup_delivery_fee_value = " + my_order_detail_popup_delivery_fee_value)
+    
+    if (OrderData.coureer_fee === '0'){
+        expect(my_order_detail_popup_delivery_fee_value).toEqual('Gratis');
+        console.log("my_order_detail_popup_delivery_fee_value_int = Gratis ")
+    } else{
+        var my_order_detail_popup_delivery_fee_value_int= parseInt(my_order_detail_popup_delivery_fee_value.replace(/\D/g, ""));
+        console.log("my_order_detail_popup_delivery_fee_value_int = " + my_order_detail_popup_delivery_fee_value_int)
+        expect(my_order_detail_popup_delivery_fee_value_int).toEqual(OrderData.coureer_fee);
+    }
 }
 
 async selsValidateTotalPayment(OrderData){
@@ -1122,7 +1129,7 @@ async selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate){
             expect(parseInt(totalPaymentPerproduct_int)).toEqual(ProductData.initial_price_product2);
             if (hargaInisial){
                 //harga diubah oleh sales dan apply voucher per product
-                if (testIdValues.hasOwnProperty(this.discount_perproduct)){
+                if (voucherElement){
                     const total_per_produk = HargaInisial_int - discountPerproduct_int
                     console.log("hasil kalkulasi total_per_produk setelah diubah oleh sales dan dikurangi voucher product =  ", total_per_produk);
                     expect(totalPaymentPerproduct_int).toEqual(total_per_produk);

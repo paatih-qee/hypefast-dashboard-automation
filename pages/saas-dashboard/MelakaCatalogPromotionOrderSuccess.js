@@ -393,7 +393,7 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUp
             }
         }
     
-        if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
+        else if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
             //apply voucher product dan apply promo product
             if (testIdValues.hasOwnProperty(this.promotion_ammount)){
                 const total_per_produk = product_original_price_int - promotion_ammount_int - voucher_product_amount_int
@@ -412,7 +412,7 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUp
             }
         }
         //apply promo product saja
-        if (testIdValues.hasOwnProperty(this.promotion_ammount)) {
+        else if (testIdValues.hasOwnProperty(this.promotion_ammount)) {
             const total_per_produk = product_original_price_int - promotion_ammount_int;
             console.log("Hasil kalkulasi total_per_produk (original price - promotion product): ", total_per_produk);
             
