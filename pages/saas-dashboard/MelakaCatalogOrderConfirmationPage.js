@@ -103,6 +103,8 @@ constructor(page) {
     this.customer_data_address = '[data-testid="catalog-select-customer-modal__text__customer-address"]'
     this.customer_data_container = '[data-testid="catalog-select-customer-modal__container__customer-card"]'
     this.simpan_penerima_btn = '[data-testid="catalog-select-customer-modal__button__modal__confirm"]'
+    this.all_prices = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[2]/div[2]'
+    this.shipping_discount_amount = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_discount"]'
   }
 
   async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
@@ -454,6 +456,7 @@ constructor(page) {
     var voucher_diskon_produk_amount_int = parseInt(voucher_diskon_produk_amount.replace(/\D/g, ""));
     console.log("voucher diskon produk amount :", voucher_diskon_produk_amount_int);
     expect(voucher_diskon_produk_amount_int.toString()).toEqual(OrderData.voucherAmount);
+    ProductData.voucherAmountProduct1 = voucher_diskon_produk_amount_int;
   } else {
     console.log("voucher diskon produk amount tidak ditemukan");
   }
@@ -628,6 +631,7 @@ constructor(page) {
         var voucher_diskon_produk_amount_int = parseInt(voucher_diskon_produk_amount.replace(/\D/g, ""));
         console.log("voucher diskon produk amount :", voucher_diskon_produk_amount_int);
         expect(voucher_diskon_produk_amount_int.toString()).toEqual(OrderData.voucherAmount);
+        ProductData.voucherAmountProduct2 = voucher_diskon_produk_amount_int;
       } else {
         console.log("voucher diskon produk amount tidak ditemukan");
       }
@@ -1594,6 +1598,141 @@ async verifySalesNameField(catalog_data){
           throw new Error("Sales name field should not be visible for B2C catalog");
       }
       console.log('Expected, sales name field is not visible on B2C checkout page')
+  }
+}
+
+async BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData){
+  await this.page.waitForTimeout(1000); 
+  console.log("")
+  console.log("----------- anda ada di step : BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation------------")
+  console.log("")
+  await this.page.waitForTimeout(2000); 
+
+
+  const containerElements = await this.page.$$(this.all_prices);
+  for (const container of containerElements) 
+  {
+    const testIdElements = await container.$$('[data-testid]');
+    const testIdValues = {}
+    for (const element of testIdElements) 
+    {
+      const testId = await element.getAttribute('data-testid');
+      const value = await element.textContent();
+      testIdValues[`[data-testid="${testId}"]`] = value;
+    }
+    console.log(testIdValues)
+    
+    if (testIdValues.hasOwnProperty(this.Subtotal_Harga_Produk)) 
+      {
+        const subtotal_harga_produk = testIdValues[this.Subtotal_Harga_Produk]
+        var subtotal_harga_produk_int = parseInt(subtotal_harga_produk.replace(/\D/g, ""));
+        console.log('subtotal_harga_produk : ', subtotal_harga_produk_int)
+      }      
+      else 
+      {
+        console.log("subtotal harga produk tidak ditemukan");
+        subtotal_harga_produk_int = 0;
+      }
+
+    if (testIdValues.hasOwnProperty(this.promotionAutoApply)) 
+      {
+        const promo_auto_apply = testIdValues[this.promotionAutoApply]
+        var promotionAutoApply_int = parseInt(promo_auto_apply.replace(/\D/g, ""));
+        console.log('promo_auto_apply : ', promotionAutoApply_int)
+      }      
+      else 
+      {
+        console.log("promo_auto_apply tidak ditemukan");
+        promotionAutoApply_int = 0;
+      }
+
+    if (testIdValues.hasOwnProperty(this.voucher_amount)) 
+      {
+        const voucher_amount = testIdValues[this.voucher_amount]
+        var voucher_amount_int = parseInt(voucher_amount.replace(/\D/g, ""));
+        console.log('voucher_amount : ', voucher_amount_int)
+      }      
+      else 
+      {
+        console.log("voucher_amount tidak ditemukan");
+        voucher_amount_int = 0;
+      }
+
+    if (testIdValues.hasOwnProperty(this.ongkos_kirim)) {
+        var ongkos_kirim = testIdValues[this.ongkos_kirim]
+        var ongkos_kirim_int = parseInt(ongkos_kirim.replace(/\D/g, ""));
+        console.log('ongkos_kirim : ', ongkos_kirim_int)
+      }  
+      else 
+      {
+        console.log("ongkos_kirim value tidak ditemukan");
+        ongkos_kirim_int = 0;
+      }
+
+    if (testIdValues.hasOwnProperty(this.shipping_discount_amount)) {
+      const shipping_discount_amount = testIdValues[this.shipping_discount_amount]
+      
+      if (shipping_discount_amount === 'Gratis') {
+        console.log('shipping_discount_amount : Gratis');
+        var shipping_discount_amount_int = 0;
+        
+        ongkos_kirim_int = 0;
+      } 
+      else {
+        var shipping_discount_amount_int = parseInt(shipping_discount_amount.replace(/\D/g, ""), 10);
+        
+        if (shipping_discount_amount_int === 0) {
+          console.log('shipping_discount_amount : Gratis');
+
+          shipping_discount_amount_int = 0;
+          ongkos_kirim_int = 0;
+        } else {
+          console.log('shipping_discount_amount : ', shipping_discount_amount_int);
+          ongkos_kirim_int = 0;
+        }
+      }
+    }
+      else 
+      {
+        console.log("shipping_discount_amount tidak ditemukan");
+        shipping_discount_amount_int = 0;
+      }
+
+    if (testIdValues.hasOwnProperty(this.biaya_layanan)) 
+    {
+      if(OrderData.serviceFee === 'Gratis!'){
+        console.log("biaya_layanan Gratis");
+        biaya_layanan_int = 0;
+      } 
+      else 
+      {
+        const biaya_layanan = testIdValues[this.biaya_layanan]
+        var biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
+        console.log('biaya_layanan : ', biaya_layanan_int)
+        OrderData.serviceFee = biaya_layanan_int
+      }  
+    }    
+    else 
+    {
+      console.log("biaya_layanan tidak ditemukan");
+      biaya_layanan_int = 0;
+    }
+  
+    if (testIdValues.hasOwnProperty(this.total_pembayaran)) 
+      {
+        const total_pembayaran = testIdValues[this.total_pembayaran]
+        var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
+        console.log('total_pembayaran : ', total_pembayaran_int)
+        OrderData.total_price = total_pembayaran_int
+      }      
+      else 
+      {
+        console.log("total_pembayaran tidak ditemukan");
+      }
+
+      var final_total_payment_calculation = subtotal_harga_produk_int - promotionAutoApply_int - voucher_amount_int + ongkos_kirim_int + shipping_discount_amount_int + biaya_layanan_int
+      console.log("final_total_payment_calculation", final_total_payment_calculation)
+      expect(final_total_payment_calculation).toBe(total_pembayaran_int)
   }
 }
 

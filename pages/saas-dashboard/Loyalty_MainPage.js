@@ -666,7 +666,7 @@ async verifyDataUser(userData){
     }
     async goToRiwayatPoint() {
         console.log("----------- Step: goToRiwayatPoint ------------");
-      
+        await this.page.waitForTimeout(1000);
         await this.page.click(this.goTo_riwayatPoint);
         console.log("Navigated to Riwayat Poin.");
     }

@@ -935,7 +935,7 @@ async resetData(ProductData){
  
 }
 
-async syncdata(ProductData){
+async syncdata(ProductData, priceUpdate){
     
     console.log("")
     console.log(" --------------- ada ada di step : syncdata -----------------")
@@ -953,6 +953,9 @@ async syncdata(ProductData){
     console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
     console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
     console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    console.log("priceUpdate.product1 . ", priceUpdate.product1);
+    console.log("ProductData.varian_product_name1 . ", ProductData.varian_product_name1);
+    console.log("ProductData.voucherAmountProduct1 . ", ProductData.voucherAmountProduct1);
     
     console.log("" );
 
@@ -960,6 +963,9 @@ async syncdata(ProductData){
     console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
     console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
     console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+    console.log("priceUpdate.product2 . ", priceUpdate.product2);
+    console.log("ProductData.varian_product_name2 . ", ProductData.varian_product_name2);
+    console.log("ProductData.voucherAmountProduct2 . ", ProductData.voucherAmountProduct2);
 
     console.log(" ---------------------------- " );
 
@@ -1007,6 +1013,39 @@ async syncdata(ProductData){
     console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
     console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
 
+    console.log(" data awal ==== ")
+    console.log("priceUpdate.product1 . ", priceUpdate.product1);
+    console.log("priceUpdate.product2 . ", priceUpdate.product2);
+    var priceUpdate_product1 = priceUpdate.product1
+    var priceUpdate_product2 = priceUpdate.product2
+    priceUpdate.product1 = priceUpdate_product2
+    priceUpdate.product2 = priceUpdate_product1
+    console.log(" data akhir ==== ")
+    console.log("priceUpdate.product1 . " , priceUpdate.product1);
+    console.log("priceUpdate.product2 . ", priceUpdate.product2);
+
+    console.log(" data awal ==== ")
+    console.log("ProductData.varian_product_name1 . ", ProductData.varian_product_name1);
+    console.log("ProductData.varian_product_name2 . ", ProductData.varian_product_name2);
+    var variant_producr_name1 = ProductData.varian_product_name1
+    var variant_producr_name2 = ProductData.varian_product_name2
+    ProductData.varian_product_name1 = variant_producr_name2
+    ProductData.varian_product_name2 = variant_producr_name1
+    console.log(" data akhir ==== ")
+    console.log("ProductData.varian_product_name1 . ", ProductData.varian_product_name1);
+    console.log("ProductData.varian_product_name2 . ", ProductData.varian_product_name2);
+
+    console.log(" data awal ==== ")
+    console.log("ProductData.voucherAmountProduct1 . ", ProductData.voucherAmountProduct1);
+    console.log("ProductData.voucherAmountProduct2 . ", ProductData.voucherAmountProduct2);
+    var voucherAmountProduct1 = ProductData.voucherAmountProduct1
+    var voucherAmountProduct2 = ProductData.voucherAmountProduct2
+    ProductData.voucherAmountProduct1 = voucherAmountProduct2
+    ProductData.voucherAmountProduct2 = voucherAmountProduct1
+    console.log(" data akhir ==== ")
+    console.log("ProductData.voucherAmountProduct1 . ", ProductData.voucherAmountProduct1);
+    console.log("ProductData.voucherAmountProduct2 . ", ProductData.voucherAmountProduct2);
+    
     console.log("" );
     console.log("FINAL SWICH" );
 
@@ -1016,6 +1055,9 @@ async syncdata(ProductData){
     console.log("ProductData.base_price_product_1 .  " , ProductData.base_price_product_1 );
     console.log("ProductData.discount_perproduct1 .  " , ProductData.discount_perproduct1 );
     console.log("ProductData.initial_price_product1 .  " , ProductData.initial_price_product1 );
+    console.log("priceUpdate.product1 . ", priceUpdate.product1);
+    console.log("ProductData.varian_product_name1 . ", ProductData.varian_product_name1);
+    console.log("ProductData.voucherAmountProduct1 . ", ProductData.voucherAmountProduct1);
     
     console.log("" );
 
@@ -1023,6 +1065,9 @@ async syncdata(ProductData){
     console.log("ProductData.base_price_product_2 .   ", ProductData.base_price_product_2 );
     console.log("ProductData.discount_perproduct2 .   ", ProductData.discount_perproduct2 );
     console.log("ProductData.initial_price_product2 .   ", ProductData.initial_price_product2 );
+    console.log("priceUpdate.product2 . ", priceUpdate.product2);
+    console.log("ProductData.varian_product_name2 . ", ProductData.varian_product_name2);
+    console.log("ProductData.voucherAmountProduct2 . ", ProductData.voucherAmountProduct2);
 
     console.log(" ")
     console.log(ProductData)
@@ -1184,8 +1229,12 @@ async selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate){
         //product name
         if (testIdValues.hasOwnProperty(this.my_order_detail_popup_product_name)) {
             var name = testIdValues[this.my_order_detail_popup_product_name]
-            console.log("product Name :", name);
-            if(name !== ProductData.product_name1)
+            var cleanProductName = name.replace(/[\s-]+/g, '');
+            console.log("product Name :", cleanProductName);
+            var productName1 = ProductData.product_name1.replace(/[\s-]+/g, '');
+            console.log("ProductData.product_name1 : ", productName1)
+
+            if(cleanProductName !== productName1)
             {
                 const name1 = name.replace(/[\s-]+/g, '');
                 const name_and_varian = ProductData.product_name_include_varian1.replace(/[\s-]+/g, '');
@@ -1193,7 +1242,7 @@ async selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate){
             }
             else
             {
-                expect(name).toEqual(ProductData.product_name1);
+                expect(cleanProductName).toEqual(productName1);
             }
         } else {
             console.log("product Name tidak ditemukan.");
@@ -1874,7 +1923,7 @@ async selsValidateListOrderFirstProductInOms(ProductData, priceUpdate){
     var order_list_product_variant_price1_int = parseInt(order_list_product_variant_price1.replace(/\D/g, ""));
     console.log('harga prodak pertama di list oms  = ' + order_list_product_variant_price1_int)
 
-    const final_price_per_product = ProductData.base_price_product_1 - ProductData.discount_perproduct1
+    const final_price_per_product = ProductData.base_price_product_1 - ProductData.discount_perproduct1 - ProductData.voucherAmountProduct1
     console.log("final price product 1 = " + final_price_per_product)
     
     if  ( order_list_product_variant_price1_int === ProductData.base_price_product_1){
@@ -1903,23 +1952,27 @@ async selsValidateListOrderscondProductInOms(ProductData, priceUpdate){
         expect(order_list_product_variant_name2).toContain(ProductData.varian_product_name2)
     }
     else{
-        expect(order_list_product_variant_name2).toEqual(ProductData.varian_product_name1);
+        expect(order_list_product_variant_name2).toEqual(ProductData.varian_product_name2);
     }
-
+    
     var order_list_product_variant_price2 = await this.page.textContent(this.order_list_product_variant_price+">> nth=1");
     var order_list_product_variant_price2_int = parseInt(order_list_product_variant_price2.replace(/\D/g, ""));
     console.log('harga prodak kedua di list oms  = ' + order_list_product_variant_price2_int)
 
-    const final_price_per_product = ProductData.base_price_product_2 - ProductData.discount_perproduct2
+    console.log('ProductData.base_price_product_2', ProductData.base_price_product_2)
+    console.log('ProductData.discount_perproduct2', ProductData.discount_perproduct2)
+    console.log('ProductData.voucherAmountProduct2', ProductData.voucherAmountProduct2)
+
+    const final_price_per_product = ProductData.base_price_product_2 - ProductData.discount_perproduct2 - ProductData.voucherAmountProduct2
     console.log("final price product 2 = " + final_price_per_product)
 
-    if  ( order_list_product_variant_price2_int === final_price_per_product){
-        console.log('prodak 2  ga ada harga potong by sels')
+    if  ( order_list_product_variant_price2_int === ProductData.base_price_product_2){
+        console.log('prodak 2  ga ada harga potong by sels = ')
     }
     else {
-        console.log('prodak ini ada harga potong by sels yaitu  = ' + priceUpdate.product1)
-        console.log('dari harga asli   = ' +  ProductData.base_price_product_2)
-        expect(order_list_product_variant_price2_int).toEqual(parseInt(priceUpdate.product1));
+        console.log('prodak ini ada harga potong by sels yaitu  = ' + priceUpdate.product2)
+        console.log('dari harga asli   = ' + ProductData.base_price_product_2)
+        expect(order_list_product_variant_price2_int).toEqual(ProductData.initial_price_product2);
     }
     
 }

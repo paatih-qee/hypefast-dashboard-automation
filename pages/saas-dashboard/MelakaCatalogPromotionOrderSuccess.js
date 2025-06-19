@@ -41,6 +41,7 @@ async BuyyerValidateAWB(OrderData){
     console.log(" --------------- ada ada di step : BuyyerValidateAWB -----------------")
     console.log("")
 
+    await this.page.waitForTimeout(2000); 
     var awb = await this.page.textContent(this.awb_number);
     var shipping_partner = await this.page.textContent(this.shipping_partner);
 

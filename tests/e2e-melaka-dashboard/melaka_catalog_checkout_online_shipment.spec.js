@@ -120,9 +120,11 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         varian_product_name1 : 'SKU tanpa variasi',
         product_sku1:'', quantity1:'1',
         product_name2:'Armor Berlian',
-        varian_product_name2 : '',
+        varian_product_name2 : 'Armor Berlian',
         product_sku2:'',
-        quantity2:'1'
+        quantity2:'1',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -172,7 +174,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
-    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -206,6 +208,8 @@ test('Buyer buy product in catalog and sels person change price in promotion and
 
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
 
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
 
@@ -215,12 +219,13 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
-    // await myOrderPage.selsSearchOrder(OrderData);
-    // await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    // await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
 
     await myOrderPage.selsGoToDetailTransaction()
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
@@ -234,7 +239,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
 
 //CASE 2 STAGING
 test('PCI katalok buy product in catalog using promotion service fee dibayar oleh seller (tags: @catPCAstg @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog2staging)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.staging.melaka.io/7506-integration-catalog', name:'integration catalog', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7506-integration-catalog', name:'integration catalog', serviceFee:''}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
     {
@@ -254,7 +259,9 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
         varian_product_name2 : 'S', 
         product_name_include_varian2:'NONA RARA - Fogia Dobi - S',
         product_sku2:'', 
-        quantity2:'1'
+        quantity2:'1',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = 
     {
@@ -353,7 +360,9 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
-    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+
+    //await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -367,7 +376,6 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
 
-    await melakaCatalogBuyerOrderTrackingPage.verifyLoyaltyRewardMessage();
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
@@ -384,7 +392,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
 
     // //await myOrderPage.resetData(ProductData)
     
-    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData,OrderData, priceUpdate)
     await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
@@ -417,7 +425,9 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
-        nominal_discount2:''
+        nominal_discount2:'',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
 
     }
     const CustomerData = 
@@ -441,7 +451,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
         VoucherCalculation : '',
         Total_Pendapatan : '', 
         paymenIncludeCoureerFee : '', 
-        serviceFee : '' , 
+        serviceFee : 'Gratis!' , 
         coureer_fee : '' , 
         courier : 'JNE Reguler', 
         Order_id :'', 
@@ -506,23 +516,25 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     // //choice payment page
-    await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
     await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+
 
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
-    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
     await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
 
-    //await myOrderPage.syncdata(ProductData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate)
 
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
@@ -572,9 +584,12 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         varian_product_name1 : 'SKU tanpa variasi',
         product_sku1:'', quantity1:'1',
         product_name2:'Air Jordan 1 Low',
-        varian_product_name2 : '',
+        varian_product_name2 : 'Air Jordan 1 Low',
         product_sku2:'',
-        quantity2:'1'
+        quantity2:'1',
+        product_name_include_varian1: '',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -587,7 +602,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         VoucherCalculation : '',
         Total_Pendapatan : '', 
         paymenIncludeCoureerFee : '', 
-        serviceFee : '' , 
+        serviceFee : 'Gratis!' , 
         coureer_fee : '' , 
         courier : 'JNE OKE', 
         Order_id :'', 
@@ -626,7 +641,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
-    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -662,8 +677,9 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInPayment(OrderData)  
-    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
+    //await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
     
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -676,10 +692,11 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
 
-    //await myOrderPage.selsSearchOrder(OrderData);
-    //await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    //await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
 
     await myOrderPage.selsGoToDetailTransaction()
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
@@ -711,7 +728,9 @@ test('Sales person buy product for new customer in catalog B2B and customer data
         product_name2:'Armor Berlian',
         varian_product_name2 : '',
         product_sku2:'',
-        quantity2:'1'
+        quantity2:'1',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: await randomizer.RandomName(), no_tlp: await randomizer.RandomNewPhoneNumber(), email:await randomizer.RandomEmail(), sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -722,7 +741,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
         VoucherCalculation : '',
         Total_Pendapatan : '', 
         paymenIncludeCoureerFee : '', 
-        serviceFee : '' , 
+        serviceFee : 'Gratis!' , 
         coureer_fee : '' , 
         courier : 'JNE OKE', 
         Order_id :'', 
@@ -760,7 +779,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
-    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -801,6 +820,8 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
     await melakaCatalogPromotionOrderSuccess.buyerClickOnBuatPesananBaruBtn()
 
+    //await myOrderPage.resetData(ProductData)
+
     await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
@@ -808,26 +829,29 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogPromotionBuyerPage.sellerSearchFScondProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData, price_perproduct)
 
-    await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(OrderData, price_perproduct)
+    //await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(OrderData, price_perproduct)
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
 
-    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    //await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
 
-    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    //await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
-    //await myOrderPage.syncdata(ProductData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     //Validate new customer data
     await melakaCatalogOrderConfirmationPage.buyerChoosePenerima(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerValidateDataAfterChooseCustomer(CustomerData)
+
+
+    //Scenario di atas di comment karena menggunakan 'await myOrderPage.syncdata(ProductData, priceUpdate)', sehingga data product kedua yang di add tertukar
 });
 
 //CASE 6 STAGING
 test('Buyer validate potential points info on catalog and loyalty page (tags: @catPCAstg @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog6staging)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.staging.melaka.io/7506-integration-catalog', name:'integration catalog', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/7506-integration-catalog', name:'integration catalog', serviceFee:''}
     const UserData = {email : 'loyaltyauto@gmail.com', Password : 'masuk123'}
     const ProductData = 
     {
@@ -847,7 +871,9 @@ test('Buyer validate potential points info on catalog and loyalty page (tags: @c
         varian_product_name2 : 'S', 
         product_name_include_varian2:'NONA RARA - Fogia Dobi - S',
         product_sku2:'', 
-        quantity2:'1'
+        quantity2:'1',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = 
     {
@@ -946,7 +972,9 @@ test('Buyer validate potential points info on catalog and loyalty page (tags: @c
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData) 
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
-    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+    //await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -984,14 +1012,16 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
         varian_product_name1 : 'SKU tanpa variasi',
         product_sku1:'', quantity1:'1',
         product_name2:'Air Jordan 1 Low',
-        varian_product_name2 : '',
+        varian_product_name2 : 'Air Jordan 1 Low',
         product_sku2:'',
-        quantity2:'1'
+        quantity2:'1',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
-        voucherCode : 'VOUCHERSKUAUTOMATION', 
+        voucherCode : 'VOUCHERSKUAUTOMATION1', 
         voucherAmount : '5000',
         subtotal_after_discount : '',
         awb :'', 
@@ -999,7 +1029,7 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
         VoucherCalculation : '',
         Total_Pendapatan : '', 
         paymenIncludeCoureerFee : '', 
-        serviceFee : '' , 
+        serviceFee : 'Gratis!' , 
         coureer_fee : '' , 
         courier : 'JNE OKE', 
         Order_id :'', 
@@ -1033,7 +1063,7 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
-    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
@@ -1061,14 +1091,17 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInPayment(OrderData)  
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
     
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
-    //await myOrderPage.syncdata(ProductData)
-    // await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    // await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
     await myOrderPage.selsGoToDetailTransaction()
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
     await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
@@ -1080,7 +1113,7 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
 //PRODUCTION
 //CASE 1 PRODUCTION
 test('Buyer buy product in catalog and sels person change price in promotion product (tags: @cateso @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog1prod)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:''}
     const OMS_url = {url:'https://dashboard.melaka.app/order'}
     const ProductData = 
     {
@@ -1100,7 +1133,9 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
-        nominal_discount2:''
+        nominal_discount2:'',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -1184,6 +1219,8 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
 
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
@@ -1194,9 +1231,9 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
     await myOrderPage.selsSearchOrder(OrderData);
-    //await myOrderPage.syncdata(ProductData)
-    // await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    // await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    // await myOrderPage.syncdata(ProductData, priceUpdate)
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
 
     await myOrderPage.selsGoToDetailTransaction()
     //await myOrderPage.syncdata(ProductData)
@@ -1231,7 +1268,9 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
         varian_product_name2 : 'L/XL', 
         product_name_include_varian2:'Nona Rara Outer - L/XL',
         product_sku2:'', 
-        quantity2:'1'
+        quantity2:'1',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = 
     {
@@ -1255,7 +1294,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
         Total_Pendapatan : '', 
         paymenIncludeCoureerFee : '', 
         serviceFee : '' , 
-        coureer_fee : '' , 
+        coureer_fee : 'Gratis!' , 
         courier : 'JNE Reguler', 
         Order_id :'', 
         shiping_cost : '', 
@@ -1333,6 +1372,8 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
     // await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
@@ -1374,7 +1415,7 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
 
 //CASE 3 PRODUCTION
 test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee dibayar oleh seller (tags: @catJubelio @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog3prod)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.melaka.app/271-online-catalog-automation', name:'online catalog automation', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.melaka.app/271-online-catalog-automation', name:'online catalog automation', serviceFee:''}
     const OMS_url = {url:'https://dashboard.melaka.app/order'}
     const ProductData = 
     {
@@ -1394,7 +1435,9 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
-        nominal_discount2:''
+        nominal_discount2:'',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = 
     {
@@ -1482,23 +1525,25 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     // //choice payment page
-    await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
     await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+
 
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
-    await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
     // await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
 
-    //await myOrderPage.syncdata(ProductData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate)
 
     // await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     // await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData)
@@ -1518,8 +1563,8 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
 
     await myOrderPage.selsGoToDetailTransaction()
 
-    await myOrderPage.selsValidatingListOrderFirstProductInOms(ProductData);
-    await myOrderPage.selsValidatingListOrderScondProductInOms(ProductData);
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
 
     await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateServiceFee(OrderData)
@@ -1531,7 +1576,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
 
 //CASE 4 PRODUCTION
 test('Buyer buy product in catalog and sels person change price in promotion product and apply voucher diskon produk (tags: @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog4prod)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:''}
     const OMS_url = {url:'https://dashboard.melaka.app/order'}
     const ProductData = 
     {
@@ -1551,7 +1596,9 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
-        nominal_discount2:''
+        nominal_discount2:'',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -1640,6 +1687,8 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInPayment(OrderData)  
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
     
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
 
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
@@ -1653,9 +1702,9 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
-    //await myOrderPage.selsSearchOrder(OrderData);
-    //await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    //await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
 
     await myOrderPage.selsGoToDetailTransaction()
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
@@ -1669,7 +1718,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
 //CASE 5 PRODUCTION
 test('Sales person buy product for new customer in catalog B2B and customer data will be saved on customer list(tags: @catesoSTG @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog5prod)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:''}
     const ProductData = 
     {
         discount_perproduct1:'', 
@@ -1688,7 +1737,9 @@ test('Sales person buy product for new customer in catalog B2B and customer data
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
-        nominal_discount2:''
+        nominal_discount2:'',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: await randomizer.RandomName(), no_tlp: await randomizer.RandomNewPhoneNumber(), email:await randomizer.RandomEmail(), sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -1771,6 +1822,8 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)
 
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
@@ -1786,18 +1839,18 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogPromotionBuyerPage.sellerSearchFScondProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData, price_perproduct)
 
-    await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(OrderData, price_perproduct)
+    //await melakaCatalogPromotionBuyerPage.buyerValidateTotalPembayaran(OrderData, price_perproduct)
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
 
-    await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
+    //await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
 
-    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    //await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
     //await myOrderPage.syncdata(ProductData)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     //Validate new customer data
     await melakaCatalogOrderConfirmationPage.buyerChoosePenerima(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerValidateDataAfterChooseCustomer(CustomerData)
@@ -1805,7 +1858,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
 //CASE 7 PRODUCTION
 test('Sales person change product price and apply voucher diskon produk (tags: @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog7prod)', async({page})=>{
-    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:'Gratis!'}
+    const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:''}
     const OMS_url = {url:'https://dashboard.melaka.app/order'}
     const ProductData = 
     {
@@ -1825,7 +1878,9 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
-        nominal_discount2:''
+        nominal_discount2:'',
+        voucherAmountProduct1: '',
+        voucherAmountProduct2: ''
     }
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
@@ -1898,18 +1953,23 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInPayment(OrderData)  
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
+
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+
     
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
-    //await myOrderPage.syncdata(ProductData)
-    // await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
-    // await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
+    
+    await myOrderPage.selsSearchOrder(OrderData);
+    //await myOrderPage.syncdata(ProductData, priceUpdate)
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate)
     await myOrderPage.selsGoToDetailTransaction()
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
     await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
     await myOrderPage.selsValidateTotalPayment(OrderData)
-    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
+    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)   
 });

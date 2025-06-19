@@ -276,6 +276,9 @@ async buyerValidateTotalPaymentIncludeShipingFee(OrderData){
         console.log(' <<<< nah pake voucher cuy >>>>')
 
         var calculate = totalPayment - OrderData.VoucherCalculation
+        console.log('totalPayment', totalPayment)
+        console.log('totalPayment', OrderData.VoucherCalculation)
+        
         expect(total_pembayaran_int).toEqual(calculate);
         OrderData.paymenIncludeCoureerFee = calculate
         console.log(' OrderData.paymenIncludeCoureerFee = ', OrderData.paymenIncludeCoureerFee)
