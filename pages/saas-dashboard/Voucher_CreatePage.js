@@ -241,6 +241,7 @@ class Voucher_CreatePage{
 
     async searchProduct1InPopupPilihProduk(voucher_data){
         await this.page.fill(this.voucher_diskon_produk_search_field, voucher_data.product1)
+        await this.page.waitForTimeout(2000);
     }
 
     async searchProduct2InPopupPilihProduk(voucher_data){

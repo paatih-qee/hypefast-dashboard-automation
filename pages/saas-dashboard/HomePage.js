@@ -5,7 +5,6 @@ const { AccountingJournalPage } = require('./AccountingJournalPage');
 class HomePage {
   constructor(page) {
     this.page = page;
-    this.accjournal = new AccountingJournalPage(this.page);
     this.env = process.env.ENV;
     this.url = process.env[this.env + '_SAAS_DASHBOARD_URL'];
     //locators
@@ -37,8 +36,6 @@ class HomePage {
     this.kasir_submenu = '[data-id="home__menu__order-cashier"]:visible';
     this.selling_idea_menu = '[data-testid="home__menu__selling-ideas"]:visible';
     this.koneksi_toko_online_menu = '[data-testid="home__menu__marketplace-connection"]:visible';
-    this.accounting_journal_menu = '[data-testid="home__menu__journal"]:visible';
-    this.accounting_journal_submenu = '[data-testid="home__submenu__journal"]:visible';
     this.journal_indicator_menu = '[data-testid="journal__icon__indicator-menu"]:visible';
     this.journal_indicator_hamburger = '[data-testid="journal__icon__indicator-hamburger"]:visible';
     this.price_monitoring_menu = '[data-testid="home__menu__price__monitoring"]:visible';
@@ -1518,20 +1515,6 @@ class HomePage {
     }
   }
 
-  async goToAccountingJournalMenu() {
-    // Check mobile view
-    await this.checkMobileView();
-    let flag = process.env[this.env + '_NEW_SIDE_MENU'];
-    if (flag === 'TRUE') {
-      if (!(await this.page.locator(this.accounting_journal_submenu).isVisible())) {
-        await this.page.click(this.customer_analysis_menu);
-      }
-      await this.page.click(this.accounting_journal_submenu);
-    } else {
-      await this.page.click(this.accounting_journal_menu);
-    }
-  }
-
   async goToPriceMonitoringMenu() {
     // Check mobile view
     await this.checkMobileView();
@@ -1782,7 +1765,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.accounting_journal_submenu)).toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
@@ -1806,7 +1788,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
@@ -1829,7 +1810,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
@@ -1855,7 +1835,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
    //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
@@ -1877,7 +1856,6 @@ class HomePage {
     await expect(this.page.locator(this.melaka_catalog_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.accounting_journal_submenu)).toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
@@ -1900,7 +1878,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).not.toBeVisible();
-    await expect(this.page.locator(this.accounting_journal_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
@@ -1943,11 +1920,6 @@ class HomePage {
 
   async goToStockURL() {
     const pageUrl = this.url + '/inventory/stocks';
-    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
-  }
-
-  async goToCatatanKeuanganURL() {
-    const pageUrl = this.url + '/accounting';
     await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 

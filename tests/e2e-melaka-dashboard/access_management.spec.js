@@ -81,8 +81,6 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @e2e
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToStockURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToCatatanKeuanganURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
     // await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKoneksiTokoOnlineURL();
@@ -113,8 +111,6 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKasirURL();
     await noAccessInfoPage.validateNoAccessInfoPagePOS();
-    await homePage.goToCatatanKeuanganURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToAnalisisPelangganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     //await homePage.goToPantauHargaURL();
@@ -160,8 +156,6 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToStockURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToCatatanKeuanganURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKoneksiTokoOnlineURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
@@ -184,8 +178,6 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @e
     await homePage.goToStockSubmenu();
     // Go to Laporan Toko menu
     await homePage.goToListReportMenu();
-    // Go to Catatan Keuangan menu
-    await homePage.goToAccountingJournalMenu();
     // Hit URL for not have access
     await homePage.goToKasirURL();
     await noAccessInfoPage.validateNoAccessInfoPagePOS();
@@ -224,8 +216,6 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @f
     await homePage.goToProductURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToStockURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToCatatanKeuanganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToLaporanTokoURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
