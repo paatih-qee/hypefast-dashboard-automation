@@ -4244,11 +4244,23 @@ async validateCalculationOfPoint(payment_data, loyalty_point){
     console.log("-----Hasil perhitungan point sudah benar-----")
 }
 
-async cashierValidateTotalPointCustomer(recipient_data, loyalty_point){
+async cashierSearchOtherCustomerName(recipient_data){
     await this.page.waitForTimeout(5000);
     await this.goToOtherInfoPopupOnDesktop();
     await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
     await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
+    await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name2, {timeout:20000});
+    await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name2}")]`, {timeout:20000});
+    await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name2);
+
+    await this.page.fill(this.cashier_add_recipient_search_field, '');
+}
+
+async cashierValidateTotalPointCustomer(recipient_data, loyalty_point){
+    await this.page.waitForTimeout(5000);
+    // await this.goToOtherInfoPopupOnDesktop();
+    // await this.page.click(this.cashier_other_info_recipient_change_button, {timeout:20000});
+    // await this.page.waitForSelector(this.cashier_add_recipient_search_field,{timeout:10000});
     await this.page.fill(this.cashier_add_recipient_search_field, recipient_data.name, {timeout:20000});
     await this.page.waitForSelector(`//span[contains(text(),"${recipient_data.name}")]`, {timeout:20000});
     await expect(this.page.locator(this.cashier_add_recipient_regular_recipient_list+">> nth=0")).toHaveText(recipient_data.name);

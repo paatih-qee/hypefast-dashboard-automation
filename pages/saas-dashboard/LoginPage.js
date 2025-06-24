@@ -183,6 +183,7 @@ async loginWithValidEmailToPos(email, password) {
     } catch (error) {
         console.log('Login button is enable')
     }
+    await this.page.waitForTimeout(3000);
     await expect(this.page.locator(this.login_button)).toBeEnabled();
     await this.page.click(this.login_button);
     const cookies = await this.page.context().cookies();

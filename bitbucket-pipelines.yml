@@ -336,6 +336,18 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#@prod-pipeline-test
+  - step: &prod-pipeline-test
+      name: '@prod-pipeline-test'
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @prod-pipeline-test --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**        
 #@LoyaltySmokeTest
   - step: &LoyaltySmokeTest
       name: 'Loyalty Platform Smoke Test'
@@ -2452,7 +2464,7 @@ pipelines:
       - step: *install-dependencies
       - parallel:
         - step: *trigger-watch-pipeline
-        - step: *promosi-perprodak-e2e-dekstop-serial
+        - step: *prod-pipeline-test
         - step: *end-check
       #--------------------------------
     for-deployment-melaka-smoke-test:
