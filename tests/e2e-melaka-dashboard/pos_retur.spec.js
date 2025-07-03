@@ -354,7 +354,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
        
         const PointData = {initial_point : '', after_claim_point : '', point_use : ''}
         const loyalty_point = {list_popup_loyalty_point:'', get_loyalty_point_value:'', total_point_after_transaction: '', total_point_after_retur: ''}
-        const recipient_data = {type:'Regular', name:'loyalty auto tiga', phone_number:'+6289982101000', email:'loyaltyautotiga@gmail.com', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
+        const recipient_data = {type:'Regular', name:'loyalty auto tiga', name2:'Bambang Waluyo', phone_number:'+6289982101000', email:'loyaltyautotiga@gmail.com', address:'Jln jalan jalan', city:'KOTA JAKARTA PUSAT', zip_code:'175815', notes:'oke order'}
         const payment_data = {sisa_pembayaran:'',scond_amount :'',first_amount :'1000000',reference :'1234567890', method:'Debit / Kartu Kredit, QRIS & Lainnya', spesific_payment1:'BCA', spesific_payment2:'Tunai', total_payment:'', no_order:'', status_order:'Order Selesai', payment_changes:'Rp 0', total_harus_bayar: ''}
         const transaction_data = {no_order:'', payment_metode : '',recipient : '', total_product_order:'' }
         
@@ -398,6 +398,7 @@ test('Customer get point from POS transaction (tags : @dekstop-e2e-pos-discount_
         await myOrderPage.cashierCloseDetailPopupOrder();
         await myOrderPage.goToKasirMenu();
         //Validate current total customer's point after transaction
+        await pointOfSalesProductListpage.cashierSearchOtherCustomerName(recipient_data)
         await pointOfSalesProductListpage.cashierValidateTotalPointCustomer(recipient_data, loyalty_point); 
         await pointOfSalesProductListpage.cashierChooseCustomer();
         await pointOfSalesProductListpage.cashierClickInfoTambahan();
