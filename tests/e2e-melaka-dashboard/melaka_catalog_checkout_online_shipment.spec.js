@@ -126,7 +126,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : '', 
@@ -181,7 +181,6 @@ test('Buyer buy product in catalog and sels person change price in promotion and
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
@@ -591,7 +590,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : 'DISKONAIRJORDAN', 
@@ -648,7 +647,6 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
@@ -732,7 +730,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: await randomizer.RandomName(), no_tlp: await randomizer.RandomNewPhoneNumber(), email:await randomizer.RandomEmail(), sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: await randomizer.RandomName(), no_tlp: await randomizer.RandomNewPhoneNumber(), email:await randomizer.RandomEmail(), sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : '', 
@@ -786,7 +784,6 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
@@ -1018,7 +1015,7 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : 'VOUCHERSKUAUTOMATION1', 
@@ -1068,7 +1065,6 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -1137,7 +1133,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : '', 
@@ -1192,7 +1188,6 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
@@ -1600,7 +1595,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : 'DISKONARMORDUA', 
@@ -1656,7 +1651,6 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
@@ -1741,7 +1735,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: await randomizer.RandomName(), no_tlp: await randomizer.RandomNewPhoneNumber(), email:await randomizer.RandomEmail(), sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: await randomizer.RandomName(), no_tlp: await randomizer.RandomNewPhoneNumber(), email:await randomizer.RandomEmail(), sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : '', 
@@ -1795,7 +1789,6 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
 
@@ -1882,7 +1875,7 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
         voucherAmountProduct1: '',
         voucherAmountProduct2: ''
     }
-    const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : 'VOUCHERPRODUKAUTOMATION', 
@@ -1931,7 +1924,6 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
-    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
