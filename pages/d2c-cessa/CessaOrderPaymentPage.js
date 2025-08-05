@@ -1,0 +1,311 @@
+const { expect } = require("@playwright/test");
+
+class CessaOrderPaymentPage{
+
+    constructor(page){
+        this.page = page;
+        
+        this.Product_name_on_Popup = '[class="nameProduct"]'
+        this.price_product_on_Popup = '[class="priceProduct"]'
+        this.product_list_container_on_Popup = '[class="row DetailProduct"]'
+        this.see_other_product_button_on_Popup = '[class="ShowMoreProduct"]'
+        this.popup_container = '[id="modal-contents"]'
+        this.Process_payment_button = '[id="dPayCheckoutFooterNextBtn"]'
+        this.nama_pembeli = '[class="NameReceiver"]'
+        this.price_product_on_Popup = '[class="priceProduct"]'
+        this.total_price = 'div.price';
+        this.VA_payment = '#va.paymentModeListItem';
+        this.BCA_payment = '#BCA.dPayCheckoutFormList.dPayVABanks';
+        this.BRI_payment = '#BRI.dPayCheckoutFormList.dPayVABanks';
+        this.MANDIRI_payment = '#MANDIRI.dPayCheckoutFormList.dPayVABanks';
+
+
+    }
+
+    async userChooceBankPayment(payment_metode){
+        console.log(`------------------------------------`);
+        console.log(`user Chooce Bank Payment`);        
+        console.log(`------------------------------------`);
+
+        const frames = this.page.frames();
+        let popupFrame = null;
+        for (const frame of frames) {
+            const exists = await frame.locator(this.popup_container).count();
+            if (exists > 0) {
+                popupFrame = frame;
+                break;
+            }
+        }
+        if (!popupFrame) {
+            throw new Error('Popup frame tidak ditemukan!');
+        }   
+        if (payment_metode.bank_name === 'BCA') {
+            console.log(`User choose payment metode: ${payment_metode}`);
+            await popupFrame.locator(this.BCA_payment).click();
+            console.log(`Payment metode ${payment_metode} selected`);
+        }
+        else if (payment_metode.bank_name === 'BRI') {
+            console.log(`User choose payment metode: ${payment_metode}`);
+            await popupFrame.locator(this.BRI_payment).click();
+            console.log(`Payment metode ${payment_metode} selected`);
+        }
+        else if (payment_metode.bank_name === 'MANDIRI') {
+            console.log(`User choose payment metode: ${payment_metode}`);
+            await popupFrame.locator(this.MANDIRI_payment).click();
+            console.log(`Payment metode ${payment_metode} selected`);
+        }
+        await this.page.waitForTimeout(3000);
+    }
+
+    async userChoosePaymentMetode(payment_metode){
+        console.log(`------------------------------------`);
+        console.log(`user Choose Payment Metode`);
+        console.log(`------------------------------------`);
+
+        const frames = this.page.frames();
+        let popupFrame = null;
+        for (const frame of frames) {
+            const exists = await frame.locator(this.popup_container).count();
+            if (exists > 0) {
+                popupFrame = frame;
+                break;
+            }
+        }
+        if (!popupFrame) {
+            throw new Error('Popup frame tidak ditemukan!');
+        }   
+
+        if (payment_metode.metode === 'VA') {
+            console.log(`User choose payment metode: ${payment_metode}`);
+            await popupFrame.locator(this.VA_payment).click();
+            console.log(`Payment metode ${payment_metode} selected`);
+        }
+        await this.page.waitForTimeout(3000);
+    }
+
+    
+
+        async userClickProcessPaymentButton(){
+        console.log(`------------------------------------`);
+        console.log(`user Click Process Payment Button`);
+        console.log(`------------------------------------`); 
+
+        const frames = this.page.frames();
+        let popupFrame = null;
+        for (const frame of frames) {
+            const exists = await frame.locator(this.popup_container).count();
+            if (exists > 0) {
+                popupFrame = frame;
+                break;
+            }
+        }
+        if (!popupFrame) {
+            throw new Error('Popup frame tidak ditemukan!');
+        }   
+
+        await popupFrame.locator(this.Process_payment_button).click();
+        await this.page.waitForTimeout(3000);
+        console.log(`Process payment button clicked`);
+        }
+
+    async validatePromotionProductInPopupPayment(order_payment_data){
+        console.log(`------------------------------------`);
+        console.log(`validate Promotion Product In Popup Payment`);
+        console.log(`------------------------------------`);    
+        await this.page.waitForTimeout(3000);
+
+        const frames = this.page.frames();
+        let popupFrame = null;
+        for (const frame of frames) {
+            const exists = await frame.locator(this.popup_container).count();
+            if (exists > 0) {
+                popupFrame = frame;
+                break;
+            }
+        }
+        if (!popupFrame) {
+            throw new Error('Popup frame tidak ditemukan!');
+        }   
+
+        // Tunggu tombol muncul dan klik dari context frame
+        const promotion_Product_name_on_Popup = await popupFrame.locator(this.Product_name_on_Popup).nth(1).textContent();
+        console.log('Tombol dalam popup berhasil diklik! = ', promotion_Product_name_on_Popup);
+        order_payment_data.promotion_Product_name_on_Popup= promotion_Product_name_on_Popup;
+
+        const price_product_on_Popup_raw = await popupFrame.locator(this.price_product_on_Popup).nth(1).textContent();
+        console.log('Raw price_product_on_Popup:', price_product_on_Popup_raw);
+        // Ekstrak angka setelah "Rp" dan hilangkan titik/koma
+        function extractPrice(text) {
+            const match = text.match(/Rp\s*([\d.,]+)/i);
+            if (match && match[1]) {
+                return parseInt(match[1].replace(/[.,]/g, ''));
+            }
+            return null;
+        }
+        const price_promotion_product_on_Popup = extractPrice(price_product_on_Popup_raw);
+        console.log('price_product_on_Popup :', price_promotion_product_on_Popup);
+        order_payment_data.promotion_Product_base_price = price_promotion_product_on_Popup;
+
+        function extractQty(text) {
+            // Cari angka sebelum "x Rp"
+            const match = text.match(/(\d+)\s*x\s*Rp/i);
+            if (match && match[1]) {
+                return parseInt(match[1]);
+            }
+            return null;
+        }
+        const qty = extractQty(price_product_on_Popup_raw);
+        console.log('price_product_on_Popup :', qty);
+        order_payment_data.Promotion_Product_qty = qty;
+
+        const total_price = await popupFrame.locator(this.total_price).nth(1).textContent();
+        var total_price_int  = parseInt(total_price.replace(/\D/g, ""));
+        console.log('total_price_int :', total_price_int);
+        order_payment_data.Promotion_total_price = total_price_int;
+
+
+
+     
+   
+    }
+
+    async validateFirstProductInPopupPayment(cart_data, order_payment_data){
+        console.log(`------------------------------------`);
+        console.log(`validate First Product In Popup Payment`);
+        console.log(`------------------------------------`);       
+        await this.page.waitForTimeout(3000); 
+        await this.page.setViewportSize({ width: 1020, height: 820 });
+
+        const frames = this.page.frames();
+            let popupFrame = null;
+            for (const frame of frames) {
+                const exists = await frame.locator(this.popup_container).count();
+                if (exists > 0) {
+                    popupFrame = frame;
+                    break;
+                }
+            }
+            if (!popupFrame) {
+                throw new Error('Popup frame tidak ditemukan!');
+            }
+
+            // Tunggu tombol muncul dan klik dari context frame
+            const Product_name_on_Popup = await popupFrame.locator(this.Product_name_on_Popup).nth(0).textContent();
+            console.log('Tombol dalam popup berhasil diklik! = ', Product_name_on_Popup);
+            order_payment_data.Product_name= Product_name_on_Popup;
+
+            const price_product_on_Popup_raw = await popupFrame.locator(this.price_product_on_Popup).nth(0).textContent();
+            console.log('Raw price_product_on_Popup:', price_product_on_Popup_raw);
+            // Ekstrak angka setelah "Rp" dan hilangkan titik/koma
+            function extractPrice(text) {
+                const match = text.match(/Rp\s*([\d.,]+)/i);
+                if (match && match[1]) {
+                    return parseInt(match[1].replace(/[.,]/g, ''));
+                }
+                return null;
+            }
+            const price_product_on_Popup = extractPrice(price_product_on_Popup_raw);
+            console.log('price_product_on_Popup :', price_product_on_Popup);
+            order_payment_data.Product_base_price = price_product_on_Popup;
+
+            function extractQty(text) {
+                // Cari angka sebelum "x Rp"
+                const match = text.match(/(\d+)\s*x\s*Rp/i);
+                if (match && match[1]) {
+                    return parseInt(match[1]);
+                }
+                return null;
+            }
+            const qty = extractQty(price_product_on_Popup_raw);
+            console.log('price_product_on_Popup :', qty);
+            order_payment_data.Product_qty = qty;
+
+            const total_price = await popupFrame.locator(this.total_price).nth(0).textContent();
+            var total_price_int  = parseInt(total_price.replace(/\D/g, ""));
+            console.log('total_price_int :', total_price_int);
+            order_payment_data.total_price = total_price_int;
+
+            //calculate total price product1
+            const price = price_product_on_Popup * qty;
+            console.log('price_product_on_Popup * qty :', price);
+            expect(price).toEqual(total_price_int);
+            console.log(`Product name on popup is valid: ${Product_name_on_Popup}`); 
+            
+            //expect(Product_name_on_Popup).toContain(cart_data.product_name);
+            expect(price_product_on_Popup).toEqual(cart_data.Product_base_price);
+            expect(qty).toEqual(cart_data.Product_qtt);
+            expect(total_price_int).toEqual(cart_data.Product_total_base_price);
+            
+    }
+
+    async payment() {
+        console.log(`------------------------------------`);
+        console.log(`payment`);
+        console.log(`------------------------------------`);
+
+        await this.page.goto('https://cessa.staging.melaka.market/checkout/order-pay/3317/?key=wc_order_ZgAdqnvWJsf1h', {timeout:60000});
+        console.log(`Successfully open URL`);
+        await this.page.waitForTimeout(3000);
+        await this.page.setViewportSize({ width: 1120, height: 980 });
+    }
+
+    async viewAllDataOrderInPopupPayment(){
+        console.log(`------------------------------------`);
+        console.log(`view All Data Order In Popup Payment`);
+        console.log(`------------------------------------`);
+        await this.page.waitForTimeout(3000); 
+        await this.page.setViewportSize({ width: 1020, height: 820 });
+
+        const frames = this.page.frames();
+        let popupFrame = null;
+            for (const frame of frames) {
+                const exists = await frame.locator(this.popup_container).count();
+                if (exists > 0) {
+                    popupFrame = frame;
+                    break;
+                }
+            }
+            if (!popupFrame) {
+                throw new Error('Popup frame tidak ditemukan!');
+            }
+            await popupFrame.locator(this.see_other_product_button_on_Popup).click();       
+    }
+
+    async getdataproduct1(){
+        await this.page.waitForTimeout(3000); 
+        console.log(`------------------------------------`);
+        console.log(`getdataproduct1`);
+        console.log(`------------------------------------`);  
+
+        const locator = this.page.locator(this.product_list_container_on_Popup).first();
+        // Tunggu sampai elemen muncul maksimal 10 detik
+        try {
+            await locator.waitFor({ state: 'visible', timeout: 10000 });
+            const productName = await locator.textContent();
+            console.log(`Product name on popup is valid: ${productName}`);
+        } catch (e) {
+            console.log('Product element on popup tidak ditemukan atau tidak muncul dalam 10 detik');
+        }
+
+    }
+
+    async userValidateFirstProductOnPopup(cart_data){
+        console.log(`------------------------------------`);
+        console.log(`user Validate Product On Popup`);
+        console.log(`------------------------------------`);
+
+        const productName = await this.page.locator(this.Product_name_on_Popup).nth(0).textContent();
+        expect(productName).toContain(cart_data.product_name);
+        console.log(`Product name on popup is valid: ${productName}`);
+
+        const productPrice = await this.page.locator(this.price_product_on_Popup).nth(0).textContent();
+        expect(productPrice).toContain(cart_data.Product_base_price);
+        console.log(`Product price on popup is valid: ${productPrice}`);
+
+        const totalProductPrice = this.page.locator(this.product_list_container_on_Popup);
+    }
+
+
+}
+
+module.exports = {CessaOrderPaymentPage};

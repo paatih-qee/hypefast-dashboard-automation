@@ -1,0 +1,111 @@
+const { expect } = require("@playwright/test");
+
+class CessaProductDetailPage{
+
+    constructor(page){
+        this.page = page;
+        
+        this.tambah_ke_keranjang_button = '[class="single_add_to_cart_button button alt"]'
+        this.product_name = '[class="product_title entry-title"]'
+        this.product_price = '[class="woocommerce-Price-amount amount"]'
+        this.snackbar = '[class="woocommerce-message"]'
+        this.stock = '[class="stock in-stock"]'
+        this.sku = '[class="sku_wrapper"]'
+        this.cart_icon = '[class="wc-block-mini-cart wp-block-woocommerce-mini-cart"]'
+        this.qtt_input_field = '[class="input-text qty text"]'
+        this.add_qtt_button = '[class="heim-qty heim-qty-plus"]'
+        this.reduce_qtt_button = '[class="heim-qty heim-qty-minus"]'
+    }
+
+    async UseerAddQttButton(){
+        console.log(`------------------------------------`); 
+        console.log(`Useer Add Qtt Button`);
+        console.log(`------------------------------------`);
+
+        await this.page.locator(this.add_qtt_button).click();
+        await this.page.locator(this.add_qtt_button).click();
+    }
+
+    async userClickTambahKeKeranjang(product_data, promotion){
+        console.log(`------------------------------------`); 
+        console.log(`user Click Tambah Ke Keranjang`);
+        console.log(`------------------------------------`);
+
+        await this.page.locator(this.tambah_ke_keranjang_button).click();
+        await this.page.waitForLoadState('networkidle');
+        await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
+
+        const elements = this.page.locator(this.snackbar);
+        const count = await elements.count();
+        let sucessAddProductNotif = false;
+        for (let i = 0; i < count; i++) {
+            const text = await elements.nth(i).textContent();
+            if (text && text.includes(product_data.name)) {
+                sucessAddProductNotif = true;
+                break;
+            }
+        }
+        if (!sucessAddProductNotif) {
+            throw new Error(`Tidak ada elemen dengan text yang mengandung nama produk: ${product_data.name}`);
+        }
+        console.log(`Nama produk "${product_data.name}" ditemukan di salah satu elemen.`);
+        
+        let PromotionOngkirNotif = false;
+        for (let i = 0; i < count; i++) {
+            const text = await elements.nth(i).textContent();
+            if (text && text.includes('Kupon berhasil dipakai : Diskon Ongkir')) {
+                PromotionOngkirNotif = true;
+                break;
+            }
+        }
+        if (PromotionOngkirNotif) {
+            console.log(`Kupon berhasil dipakai : Diskon Ongkir ditemukan`);
+            promotion.diskon_ongkir = 'yes';
+        } else {
+            console.log(`Kupon berhasil dipakai : Diskon Ongkir tidak ditemukan`);
+            promotion.diskon_ongkir = 'No';
+        }
+
+
+    }
+
+    async userClickCartIcon() {
+        console.log(`------------------------------------`); 
+        console.log(`user Click Cart Icon`);
+        console.log(`------------------------------------`);
+
+        await this.page.waitForTimeout(2000); // Menunggu 2 detik
+        await this.page.locator(this.cart_icon).click();
+        await this.page.waitForLoadState('networkidle');
+        console.log(`Cart icon clicked`);
+    }
+
+    async getAllData(pdp_data) {
+        console.log(`------------------------------------`); 
+        console.log(`get All Data`);
+        console.log(`------------------------------------`);
+
+        pdp_data.product_name = await this.page.locator(this.product_name).textContent();
+        console.log(`Product Name: ${pdp_data.product_name}`);
+
+        pdp_data.Product_stock = await this.page.locator(this.stock).textContent();
+        console.log(`Product Stock: ${pdp_data.Product_stock}`);
+
+        var Product_base_price = await this.page.locator(this.product_price).first().textContent();
+        var Product_base_price_int = parseInt(Product_base_price.replace(/\D/g, ""));   
+        pdp_data.Product_base_price = Product_base_price_int
+        console.log(`Product Base Price: ${pdp_data.Product_base_price}`);
+
+        pdp_data.product_sku = await this.page.locator(this.sku).textContent();
+        console.log(`Product SKU: ${pdp_data.product_sku}`);
+
+        // Mengambil nilai dari input quantity
+
+        var qtt_Value = await this.page.locator(this.qtt_input_field).inputValue();
+        pdp_data.qtt_Value = parseInt(qtt_Value);
+        console.log(`Quantity Input Value: ${pdp_data.qtt_Value}`);
+    }
+
+}
+
+module.exports = {CessaProductDetailPage};
