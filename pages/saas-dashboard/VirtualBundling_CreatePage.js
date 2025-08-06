@@ -27,13 +27,13 @@ class VirtualBundling_CreatePage{
 
         // popup add prodak
         this.label_Popup_add_product_bundle = '[data-testid="product-bundle__text__choose-sku-popup-title"]';
-        this.search_field_popup_add_product_bundle = '[data-testid="product-bundle__field__choose-sku-popup-search"]';
+        this.search_field_popup_add_product_bundle = '[data-testid="product-bundle__input__search"]';
         this.checkbox_product_popup_add_product_bundle = '[data-testid="product-bundle__checkbox__choose-sku-popup-product-checkbox"]';
         this.name_product_popup_add_product_bundle = '[data-testid="product-bundle__text__choose-sku-popup-product-name"]';
         this.sku_product_popup_add_product_bundle = '[data-testid="product-bundle__text__choose-sku-popup-product-sku"]';
         this.stock_product_popup_add_product_bundle ='[data-testid="product-bundle__text__choose-sku-popup-product-total-stock"]';
         this.checkbox_choose_all_popup_add_product_bundle = '[data-testid="product-bundle__checkbox__choose-sku-popup-choose-all"]';
-        this.pilih_dan_simpan_popup_add_product_bundle = '[data-testid="create-catalog-melaka-promotion__button__choose-sku-popup-save"]';
+        this.pilih_dan_simpan_popup_add_product_bundle = '[data-testid="product-bundle__button__choose-sku-popup-save"]';
         this.label_prodak_terpilih_popup_add_product_bundle = '[data-testid="product-bundle__text__choose-sku-popup-selected-sku-counter"]';
         this.tutup_button_popup_add_product_bundle = '[data-testid="product-bundle__button__choose-sku-popup-close"]';
 
@@ -126,7 +126,7 @@ class VirtualBundling_CreatePage{
         // product 1
         //add
         await this.page.fill(this.search_field_popup_add_product_bundle, bundle_product.product1);
-        await this.page.waitForTimeout(1000);
+        await this.page.waitForTimeout(2000);
         await this.page.click(this.checkbox_product_popup_add_product_bundle, { timeout: 10000 });
         await this.page.waitForTimeout(1000);
         // validate

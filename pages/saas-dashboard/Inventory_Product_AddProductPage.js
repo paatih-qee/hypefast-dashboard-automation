@@ -53,8 +53,6 @@ constructor(page) {
     this.product_stock_error = '[data-testid="melaka-add-product__field__product-stock-value__error"]';
     this.product_min_purchase_title = '[data-testid="melaka-add-product__text__product-min-purchase-title"]';
     this.product_min_purchase_subtitle = '[data-testid="melaka-add-product__text__product-min-purchase-subtitle"]';
-    this.product_min_purchase_value = '[data-testid="melaka-add-product__field__product-min-purchase-value"]';
-    this.product_min_purchase_error = '[data-testid="melaka-add-product__field__product-min-purchase-value__error"]';
     // variant
     this.product_variant_title = '[data-testid="melaka-add-product__text__product-variant-title"]';
     this.product_variant_subtitle = '[data-testid="melaka-add-product__text__product-variant-subtitle"]';
@@ -166,12 +164,8 @@ constructor(page) {
     this.popup_add_shop_melakamarket_check = '[data-testid="add-marketplace-popup__checkbox__marketplace-melaka_market"]';
     // shop tab
     this.offline_shop_channel_tab = '[data-testid="melaka-add-product__tab__offline-Melaka-name"]';
-    this.shopee_shop_channel_tab ='[data-testid="melaka-add-product__tab__shopee-';
-    this.tokopedia_shop_channel_tab ='[data-testid="melaka-add-product__tab__tokopedia-';
-    this.tiktok_shop_channel_tab ='[data-testid="melaka-add-product__tab__tiktok-';
     this.melakamarket_shop_channel_tab = '[data-testid="melaka-add-product__tab__melaka_market-'
     this.product_category_field = '[data-testid="melaka-add-product__field__category-selection-value"]';
-    this.delete_tab_icon = '[data-testid="melaka-add-product__tab__delete-icon"]';
     // category popoup
     this.tokopedia_category_title = '[data-testid="popup-category-tokopedia__text__title"]';
     this.tokopedia_category_selected_title = '[data-testid="popup-category-tokopedia__selected__title"]';
@@ -194,13 +188,11 @@ constructor(page) {
     this.success_detach_snackbar = '[data-testid="melaka-detach-product__snackbar__success__message"]';
     this.popup_delete_close_icon = '[data-testid="delete-product-modal__close"]';
     // hint
-    this.add_product_master_hint = '[data-testid="info-content__text__offline-channel--description"]';
     this.add_product_shop_hint = '[data-testid="info-content__text__shop-name"]';
     this.add_product_shop_product_link = '[data-testid="info-content__text__link-product-name"]';
     this.add_product_hint_problematic_variant = '[data-testid="info-content__image__error-info-message"]';
     // min stock
     this.add_product_min_stock_title = '[data-testid="melaka-add-product__text__product-low-stock-threshold-title"]';
-    this.add_product_min_stock_no_radio_button = '[data-testid="melaka-add-product__radio-button__product-low-stock-threshold-no"]';
     this.add_product_min_stock_yes_radio_button = '[data-testid="melaka-add-product__radio-button__product-low-stock-threshold-yes"]';
     this.add_product_min_stock_value_field = '[data-testid="melaka-add-product__field__product-low-stock-threshold-time"]';
     this.add_product_min_stock_error = '[data-testid="melaka-add-product__field__product-low-stock-threshold-time__error"]';

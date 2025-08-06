@@ -1632,6 +1632,7 @@ async validateTotalQuantityAndOrderPriceProductListOnDesktop(...products) {
     // Get product proce from product list
     await this.getProductPriceOnProductList(...products);
     // Validate choose product and add q
+    
     await this.chooseProductAndAddQuantityOnProductListOnDesktop(...products);
     // Validate the total order price on product list
     await this.validateTotalOrderPriceOnProductList(...products);

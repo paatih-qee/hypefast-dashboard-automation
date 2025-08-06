@@ -80,7 +80,7 @@ class VirtualBundlingPage{
         const isVisible = await this.page.isVisible(this.bundling_list);
         
         if(isVisible){
-            await this.page.waitForTimeout(1000); 
+            await this.page.waitForTimeout(2000); 
             const listText = await this.page.textContent(this.bundling_list);
             console.log('Text dari bundling list:', listText);
         }else{
@@ -99,6 +99,7 @@ class VirtualBundlingPage{
     }
 
     async searchEditBundling(bundle_data_edit){
+        await this.page.waitForTimeout(2000); 
         await this.page.fill(this.search_bundling_page, bundle_data_edit.name);
         await this.page.waitForTimeout(1000); 
     }
