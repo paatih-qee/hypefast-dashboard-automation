@@ -65,7 +65,7 @@ test('Buyer buy single product non login ( tags: @cessa1 @cessaNonLogin1)', asyn
     await cessaOrderPaymentPage.validatePromotionProductInPopupPayment(order_payment_data);
     await cessaOrderPaymentPage.userClickProcessPaymentButton();
     await cessaOrderPaymentPage.userChoosePaymentMetode(payment_metode);
-    await cessaOrderPaymentPage.userClickBankName(payment_metode);
+    await cessaOrderPaymentPage.userChooceBankPayment(payment_metode);
 
 });
 

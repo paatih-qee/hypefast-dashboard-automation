@@ -19,7 +19,18 @@ class CessaOrderPaymentPage{
         this.BRI_payment = '#BRI.dPayCheckoutFormList.dPayVABanks';
         this.MANDIRI_payment = '#MANDIRI.dPayCheckoutFormList.dPayVABanks';
 
+        this.total_ammount = '[class="dPayCheckoutFormBankTabAmountValue"]'
+        this.confirm_payment = '[class="dpay-test-mode-banner"]'
 
+    }
+    async userClickPaymentSimulationButton() {
+        console.log(`------------------------------------`);
+        console.log(`User Click Payment Simulation Button`);
+        console.log(`------------------------------------`);
+        // Click on the payment simulation button
+        await this.page.locator(this.confirm_payment).click();
+        await this.page.waitForLoadState('networkidle'); 
+        console.log(`Payment simulation button clicked`);
     }
 
     async userChooceBankPayment(payment_metode){
@@ -49,7 +60,7 @@ class CessaOrderPaymentPage{
             await popupFrame.locator(this.BRI_payment).click();
             console.log(`Payment metode ${payment_metode} selected`);
         }
-        else if (payment_metode.bank_name === 'MANDIRI') {
+        else if (payment_metode.metode === 'MANDIRI') {
             console.log(`User choose payment metode: ${payment_metode}`);
             await popupFrame.locator(this.MANDIRI_payment).click();
             console.log(`Payment metode ${payment_metode} selected`);
@@ -82,8 +93,6 @@ class CessaOrderPaymentPage{
         }
         await this.page.waitForTimeout(3000);
     }
-
-    
 
         async userClickProcessPaymentButton(){
         console.log(`------------------------------------`);

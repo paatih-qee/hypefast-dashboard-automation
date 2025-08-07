@@ -7,6 +7,17 @@ class CessaHomePage{
         
         this.product_list = '[class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"]'
         this.product_name_list = '[class="wc-block-grid__product-title"]'
+        this.user_icon = '[class="heim-icon-user"]';
+    }
+
+    async userClickUserIcon() {
+        console.log(`------------------------------------`);
+        console.log(`User Click User Icon`);
+        console.log(`------------------------------------`);    
+        // Click on the user icon
+        await this.page.locator(this.user_icon).nth(0).click();
+        await this.page.waitForLoadState('networkidle'); 
+        console.log(`User icon clicked`);
     }
 
     async UserClickProduct(){

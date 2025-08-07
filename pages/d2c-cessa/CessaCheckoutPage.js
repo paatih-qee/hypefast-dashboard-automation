@@ -25,11 +25,12 @@ class CessaCheckoutpage{
         this.sub_total_price = '[class="cart-subtotal"]'
         this.voucher_ammount = '[class="cart-discount"]'   
         this.voucher_value = '.cart-discount.coupon-'
-        this.diskon_ongkir_value = '[class="cart-discount coupon-diskon-ongkir"]'
+        this.diskon_ongkir_value = '.shipping-total .woocommerce-Price-amount.amount bdi'
         this.total_price = '[class="order-total"]'
         this.biaya_layanan = '[class="fee"]'
         this.shipping_method = '[class="woocommerce-shipping-methods"]'
         this.fee_amount = '[class="woocommerce-Price-amount amount"]'
+        this.total_product_price = '[class="product-total"]'
         this.cart_name = 'tr[class="cart_ item"] td.product-name'
         this.free_product_value = '[class="variation-Discount"]'
         this.bayar_sekarang_Button = '[name="woocommerce_checkout_place_order"]'
@@ -130,7 +131,7 @@ class CessaCheckoutpage{
                 checkout_data.product_name = Product_name;
                 console.log(`checkout_data.product_name found >>>> : ${checkout_data.product_name}`);
                 // Ambil total harga produk pertama
-                var fee_amount = await this.page.locator(this.fee_amount).nth(i-1).textContent();
+                var fee_amount = await this.page.locator(this.total_product_price).nth(1).textContent();
                 var fee_amount_int  = parseInt(fee_amount.replace(/\D/g, ""));
                 checkout_data.total_first_product_price = fee_amount_int;
                 console.log(`fee_amount_int = `, fee_amount_int);

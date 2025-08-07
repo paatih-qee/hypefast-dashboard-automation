@@ -3,6 +3,7 @@ const { CessaProductDetailPage } = require('./CessaProductDetailPage');
 const { CessaCartPage } = require('./CessaCartPage');
 const { CessaCheckoutpage } = require('./CessaCheckoutPage');
 const { CessaOrderPaymentPage } = require('./CessaOrderPaymentPage');
+const {CessaMyAccountPage} = require('./CessaMyAccountPage');
 
 class CessaD2C {
   constructor(page) {
@@ -12,6 +13,11 @@ class CessaD2C {
     this.cessaCartPage = new CessaCartPage(this.page);
     this.cessaCheckoutPage = new CessaCheckoutpage(this.page);
     this.cessaOrderPaymentPage = new CessaOrderPaymentPage(this.page);
+    this.cessaMyAccountPage = new CessaMyAccountPage(this.page);
+  }
+
+  getCessaMyAccountPage() {
+    return this.cessaMyAccountPage;
   }
 
   getCessaOrderPaymentPage() {
