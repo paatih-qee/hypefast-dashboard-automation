@@ -540,7 +540,7 @@ async BuyervalidateDataInKonfirmasiCheckoutxx(OrderData, ProductData){
 }
 
 async buyerlanjutkanCheckout(){
-    await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button+">> nth=1")
+    await this.page.click(this.promotion_melaka_catalog_buyer_checkout_button+">> nth=2")
     await this.page.waitForTimeout(2000); 
 
 }
