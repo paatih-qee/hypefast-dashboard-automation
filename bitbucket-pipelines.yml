@@ -392,6 +392,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#e2e-d2c-cessa-smoke-test-login
+  - step: &e2e-d2c-cessa-smoke-test-login
+      name: 'E2E D2C Cessa Smoke Test Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @cessaLogin1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #*e2e-conn
   - step: &e2e-conn
       name: 'e2e-conn market place connection buat toped, shopee, tiktok'
@@ -2442,6 +2453,7 @@ pipelines:
       - parallel:
         - step: *trigger-watch-pipeline
         - step: *e2e-d2c-cessa-smoke-test-non-login
+        - step: *e2e-d2c-cessa-smoke-test-login
         - step: *end-check
     #--------------------------------
 # pipeline baru ntuk sanity smoke test ---------------------------------------------------------------
