@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Buyer buy single product non login ( tags: @cessa1 @cessaNonLogin1)', async ({page})=>
+test('Buyer buy single product non login ( tags:@d2cCessa @cessa1 @cessaNonLogin1)', async ({page})=>
 {
     const d2c_cessa_url = 'https://stg-cessa-stgcessa.kinsta.cloud/'
     const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}

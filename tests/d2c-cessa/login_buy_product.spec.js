@@ -21,7 +21,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Login Buyer buy single product ( tags: @cessaLogin1 @cessaLogin1)', async ({page})=>
+test('Login Buyer buy single product ( tags: @d2cCessa @cessaLogin1 @cessaLogin1)', async ({page})=>
 {
     const d2c_cessa_url = 'https://stg-cessa-stgcessa.kinsta.cloud/'
     const user_data = {username:'sdetautomation', password:'Masuk123!'}
