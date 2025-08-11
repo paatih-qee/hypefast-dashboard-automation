@@ -23,7 +23,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 test('Login Buyer buy single product ( tags: @cessaLogin1 @cessaLogin1)', async ({page})=>
 {
-    const d2c_cessa_url = 'https://cessa.staging.melaka.market/'
+    const d2c_cessa_url = 'https://stg-cessa-stgcessa.kinsta.cloud/'
     const user_data = {username:'sdetautomation', password:'Masuk123!'}
     const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
     const product_data = {name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
