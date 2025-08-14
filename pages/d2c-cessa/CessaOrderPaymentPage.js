@@ -14,8 +14,8 @@ class CessaOrderPaymentPage{
         this.nama_pembeli = '[class="NameReceiver"]'
         this.price_product_on_Popup = '[class="priceProduct"]'
         this.total_price = 'div.price';
-        this.VA_payment = '#va.paymentModeListItem';
-        this.BCA_payment = '#BCA.dPayCheckoutFormList.dPayVABanks';
+        this.VA_payment = '[class="paymentMethodOptionsText"]';
+        this.BCA_payment = '[id="BCA"]';
         this.BRI_payment = '#BRI.dPayCheckoutFormList.dPayVABanks';
         this.MANDIRI_payment = '#MANDIRI.dPayCheckoutFormList.dPayVABanks';
 
@@ -29,7 +29,7 @@ class CessaOrderPaymentPage{
         console.log(`------------------------------------`);
         // Click on the payment simulation button
         await this.page.locator(this.confirm_payment).click();
-        await this.page.waitForLoadState('networkidle'); 
+        //await this.page.waitForLoadState('networkidle'); 
         console.log(`Payment simulation button clicked`);
     }
 
@@ -37,6 +37,7 @@ class CessaOrderPaymentPage{
         console.log(`------------------------------------`);
         console.log(`user Chooce Bank Payment`);        
         console.log(`------------------------------------`);
+        await this.page.waitForTimeout(3000); 
 
         const frames = this.page.frames();
         let popupFrame = null;
@@ -88,7 +89,7 @@ class CessaOrderPaymentPage{
 
         if (payment_metode.metode === 'VA') {
             console.log(`User choose payment metode: ${payment_metode}`);
-            await popupFrame.locator(this.VA_payment).click();
+            await popupFrame.locator(this.VA_payment).nth(5).click();
             console.log(`Payment metode ${payment_metode} selected`);
         }
         await this.page.waitForTimeout(3000);
@@ -262,7 +263,8 @@ class CessaOrderPaymentPage{
         console.log(`------------------------------------`);
         console.log(`view All Data Order In Popup Payment`);
         console.log(`------------------------------------`);
-        await this.page.waitForTimeout(3000); 
+        await this.page.waitForTimeout(5000); 
+        await this.page.waitForLoadState('networkidle');
         await this.page.setViewportSize({ width: 1020, height: 820 });
 
         const frames = this.page.frames();

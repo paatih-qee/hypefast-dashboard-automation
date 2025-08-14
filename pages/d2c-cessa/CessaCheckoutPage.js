@@ -43,7 +43,7 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
 
         await this.page.locator(this.bayar_sekarang_Button).click();
-        await this.page.waitForLoadState('networkidle');
+        //await this.page.waitForLoadState('networkidle');
     }
 
     async userValidateFreeProduct(promotion, checkout_data){

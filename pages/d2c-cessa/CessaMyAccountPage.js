@@ -16,6 +16,7 @@ class CessaMyAccountPage{
         console.log(`------------------------------------`);
 
         // Input username
+        await this.page.locator(this.username_field).waitFor({ state: 'visible', timeout: 10000 });
         await this.page.locator(this.username_field).fill(user_data.username);
         console.log(`Username inputted`);
     }
@@ -37,7 +38,7 @@ class CessaMyAccountPage{
 
         // Click login button
         await this.page.locator(this.login_button).click();
-        await this.page.waitForLoadState('networkidle'); 
+        //await this.page.waitForLoadState('networkidle'); 
         console.log(`Login button clicked`);
     }
 }

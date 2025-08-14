@@ -76,7 +76,7 @@ class CessaProductDetailPage{
 
         await this.page.waitForTimeout(2000); // Menunggu 2 detik
         await this.page.locator(this.cart_icon).click();
-        await this.page.waitForLoadState('networkidle');
+        //await this.page.waitForLoadState('networkidle');
         console.log(`Cart icon clicked`);
     }
 

@@ -167,7 +167,7 @@ class CessaCartPage{
         console.log(`------------------------------------`);
 
         await this.page.locator(this.checkout_button).click();
-        await this.page.waitForLoadState('networkidle');
+        //await this.page.waitForLoadState('networkidle');
         console.log(`Checkout button clicked`);
     }
 

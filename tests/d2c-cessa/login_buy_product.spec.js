@@ -26,7 +26,7 @@ test('Login Buyer buy single product ( tags: @d2cCessa @cessaLogin1 @cessaLogin1
     const d2c_cessa_url = 'https://stg-cessa-stgcessa.kinsta.cloud/'
     const user_data = {username:'sdetautomation', password:'Masuk123!'}
     const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
-    const product_data = {name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
+    const product_data = {search : 'Cessa Hair & Body Wash', name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
     const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
     const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
     const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
@@ -41,6 +41,9 @@ test('Login Buyer buy single product ( tags: @d2cCessa @cessaLogin1 @cessaLogin1
     await cessaMyAccountPage.userInputUserName(user_data);
     await cessaMyAccountPage.userInputPassword(user_data);
     await cessaMyAccountPage.userClickLoginButton();
+
+    await cessaHomePage.userClickSearchIcon();
+    await cessaHomePage.userInputSearch(product_data);
 
     await cessaHomePage.userChooseProduct(product_data);
 
