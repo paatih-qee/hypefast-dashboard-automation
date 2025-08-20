@@ -19,17 +19,29 @@ class CessaOrderPaymentPage{
         this.BRI_payment = '#BRI.dPayCheckoutFormList.dPayVABanks';
         this.MANDIRI_payment = '#MANDIRI.dPayCheckoutFormList.dPayVABanks';
 
-        this.total_ammount = '[class="dPayCheckoutFormBankTabAmountValue"]'
-        this.confirm_payment = '[class="dpay-test-mode-banner"]'
+        this.total_ammount = '[class="dPayCheckoutFormBankTabAmountValue"]';
+        this.confirm_payment = '#test-mode-banner-text';
 
     }
     async userClickPaymentSimulationButton() {
         console.log(`------------------------------------`);
         console.log(`User Click Payment Simulation Button`);
         console.log(`------------------------------------`);
-        // Click on the payment simulation button
-        await this.page.locator(this.confirm_payment).click();
-        //await this.page.waitForLoadState('networkidle'); 
+        await this.page.waitForTimeout(3000); 
+        const frames = this.page.frames();
+        let popupFrame = null;
+        for (const frame of frames) {
+            const exists = await frame.locator(this.popup_container).count();
+            if (exists > 0) {
+                popupFrame = frame;
+                break;
+            }
+        }
+        if (!popupFrame) {
+            throw new Error('Popup frame tidak ditemukan!');
+        }   
+
+        await popupFrame.locator(this.confirm_payment).click();
         console.log(`Payment simulation button clicked`);
     }
 
@@ -137,14 +149,12 @@ class CessaOrderPaymentPage{
             throw new Error('Popup frame tidak ditemukan!');
         }   
 
-        // Tunggu tombol muncul dan klik dari context frame
         const promotion_Product_name_on_Popup = await popupFrame.locator(this.Product_name_on_Popup).nth(1).textContent();
         console.log('Tombol dalam popup berhasil diklik! = ', promotion_Product_name_on_Popup);
         order_payment_data.promotion_Product_name_on_Popup= promotion_Product_name_on_Popup;
 
         const price_product_on_Popup_raw = await popupFrame.locator(this.price_product_on_Popup).nth(1).textContent();
         console.log('Raw price_product_on_Popup:', price_product_on_Popup_raw);
-        // Ekstrak angka setelah "Rp" dan hilangkan titik/koma
         function extractPrice(text) {
             const match = text.match(/Rp\s*([\d.,]+)/i);
             if (match && match[1]) {
@@ -171,12 +181,7 @@ class CessaOrderPaymentPage{
         const total_price = await popupFrame.locator(this.total_price).nth(1).textContent();
         var total_price_int  = parseInt(total_price.replace(/\D/g, ""));
         console.log('total_price_int :', total_price_int);
-        order_payment_data.Promotion_total_price = total_price_int;
-
-
-
-     
-   
+        order_payment_data.Promotion_total_price = total_price_int;   
     }
 
     async validateFirstProductInPopupPayment(cart_data, order_payment_data){
@@ -241,7 +246,6 @@ class CessaOrderPaymentPage{
             expect(price).toEqual(total_price_int);
             console.log(`Product name on popup is valid: ${Product_name_on_Popup}`); 
             
-            //expect(Product_name_on_Popup).toContain(cart_data.product_name);
             expect(price_product_on_Popup).toEqual(cart_data.Product_base_price);
             expect(qty).toEqual(cart_data.Product_qtt);
             expect(total_price_int).toEqual(cart_data.Product_total_base_price);
@@ -289,7 +293,6 @@ class CessaOrderPaymentPage{
         console.log(`------------------------------------`);  
 
         const locator = this.page.locator(this.product_list_container_on_Popup).first();
-        // Tunggu sampai elemen muncul maksimal 10 detik
         try {
             await locator.waitFor({ state: 'visible', timeout: 10000 });
             const productName = await locator.textContent();

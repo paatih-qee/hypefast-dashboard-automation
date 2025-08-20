@@ -16,9 +16,8 @@ class CessaHomePage{
         console.log(`------------------------------------`);
         console.log(`User Input Search`);       
         console.log(`------------------------------------`);
-        // Input search text
         await this.page.locator(this.search_input).waitFor({ state: 'visible', timeout: 10000 });
-        await this.page.waitForTimeout(2000); // Menunggu 2 detik
+        await this.page.waitForTimeout(2000);
         await this.page.locator(this.search_input).fill(product_data.search);
         await this.page.locator(this.search_input).press('Enter');
         console.log(`Search text inputted: ${product_data.name}`);
@@ -28,9 +27,8 @@ class CessaHomePage{
         console.log(`------------------------------------`);
         console.log(`User Click Search Icon`);      
         console.log(`------------------------------------`);
-        // Click on the search icon
+        await this.page.waitForTimeout(2000);
         await this.page.locator(this.search_icon).nth(0).click();
-        //await this.page.waitForLoadState('networkidle'); 
         console.log(`Search icon clicked`);
     }
 
@@ -38,9 +36,7 @@ class CessaHomePage{
         console.log(`------------------------------------`);
         console.log(`User Click User Icon`);
         console.log(`------------------------------------`);    
-        // Click on the user icon
         await this.page.locator(this.user_icon).nth(0).click();
-        //await this.page.waitForLoadState('networkidle'); 
         console.log(`User icon clicked`);
     }
 
@@ -49,7 +45,6 @@ class CessaHomePage{
         console.log(`User Click Product`);
         console.log(`------------------------------------`);
 
-        // handle defect PORT-457
         await this.page.locator(this.product_list).click();
     }
 
@@ -61,7 +56,6 @@ class CessaHomePage{
         console.log('Cessa D2C url = '+d2c_cessa_url)
         await this.page.goto(d2c_cessa_url, {timeout:60000});
         console.log(`Successfully open URL`);
-        //await this.page.waitForLoadState('networkidle'); 
         await this.page.setViewportSize({ width: 1420, height: 1080 });
     }
 
@@ -71,11 +65,9 @@ class CessaHomePage{
         console.log(`------------------------------------`);
 
         console.log(`User choose product: ${product_data.name}`);
-        await this.page.waitForTimeout(3000); // Menunggu 2 detik
-        //await this.page.locator(this.product_name_list).waitFor({ state: 'visible', timeout: 10000 });
+        await this.page.waitForTimeout(3000);
         await this.page.locator(this.product_name_list, { hasText: product_data.name }).click();
         console.log(`Product ${product_data.name} selected`);
-        //await this.page.waitForLoadState('networkidle');
     }
 
 }

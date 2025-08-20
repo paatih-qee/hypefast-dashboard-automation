@@ -15,9 +15,7 @@ class CessaOrderReceivedPage{
         console.log(`------------------------------------`);
         console.log(`User Click Search Icon`);      
         console.log(`------------------------------------`);
-        // Click on the search icon
         await this.page.locator(this.search_icon).nth(0).click();
-        //await this.page.waitForLoadState('networkidle'); 
         console.log(`Search icon clicked`);
     }
 }

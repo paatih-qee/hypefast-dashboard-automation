@@ -137,7 +137,7 @@ class CessaCartPage{
         await this.page.locator(this.terapkan_voucher_button).click();
         console.log(`Voucher code applied`);
 
-        await this.page.waitForTimeout(3000); // Menunggu 2 detik
+        await this.page.waitForTimeout(3000);
 
         await this.page.locator(this.snackbar).nth(1).waitFor({ state: 'visible', timeout: 30000 });
         const snackbarText = await this.page.locator(this.snackbar).nth(1).textContent();
@@ -150,7 +150,6 @@ class CessaCartPage{
         const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
         await discountLocator.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
         if (await discountLocator.count() > 0) {
-            // Ambil value/teks dari elemen tersebut
             const getDiscountValue = await discountLocator.textContent();
             console.log(`Coupon discount value  : ${getDiscountValue}`);
             
@@ -167,7 +166,6 @@ class CessaCartPage{
         console.log(`------------------------------------`);
 
         await this.page.locator(this.checkout_button).click();
-        //await this.page.waitForLoadState('networkidle');
         console.log(`Checkout button clicked`);
     }
 
@@ -183,7 +181,6 @@ class CessaCartPage{
         console.log(`steps : getAllData`);  
         console.log(`------------------------------------`); 
 
-         // Ambil text, lalu pisahkan nama produk dari harga jika perlu
         let rawText = await this.page.locator(this.product_name).textContent();
         // Hilangkan harga jika menempel di belakang nama produk
         let productName = rawText.replace(/Rp[\d.,]+.*/, '').trim();

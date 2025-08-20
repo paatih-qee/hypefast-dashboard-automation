@@ -30,9 +30,11 @@ class CessaProductDetailPage{
         console.log(`------------------------------------`); 
         console.log(`user Click Tambah Ke Keranjang`);
         console.log(`------------------------------------`);
+        await this.page.locator(this.tambah_ke_keranjang_button).waitFor({ state: 'visible', timeout: 15000 });
 
+        await this.page.waitForTimeout(3000); 
         await this.page.locator(this.tambah_ke_keranjang_button).click();
-        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(3000); 
         await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
 
         const elements = this.page.locator(this.snackbar);
@@ -74,9 +76,8 @@ class CessaProductDetailPage{
         console.log(`user Click Cart Icon`);
         console.log(`------------------------------------`);
 
-        await this.page.waitForTimeout(2000); // Menunggu 2 detik
+        await this.page.waitForTimeout(2000); 
         await this.page.locator(this.cart_icon).click();
-        //await this.page.waitForLoadState('networkidle');
         console.log(`Cart icon clicked`);
     }
 
@@ -98,8 +99,6 @@ class CessaProductDetailPage{
 
         pdp_data.product_sku = await this.page.locator(this.sku).textContent();
         console.log(`Product SKU: ${pdp_data.product_sku}`);
-
-        // Mengambil nilai dari input quantity
 
         var qtt_Value = await this.page.locator(this.qtt_input_field).inputValue();
         pdp_data.qtt_Value = parseInt(qtt_Value);

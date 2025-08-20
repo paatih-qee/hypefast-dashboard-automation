@@ -288,7 +288,7 @@ class CessaCheckoutpage{
 
         await this.page.locator(this.City_droplist).click();
         await this.page.locator(this.City_field).fill(buyer_data.kode_pos);
-        await this.page.waitForTimeout(2000); // Menunggu 2 detik
+        await this.page.waitForTimeout(2000); 
         await this.page.locator(this.city_result).click();
         console.log(`City filled`);
     }
