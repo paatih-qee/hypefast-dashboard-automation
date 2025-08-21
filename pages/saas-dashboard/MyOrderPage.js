@@ -8708,8 +8708,6 @@ async validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscountAndPoint(vou
     var my_order_detail_popup_total_price_value_int = parseInt(my_order_detail_popup_total_price_value.replace(/\D/g, ""));
     
     expect(my_order_detail_popup_total_price_value_int).toEqual(my_order_detail_popup_price_paid_value_int);  
-
-
 }
 
 }

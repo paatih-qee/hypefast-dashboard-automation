@@ -105,6 +105,12 @@ constructor(page) {
     this.simpan_penerima_btn = '[data-testid="catalog-select-customer-modal__button__modal__confirm"]'
     this.all_prices = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[2]/div[2]/div[2]'
     this.shipping_discount_amount = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipping_discount"]'
+
+    this.dropshipper_toggle_button = '[data-testid="dropship-location-selector__toggle"]'
+    this.dropshipper_location_input = '[data-testid="dropship-location-selector__input"]'
+    
+    this.b2b_shipping_method_Dengan_Pengiriman = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__manual"]'
+    this.b2b_shipping_method_Diterima_Ditempat = '[data-testid="catalog-melaka-promotion_buyer_checkout__shipment-type__no_shipment"]'
   }
 
   async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
@@ -1661,7 +1667,12 @@ async BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData){
     if (testIdValues.hasOwnProperty(this.ongkos_kirim)) {
         var ongkos_kirim = testIdValues[this.ongkos_kirim]
         var ongkos_kirim_int = parseInt(ongkos_kirim.replace(/\D/g, ""));
-        console.log('ongkos_kirim : ', ongkos_kirim_int)
+          if (isNaN(ongkos_kirim_int)) {
+          console.log("ongkos_kirim tidak valid atau NaN");
+          ongkos_kirim_int = 0;
+        } else {
+          console.log("ongkos_kirim :", ongkos_kirim_int);
+        }
       }  
       else 
       {
@@ -1736,5 +1747,38 @@ async BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData){
   }
 }
 
+async salesTurnOnDropshipperInInformasiPesanan(OrderData) {
+  console.log("")
+  console.log("----------- anda ada di step : salesTurnOnDropshipperInInformasiPesanan ------------")
+  console.log("")
+
+  await this.page.waitForTimeout(1000); 
+  await this.page.click(this.dropshipper_toggle_button);
+  await this.page.waitForTimeout(1000); 
+
+  var dropshipper_toggle_value = await this.page.isChecked(this.dropshipper_toggle_button);
+  expect(dropshipper_toggle_value).toBe(true);
+  console.log("Dropshipper toggle button is ON");
+
+  const dropshipper_location_input = await this.page.inputValue(this.dropshipper_location_input);
+  expect(dropshipper_location_input).toEqual(OrderData.dropshipper_location);
 }
+
+async salesChooseB2BShippingMethod (OrderData) {
+  console.log("")
+  console.log("----------- anda ada di step : salesChooseB2BShippingMethod ------------")
+  console.log("")
+
+  await this.page.waitForTimeout(1000); 
+  if (OrderData.shipping_method_b2b === 'Dengan Pengiriman') {
+    await this.page.click(this.b2b_shipping_method_Dengan_Pengiriman);
+    console.log("Shipping method = Dengan Pengiriman");
+  } else{
+    await this.page.click(this.b2b_shipping_method_Diterima_Ditempat);
+    console.log("Shipping method = Diterima Ditempat");
+  }
+}
+
+}
+
 module.exports = {MelakaCatalogOrderConfirmationPage};
