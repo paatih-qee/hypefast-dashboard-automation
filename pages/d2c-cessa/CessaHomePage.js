@@ -36,6 +36,7 @@ class CessaHomePage{
         console.log(`------------------------------------`);
         console.log(`User Click User Icon`);
         console.log(`------------------------------------`);    
+        await this.page.locator(this.user_icon).first().waitFor({ state: 'visible', timeout: 60000 });
         await this.page.locator(this.user_icon).nth(0).click();
         console.log(`User icon clicked`);
     }
@@ -55,6 +56,7 @@ class CessaHomePage{
 
         console.log('Cessa D2C url = '+d2c_cessa_url)
         await this.page.goto(d2c_cessa_url, {timeout:60000});
+        await this.page.waitForTimeout(3000);
         console.log(`Successfully open URL`);
         await this.page.setViewportSize({ width: 1420, height: 1080 });
     }

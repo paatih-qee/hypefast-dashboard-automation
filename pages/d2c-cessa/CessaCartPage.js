@@ -13,7 +13,7 @@ class CessaCartPage{
         this.sku = '[class="sku_wrapper"]'
         this.cart_icon = '[class="wc-block-mini-cart__quantity-badge"]'
         this.checkout_button = '[class="checkout-button button alt wc-forward"]'
-        this.snackbar = '[class="woocommerce-message"]'
+        this.snackbar = '[class="content-wrapper"]'
         this.terapkan_voucher_button = 'button[name="apply_coupon"][value="Terapkan"]'
         this.voucher_value = '.cart-discount.coupon-'
         this.promotion_ongkir_value = '[class="cart-discount coupon-diskon-ongkir"]'

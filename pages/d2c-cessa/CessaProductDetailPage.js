@@ -8,7 +8,7 @@ class CessaProductDetailPage{
         this.tambah_ke_keranjang_button = '[class="single_add_to_cart_button button alt"]'
         this.product_name = '[class="product_title entry-title"]'
         this.product_price = '[class="woocommerce-Price-amount amount"]'
-        this.snackbar = '[class="woocommerce-message"]'
+        this.snackbar = '[class="content-wrapper"]'
         this.stock = '[class="stock in-stock"]'
         this.sku = '[class="sku_wrapper"]'
         this.cart_icon = '[class="wc-block-mini-cart wp-block-woocommerce-mini-cart"]'
@@ -21,8 +21,9 @@ class CessaProductDetailPage{
         console.log(`------------------------------------`); 
         console.log(`Useer Add Qtt Button`);
         console.log(`------------------------------------`);
-
+        await this.page.waitForTimeout(2000); 
         await this.page.locator(this.add_qtt_button).click();
+        await this.page.waitForTimeout(2000); 
         await this.page.locator(this.add_qtt_button).click();
     }
 
@@ -34,8 +35,10 @@ class CessaProductDetailPage{
 
         await this.page.waitForTimeout(3000); 
         await this.page.locator(this.tambah_ke_keranjang_button).click();
-        await this.page.waitForTimeout(3000); 
-        await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
+        //await this.page.waitForTimeout(1000); 
+        //await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
+        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
+        await this.page.waitForTimeout(500); 
 
         const elements = this.page.locator(this.snackbar);
         const count = await elements.count();

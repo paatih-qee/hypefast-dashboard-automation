@@ -34,7 +34,30 @@ class CessaCheckoutpage{
         this.cart_name = 'tr[class="cart_ item"] td.product-name'
         this.free_product_value = '[class="variation-Discount"]'
         this.bayar_sekarang_Button = '[name="woocommerce_checkout_place_order"]'
+        this.payment_cod = '[class="payment_method_container_cod"]'
+        this.cod_confirm = '[class="button button-primary"]'
+        this.payment_metode_section = '[class="input-radio"]'
 
+    }
+
+    async userConfirmCODPaymentMethod(){
+        console.log(`------------------------------------`);
+        console.log(`user Confirm COD Payment Method`);
+        console.log(`------------------------------------`);
+
+        await this.page.locator(this.cod_confirm).click();
+        await this.page.waitForTimeout(2000);
+        console.log(`COD payment method confirmed`);
+    }
+
+    async userClickCODPaymentMethod(){  
+        console.log(`------------------------------------`);
+        console.log(`user Click COD Payment Method`);
+        console.log(`------------------------------------`);
+        await this.page.waitForTimeout(2000); 
+        await this.page.locator(this.payment_metode_section).nth(1).click();
+        await this.page.waitForTimeout(2000);
+        console.log(`COD payment method clicked`);
     }
 
     async userClickBayarSekarangButton(){
@@ -43,7 +66,6 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
 
         await this.page.locator(this.bayar_sekarang_Button).click();
-        //await this.page.waitForLoadState('networkidle');
     }
 
     async userValidateFreeProduct(promotion, checkout_data){
@@ -202,10 +224,25 @@ class CessaCheckoutpage{
         const biayaLayananLocator = this.page.locator(this.biaya_layanan);
         //harusnnya bikin parameter di bayar pembeli apa penjual
         if (await biayaLayananLocator.count() > 0) {
+            if (checkout_data.payment = 'cod'){
+                const biaya_COD = await this.page.locator(this.biaya_layanan).nth(0).textContent();
+                var biaya_COD_int = parseInt(biaya_COD.replace(/\D/g, ""));
+                console.log(`biaya_COD_int = `, biaya_COD_int);
+
+                const diskon_biaya_COD = await this.page.locator(this.biaya_layanan).nth(1).textContent();
+                var diskon_biaya_COD_int = parseInt(diskon_biaya_COD.replace(/\D/g, ""));
+                console.log(`biaya_COD_int = `, diskon_biaya_COD_int);
+
+                var biaya_layanan_int = biaya_COD_int - diskon_biaya_COD_int
+                console.log(`biaya_layanan_int dengan  COD = `, biaya_layanan_int);
+            }
+            else{
             const biaya_layanan = await biayaLayananLocator.textContent();
             var biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
             console.log(`biaya_layanan_int = `, biaya_layanan_int);
             // lanjutkan proses dengan biaya_layanan_int
+            }
+        
         } else {
             console.log('Biaya layanan tidak ditemukan, lanjut ke step berikutnya');
             // lanjutkan ke step berikutnya
@@ -220,7 +257,12 @@ class CessaCheckoutpage{
 
         //calculate total price
         //bikin juga perhitungan kalo di bayar pembeli atau penjual
+        // if (checkout_data.payment = 'cod'){
+        //     var biaya_layanan_int = biaya_COD_int - diskon_biaya_COD_int
+        //     console.log(`Total biaya layanan after COD = `, biaya_layanan_int);
+        // }   
         var total_price_calculated =  (checkout_data.sub_total_price + shiping_fee_int) - (biaya_layanan_int + voucher_code.discountValue)
+        
         expect(total_price_calculated).toBe(parseInt(total_price_int));
     }
 
@@ -268,7 +310,7 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`); 
         console.log(`User Input First Name`);
         console.log(`------------------------------------`);
-
+        await this.page.waitForTimeout(2000); 
         await this.page.locator(this.First_name_field).fill(buyer_data.first_name);
         console.log(`First Name filled`);
     }

@@ -123,10 +123,17 @@ class CessaMyAccountPage{
         console.log(`------------------------------------`);
         console.log(`User Click Login Button`);
         console.log(`------------------------------------`);
+          // Menunggu hingga elemen login_button bisa diklik
+        await this.page.locator(this.login_button).waitFor({ state: 'visible', timeout: 10000 });
+        console.log('Login button sudah visible');
+        
+        // Pastikan button enabled dan bisa diklik
+        await this.page.locator(this.login_button).waitFor({ state: 'attached', timeout: 5000 });
+    
         await this.page.waitForTimeout(2000);
         await this.page.locator(this.login_button).click();
-        await this.page.waitForLoadState('networkidle');
         await this.page.waitForTimeout(2000);
+        await this.page.waitForLoadState('networkidle');
         console.log(`Login button clicked`);
     }
 }
