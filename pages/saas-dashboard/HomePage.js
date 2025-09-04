@@ -2018,6 +2018,12 @@ class HomePage {
     await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
     await this.page.click(this.voucher_menu, { timeout: 10000 });
   }
+
+  async userGoToPOS(POS_url){
+    await this.page.goto(POS_url.url);
+    await this.page.waitForTimeout(3000);
+}
+
 }
 
 module.exports = { HomePage };

@@ -1238,10 +1238,15 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(dropshipper.email, dropshipper.password, catalog_url.url);
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url);
-
+    await myOrderPage.salesGetDropshipOrderID(OrderData);
+    await myOrderPage.selsSearchOrder(OrderData);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate);
-
+    await myOrderPage.selsGoToDetailTransaction()
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidateTotalPayment(OrderData)
+    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
 });
 
 //CASE 9 STAGING
@@ -1371,9 +1376,15 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(dropshipper.email, dropshipper.password, catalog_url.url);
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url);
-
+    await myOrderPage.salesGetDropshipOrderID(OrderData);
+    await myOrderPage.selsSearchOrder(OrderData);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate);
+    await myOrderPage.selsGoToDetailTransaction()
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidateTotalPayment(OrderData)
+    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
 });
 
 

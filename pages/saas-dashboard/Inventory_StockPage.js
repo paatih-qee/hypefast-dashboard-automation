@@ -131,6 +131,12 @@ constructor(page) {
     // Filter problematic stock
     this.stock_problematic_filter_label = '[data-testid="stock-problematic__filter__label"]'; // Lihat Stok Produk Bermasalah
     this.stock_problematic_filter_label_button = '[data-testid="stock-problematic__filter__label"]>button'; // Lihat Stok Produk Bermasalah
+    //stock movement 
+    this.nomor_order_field = '[data-testid="inventory-stock-in__text-field__no-order-value"]';
+    this.dari_field = '[data-testid="inventory-stock-in__text-field__source-value"]';
+    this.kepada_field = '[data-testid="inventory-stock-in__text-field__destination-value"]';
+    this.stock_in_field = '[data-testid="inventory-stock-in-product-list__field__total-stock-in"]';
+    this.catatan_field = '[data-testid="inventory-stock-in__field__saving-notes"]';
 }
 
  async validateStockBreadcrumb() {
@@ -796,6 +802,27 @@ async validateAllButtonAreDisabled() {
 async validateEmptyStateAllButtonsAreDisabled(){
     await expect(this.page.locator(this.stock_lihat_pergerakan_stok_title)).toBeDisabled();
     await expect(this.page.locator(this.stock_tambah_produk_button)).toBeDisabled();
+}
+
+async userFillNomorOrderField(stock_movement_data){
+    await this.page.waitForLoadState('load');
+    await this.page.fill(this.nomor_order_field, stock_movement_data.nomor_order, {timeout:50000});
+}
+
+async userFillDariField(stock_movement_data){
+    await this.page.fill(this.dari_field, stock_movement_data.dari, {timeout:50000});
+}
+
+async userFillKepadaField(stock_movement_data){
+    await this.page.fill(this.kepada_field, stock_movement_data.kepada, {timeout:50000});
+}
+
+async userFillCatatanField(stock_movement_data){
+    await this.page.fill(this.catatan_field, stock_movement_data.catatan, {timeout:50000});
+}
+
+async userFillStockIn(stock_movement_data){
+    await this.page.fill(this.stock_in_field, stock_movement_data.stock_in, {timeout:50000});
 }
 
 }

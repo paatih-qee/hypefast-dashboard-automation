@@ -4255,9 +4255,13 @@ async selsValidateDetailorderInOms(sales, ProductData, DiscountPrice, OrderData,
     my_order_detail_popup_price_paid_value
 }
 async selsSearchOrder(OrderData){
+    console.log(" --------------- ada ada di step : selsSearchOrder -----------------")
     await this.page.waitForTimeout(1000);
     await this.page.fill(this.search_order_field, OrderData.Order_id);
     await this.page.waitForTimeout(1000);
+    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
+    console.log('order_list_orderid : ' + order_list_orderid)
+    expect(order_list_orderid).toEqual(OrderData.Order_id);
 }
 
 async cashierValidateDetailMultipleTransaction(transaction_data, price_after_atur_discount_perproduct, total_base_price_data_product){
@@ -8708,6 +8712,18 @@ async validateProductPricesPointOfSalesOnOrderDetailUsingAllDiscountAndPoint(vou
     var my_order_detail_popup_total_price_value_int = parseInt(my_order_detail_popup_total_price_value.replace(/\D/g, ""));
     
     expect(my_order_detail_popup_total_price_value_int).toEqual(my_order_detail_popup_price_paid_value_int);  
+}
+
+async salesGetDropshipOrderID(OrderData){
+    console.log("---------anda berada di step: salesGetDropshipOrderID-----------");
+    await this.page.waitForSelector(this.order_list_orderid, { state: 'visible' });
+
+    console.log("Order ID : " + OrderData.Order_id);
+    const supplierOrderID = parseInt(OrderData.Order_id);
+    console.log("Supplier Order ID : " + supplierOrderID);
+    const dropshipperOrderID = supplierOrderID + 1;
+    console.log("Dropshipper Order ID : " + dropshipperOrderID);
+    OrderData.Order_id = dropshipperOrderID.toString();
 }
 
 }

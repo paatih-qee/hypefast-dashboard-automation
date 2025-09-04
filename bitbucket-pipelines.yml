@@ -279,6 +279,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e_inventory_stock_in_dekstop_production
+      name: 'E2E inventory stock in dekstop production smoke serial'
+      caches:
+        - playwright
+        - node
+      script:
+        - ENV="PRODUCTION"
+        - npx playwright test --grep @e2e_inventory_stock_in_dekstop_production --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   # SAAS / Melaka Dashboard - Nightly - Desktop
 # e2e smoke test
 #@dekstop-e2e-pos-discount_prroduct-smoke-parallel
@@ -2475,6 +2486,7 @@ pipelines:
         - step: *e2e-pos-discount_prroduct-smoke-parallel
         - step: *e2e_inventory_product_create_dekstop_staging_smoke_paralel
         - step: *e2e_inventory_stock_list_dekstop_staging_smoke_serial
+        - step: *e2e_inventory_stock_in_dekstop_staging_smoke_serial
         - step: *e2e-multiple-account
         - step: *e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel
         - step: *e2e-catalog-promotion-create-dekstop-staging-serial
@@ -2597,6 +2609,7 @@ pipelines:
         - step: *dekstop-e2e-pos-discount_prroduct-production-parallel 
         - step: *production-promosi-ongkir-e2e-dekstop-serial
         - step: *production-cashier-promotion
+        - step: *e2e_inventory_stock_in_dekstop_production
       # must be final step
       - step: *end-check
     watch-pipeline:

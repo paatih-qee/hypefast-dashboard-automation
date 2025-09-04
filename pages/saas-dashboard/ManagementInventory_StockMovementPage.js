@@ -466,6 +466,25 @@ async acceessToStockMovement(){
     await this.stockMovementPageStaticText();
 }
 
+async validateStockInPembelianData(product, stock_movement_data){
+    await this.page.waitForSelector(this.stock_type_movement_list, { state: 'visible' });
+
+    await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
+    await expect(this.page.locator(this.stock_category_movement_list+">> nth=0")).toHaveText("Pembelian");
+
+    const product_name = await this.page.textContent(this.product_name_movement_list+">> nth=0");
+    console.log("product name: " + product_name);
+    expect(product_name).toBe(product.product_name);
+
+    const stock_in = await this.page.textContent(this.total_stock_in_movement_list+">> nth=0");
+    console.log("stock in: " + stock_in);
+    expect(stock_in).toBe(stock_movement_data.stock_in);
+
+    const catatan_stock_movement = await this.page.textContent(this.saving_notes_movement_list+">> nth=0");
+    console.log("catatan: " + catatan_stock_movement);
+    expect(catatan_stock_movement).toBe(stock_movement_data.catatan);
+}
+
 }
 
 module.exports = {ManagementInventoryStockMovementPage}

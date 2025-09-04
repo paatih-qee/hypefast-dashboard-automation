@@ -431,6 +431,7 @@ constructor(page) {
     this.cash_in_rincian_payment = '[data-testid="cashier-split-payment__info__payment-method__label__cash"]'
     this.account_menu = '[data-testid="home__menu__my-account"]'
     this.logout_button = '[data-testid="home__dropdown-menu__keluar"]'
+    this.product_stock_value = '[data-testid="order-cashier__text__list_product-stock"]'
 }
 
 
@@ -3951,6 +3952,7 @@ async validateDataDraftDiscountOnTheFlyDetailOrder(discount_data){
 async searchProductPos (Product){
     await this.page.click(this.cashier_product_list_search_field, {timeout:20000} );
     await this.page.fill(this.cashier_product_list_search_field, Product.name );
+    await this.page.waitForTimeout(2000);
 }
 
 async getTotalBasePrice(base_price){
@@ -4306,6 +4308,37 @@ async cashierValidateTotalPointCustomerAfterFullRetur(recipient_data, loyalty_po
 
     await this.page.click(this.cashier_add_recipient_regular_recipient_list+">> nth=0");
     await this.page.click(this.cashier_other_info_recipient_save_button);
+}
+
+async cashierValidateProductStockBeforeStockChange(product){
+    console.log("------anda berada di step: cashierValidateProductStockBeforeStockChange-----")
+
+    const product_stock = await this.page.textContent(this.product_stock_value);
+    console.log("Stok product sebelum diubah: " + product_stock);
+    const stock_number = product_stock.replace("Stok:", "").trim();
+    product.product_stock = stock_number;
+
+}
+
+async cashierValidateProductStockAfterStockIn(product, stock_movement_data){
+    console.log("------anda berada di step: cashierValidateProductStockAfterStockIn-----")
+
+    const product_stock_before_int = parseInt(product.product_stock);
+    console.log("Stok product sebelum stock in: " + product_stock_before_int);
+
+    const product_stock_in_int = parseInt(stock_movement_data.stock_in);
+    console.log("Product stock in: " + product_stock_in_int);
+
+    const product_stock = await this.page.textContent(this.product_stock_value);
+    const stock_number = product_stock.replace("Stok:", "").trim();
+    const product_current_stock_int = parseInt(stock_number);
+    console.log("Stok product setelah stock in: " + product_current_stock_int);
+
+    //Calculation of product stock after stock in
+    const product_stock_calculation = product_stock_before_int + product_stock_in_int;
+    console.log("Hasil perhitungan stock in product: " + product_stock_calculation);
+    expect(product_current_stock_int).toBe(product_stock_calculation);
+    console.log("-----Hasil penambahan stock in product sudah benar-----")
 }
 
 }

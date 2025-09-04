@@ -5,7 +5,7 @@ const {InventoryStockPage} = require('../../pages/saas-dashboard/Inventory_Stock
 
 let saasDashboard, landingPage, editProfilePage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
     homePage, productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockMovementPage, 
-    managementInventoryStockMovementDetailsPage, inventoryStockPage, env
+    managementInventoryStockMovementDetailsPage, inventoryStockPage, pointOfSalesProductListpage, env
 
 // staging only
 // flaky karena sopi ini kena pinalti
@@ -14,6 +14,10 @@ let saasDashboard, landingPage, editProfilePage, loginPage, editProfileChangeEma
 // dekstop only
 // @e2e_inventory_stock_in_dekstop_staging_smoke_serial
 // @e2e_inventory_stock_in_dekstop_staging_smoke_paralel
+
+test.use({
+    permissions: ['clipboard-read', 'clipboard-write']
+});
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -32,6 +36,8 @@ test.beforeEach(async({page}, testInfo)=>
     managementInventoryStockMovementPage = saasDashboard.getManagementInventoryStockMovementPage();
     managementInventoryStockMovementDetailsPage = saasDashboard.getManagementInventoryStockMovementDetailsPage();
     inventoryStockPage = saasDashboard.getInventoryStockPage();
+    pointOfSalesProductListpage = saasDashboard.getPointOfSalesProductListPage();
+
     env = process.env.ENV;
     await loginPage.goToLoginPage();
 });
@@ -80,7 +86,7 @@ test('Usability - Verified user fill stock in form for pembelian only for Tokope
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @e2e_inventory_stock_in_dekstop_staging_smoke_serial @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for Shopee and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product non variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
@@ -126,7 +132,7 @@ test('Verified user fill stock in form for pembelian only for Tiktok & validate 
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian only for All channel and complete the stock in ( tags: @e2e_inventory_stock_in_dekstop_staging_smoke_serial @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian only for All channel and complete the stock in ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock )', async ({page})=>
 {
     const product1 = {product_name:'Auto basic stock 01', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
     const product2 = {product_name:'Auto basic stock 03', product_sku:'', product_available_stock:'',product_capital_price:'', product_latest_stock_in_date:'', product_latest_stock_out_date:''}
@@ -173,7 +179,7 @@ test('Usability - Verified user fill stock in form for pembelian using product w
     // validate the changes in marketplace (masih cari tau bisa pake API atau cek dari webhook?)
 });
 
-test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @e2e_inventory_stock_in_dekstop_staging_smoke_serial @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
+test('Usability - Verified user fill stock in form for pembelian using product with variant only for Shopee & validate the result to the MP ( tags: @melaka-usability-stock @nightly-usability-stock @smoke-serial-usability-stock)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/management-inventory/usability-stock-management/stock-in/User do stock in certain product variant that available in Shopee A. Validate stock in increase in Stok Master, Toko Offline and Shopee A.txt
@@ -916,4 +922,74 @@ test('User do stock in certain product that has variant in Tiktok A and Tiktok B
     // validate after do stock in
     await inventoryStockPage.searchWithProductName(product);
     await inventoryStockPage.validateAfterStockInTiktokWithVariant(initialStokMaster, initialOfflineStok, initialTiktokStok, numOfVariant);
+});
+
+//STOCK IN FOR POS - STAGING
+test('User do product stock in for POS staging( tags: @e2e_inventory_stock_in_dekstop_staging_smoke_serial @stg-stock-in-pos)', async ({page})=>{
+    const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
+    const open_cashier_balance = '1000'
+    const Product = {name:'Pisau Dapur'}
+    const product = {product_name:'Pisau Dapur', product_stock: ''}
+    const stock_movement_data = {nomor_order: 'test123', dari: 'hypefast', kepada: 'brand automation', catatan: 'automation test stock in', stock_in: '10'}
+    const POS_url = {url:'https://pos.staging.melaka.io/'}
+
+    // Go to login page
+    await loginPage.goToPosLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+
+    await pointOfSalesProductListpage.searchProductPos(Product);
+    await pointOfSalesProductListpage.cashierValidateProductStockBeforeStockChange(product);
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchWithProductName(product);
+    await inventoryStockPage.goToStockInFormPage();
+    await inventoryStockPage.userFillNomorOrderField(stock_movement_data);
+    await inventoryStockPage.userFillDariField(stock_movement_data);
+    await inventoryStockPage.userFillKepadaField(stock_movement_data);
+    await inventoryStockPage.userFillCatatanField(stock_movement_data);
+    await inventoryStockPage.userFillStockIn(stock_movement_data);
+    await managementInventoryStockInPage.saveStockIn();
+    await inventoryStockPage.clickLihatPergerakanStok();
+    await managementInventoryStockMovementPage.validateStockInPembelianData(product, stock_movement_data);
+
+    await homePage.userGoToPOS(POS_url);
+    await pointOfSalesProductListpage.searchProductPos (Product)
+    await pointOfSalesProductListpage.cashierValidateProductStockAfterStockIn(product, stock_movement_data)
+});
+
+//STOCK IN FOR POS - PRODUCTION
+test('User do product stock in for POS production ( tags: @e2e_inventory_stock_in_dekstop_production @production-stock-in-pos)', async ({page})=>{
+    const account = {email:'zurasyarifah@gmail.com', password:'zuratesting123!'};
+    const open_cashier_balance = '1000'
+    const Product = {name:'Armor Berlian'}
+    const product = {product_name:'Armor Berlian', product_stock: ''}
+    const stock_movement_data = {nomor_order: 'test123', dari: 'hypefast', kepada: 'brand automation', catatan: 'automation test stock in', stock_in: '5'}
+    const POS_url = {url:'https://pos.melaka.app/'}
+
+    // Go to login page
+    await loginPage.goToPosproductionLoginPage();
+    // Login to POS
+    await loginPage.loginWithValidEmailToPos(account.email, account.password);
+    // Open cashier menu
+    await pointOfSalesProductListpage.openCashier(open_cashier_balance);
+
+    await pointOfSalesProductListpage.searchProductPos(Product);
+    await pointOfSalesProductListpage.cashierValidateProductStockBeforeStockChange(product);
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchWithProductName(product);
+    await inventoryStockPage.goToStockInFormPage();
+    await inventoryStockPage.userFillNomorOrderField(stock_movement_data);
+    await inventoryStockPage.userFillDariField(stock_movement_data);
+    await inventoryStockPage.userFillKepadaField(stock_movement_data);
+    await inventoryStockPage.userFillCatatanField(stock_movement_data);
+    await inventoryStockPage.userFillStockIn(stock_movement_data);
+    await managementInventoryStockInPage.saveStockIn();
+    await inventoryStockPage.clickLihatPergerakanStok();
+    await managementInventoryStockMovementPage.validateStockInPembelianData(product, stock_movement_data);
+
+    await homePage.userGoToPOS(POS_url);
+    await pointOfSalesProductListpage.searchProductPos (Product)
+    await pointOfSalesProductListpage.cashierValidateProductStockAfterStockIn(product, stock_movement_data)
 });
