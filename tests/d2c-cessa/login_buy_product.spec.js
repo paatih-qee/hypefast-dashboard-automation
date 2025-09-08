@@ -22,7 +22,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Login Buyer buy single product ( tags: @d2cCessa @cessaLogin1 )', async ({page})=>
+test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 )', async ({page})=>
 {
     const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
     const user_data = {username:'sdetautomation', password:'Masuk123!'}
@@ -80,7 +80,7 @@ test('Login Buyer buy single product ( tags: @d2cCessa @cessaLogin1 )', async ({
 
 });
 
-test('Login Buyer buy single product using COD ( tags: @d2cCessa @cessaLogin3 @cessacod )', async ({page})=>
+test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @cessaLogin3 @cessacod )', async ({page})=>
     {
         const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
         const user_data = {username:'sdetautomation', password:'Masuk123!'}
@@ -139,7 +139,7 @@ test('Login Buyer buy single product using COD ( tags: @d2cCessa @cessaLogin3 @c
     
     });
 
-test('Login Buyer Batalkan Pesanan  ( tags: @d2cCessa @cessaLogin2 @cessaCancel1 )', async ({page})=>
+test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @cessaCancel1 )', async ({page})=>
     {
         const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
         const user_data = {username:'sdetautomation', password:'Masuk123!'}

@@ -399,7 +399,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @cessaNonLogin1 --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @cessaNonLogin --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -410,7 +410,7 @@ steps:
         - playwright
         - node
       script:
-        - npx playwright test --grep @cessaLogin1 --project=desktop --retries=1 --reporter=line,html
+        - npx playwright test --grep @cessaLogin --workers=1 --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
