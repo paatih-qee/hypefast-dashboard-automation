@@ -83,7 +83,7 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
 test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @cessaLogin3 @cessacod )', async ({page})=>
     {
         const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
-        const user_data = {username:'sdetautomation', password:'Masuk123!'}
+        const user_data = {username:'sdetautomation1', password:'Masuk123!'}
         const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
         const product_data = {search : 'Cessa Hair & Body Wash', name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
         const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
@@ -142,7 +142,7 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
 test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @cessaCancel1 )', async ({page})=>
     {
         const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
-        const user_data = {username:'sdetautomation', password:'Masuk123!'}
+        const user_data = {username:'sdetautomation2', password:'Masuk123!'}
         const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
         const product_data = {search : 'Cessa Hair & Body Wash', name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
         const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
