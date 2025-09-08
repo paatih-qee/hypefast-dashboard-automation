@@ -22,9 +22,9 @@ class CessaProductDetailPage{
         console.log(`Useer Add Qtt Button`);
         console.log(`------------------------------------`);
         await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.add_qtt_button).click();
+        await this.page.locator(this.add_qtt_button).nth(0).click();
         await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.add_qtt_button).click();
+        await this.page.locator(this.add_qtt_button).nth(0).click();
     }
 
     async userClickTambahKeKeranjang(product_data, promotion){
@@ -103,7 +103,7 @@ class CessaProductDetailPage{
         pdp_data.product_sku = await this.page.locator(this.sku).textContent();
         console.log(`Product SKU: ${pdp_data.product_sku}`);
 
-        var qtt_Value = await this.page.locator(this.qtt_input_field).inputValue();
+        var qtt_Value = await this.page.locator(this.qtt_input_field).nth(0).inputValue();
         pdp_data.qtt_Value = parseInt(qtt_Value);
         console.log(`Quantity Input Value: ${pdp_data.qtt_Value}`);
     }
