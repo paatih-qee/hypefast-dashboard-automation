@@ -44,6 +44,7 @@ class CessaOrderReceivedPage{
     console.log(`------------------------------------`);
     console.log(`User See Sucess Order Page`);
     console.log(`------------------------------------`);
+    await this.page.waitForTimeout(25000);
     await this.page.waitForLoadState('networkidle', { timeout: 45000 });
     await this.page.waitForURL('**/checkout/order-received/**', { timeout: 60000 });
 

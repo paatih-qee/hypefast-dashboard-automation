@@ -37,7 +37,7 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
     const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
 
-
+    test.slow()
     await cessaHomePage.goToCessaPage(d2c_cessa_url);
     await cessaHomePage.userClickUserIcon();
 
@@ -107,7 +107,7 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         const payment_metode = {metode:'VA', bank_name : 'BCA'}
         const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
 
-    
+        test.slow()
         await cessaHomePage.goToCessaPage(d2c_cessa_url);
         await cessaHomePage.userClickUserIcon();
     
@@ -150,7 +150,7 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaCheckoutPage.userConfirmCODPaymentMethod();
 
         await cessaOrderReceivedPage.userSeeSucessOrderPage();
-        await cessaOrderReceivedPage.getDataOrderReceivedPage();
+        await cessaOrderReceivedPage.getDataOrderReceivedPage(SucessOrderData);
         await cessaOrderReceivedPage.userValidateFirstProductInOrderReceivedPage(checkout_data)
 
         
