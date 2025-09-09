@@ -24,11 +24,11 @@ class CessaMyAccountPage{
 
     }
 
-    async getdatacontainerOrderDetail() {
+    async getdatacontainerOrderDetail(SucessOrderData) {
         console.log(`------------------------------------`);
         console.log(`Get Data Container Order Detail`);
         console.log(`------------------------------------`);         
-        await this.page.goto('https://stg-cessa-stgcessa.kinsta.cloud/my-account/view-order/3439/', {timeout:60000});
+        await this.page.goto('https://env-cessa-staging.kinsta.cloud/my-account/view-order/'+SucessOrderData.order_number+'/', {timeout:60000});
         await this.page.locator(this.container_order_detail).waitFor({ state: 'visible', timeout: 10000 });
         const container = await this.page.locator(this.container_order_detail).textContent();
         // Ekstrak data dari Container Order Detail

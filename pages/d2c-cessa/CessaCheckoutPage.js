@@ -54,6 +54,7 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
         console.log(`user Click COD Payment Method`);
         console.log(`------------------------------------`);
+        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
         await this.page.waitForTimeout(2000); 
         await this.page.locator(this.payment_metode_section).nth(1).click();
         await this.page.waitForTimeout(2000);

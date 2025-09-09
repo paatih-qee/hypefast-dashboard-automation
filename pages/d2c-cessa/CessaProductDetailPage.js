@@ -11,7 +11,7 @@ class CessaProductDetailPage{
         this.snackbar = '[class="content-wrapper"]'
         this.stock = '[class="stock in-stock"]'
         this.sku = '[class="sku_wrapper"]'
-        this.cart_icon = '[class="wc-block-mini-cart wp-block-woocommerce-mini-cart"]'
+        this.cart_icon = '[id="site-header-cart"]'
         this.qtt_input_field = '[class="input-text qty text"]'
         this.add_qtt_button = '[class="heim-qty heim-qty-plus"]'
         this.reduce_qtt_button = '[class="heim-qty heim-qty-minus"]'
@@ -70,8 +70,6 @@ class CessaProductDetailPage{
             console.log(`Kupon berhasil dipakai : Diskon Ongkir tidak ditemukan`);
             promotion.diskon_ongkir = 'No';
         }
-
-
     }
 
     async userClickCartIcon() {
@@ -79,7 +77,8 @@ class CessaProductDetailPage{
         console.log(`user Click Cart Icon`);
         console.log(`------------------------------------`);
 
-        await this.page.waitForTimeout(2000); 
+        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
+        await this.page.waitForTimeout(3000); 
         await this.page.locator(this.cart_icon).click();
         console.log(`Cart icon clicked`);
     }

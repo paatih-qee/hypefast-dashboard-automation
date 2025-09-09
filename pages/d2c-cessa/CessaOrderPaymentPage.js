@@ -51,7 +51,9 @@ class CessaOrderPaymentPage{
         console.log('Skip load elements found:', skipElements);
         
         if (skipElements > 0) {
-            await popupFrame.locator(this.skip_load).click();
+            await this.page.waitForTimeout(2000); 
+            //await popupFrame.locator(this.skip_load).click();
+            await this.page.waitForLoadState('networkidle', { timeout: 30000 });
             console.log('Skip load button clicked');
         } else {
             console.log('Skip load button not found');

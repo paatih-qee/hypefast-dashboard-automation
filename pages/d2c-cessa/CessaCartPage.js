@@ -20,6 +20,51 @@ class CessaCartPage{
         this.free_product_value = '[class="variation-Discount"]'
         this.product_name_list = '.product-name a'
         this.product_qtt = '[class="product-quantity"]'
+        this.delete_product_icon = '[class="remove"]'
+        this.delete_coupon_icon = '[class="woocommerce-remove-coupon"]'
+    }
+
+    async userCheckCartIsEmpty(){
+        console.log(`------------------------------------`); 
+        console.log(`user Check Cart Is Empty`);
+        console.log(`------------------------------------`);
+
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+        await this.page.waitForTimeout(2000);
+
+        const deleteCouponLocator = this.page.locator(this.delete_coupon_icon);
+        const deleteCouponCount = await deleteCouponLocator.count();
+        
+        if (deleteCouponCount > 0) {
+            console.log(`Found ${deleteCouponCount} coupon(s) to delete`);
+            
+            // Klik semua delete coupon icon satu per satu
+            for (let i = 0; i < deleteCouponCount; i++) {
+                console.log(`Deleting coupon ${i + 1} of ${deleteCouponCount}`);
+                await this.page.locator(this.delete_coupon_icon).first().click();
+                await this.page.waitForTimeout(2000);
+                
+                // Tunggu loading setelah delete coupon
+                await this.page.waitForLoadState('networkidle', { timeout: 10000 });
+            }
+            console.log(`All coupons deleted successfully`);
+        } else {
+            console.log(`No coupons found to delete`);
+        }
+
+        // Cek apakah delete_product_icon ada di page
+        const deleteIconLocator = this.page.locator(this.delete_product_icon);
+        const deleteIconCount = await deleteIconLocator.count();
+        
+        if (deleteIconCount > 0) {
+            console.log(`prodaknya ada, hapus dulu ges`);
+            await this.page.locator(this.delete_product_icon).nth(0).click();
+            await this.page.waitForTimeout(2000);
+        } else {
+            console.log(`propdak ga ada aman aja`);
+            await this.page.waitForTimeout(2000);
+        }
+
     }
 
     async userCheckfirstProductInCheckout(cart_data, pdp_data){

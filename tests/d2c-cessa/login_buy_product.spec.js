@@ -35,6 +35,8 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
+    const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
+
 
     await cessaHomePage.goToCessaPage(d2c_cessa_url);
     await cessaHomePage.userClickUserIcon();
@@ -42,6 +44,9 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     await cessaMyAccountPage.userInputUserName(user_data);
     await cessaMyAccountPage.userInputPassword(user_data);
     await cessaMyAccountPage.userClickLoginButton();
+
+    await cessaProductDetailPage.userClickCartIcon();
+    await cessaCartPage.userCheckCartIsEmpty();
 
     await cessaHomePage.userClickSearchIcon();
     await cessaHomePage.userInputSearch(product_data);
@@ -78,6 +83,13 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     await cessaOrderPaymentPage.userChoosePaymentMetode(payment_metode);
     await cessaOrderPaymentPage.userChooceBankPayment(payment_metode);
 
+    await cessaOrderPaymentPage.userClickPaymentSimulationButton()
+
+    await cessaOrderReceivedPage.userSeeSucessOrderPage();
+    await cessaOrderReceivedPage.getDataOrderReceivedPage(SucessOrderData)
+
+    await cessaMyAccountPage.getdatacontainerOrderDetail(SucessOrderData)
+
 });
 
 test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @cessaLogin3 @cessacod )', async ({page})=>
@@ -93,6 +105,8 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
         const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
         const payment_metode = {metode:'VA', bank_name : 'BCA'}
+        const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
+
     
         await cessaHomePage.goToCessaPage(d2c_cessa_url);
         await cessaHomePage.userClickUserIcon();
@@ -100,7 +114,10 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaMyAccountPage.userInputUserName(user_data);
         await cessaMyAccountPage.userInputPassword(user_data);
         await cessaMyAccountPage.userClickLoginButton();
-    
+
+        await cessaProductDetailPage.userClickCartIcon();
+        await cessaCartPage.userCheckCartIsEmpty();
+
         await cessaHomePage.userClickSearchIcon();
         await cessaHomePage.userInputSearch(product_data);
         await cessaHomePage.userChooseProduct(product_data);
@@ -115,7 +132,6 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
         await cessaCartPage.userClickCheckoutButton();
 
-        await cessaCheckoutPage.userClickCODPaymentMethod();
         await cessaCheckoutPage.UserInputFirstName(buyer_data);
         await cessaCheckoutPage.UserInputLastName(buyer_data);
         await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
@@ -123,6 +139,9 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaCheckoutPage.UserInputPhone(buyer_data);
         await cessaCheckoutPage.UserInputAddress(buyer_data);
         await cessaCheckoutPage.UserInputComment(buyer_data);
+
+        await cessaCheckoutPage.userClickCODPaymentMethod();
+
         await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
         await cessaCheckoutPage.userValidateFreeProduct(promotion,checkout_data);
         await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
@@ -152,6 +171,7 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
         const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
         const payment_metode = {metode:'VA', bank_name : 'BCA'}
+        const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
     
         test.slow()
         await cessaHomePage.goToCessaPage(d2c_cessa_url);
@@ -160,6 +180,9 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         await cessaMyAccountPage.userInputUserName(user_data);
         await cessaMyAccountPage.userInputPassword(user_data);
         await cessaMyAccountPage.userClickLoginButton();
+
+        await cessaProductDetailPage.userClickCartIcon();
+        await cessaCartPage.userCheckCartIsEmpty();
     
         await cessaHomePage.userClickSearchIcon();
         await cessaHomePage.userInputSearch(product_data);
@@ -198,8 +221,9 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         await cessaOrderPaymentPage.userClickPaymentSimulationButton()
 
         await cessaOrderReceivedPage.userSeeSucessOrderPage();
+        await cessaOrderReceivedPage.getDataOrderReceivedPage(SucessOrderData)
 
-        await cessaMyAccountPage.getdatacontainerOrderDetail()
+        await cessaMyAccountPage.getdatacontainerOrderDetail(SucessOrderData)
     
     });
 

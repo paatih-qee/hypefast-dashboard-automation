@@ -44,6 +44,7 @@ class CessaOrderReceivedPage{
     console.log(`------------------------------------`);
     console.log(`User See Sucess Order Page`);
     console.log(`------------------------------------`);
+    await this.page.waitForLoadState('networkidle', { timeout: 45000 });
     await this.page.waitForURL('**/checkout/order-received/**', { timeout: 60000 });
 
     await this.page.waitForTimeout(5000);
@@ -65,7 +66,7 @@ class CessaOrderReceivedPage{
     expect(successMessage).toContain('Terima kasih telah berbelanja dengan kami. Akun Anda telah ditagih dan transaksi Anda berhasil. Kami akan segera memproses pesanan Anda.');
     }
 
-    async getDataOrderReceivedPage() {
+    async getDataOrderReceivedPage(SucessOrderData) {
         console.log(`------------------------------------`);
         console.log(`Get Data Order Received Page`);
         console.log(`------------------------------------`);         
@@ -73,23 +74,29 @@ class CessaOrderReceivedPage{
 
         const order_number_text = await this.page.locator(this.order_number).textContent();
         const order_number = order_number_text.replace('Order:', '').trim();
-        console.log(`Order Number: ${order_number}`);
+        var order_number_int = parseInt(order_number.replace(/\D/g, ""));
+        console.log(`Order Number: ${order_number_int}`);
+        SucessOrderData.order_number = order_number_int;
 
         const transaction_date_text = await this.page.locator(this.transaction_date).textContent();
         const transaction_date = transaction_date_text.replace('Tanggal:', '').trim();
         console.log(`Transaction Date: ${transaction_date}`);
+        SucessOrderData.transaction_date = transaction_date;
 
         const order_total_text = await this.page.locator(this.order_total).textContent();
         const order_total = order_total_text.replace('Total:', '').replace('Rp', '').replace(/\./g, '').trim();
         console.log(`Order Total: ${order_total}`);
+        SucessOrderData.order_total = order_total;
 
         const email_order_text = await this.page.locator(this.email_order).textContent();
         const email_order = email_order_text.replace('Email:', '').trim();
         console.log(`Email Order: ${email_order}`);
+        SucessOrderData.email_order = email_order;
 
         const payment_method_text = await this.page.locator(this.payment_method).textContent();
         const payment_method = payment_method_text.replace('Metode pembayaran:', '').trim();
         console.log(`Payment Method: ${payment_method}`);
+        SucessOrderData.payment_method = payment_method;
     }
 }
 
