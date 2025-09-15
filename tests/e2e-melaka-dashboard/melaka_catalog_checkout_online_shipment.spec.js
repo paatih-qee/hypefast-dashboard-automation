@@ -1237,6 +1237,7 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(dropshipper.email, dropshipper.password, catalog_url.url);
+    await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url);
     await myOrderPage.salesGetDropshipOrderID(OrderData);
     await myOrderPage.selsSearchOrder(OrderData);
@@ -1375,6 +1376,7 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(dropshipper.email, dropshipper.password, catalog_url.url);
+    await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url);
     await myOrderPage.salesGetDropshipOrderID(OrderData);
     await myOrderPage.selsSearchOrder(OrderData);
