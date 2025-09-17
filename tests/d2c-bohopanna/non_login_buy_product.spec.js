@@ -19,7 +19,7 @@ test.beforeEach(async({page}, testInfo)=>
 
 });
 
-test('Buyer buy single product non login from home page ( tags:@d2cBoho @boho1)', async ({page})=>
+test('Buyer buy single product non login from home page ( tags:@d2cBoho @bohononlogin1 @bohoNonLogin)', async ({page})=>
 {
     const d2c_boho_url = 'https://stagingbohopanna.kinsta.cloud/'
     const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'bronto', size: '11-12Y' };
