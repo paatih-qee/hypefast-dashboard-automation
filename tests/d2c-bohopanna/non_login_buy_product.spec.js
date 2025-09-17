@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {BohoD2C} = require('../../pages/d2c-bohopanna/BohoD2C');
 
-let bohoHomePage, bohoD2C, bohoProductDetailPage;
+let bohoHomePage, bohoD2C, bohoProductDetailPage, bohoCartPage, bohoCheckoutpage, bohoOrderPaymentPage;
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -12,18 +12,65 @@ test.beforeEach(async({page}, testInfo)=>
     bohoD2C = new BohoD2C(page);
     bohoHomePage = bohoD2C.getBohoHomePage();
     bohoProductDetailPage = bohoD2C.getBohoProductDetailPage();
+    bohoCartPage = bohoD2C.getBohoCartPage();
+    bohoCheckoutpage = bohoD2C.getBohoCheckoutpage();
+    bohoOrderPaymentPage = bohoD2C.getBohoOrderPaymentPage();
+
 
 });
 
 test('Buyer buy single product non login from home page ( tags:@d2cBoho @boho1)', async ({page})=>
 {
     const d2c_boho_url = 'https://stagingbohopanna.kinsta.cloud/'
-    const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'BRONTO', size: '11-12Y' };
+    const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'bronto', size: '11-12Y' };
+    const buyer_data = {first_name:'jajang', last_name:'sodara', email:'kuntulgandul@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
+    const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
+    const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
+    const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
+    const voucher_code = {code:'bohoweb', discountValue:''}
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
+    const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
+    const payment_metode = {metode:'VA', bank_name : 'BCA'}
+
     
     await bohoHomePage.goToBohoPage(d2c_boho_url);
     await bohoHomePage.userChooseProduct(product_data);
     await bohoProductDetailPage.UserChooseVarianWarna(product_data);
     await bohoProductDetailPage.UserChooseVarianSize(product_data);
+
+    ///
+    await bohoProductDetailPage.UseerAddQttButton();
+    await bohoProductDetailPage.getAllData(pdp_data);
+    await bohoProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
+    await bohoProductDetailPage.userClickCartIcon();
+
+    await bohoCartPage.userCheckPromotionAplied(promotion);
+    await bohoCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+    await bohoCartPage.userInputAndValidateVoucherCode(voucher_code)
+    await bohoCartPage.userClickCheckoutButton();
+
+    await bohoCheckoutpage.UserInputFirstName(buyer_data);
+    await bohoCheckoutpage.UserInputLastName(buyer_data);
+    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
+    await bohoCheckoutpage.UserInputEmail(buyer_data);
+    await bohoCheckoutpage.UserInputPhone(buyer_data);
+    await bohoCheckoutpage.UserInputAddress(buyer_data);
+    await bohoCheckoutpage.UserInputComment(buyer_data);
+    await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
+    await bohoCheckoutpage.userValidateFreeProduct(promotion,checkout_data);
+    await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
+    await bohoCheckoutpage.userValidateTotalPrice(checkout_data, voucher_code, promotion);
+    await bohoCheckoutpage.userClickTNC();
+
+    await bohoCheckoutpage.userClickBayarSekarangButton();
+    await bohoOrderPaymentPage.viewAllDataOrderInPopupPayment()
+    await bohoOrderPaymentPage.validateFirstProductInPopupPayment(cart_data, order_payment_data);
+    await bohoOrderPaymentPage.validatePromotionProductInPopupPayment(order_payment_data);
+    await bohoOrderPaymentPage.userClickProcessPaymentButton();
+    await bohoOrderPaymentPage.userChoosePaymentMetode(payment_metode);
+    await bohoOrderPaymentPage.userChooceBankPayment(payment_metode);
+
+
     
     
 });
