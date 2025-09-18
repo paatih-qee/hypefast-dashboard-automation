@@ -2479,7 +2479,7 @@ pipelines:
         - step: *end-check
     #--------------------------------
     #d2c cessa
-    for-deployment-e2e-d2c-boho-smoke-test:
+    for-deployment-e2e-d2c-bohopanna-smoke-test:
       - variables:
         - name: JIRA_ISSUE_KEY
           default: ""
