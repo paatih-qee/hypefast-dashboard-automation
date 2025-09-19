@@ -109,6 +109,10 @@ const {MelakaCatalogPromotionOrderSuccess} = require('./MelakaCatalogPromotionOr
 const {Loyalty_Register} = require('./Loyalty_Register');
 const {Loyalty_Login} = require('./Loyalty_Login');
 const {Loyalty_MainPage} = require('./Loyalty_MainPage');
+const {salesAppsSetupApprovalPage} = require('./SalesAppsSetupApprovalPage');
+const {salesAppsCatalogPage} = require('./SalesAppsCatalogPage');
+const {salesAppsLoginPage} = require('./SalesAppsLoginPage');
+const {salesAppsPesananPage} = require('./SalesAppsPesananPage');
 
 class SaaSDashboard {
   constructor(page) {
@@ -218,6 +222,10 @@ class SaaSDashboard {
     this.melakaLoyaltyPointCreatePage = new MelakaLoyaltyPointCreatePage(this.page);
     this.accountActivationPage = new AccountActivationPage(this.page);
     this.businessInformationPage = new BusinessInformationPage(this.page);
+    this.salesAppsSetupApprovalPage = new salesAppsSetupApprovalPage(this.page);
+    this.salesAppsCatalogPage = new salesAppsCatalogPage(this.page);
+    this.salesAppsLoginPage = new salesAppsLoginPage(this.page);
+    this.salesAppsPesananPage = new salesAppsPesananPage(this.page);
   }
 
   getLoyalty_Register(){
@@ -624,6 +632,22 @@ class SaaSDashboard {
 
   getBusinessInformationPage() {
     return this.businessInformationPage;
+  }
+
+  getSalesAppsSetupApproval(){
+    return this.salesAppsSetupApprovalPage;
+  }
+
+  getSalesAppsCatalogPage(){
+    return this.salesAppsCatalogPage;
+  }
+
+  getSalesAppsLoginPage(){
+    return this.salesAppsLoginPage;
+  }
+
+  getSalesAppsPesananPage(){
+    return this.salesAppsPesananPage;
   }
 }
 module.exports = { SaaSDashboard };

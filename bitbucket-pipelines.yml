@@ -370,6 +370,17 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#@sales-apps-setup-approval-smoketest
+  - step: &sales-apps-setup-approval-smoketest
+      name: 'Sales Apps Setup Approval Smoke Test'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @sales-apps-setup-approval-smoketest --workers=1 --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #@dekstop-e2e-pos-draft-smoke-parallel
   - step: &dekstop-e2e-pos-draft-smoke-parallel
       name: ' dekstop e2e pos draft smoke parallel'
@@ -2530,6 +2541,7 @@ pipelines:
         - step: *promosi-perprodak-e2e-dekstop-serial
         - step: *promosi-ongkir-e2e-dekstop-serial
         - step: *LoyaltySmokeTest
+        - step: *sales-apps-setup-approval-smoketest
         - step: *end-check
       #--------------------------------
       # test automation in pipeline ---------------------------------------------------------------

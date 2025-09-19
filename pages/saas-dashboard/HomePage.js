@@ -251,6 +251,10 @@ class HomePage {
 
     // promosi melaka
     this.promosi_melaka_menu = '[data-testid="home__menu__promotion-melaka"]';
+
+    // pengaturan menu
+    this.pengaturan_menu = '[data-testid="home__menu__settings"]';
+    this.persetujuan_pesanan_submenu = '[data-testid="home__submenu__order-approval"]';
   }
 
   async userGoToProductSubMenu(){
@@ -2024,6 +2028,15 @@ class HomePage {
     await this.page.waitForTimeout(3000);
 }
 
+  async goToPengaturanMenu(){
+    await this.page.click(this.pengaturan_menu, { timeout: 10000 });
+    console.log('Now in Pengaturan Menu');
+  }
+
+  async goToPersetujuanPesananSubmenu() {
+    await this.page.click(this.persetujuan_pesanan_submenu, { timeout: 10000 });
+    console.log('Now in Persetujuan Pesanan Submenu');
+  }
 }
 
 module.exports = { HomePage };

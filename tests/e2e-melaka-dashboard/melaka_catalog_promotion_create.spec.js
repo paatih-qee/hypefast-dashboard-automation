@@ -6,7 +6,7 @@ const randomizer = require('../../helper/randomizer_user_saas');
 const { MyBalancePage } = require('../../pages/saas-dashboard/MyBalancePage');
 
 let apiContext2, login2, catalog, myBalancePage
-let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, env
+let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, salesAppsLoginPage, salesAppsCatalogPage, env;
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -35,6 +35,9 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
     myBalancePage = saaSDashboard.getMyBalancePage();
     melakaCatalogOrderConfirmationPage = saaSDashboard.getMelakaCatalogOrderConfirmationPage();
+    salesAppsLoginPage = saaSDashboard.getSalesAppsLoginPage();
+    salesAppsCatalogPage = saaSDashboard.getSalesAppsCatalogPage();
+
     env = process.env.ENV;
 });
 
@@ -54,6 +57,7 @@ test('Create catalog product B2B with variant , non varian, and collection with 
         quantity1:'1', 
     }
     const price_perproduct = {product1 : ''}
+    const sales_apps = {url: 'https://c.sales.staging.melaka.app'}
 
     // Go to login page
     await loginPage.goToLoginPage();
@@ -102,6 +106,10 @@ test('Create catalog product B2B with variant , non varian, and collection with 
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogOrderConfirmationPage.verifySalesNameField(catalog_data);
+
+    // //make sure b2b catalog displayed in sales apps
+    // await salesAppsLoginPage.openSalesAppsURL(sales_apps.url);
+    // await salesAppsCatalogPage.verifyCatalogDisplayedInSalesApps(catalog_data);
     
     //delete catalog
     await homePage.goToKatalogURL();

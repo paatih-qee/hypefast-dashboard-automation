@@ -12,7 +12,7 @@ class ProductListPage {
     this.product_list_title = '[data-testid="product-list__text__title"]';
     this.product_list_subtitle = '[data-testid="product-list__text__subtitle"]';
     this.add_new_product = '[data-testid="product-list__button__add-product"]';
-    this.add_manual_product_radio_button = '[data-testid="add-product-modal__radio-button-tambah-manual"]'
+    this.add_manual_product_radio_button = '[data-testid="add-manual__button"]'
     this.create_button_add_product_popup = '[data-testid="add-product-modal__button__submit"]'
     
     // filter product list section
