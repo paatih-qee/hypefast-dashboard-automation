@@ -73,10 +73,13 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
         console.log(`user Validate Free Product`);
         console.log(`------------------------------------`);
+        await this.page.waitForTimeout(2000); 
 
         // Ambil semua elemen dengan class "product-name"
         const product_name = this.page.locator(this.product_name);
         const count = await product_name.count();
+        console.log(`Total products in checkout: ${count}`);
+
         const normalize = str => {
             if (!str) return '';
             // Hilangkan spasi/newline berlebih
@@ -85,10 +88,9 @@ class CessaCheckoutpage{
             cleaned = cleaned.replace(/×\s*\d+.*$/i, '').trim();
             // Samakan semua dash jadi '-'
             cleaned = cleaned.replace(/[\u2013\u2014\-]/g, '-');
-
+            console.log(`Normalized product name: ${cleaned}`);
             return cleaned;
         };
-            
 
         for (let i = 0; i < count; i++) {
             const text = await product_name.nth(i).textContent();

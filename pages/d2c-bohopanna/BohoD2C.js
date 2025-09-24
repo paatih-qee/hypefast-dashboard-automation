@@ -3,6 +3,7 @@ const { BohoProductDetailPage } = require('./BohoProductDetailPage');
 const { BohoCartPage } = require('./BohoCartPage');
 const { BohoCheckoutpage } = require('./BohoCheckoutPage');
 const { BohoOrderPaymentPage } = require('./BohoOrderPaymentPage');
+const { BohoMyAccountPage } = require('./BohoMyAccountPage');
 
 
 class BohoD2C {
@@ -13,8 +14,13 @@ class BohoD2C {
     this.bohoCartPage = new BohoCartPage(this.page)
     this.bohoCheckoutpage = new BohoCheckoutpage(this.page)
     this.bohoOrderPaymentPage = new BohoOrderPaymentPage(this.page)
+    this.bohoMyAccountPage = new BohoMyAccountPage(this.page)
     
   }
+
+  getBohoMyAccountPage() {
+    return this.bohoMyAccountPage;
+  } 
 
   getBohoOrderPaymentPage() {
     return this.bohoOrderPaymentPage;

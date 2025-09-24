@@ -104,7 +104,7 @@ class BohoProductDetailPage{
         console.log(`------------------------------------`);
     
         await this.page.waitForTimeout(3000);
-        await this.page.locator(`[data-title="${product_data.size}"]`).click();
+        await this.page.locator(`[data-title="${product_data.size}"]`).nth(0).click();
 
         console.log(`Product ${product_data.size} selected`);
 

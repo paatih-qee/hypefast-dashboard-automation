@@ -195,7 +195,7 @@ class BohoCheckoutpage{
         }
 
         if (promotion.diskon_ongkir = 'yes'){
-            const diskon_ongkir =  this.page.locator(this.diskon_ongkir_value);
+            const diskon_ongkir =  this.page.locator(this.diskon_ongkir_value).nth(1);
             await diskon_ongkir.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
 
             // Ambil value/teks dari elemen tersebut
@@ -217,7 +217,7 @@ class BohoCheckoutpage{
         var shiping_fee_int  = parseInt(shiping_fee.replace(/\D/g, ""));
         console.log(`shiping_fee = `, shiping_fee_int);
         } else {
-        const shiping_fee = await this.page.locator(this.fee_amount).nth(1).textContent();
+        const shiping_fee = await this.page.locator(this.diskon_ongkir_value).nth(1).textContent();
         var shiping_fee_int  = parseInt(shiping_fee.replace(/\D/g, ""));
         console.log(`shiping_fee = `, shiping_fee_int);
         }

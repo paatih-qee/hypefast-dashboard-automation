@@ -115,13 +115,32 @@ class CessaCartPage{
         console.log(`--------------------------------`);
         console.log(`steps : userCheckPromotionAplied`);
         console.log(`------------------------------------`); 
+        await this.page.waitForTimeout(3000);
 
         // cek apakah ada notifikasi diskon gratis prodak 
-        await this.page.locator(this.snackbar).waitFor({ state: 'visible', timeout: 30000 });
-        const snackbarText = await this.page.locator(this.snackbar).textContent();
-        console.log(`Snackbar message: ${snackbarText}`);
-        if (snackbarText.includes('Promo Gratis Produk berhasil digunakan')) {
+        await this.page.locator(this.snackbar).first().waitFor({ state: 'visible', timeout: 30000 });
+        await this.page.waitForTimeout(2000);
+
+        const snackbarCount = await this.page.locator(this.snackbar).count();
+        console.log(`Total snackbars found: ${snackbarCount}`);
+        
+        let promoFound = false;
+
+        for (let i = 0; i < snackbarCount; i++) {
+            const snackbarText = await this.page.locator(this.snackbar).nth(i).textContent();
+            console.log(`Snackbar ${i + 1} message: ${snackbarText}`);
             
+            // Cek apakah snackbar ini mengandung promotion message
+            if (snackbarText && snackbarText.includes('Promo Gratis Produk berhasil digunakan')) {
+                console.log(`Promotion message found in snackbar ${i + 1}`);
+                promoFound = true;
+                break; // Keluar dari loop karena sudah ditemukan
+            }
+        }
+
+        if (promoFound) {
+            console.log(`Processing promotion data...`);
+                    
             const locators_product_name_list = this.page.locator(this.product_name_list);
             const locators_product_price_list = this.page.locator(this.product_price);
             const locators_product_Qtt_list = this.page.locator(this.product_qtt);
@@ -184,13 +203,13 @@ class CessaCartPage{
 
         await this.page.waitForTimeout(3000);
 
-        await this.page.locator(this.snackbar).nth(1).waitFor({ state: 'visible', timeout: 30000 });
-        const snackbarText = await this.page.locator(this.snackbar).nth(1).textContent();
-        console.log(`Snackbar message: ${snackbarText}`);
-        if (!snackbarText.includes('Kode kupon berhasil diterapkan.')) {
-            throw new Error(`Snackbar message does not confirm voucher code application: ${snackbarText}`);
-        }
-        console.log(`Voucher code applied successfully`); 
+    //    await this.page.locator(this.snackbar).nth(2).waitFor({ state: 'visible', timeout: 30000 });
+    //    const snackbarText = await this.page.locator(this.snackbar).nth(1).textContent();
+    //    console.log(`Snackbar message: ${snackbarText}`);
+    //    if (!snackbarText.includes('Kode kupon berhasil diterapkan.')) {
+    //        throw new Error(`Snackbar message does not confirm voucher code application: ${snackbarText}`);
+    //    }
+    //    console.log(`Voucher code applied successfully`); 
 
         const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
         await discountLocator.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});

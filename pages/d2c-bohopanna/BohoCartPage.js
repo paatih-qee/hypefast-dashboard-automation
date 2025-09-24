@@ -20,8 +20,8 @@ class BohoCartPage{
         this.free_product_value = '[class="variation-Discount"]'
         this.product_name_list = '.product-name a'
         this.product_qtt = '[class="product-quantity"]'
-        this.delete_product_icon = '[class="remove"]'
-        this.delete_coupon_icon = '[class="woocommerce-remove-coupon"]'
+        this.delete_product_icon = '[class="delete"]'
+        this.delete_coupon_icon = 'xpath=//html/body/div[6]/div/main/div/div/div/div/div/div/div/div/div/div[2]/div/div/table/tbody/tr[2]/td/a'
     }
 
     async userCheckCartIsEmpty(){
@@ -35,22 +35,23 @@ class BohoCartPage{
         const deleteCouponLocator = this.page.locator(this.delete_coupon_icon);
         const deleteCouponCount = await deleteCouponLocator.count();
         
-        if (deleteCouponCount > 0) {
-            console.log(`Found ${deleteCouponCount} coupon(s) to delete`);
+        
+    //    if (deleteCouponCount > 0) {
+    //        console.log(`Found ${deleteCouponCount} coupon(s) to delete`);
             
             // Klik semua delete coupon icon satu per satu
-            for (let i = 0; i < deleteCouponCount; i++) {
-                console.log(`Deleting coupon ${i + 1} of ${deleteCouponCount}`);
-                await this.page.locator(this.delete_coupon_icon).first().click();
-                await this.page.waitForTimeout(2000);
+    //        for (let i = 0; i < deleteCouponCount; i++) {
+    //            console.log(`Deleting coupon ${i + 1} of ${deleteCouponCount}`);
+    //            await this.page.locator(this.delete_coupon_icon).click();
+    //           await this.page.waitForTimeout(2000);
                 
                 // Tunggu loading setelah delete coupon
-                await this.page.waitForLoadState('networkidle', { timeout: 10000 });
-            }
-            console.log(`All coupons deleted successfully`);
-        } else {
-            console.log(`No coupons found to delete`);
-        }
+    //           await this.page.waitForLoadState('networkidle', { timeout: 10000 });
+     //       }
+    //        console.log(`All coupons deleted successfully`);
+    //    } else {
+    //        console.log(`No coupons found to delete`);
+    //    }
 
         // Cek apakah delete_product_icon ada di page
         const deleteIconLocator = this.page.locator(this.delete_product_icon);

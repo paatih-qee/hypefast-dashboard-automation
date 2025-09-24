@@ -7,7 +7,7 @@ class BohoHomePage{
         
         this.product_list = '[class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"]'
         this.product_name_list = '[class="has-text-align-center wp-block-post-title has-medium-font-size"]'
-        this.user_icon = '[class="mbf-header__col mbf-col-right"]';
+        this.user_icon = '[alt="myaccount"]';
         this.search_icon = '[class="mbf-header__search-toggle"]';
         this.search_input = '[class="mbf-search__input"]';
         this.varian = '[class="variable-item-contents"]';
