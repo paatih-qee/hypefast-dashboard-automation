@@ -403,6 +403,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#e2e-d2c-luxcrime-smoke-test-login
+  - step: &e2e-d2c-luxcrime-smoke-test-login
+      name: 'E2E D2C Luxcrime Smoke Test Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @luxcrimeLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#e2e-d2c-luxcrime-smoke-test-non-login
+  - step: &e2e-d2c-luxcrime-smoke-test-non-login
+      name: 'E2E D2C Luxcrime Smoke Test Non Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @luxcrimeNonLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**        
 #e2e-d2c-boho-smoke-test-login
   - step: &e2e-d2c-boho-smoke-test-login
       name: 'E2E D2C Bohopanna Smoke Test Login'
@@ -2517,6 +2539,25 @@ pipelines:
         - step: *trigger-watch-pipeline
         - step: *e2e-d2c-boho-smoke-test-non-login
         - step: *e2e-d2c-boho-smoke-test-login
+        - step: *end-check
+    #--------------------------------
+    #d2c luxcrime
+    for-deployment-e2e-d2c-luxcrime-smoke-test:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=smoke_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *trigger-watch-pipeline
+        - step: *e2e-d2c-luxcrime-smoke-test-non-login
+        - step: *e2e-d2c-luxcrime-smoke-test-login
         - step: *end-check
     #--------------------------------
 # pipeline baru ntuk sanity smoke test ---------------------------------------------------------------

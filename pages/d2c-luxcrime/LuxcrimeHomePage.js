@@ -1,0 +1,67 @@
+const {expect} = require("@playwright/test");
+
+class LuxcrimeHomePage{
+    constructor(page){
+        this.page = page;
+
+        this.product_list = '[class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"]';
+        this.product_name_list = '[class="woocommerce-loop-product__title"]';
+        this.best_selling_product = '[class="product-link"]';
+        this.user_icon = '[class="mbf-header__my-account"]';
+        this.search_icon = '[class="mbf-header__search-toggle"]';
+        this.search_input = '[class="mbf-search__input"]';
+    }
+
+    async goToLuxcrimePage(d2c_luxcrime_url) {
+        console.log(`------------------------------------`); 
+        console.log(`Go to Luxcrime Page`);
+        console.log(`------------------------------------`);
+        
+        console.log('Luxcrime D2C url = '+d2c_luxcrime_url);
+        await this.page.goto(d2c_luxcrime_url, {timeout:60000});
+        await this.page.waitForTimeout(3000);
+        console.log(`Successfully open URL`);
+        await this.page.setViewportSize({ width: 1220, height: 1080 });
+    }
+
+    async userClickSearchIcon() {
+        console.log(`------------------------------------`); 
+        console.log(`User Click Search Icon`);
+        console.log(`------------------------------------`);
+        await this.page.waitForTimeout(3000);
+        await this.page.locator(this.search_icon).nth(0).click();
+        console.log(`User click search icon`);
+    }
+
+    async userClickUserIcon() {
+        console.log(`------------------------------------`);
+        console.log(`User Click User Icon`);
+        console.log(`------------------------------------`);
+        await this.page.locator(this.user_icon).first().waitFor({ state: 'visible', timeout: 60000 });
+        await this.page.locator(this.user_icon).nth(0).click();
+        console.log(`User icon clicked`);
+    }
+
+    async userInputSearch(product_data) {
+        console.log(`------------------------------------`); 
+        console.log(`User Input Search`);
+        console.log(`------------------------------------`);
+        await this.page.locator(this.search_input).waitFor({ state: 'visible', timeout: 10000 });
+        await this.page.waitForTimeout(2000);
+        await this.page.locator(this.search_input).fill(product_data.search);
+        await this.page.locator(this.search_input).press('Enter');
+        console.log(`Search text inputted: ${product_data.name}`);
+    }
+
+    async userChooseProduct(product_data) {
+        console.log(`------------------------------------`); 
+        console.log(`User Choose Product`);
+        console.log(`------------------------------------`);
+        console.log(`User choose product: ${product_data.name}`);
+        await this.page.waitForTimeout(3000);
+        await this.page.locator(this.product_name_list, { hasText: product_data.name }).click();
+        console.log(`Product ${product_data.name} selected`);
+    }
+}
+
+module.exports = {LuxcrimeHomePage};
