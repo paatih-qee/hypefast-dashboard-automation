@@ -80,7 +80,7 @@ class LuxcrimeOrderReceivedPage {
         SucessOrderData.order_number = order_number_int;
 
         const transaction_date_text = await this.page.locator(this.transaction_date).textContent();
-        const transaction_date = transaction_date_text.replace('Tanggal:', '').trim();
+        const transaction_date = transaction_date_text.replace('Date:', '').trim();
         console.log(`Transaction Date: ${transaction_date}`);
         SucessOrderData.transaction_date = transaction_date;
 
@@ -95,7 +95,7 @@ class LuxcrimeOrderReceivedPage {
         SucessOrderData.email_order = email_order;
 
         const payment_method_text = await this.page.locator(this.payment_method).textContent();
-        const payment_method = payment_method_text.replace('Metode pembayaran:', '').trim();
+        const payment_method = payment_method_text.replace('Payment method:', '').trim();
         console.log(`Payment Method: ${payment_method}`);
         SucessOrderData.payment_method = payment_method;
     }

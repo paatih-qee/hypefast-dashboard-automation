@@ -130,6 +130,45 @@ class LuxcrimeProductDetailPage{
         await this.page.waitForTimeout(3000);
         console.log(`User berhasil ke cart page`);
     }
+
+    async userValidateStockAfterCancelOrder(pdp_data) {
+        console.log(`------------------------------------`); 
+        console.log(`User Validate Stock After Cancel Order`);
+        console.log(`------------------------------------`);
+
+        try {
+            const stock_before_order = pdp_data.Product_stock;
+            let stock_after_cancel_order;
+
+            console.log(`Refresh halaman...`);
+
+            for (let i = 0; i < 10; i++) {
+                
+                // Refresh dan tunggu page load
+                await this.page.reload();
+                await this.page.waitForLoadState('networkidle');
+                stock_after_cancel_order = await this.page.locator(this.stock).textContent();
+
+                // Check if stock matches
+                if (stock_after_cancel_order === stock_before_order) {
+                    console.log(`✅ Stock valid pada percobaan ke-${i + 1}`);
+                    console.log(`Stock before order: ${stock_before_order}`);
+                    console.log(`Stock after cancel: ${stock_after_cancel_order}`);
+                    return true; // Exit if stock matches
+                }
+
+                console.log(`Stock belum sama, refresh lagi ...`);
+                await this.page.waitForTimeout(3000);
+            }
+
+            // If we get here, stock never matched
+            throw new Error(`❌ Stock tidak kembali ke nilai awal (${stock_before_order}) setelah 10 kali percobaan. Current stock: ${stock_after_cancel_order}`);
+
+        } catch (error) {
+            console.error(`Error validating stock:`, error);
+            throw error;
+        }
+    }
 }
 
 module.exports = {LuxcrimeProductDetailPage};
