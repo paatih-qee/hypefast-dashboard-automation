@@ -436,7 +436,11 @@ async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
     console.log('order id : ' + order_id)
 
     var status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    expect(status_pembayaran).toEqual('Sudah Dibayar');
+    if (OrderData.approval_need == 'yes') {
+        expect(status_pembayaran).toEqual('Menunggu Persetujuan');
+    } else {
+        expect(status_pembayaran).toEqual('Sudah Dibayar');
+    }
     console.log('status pembayaran : ' + status_pembayaran)
 
     var catatan_pembeli = await this.page.textContent(this.catatan_pembeli);
@@ -687,7 +691,12 @@ async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData)
     expect(total_pembayaran_int).toEqual(setup_price); 
 
     var status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    expect(status_pembayaran).toEqual('Sudah Dibayar');
+    if (OrderData.approval_need == 'yes') {
+        expect(status_pembayaran).toEqual('Menunggu Persetujuan');
+    } else {
+        expect(status_pembayaran).toEqual('Sudah Dibayar');
+    }
+    console.log('status pembayaran : ' + status_pembayaran);
 
     var product_price_list_detail_pesanan1 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
     const product_price_list_detail_pesanan1_cal = product_price_list_detail_pesanan1.slice(0, -1);
@@ -733,6 +742,18 @@ async selsGoToOrderList(OMS_url) {
 async buyerClickOnBuatPesananBaruBtn(){
     await this.page.click(this.buat_pesanan_baru_btn)
     await this.page.waitForTimeout(1000); 
+}
+
+async userCountTotalProductInOrder(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP userCountTotalProductInOrder-----");
+    console.log("=========================================");
+
+    await this.page.waitForSelector(this.order_product_container, { timeout: 30000 });
+    const productElements = await this.page.$$(this.order_product_container);
+    const count = productElements.length;
+    console.log(`Total produk dalam pesanan: ${count}`);
+    OrderData.total_product = count;
 }
 
 }

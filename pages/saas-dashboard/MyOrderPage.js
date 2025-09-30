@@ -1596,6 +1596,10 @@ async selsValidateOrderDataInOrderList(OrderData, CustomerData){
             var label_kirim_info_harga = await this.page.textContent(this.label_kirim_info_harga);
             expect(label_kirim_info_harga).toEqual("Kirim Info Harga Produk & Pengiriman");
         }
+    else if (OrderData.approval_need == 'yes')
+    {
+        expect(order_list_status).toEqual("Menunggu Persetujuan");
+    }
     else
     {
         expect(order_list_status).toEqual("Sudah Dibayar");

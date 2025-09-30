@@ -426,6 +426,7 @@ constructor(page) {
       ProductData.discount_perproduct1 = discount_perproduct1_int
     } else {
       console.log("potongan promosi product tidak ditemukan.");
+      ProductData.discount_perproduct1 = 0;
     }
 
     //sales person name
@@ -465,6 +466,7 @@ constructor(page) {
     ProductData.voucherAmountProduct1 = voucher_diskon_produk_amount_int;
   } else {
     console.log("voucher diskon produk amount tidak ditemukan");
+    ProductData.voucherAmountProduct1 = 0;
   }
 
   //checking total price per product
@@ -601,6 +603,7 @@ constructor(page) {
         ProductData.discount_perproduct2 = discount_perproduct2_int
       } else {
         console.log("promosi per product amount tidak ditemukan");
+        ProductData.discount_perproduct2 = 0;
       }
 
       //sales person name
@@ -640,6 +643,7 @@ constructor(page) {
         ProductData.voucherAmountProduct2 = voucher_diskon_produk_amount_int;
       } else {
         console.log("voucher diskon produk amount tidak ditemukan");
+        ProductData.voucherAmountProduct2 = 0;
       }
 
       //checking total price per product
@@ -1633,6 +1637,7 @@ async BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData){
         const subtotal_harga_produk = testIdValues[this.Subtotal_Harga_Produk]
         var subtotal_harga_produk_int = parseInt(subtotal_harga_produk.replace(/\D/g, ""));
         console.log('subtotal_harga_produk : ', subtotal_harga_produk_int)
+        OrderData.subtotal_harga_produk = subtotal_harga_produk_int;
       }      
       else 
       {
@@ -1662,6 +1667,7 @@ async BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData){
       {
         console.log("voucher_amount tidak ditemukan");
         voucher_amount_int = 0;
+        OrderData.voucherAmount = 0;
       }
 
     if (testIdValues.hasOwnProperty(this.ongkos_kirim)) {

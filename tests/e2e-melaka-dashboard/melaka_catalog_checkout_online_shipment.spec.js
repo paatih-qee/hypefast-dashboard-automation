@@ -147,14 +147,21 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         total_price : '', 
         va_number : '', 
         promo_product2 : '', 
-        service_fee : ''
+        service_fee : '',
+        subtotal_harga_produk : '',
+        total_product : '',
+        //approval_need : 'yes',
+        promotionAutoApply: '',
+        voucherAmount : ''
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
     const priceUpdate= {product1:'5000', product2:''}
     const sales = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123', name: 'Point Grooming'}
-    
+    const sales_apps = {url: 'https://c.sales.staging.melaka.app'}
+    const approval_data ={approver_name_1: 'Hypefast Admin', approver_name_2: 'Melaka Sub Jubelio', approver_name_3: 'Hypefast Admin 2'}
+
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
@@ -238,6 +245,19 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     // await myOrderPage.selsValidateTotalPayment(OrderData)
     // await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
     // await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
+
+    // //Checking order in sales apps
+    // await salesAppsLoginPage.openSalesAppsURL(sales_apps.url);
+    // await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    // await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
+    // await salesAppsPesananPage.userClickLihatDetailButton();
+    // await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData);
+    // await salesAppsPesananPage.userValidateScondProductInSalesAppsDetail(ProductData);
+    // await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateDiskonOrderInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
 });
 
 //CASE 2 STAGING
@@ -613,13 +633,19 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
         total_price : '', 
         va_number : '', 
         promo_product2 : '', 
-        service_fee : ''
+        service_fee : '',
+        total_product : '',
+        subtotal_harga_produk : '',
+        //approval_need : 'yes',
+        promotionAutoApply: ''
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
     const priceUpdate= {product1:'5000', product2:''}
     const sales = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123', name: 'Point Grooming'}
+    const sales_apps = {url: 'https://c.sales.staging.melaka.app'}
+    const approval_data ={approver_name_1: 'Hypefast Admin', approver_name_2: 'Melaka Sub Jubelio', approver_name_3: 'Hypefast Admin 2'}    
     
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
@@ -708,6 +734,20 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     // await myOrderPage.selsValidateTotalPayment(OrderData)
     // await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
     // await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
+
+
+    // //Checking order in sales apps
+    // await salesAppsLoginPage.openSalesAppsURL(sales_apps.url);
+    // await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    // await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
+    // await salesAppsPesananPage.userClickLihatDetailButton();
+    // await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData);
+    // await salesAppsPesananPage.userValidateScondProductInSalesAppsDetail(ProductData);
+    // await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateDiskonOrderInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
 });
 
 //CASE 5 STAGING
@@ -1038,14 +1078,20 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
         total_price : '', 
         va_number : '', 
         promo_product2 : '', 
-        service_fee : ''
+        service_fee : '',
+        subtotal_harga_produk : '',
+        total_product : '',
+        //approval_need : 'yes',
+        promotionAutoApply: ''
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
     const priceUpdate= {product1:'50000', product2:'100000'}
     const sales = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123', name: 'Point Grooming'}
-    
+    const sales_apps = {url: 'https://c.sales.staging.melaka.app'}
+    const approval_data ={approver_name_1: 'Hypefast Admin', approver_name_2: 'Melaka Sub Jubelio', approver_name_3: 'Hypefast Admin 2'}
+
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
@@ -1107,6 +1153,19 @@ test('Sales person change product price and apply voucher diskon produk (tags: @
     await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
     await myOrderPage.selsValidateTotalPayment(OrderData)
     await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
+
+    // //Checking order in sales apps
+    // await salesAppsLoginPage.openSalesAppsURL(sales_apps.url);
+    // await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    // await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
+    // await salesAppsPesananPage.userClickLihatDetailButton();
+    // await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData);
+    // await salesAppsPesananPage.userValidateScondProductInSalesAppsDetail(ProductData);
+    // await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateDiskonOrderInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
+    // await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
 });
 
 //CASE 8 STAGING
