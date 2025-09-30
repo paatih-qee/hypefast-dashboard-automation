@@ -489,3 +489,59 @@ test('Parent account users search invalid cashier or melaka catalog name on deks
     // Validate search channel not found state will shown
     await melakaLoyaltyPointCreatePage.validateChannelNotFoundStateShown();
 });
+
+test('Parent account users success edit point loyalty reward ( tags: @melaka-loyalty-point @desktop-melaka-loyalty-point-production )', async ({page})=>
+{
+    const account = {email:process.env[env+'_LP_4_EMAIL'], password:process.env[env+'_LP_4_PASSWORD']}
+    const loyalty_point_data_1 = {mov:'5000', reward_method:'Persentase', reward_type_value:'10', expiry_type:'Pengulangan Waktu Tahunan', for_date:'', duration:'', period:'', rounding_toggle:'Off', rounding_format:'', date:'1', month:'Januari', status:'Aktif'}
+    const loyalty_point_data_2 = {mov:'10000', reward_method:'Persentase', reward_type_value:'20', expiry_type:'Durasi Berdasarkan Waktu Transaksi', for_date:'', duration:'100', period:'Mingguan', rounding_toggle:'On', rounding_format:'x00', date:'', month:'', status:'Aktif'}
+    const channel = 'Melaka Kasir'
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login to Melaka dashboard
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // Go to loyalty point page
+    await homePage.goToMelakaLoyaltyPointSubMenu();
+    // Click edit loyalty rule point button
+    await melakaLoyaltyPointDetailPage.clickEditLoyaltyPointRuleButton();
+    // Update all mandatory data on create loyalty point rule form
+    await melakaLoyaltyPointCreatePage.inputMinimumOrderAmount(loyalty_point_data_1.mov);
+    await melakaLoyaltyPointCreatePage.chooseRewardMethod(loyalty_point_data_1.reward_method, loyalty_point_data_1.reward_type_value);
+    await melakaLoyaltyPointCreatePage.point_expiration_type(loyalty_point_data_1.expiry_type, loyalty_point_data_1.date, loyalty_point_data_1.month, loyalty_point_data_1.duration, loyalty_point_data_1.period);
+    await melakaLoyaltyPointCreatePage.turnOnAndchooseRoundingPointOption(loyalty_point_data_1.rounding_toggle, loyalty_point_data_1.rounding_format);
+    await melakaLoyaltyPointCreatePage.clickSavePointRule();
+    // Validate loyalty detail after user edit loyalty point rule
+    await melakaLoyaltyPointDetailPage.validateStatusRultOnDetailPage(loyalty_point_data_1.status);
+    await melakaLoyaltyPointDetailPage.validateEditButtonOnDetailPage();
+    await melakaLoyaltyPointDetailPage.validateMinimumOrderAmountOnDetailPage(loyalty_point_data_1.mov);
+    await melakaLoyaltyPointDetailPage.validateRewardMethodOnDetailPage(loyalty_point_data_1.reward_method, loyalty_point_data_1.reward_type_value);
+    await melakaLoyaltyPointDetailPage.validateExpiryTypeOnDetailPage(loyalty_point_data_1.expiry_type, loyalty_point_data_1.date, loyalty_point_data_1.month,loyalty_point_data_1.duration, loyalty_point_data_1.period);
+    await melakaLoyaltyPointDetailPage.validateChannelOnDetailPage(channel);
+    await melakaLoyaltyPointDetailPage.validateRoundingPoinOnDetailPage(loyalty_point_data_1.rounding_toggle, loyalty_point_data_1.rounding_format)
+    // Click edit loyalty rule point button
+    await melakaLoyaltyPointDetailPage.clickEditLoyaltyPointRuleButton();
+    // Validate all loyalty point value on edit form after user edit loyalty point rule
+    await melakaLoyaltyPointCreatePage.validateAllFieldOnEditForm(loyalty_point_data_1);
+    // Input all mandatory data on create loyalty point rule form
+    await melakaLoyaltyPointCreatePage.inputMinimumOrderAmount(loyalty_point_data_2.mov);
+    await melakaLoyaltyPointCreatePage.chooseRewardMethod(loyalty_point_data_2.reward_method, loyalty_point_data_2.reward_type_value);
+    await melakaLoyaltyPointCreatePage.getDateAndMonth(loyalty_point_data_2);
+    await melakaLoyaltyPointCreatePage.point_expiration_type(loyalty_point_data_2.expiry_type, loyalty_point_data_2.date, loyalty_point_data_2.month, loyalty_point_data_2.duration, loyalty_point_data_2.period);
+    await melakaLoyaltyPointCreatePage.turnOnAndchooseRoundingPointOption(loyalty_point_data_2.rounding_toggle, loyalty_point_data_2.rounding_format);
+    await melakaLoyaltyPointCreatePage.clickSavePointRule();
+    // Validate loyalty detail after user edit loyalty point rule
+    await melakaLoyaltyPointDetailPage.validateStatusRultOnDetailPage(loyalty_point_data_2.status);
+    await melakaLoyaltyPointDetailPage.validateEditButtonOnDetailPage();
+    await melakaLoyaltyPointDetailPage.validateMinimumOrderAmountOnDetailPage(loyalty_point_data_2.mov);
+    await melakaLoyaltyPointDetailPage.validateRewardMethodOnDetailPage(loyalty_point_data_2.reward_method, loyalty_point_data_2.reward_type_value);
+    await melakaLoyaltyPointDetailPage.validateExpiryTypeOnDetailPage(loyalty_point_data_2.expiry_type, loyalty_point_data_2.date, loyalty_point_data_2.month,loyalty_point_data_2.duration, loyalty_point_data_2.period);
+    await melakaLoyaltyPointDetailPage.validateChannelOnDetailPage(channel);
+    await melakaLoyaltyPointDetailPage.validateRoundingPoinOnDetailPage(loyalty_point_data_2.rounding_toggle, loyalty_point_data_2.rounding_format)
+    // Click edit loyalty rule point button
+    await melakaLoyaltyPointDetailPage.validateEditButtonOnDetailPage();
+    // Click edit loyalty rule point button
+    await melakaLoyaltyPointDetailPage.clickEditLoyaltyPointRuleButton();
+    // Validate all loyalty point value on edit form after user edit loyalty point rule
+    await melakaLoyaltyPointCreatePage.validateAllFieldOnEditForm(loyalty_point_data_2);
+})

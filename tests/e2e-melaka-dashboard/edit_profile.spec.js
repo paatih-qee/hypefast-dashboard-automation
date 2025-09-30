@@ -806,3 +806,77 @@ test('[flaky]Edit Profile - User edit email until verified ( tags:)', async({pag
     // Verify redirect to Main Dashboard
     await businessInfoPage.validateRedirectToMainDashboardFromBizInfo();
 });
+
+test('Edit Profile - User successfully update new name & phone number ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-regression-serial @melaka-smoke-test-serial-onb )', async ({page})=>
+{
+    // Test data
+    var update_general_information_data_1 = {name:randomizer.RandomName(), phone:randomizer.RandomPhoneNumber()};
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Update / edit name and phone number until success
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(update_general_information_data_1);
+    // Update / edit name and phone number using old name and phone number
+    await editProfilePage.sucessUpdateNameAndPhoneNumber(verified_account_data);
+});
+
+test('Edit Profile - User edit email using registered email ( tags: @melaka-edit-profile @melaka-serial @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-serial )', async ({page})=>
+{
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Click ubah email button
+    await editProfilePage.clickUbahEmailButton();
+    // Update email using current email and assert error message
+    await editProfileChangeEmailPage.updateEmailWithRegisteredEmail();
+});
+
+test('Edit Profile - User successfully edit password and login using old password and new password ( tags: @prod1 @melaka-edit-profile @melaka-onb-production @melaka-parallel  @melaka-regression-edit-profile-parallel @smoke-test-melaka-accounts-parallel )', async ({page})=>
+{
+    // Test data
+    var new_user1 = {name:randomizer.RandomName(), email: randomizer.RandomEmail(), phone: randomizer.RandomNewPhoneNumber(), password:randomizer.RandomPassword(), businessName: randomizer.RandomBusinessName()}
+    var update_password_data = {password:randomizer.RandomPassword()}
+    const productType = ["Sepatu & Sandal", "Pakaian Muslim", "Peralatan Dapur", "Pakaian Wanita", "Pakaian Pria"];
+    const sellingChannels = ["Blibli"];
+
+    // Go to register page
+    await registerPage.goToRegisterPage();
+    // Register using new data
+    await registerPage.validateNewRegisterEmptyState();
+    await registerPage.registerAsOnlineSeller(new_user1);
+    await accountActivationPage.validateAccountActivationPage(await new_user1.email);
+    await mailtrapPage.verifyEmail(await new_user1.email);
+    await loginPage.goToLoginPage();
+    await businessInfoPage.validateBusinessInfoPage('online seller');
+    await businessInfoPage.fillProductType(productType);
+    await businessInfoPage.fillOrderPerMonth("100 - 500 Order/bulan");
+    await businessInfoPage.fillSellingChannels(sellingChannels);
+    await businessInfoPage.clickSaveButton();
+    await businessInfoPage.validateRedirectToMarketplaceConnectionFromBizInfo();
+    // Dismiss notification popup
+    await homePage.checkNotificationReminder();
+    //await homePage.checkFinancingBannerAndClose();
+    // Click edit profile menu from akunku menu (avatar)
+    await homePage.clickEditProfileMenu();
+    // Verify unverified icon email on edit profile page
+    await editProfilePage.verifyVerifiedAccount(new_user1);
+    // Click ubah password button
+    await editProfilePage.clickUbahPasswordButton();
+    // Update new password
+    await editProfileChangePasswordPage.successUpdateNewPassword(await update_password_data.password);
+    // Click logout button from edit profile
+    await editProfilePage.clickLogoutButton();
+    // Login using old password, should be failed to login
+    await loginPage.loginSaasDashboardUsingOldPassword(new_user1);
+    // login using new password, should be success to login
+    await loginPage.loginSaasDashboardUsingNewPassword(new_user1, update_password_data);
+    // Verify success login and redirect to home page
+    await homePage.verifySuccessLogin();
+});

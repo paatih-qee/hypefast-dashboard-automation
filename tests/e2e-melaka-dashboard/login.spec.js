@@ -61,6 +61,16 @@ test('Go to Landing page from Login page ( tags: @e2e-mobile @e2e-login @e2e-par
     await loginPage.goToHomeFromLoginPage();
 });
 
+test('Relogin with different account SAAS Dashboard ( tags: @flacky-test-only @melaka-login @melaka-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-login-parallel)', async ({page})=>
+{
+    // Ini pernah ada kejadian di production bug terkait login session nyangkut
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
+    await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_VERIFIED_USER_NAME']);
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithUnverifiedAccountToSaaSDashboard();
+    await homePage.verifyAvatar(process.env[env+'_SAAS_DASHBOARD_UNVERIFIED_USER_NAME']);
+});
+
 //test('Unverified user login and redirect to Account Activation Page ( tags: )', async({page}) =>
  //{
     //const user = {email: "unverified@mail.com", password: "Testingdev123!"};

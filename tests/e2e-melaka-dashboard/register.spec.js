@@ -283,6 +283,10 @@ test('Verified user as Penjual Online never visit business info page and fill on
     await businessInfoPage.fillSellingChannels(sellingChannels);
 });
 
+test('Validate new register form empty state ( tags: @melaka-new-register-parallel @melaka-onb-production @melaka-mobile-smoke-test-parallel @melaka-regression-register-parallel @melaka-smoke-test-register-parallel )', async({page}) => {
+    await registerPage.validateNewRegisterEmptyState();
+});
+
 // not handle the notion link
 
 // test.skip('Go to Events page from Register page ( tags: @melaka-register @melaka-parallel )', async ({page})=>
