@@ -1667,7 +1667,6 @@ async BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData){
       {
         console.log("voucher_amount tidak ditemukan");
         voucher_amount_int = 0;
-        OrderData.voucherAmount = 0;
       }
 
     if (testIdValues.hasOwnProperty(this.ongkos_kirim)) {
