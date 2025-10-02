@@ -43,7 +43,7 @@ class BohoHomePage{
         console.log(`User Click Search Icon`);      
         console.log(`------------------------------------`);
         await this.page.waitForTimeout(2000);
-        await this.page.locator(this.search_icon).nth(1).click();
+        await this.page.locator(this.search_icon).nth(0).click();
         console.log(`Search icon clicked`);
     }
 

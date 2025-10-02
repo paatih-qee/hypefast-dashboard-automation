@@ -4,6 +4,7 @@ const { BohoCartPage } = require('./BohoCartPage');
 const { BohoCheckoutpage } = require('./BohoCheckoutPage');
 const { BohoOrderPaymentPage } = require('./BohoOrderPaymentPage');
 const { BohoMyAccountPage } = require('./BohoMyAccountPage');
+const { BohoOrderReceivedPage } = require('./BohoOrderReceivedPage')
 
 
 class BohoD2C {
@@ -15,6 +16,7 @@ class BohoD2C {
     this.bohoCheckoutpage = new BohoCheckoutpage(this.page)
     this.bohoOrderPaymentPage = new BohoOrderPaymentPage(this.page)
     this.bohoMyAccountPage = new BohoMyAccountPage(this.page)
+    this.bohoOrderReceivedPage = new BohoOrderReceivedPage(this.page)
     
   }
 
@@ -39,6 +41,10 @@ class BohoD2C {
   }
   getBohoProductDetailPage(){
     return this.bohoProductDetailPage;
+  }
+
+  getBohoOrderReceivedPage() {
+    return this.bohoOrderReceivedPage;
   }
 }
 module.exports = { BohoD2C };

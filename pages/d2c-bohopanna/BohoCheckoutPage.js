@@ -195,7 +195,7 @@ class BohoCheckoutpage{
         }
 
         if (promotion.diskon_ongkir = 'yes'){
-            const diskon_ongkir =  this.page.locator(this.diskon_ongkir_value).nth(1);
+            const diskon_ongkir =  this.page.locator(this.diskon_ongkir_value);
             await diskon_ongkir.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
 
             // Ambil value/teks dari elemen tersebut
@@ -217,29 +217,24 @@ class BohoCheckoutpage{
         var shiping_fee_int  = parseInt(shiping_fee.replace(/\D/g, ""));
         console.log(`shiping_fee = `, shiping_fee_int);
         } else {
-        const shiping_fee = await this.page.locator(this.diskon_ongkir_value).nth(1).textContent();
+        const shiping_fee = await this.page.locator(this.fee_amount).nth(1).textContent();
         var shiping_fee_int  = parseInt(shiping_fee.replace(/\D/g, ""));
         console.log(`shiping_fee = `, shiping_fee_int);
         }
 
         const biayaLayananLocator = this.page.locator(this.biaya_layanan);
         //harusnnya bikin parameter di bayar pembeli apa penjual
+        let biaya_layanan_int = 0;
+        let biaya_COD_int = 0;
         if (await biayaLayananLocator.count() > 0) {
             if (checkout_data.payment = 'cod'){
                 const biaya_COD = await this.page.locator(this.biaya_layanan).nth(0).textContent();
-                var biaya_COD_int = parseInt(biaya_COD.replace(/\D/g, ""));
+                biaya_COD_int = parseInt(biaya_COD.replace(/\D/g, ""));
                 console.log(`biaya_COD_int = `, biaya_COD_int);
-
-                const diskon_biaya_COD = await this.page.locator(this.biaya_layanan).nth(1).textContent();
-                var diskon_biaya_COD_int = parseInt(diskon_biaya_COD.replace(/\D/g, ""));
-                console.log(`biaya_COD_int = `, diskon_biaya_COD_int);
-
-                var biaya_layanan_int = biaya_COD_int - diskon_biaya_COD_int
-                console.log(`biaya_layanan_int dengan  COD = `, biaya_layanan_int);
             }
             else{
             const biaya_layanan = await biayaLayananLocator.textContent();
-            var biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
+            biaya_layanan_int = parseInt(biaya_layanan.replace(/\D/g, ""));
             console.log(`biaya_layanan_int = `, biaya_layanan_int);
             // lanjutkan proses dengan biaya_layanan_int
             }
@@ -247,7 +242,7 @@ class BohoCheckoutpage{
         } else {
             console.log('Biaya layanan tidak ditemukan, lanjut ke step berikutnya');
             // lanjutkan ke step berikutnya
-            var biaya_layanan_int = '0'
+            biaya_layanan_int = '0'
         }
 
         const total_price = await this.page.locator(this.total_price).textContent();
@@ -262,12 +257,8 @@ class BohoCheckoutpage{
         //     var biaya_layanan_int = biaya_COD_int - diskon_biaya_COD_int
         //     console.log(`Total biaya layanan after COD = `, biaya_layanan_int);
         // }   
-        var total_price_calculated =  (checkout_data.sub_total_price + shiping_fee_int) - (biaya_layanan_int + voucher_code.discountValue)
-        console.log(`checkout_data.sub_total_price = `, checkout_data.sub_total_price);
-        console.log(`shiping_fee_int = `, shiping_fee_int);
-        console.log(`biaya_layanan_int = `, biaya_layanan_int);
-        console.log(`voucher_code.discountValue = `, voucher_code.discountValue);
-        console.log(checkout_data.sub_total_price, "+", shiping_fee_int, "-(", biaya_layanan_int, "+", voucher_code.discountValue,")");
+        var total_price_calculated =  (checkout_data.sub_total_price + shiping_fee_int + biaya_COD_int) - (biaya_layanan_int + voucher_code.discountValue)
+        console.log(checkout_data.sub_total_price, "+", shiping_fee_int, "+", biaya_COD_int, "-(", biaya_layanan_int, "+", voucher_code.discountValue,")");
         
         expect(total_price_calculated).toBe(parseInt(total_price_int));
     }
