@@ -49,7 +49,7 @@ test('Buyer buy single product non login ( tags:@d2cCessa @cessa1 @cessaNonLogin
     await cessaCartPage.userClickCheckoutButton();
 
     await cessaCheckoutPage.UserInputFirstName(buyer_data);
-    await cessaCheckoutPage.UserInputLastName(buyer_data);
+    //await cessaCheckoutPage.UserInputLastName(buyer_data);
     await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputEmail(buyer_data);
     await cessaCheckoutPage.UserInputPhone(buyer_data);

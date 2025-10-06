@@ -103,7 +103,7 @@ class CessaCartPage{
         const product_qtt = await this.page.locator(this.qtt).nth(0).inputValue();
         console.log(`first Product qtt    : ${product_qtt}`)
 
-        const total_price_first_product = await this.page.locator(this.product_price).nth(1).textContent();
+        const total_price_first_product = await this.page.locator(this.product_price).nth(2).textContent();
         console.log(`first Product total price : ${total_price_first_product}`)
 
         const calculate_total_price = parseInt(product_price.replace(/\D/g, "")) * parseInt(product_qtt);
@@ -178,12 +178,12 @@ class CessaCartPage{
             const product_free_name = lastProductName ? lastProductName.trim() : '';
             promotion.product_free_name = product_free_name;
 
-            const lastProductPrice = await locators_product_price_list.nth(count ).textContent();
+            const lastProductPrice = await locators_product_price_list.nth(count - 1 ).textContent();
             console.log(`harga produk terakhir di cart: ${lastProductPrice ? lastProductPrice.trim() : ''}`);
             const lastProductPriceInt = parseInt(lastProductPrice.replace(/\D/g, ""));
             promotion.product_free_price = lastProductPriceInt;
 
-            const lastTotalProductPrice = await locators_product_price_list.nth(count + 1).textContent();
+            const lastTotalProductPrice = await locators_product_price_list.nth(count - 1).textContent();
             console.log(`harga produk terakhir di cart: ${lastTotalProductPrice ? lastTotalProductPrice.trim() : ''}`);
             const lastTotalProductPriceInt = parseInt(lastTotalProductPrice.replace(/\D/g, ""));
             promotion.product_free_total_price = lastTotalProductPriceInt;    

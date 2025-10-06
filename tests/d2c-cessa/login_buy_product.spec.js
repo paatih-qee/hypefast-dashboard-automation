@@ -64,7 +64,7 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     await cessaCartPage.userClickCheckoutButton();
 
     await cessaCheckoutPage.UserInputFirstName(buyer_data);
-    await cessaCheckoutPage.UserInputLastName(buyer_data);
+    //await cessaCheckoutPage.UserInputLastName(buyer_data);
     await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputEmail(buyer_data);
     await cessaCheckoutPage.UserInputPhone(buyer_data);
@@ -133,7 +133,7 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaCartPage.userClickCheckoutButton();
 
         await cessaCheckoutPage.UserInputFirstName(buyer_data);
-        await cessaCheckoutPage.UserInputLastName(buyer_data);
+        //await cessaCheckoutPage.UserInputLastName(buyer_data);
         await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
         await cessaCheckoutPage.UserInputEmail(buyer_data);
         await cessaCheckoutPage.UserInputPhone(buyer_data);
@@ -200,7 +200,7 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         await cessaCartPage.userClickCheckoutButton();
     
         await cessaCheckoutPage.UserInputFirstName(buyer_data);
-        await cessaCheckoutPage.UserInputLastName(buyer_data);
+        //await cessaCheckoutPage.UserInputLastName(buyer_data);
         await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
         await cessaCheckoutPage.UserInputEmail(buyer_data);
         await cessaCheckoutPage.UserInputPhone(buyer_data);

@@ -5,8 +5,8 @@ class CessaCheckoutpage{
     constructor(page){
         this.page = page;
         
-        this.First_name_field = '[name="billing_first_name"]'
-        this.Last_name_field = '[name="billing_last_name"]'
+        this.First_name_field = '[data-testid="checkout-input-billing-first-name"]'
+        this.Last_name_field = '[data-testid="checkout-input-billing-first-name"]'
         this.Email_field = '[name="billing_email"]'
         this.Phone_field = '[name="billing_phone"]'
         this.Address_field = '[id="billing_full_address"]'
@@ -19,7 +19,7 @@ class CessaCheckoutpage{
         this.tnc_radio_button = '[id="terms"]'
 
         this.product_name = '[class="product-name"]'
-        this.product_qtt = '[class="product-quantity"]'
+        this.product_qtt = '[data-testid="checkout-product-quantity"]'
         this.base_price_product = '[class="product-total"]'
 
         this.sub_total_price = '[class="cart-subtotal"]'
@@ -37,6 +37,8 @@ class CessaCheckoutpage{
         this.payment_cod = '[class="payment_method_container_cod"]'
         this.cod_confirm = '[class="button button-primary"]'
         this.payment_metode_section = '[class="input-radio"]'
+        this.expand_product_list_section = '[class="expand-text"]'
+        this.product_price = '[class="woocommerce-Price-amount amount"]'
 
     }
 
@@ -74,6 +76,7 @@ class CessaCheckoutpage{
         console.log(`user Validate Free Product`);
         console.log(`------------------------------------`);
         await this.page.waitForTimeout(2000); 
+        await this.page.locator(this.expand_product_list_section).click();
 
         // Ambil semua elemen dengan class "product-name"
         const product_name = this.page.locator(this.product_name);
@@ -82,13 +85,17 @@ class CessaCheckoutpage{
 
         const normalize = str => {
             if (!str) return '';
-            // Hilangkan spasi/newline berlebih
-            let cleaned = str.replace(/\s+/g, ' ').trim();
-            // Hilangkan "× angka" dan apapun setelahnya (termasuk Discount, Free, dsb)
-            cleaned = cleaned.replace(/×\s*\d+.*$/i, '').trim();
-            // Samakan semua dash jadi '-'
-            cleaned = cleaned.replace(/[\u2013\u2014\-]/g, '-');
-            console.log(`Normalized product name: ${cleaned}`);
+        
+            // Hilangkan harga (termasuk Rp0, Rp dengan angka, dsb)
+            let cleaned = str
+                .replace(/Rp\s*[\d.,]*\s*/g, '')     // Hilangkan Rp0, Rp100, Rp dengan angka apapun
+                .replace(/×\s*\d+.*$/i, '')          // Hilangkan × quantity dan apapun setelahnya
+                .replace(/\s+/g, ' ')                // Multiple spaces jadi single space
+                .replace(/[\u2013\u2014\-]/g, '-')   // Normalize dashes
+                .trim();
+                
+            console.log(`Original: "${str}"`);
+            console.log(`Normalized: "${cleaned}"`);
             return cleaned;
         };
 
@@ -103,17 +110,17 @@ class CessaCheckoutpage{
                 checkout_data.product_Free_name = normalize(Product_name);
                 console.log(`checkout_data.product_free_name found >>>> : ${checkout_data.product_Free_name}`);
                 // Ambil total harga produk pertama
-                var fee_amount = await this.page.locator(this.fee_amount).nth(i-1).textContent();
+                var fee_amount = await this.page.locator(this.product_price).nth(1).textContent();
                 var fee_amount_int  = parseInt(fee_amount.replace(/\D/g, ""));
                 checkout_data.total_first_Free_product_price = fee_amount_int;
                 console.log(`total_first_Free_product_price = `, checkout_data.total_first_Free_product_price);
                 // ambil qtt produk
-                const qtt = await this.page.locator(this.product_qtt).nth(i-1).textContent();
+                const qtt = await this.page.locator(this.product_qtt).nth(1).textContent();
                 var product_qtt_int  = parseInt(qtt.replace(/\D/g, ""));
                 checkout_data.qtt_free_product = product_qtt_int;
                 console.log(`qtt_free_product = `, checkout_data.qtt_free_product);
 
-                const free_product_value = await this.page.locator(this.free_product_value).nth(i-1).textContent();
+                const free_product_value = await this.page.locator(this.free_product_value).nth(1).textContent();
                 console.log(`free_product_value = `, free_product_value);
                 checkout_data.free_product_value = free_product_value;
                 break
@@ -149,7 +156,10 @@ class CessaCheckoutpage{
             const text = await product_name.nth(i).textContent();
             const cleaned = text.replace(/\s+/g, ' ').trim();
             // Hilangkan "× angka" di akhir (misal: × 4)
-            const Product_name = cleaned.replace(/×\s*\d+$/, '').trim();
+            let Product_name = cleaned
+                .replace(/Rp[\d.,\s]+/g, '')  // Hilangkan harga
+                .replace(/×\s*\d+$/g, '')     // Hilangkan quantity
+                .trim();            
             if (Product_name && normalize(Product_name).includes(normalize(cart_data.product_name))) {
                 // Jika ditemukan yang mengandung string yang diinginkan, return text-nya
                 console.log(`Product name found: ${Product_name}`);
@@ -275,15 +285,37 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
 
         const sub_total_price = await this.page.locator(this.sub_total_price).textContent();
-        var sub_total_price_int  = parseInt(sub_total_price.replace(/\D/g, ""));
-        console.log(`sub_total_price = `, sub_total_price_int);
+    console.log(`Raw subtotal text: "${sub_total_price}"`);
+    
+    // Method 1: Extract semua digit dan gabungkan
+    var sub_total_price_int = parseInt(sub_total_price.replace(/\D/g, ""));
+    
+    // Method 2: Extract hanya angka setelah "Rp"
+    const rpMatch = sub_total_price.match(/Rp[\s\d.,]+/);
+    if (rpMatch) {
+        const rpValue = rpMatch[0].replace(/[^\d]/g, "");
+        sub_total_price_int = parseInt(rpValue);
+        console.log(`Extracted from Rp value: ${sub_total_price_int}`);
+    }
+    
+    // Method 3: Split dan ambil bagian terakhir yang mengandung Rp
+    const parts = sub_total_price.split(/\s+/);
+    const rpPart = parts.find(part => part.includes('Rp'));
+    if (rpPart) {
+        sub_total_price_int = parseInt(rpPart.replace(/\D/g, ""));
+        console.log(`Extracted from Rp part: ${sub_total_price_int}`);
+    }
 
-        var total_price_int = parseInt(checkout_data.total_first_product_price) + parseInt(checkout_data.total_second_product_price) + parseInt(checkout_data.total_third_product_price);
-        console.log(`total_price_int = `, total_price_int);
+    console.log(`Final sub_total_price: ${sub_total_price_int}`);
 
-        checkout_data.sub_total_price = sub_total_price_int
+    var total_price_int = parseInt(checkout_data.total_first_product_price) + 
+                         parseInt(checkout_data.total_second_product_price || 0) + 
+                         parseInt(checkout_data.total_third_product_price || 0);
+    console.log(`total_price_int calculated: ${total_price_int}`);
 
-        expect(sub_total_price_int).toBe(parseInt(total_price_int));
+    checkout_data.sub_total_price = sub_total_price_int;
+
+    expect(sub_total_price_int).toBe(parseInt(total_price_int));
     }
 
     async UserValidatePerproductPriceFirstProduct(pdp_data, checkout_data){
