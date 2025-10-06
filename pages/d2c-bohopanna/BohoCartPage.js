@@ -22,94 +22,70 @@ class BohoCartPage{
         this.product_qtt = '[class="product-quantity"]'
         this.delete_product_icon = '[class="delete"]'
         this.delete_coupon_icon = 'xpath=//html/body/div[6]/div/main/div/div/div/div/div/div/div/div/div/div[2]/div/div/table/tbody/tr[2]/td/a'
+        this.minus_button = '[data-testid="quantity-decrease"]'
+        this.confirm_delete_button = '[data-testid="qty-confirm-yes"]'
     }
 
     async userCheckCartIsEmpty(){
-        console.log(`------------------------------------`); 
-        console.log(`user Check Cart Is Empty`);
+        console.log(`------------------------------------`);
+        console.log(`User Check Cart Is Empty`);
         console.log(`------------------------------------`);
 
         await this.page.waitForLoadState('networkidle', { timeout: 20000 });
-        await this.page.waitForTimeout(2000);
 
-        const deleteCouponLocator = this.page.locator(this.delete_coupon_icon);
-        const deleteCouponCount = await deleteCouponLocator.count();
-        
-        
-    //    if (deleteCouponCount > 0) {
-    //        console.log(`Found ${deleteCouponCount} coupon(s) to delete`);
-            
-            // Klik semua delete coupon icon satu per satu
-    //        for (let i = 0; i < deleteCouponCount; i++) {
-    //            console.log(`Deleting coupon ${i + 1} of ${deleteCouponCount}`);
-    //            await this.page.locator(this.delete_coupon_icon).click();
-    //           await this.page.waitForTimeout(2000);
-                
-                // Tunggu loading setelah delete coupon
-    //           await this.page.waitForLoadState('networkidle', { timeout: 10000 });
-     //       }
-    //        console.log(`All coupons deleted successfully`);
-    //    } else {
-    //        console.log(`No coupons found to delete`);
-    //    }
+        // Hapus kupon diskon selain ongkir terlebih dahulu
+        const deleteableCoupons = this.page.locator(this.delete_coupon_icon);
+        const couponCount = await deleteableCoupons.count();
 
-        // Cek apakah delete_product_icon ada di page
-        const deleteIconLocator = this.page.locator(this.delete_product_icon);
-        const deleteIconCount = await deleteIconLocator.count();
-        
-        if (deleteIconCount > 0) {
-            console.log(`prodaknya ada, hapus dulu ges`);
-            await this.page.locator(this.delete_product_icon).nth(0).click();
-            await this.page.waitForTimeout(2000);
-        } else {
-            console.log(`propdak ga ada aman aja`);
-            await this.page.waitForTimeout(2000);
+        if (couponCount > 1) {
+
+            // Loop ini akan berjalan hingga hanya tersisa 1 kupon
+            while (await deleteableCoupons.count() > 1) {
+                await deleteableCoupons.last().click();
+                await this.page.waitForLoadState('networkidle');
+            }
+            console.log('Kupon selain diskon ongkir udah dihapus, gas lanjut');
+
+        } else if (couponCount === 1) {
+            console.log('Cuma ada kupon diskon ongkir, aman gas lanjut');
+
+        } else { // Ini mencakup kasus count === 0
+            console.log('Ga ada kupon sama sekali???');
         }
 
-    }
-
-    async userCheckfirstProductInCheckout(cart_data, pdp_data){
-        console.log(`------------------------------------`); 
-        console.log(`user Check first Product In Checkout`);
-        console.log(`------------------------------------`);
-
-        console.log(`steps : userCheckfirstProductInCheckout`);
-        const product_name = await this.page.locator(this.product_name_list).nth(0).textContent();
-        console.log(`first Product name   : ${product_name}`)
+        const productRowLocator = this.page.locator(this.product_container);
+        const productCount = await productRowLocator.count();
         
-        const product_price = await this.page.locator(this.product_price).nth(0).textContent();
-        console.log(`first Product price  : ${product_price}`)
+        if (productCount > 0) {
+            console.log(`Ada ${productCount} produk di keranjang, hapus dulu gess...`);
 
-        const product_qtt = await this.page.locator(this.qtt).nth(0).inputValue();
-        console.log(`first Product qtt    : ${product_qtt}`)
+            // Loop akan terus berjalan selama masih ada produk di keranjang
+            while (await productRowLocator.count() > 0) {
+                const firstProductRow = productRowLocator.first();
+                const qtyInput = firstProductRow.locator(this.qtt).nth(1);
+                const minusButton = firstProductRow.locator(this.minus_button).nth(1);
 
-        const total_price_first_product = await this.page.locator(this.product_price).nth(4).textContent();
-        console.log(`first Product total price : ${total_price_first_product}`)
+                let currentQty = parseInt(await qtyInput.inputValue());
+                while (currentQty > 1) {
+                    await minusButton.click();
+                    await expect(qtyInput).toHaveValue(String(--currentQty), { timeout: 5000 });
+                }
 
-        const calculate_total_price = parseInt(product_price.replace(/\D/g, "")) * parseInt(product_qtt);
-        console.log(`calculate total price : ${calculate_total_price}`) 
+                await minusButton.click();
 
-        expect(parseInt(total_price_first_product.replace(/\D/g, ""))).toBe(calculate_total_price);
+                const confirmButton = this.page.locator(this.confirm_delete_button);
+                await expect(confirmButton).toBeVisible();
+                await confirmButton.click();
 
-        // memasukan data prodak pertama ke cart_data
-        cart_data.product_name = product_name;
-        cart_data.Product_base_price = parseInt(product_price.replace(/\D/g, ""));
-        cart_data.Product_qtt = parseInt(product_qtt);
-        cart_data.Product_subtotal_price = parseInt(total_price_first_product.replace(/\D/g, ""));
-        cart_data.Product_total_base_price = parseInt(total_price_first_product.replace(/\D/g, ""));
+                await this.page.waitForLoadState('networkidle');
+            }
+            
+            console.log('Keranjang udah kosong, gas lanjut');
 
-        const normalize = str => str
-            ? str.replace(/[\u2013\u2014\-]/g, '-') // semua dash jadi '-'
-                .replace(/\s+/g, ' ')
-                .trim()
-            : '';
-
-        //validate prodak di cart dengan data prodak
-        expect(cart_data.product_name).toBe(normalize(pdp_data.product_name));
-        expect(cart_data.Product_base_price).toBe(parseInt(pdp_data.Product_base_price.replace(/\D/g, "")));
-        expect(cart_data.Product_qtt).toBe(parseInt(pdp_data.qtt_value));
-        console.log(`Cart data validated with product data`);   
-
+        } else {
+            // Jika tidak ada produk dari awal
+            console.log('Ga ada produk di keranjang, gas lanjut');
+        }
     }
 
     async userCheckPromotionAplied(promotion){

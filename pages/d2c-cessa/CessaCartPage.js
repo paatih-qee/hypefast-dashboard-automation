@@ -22,49 +22,70 @@ class CessaCartPage{
         this.product_qtt = '[class="product-quantity"]'
         this.delete_product_icon = '[class="remove"]'
         this.delete_coupon_icon = '[class="woocommerce-remove-coupon"]'
+        this.minus_button = '[data-testid="quantity-decrease"]'
+        this.confirm_delete_button = '[data-testid="qty-confirm-yes"]'
     }
 
     async userCheckCartIsEmpty(){
-        console.log(`------------------------------------`); 
-        console.log(`user Check Cart Is Empty`);
+        console.log(`------------------------------------`);
+        console.log(`User Check Cart Is Empty`);
         console.log(`------------------------------------`);
 
         await this.page.waitForLoadState('networkidle', { timeout: 20000 });
-        await this.page.waitForTimeout(2000);
 
-        const deleteCouponLocator = this.page.locator(this.delete_coupon_icon);
-        const deleteCouponCount = await deleteCouponLocator.count();
-        
-        if (deleteCouponCount > 0) {
-            console.log(`Found ${deleteCouponCount} coupon(s) to delete`);
-            
-            // Klik semua delete coupon icon satu per satu
-            for (let i = 0; i < deleteCouponCount; i++) {
-                console.log(`Deleting coupon ${i + 1} of ${deleteCouponCount}`);
-                await this.page.locator(this.delete_coupon_icon).first().click();
-                await this.page.waitForTimeout(2000);
-                
-                // Tunggu loading setelah delete coupon
-                await this.page.waitForLoadState('networkidle', { timeout: 10000 });
+        // Hapus kupon diskon selain ongkir terlebih dahulu
+        const deleteableCoupons = this.page.locator(this.delete_coupon_icon);
+        const couponCount = await deleteableCoupons.count();
+
+        if (couponCount > 1) {
+
+            // Loop ini akan berjalan hingga hanya tersisa 1 kupon
+            while (await deleteableCoupons.count() > 1) {
+                await deleteableCoupons.last().click();
+                await this.page.waitForLoadState('networkidle');
             }
-            console.log(`All coupons deleted successfully`);
-        } else {
-            console.log(`No coupons found to delete`);
+            console.log('Kupon selain diskon ongkir udah dihapus, gas lanjut');
+
+        } else if (couponCount === 1) {
+            console.log('Cuma ada kupon diskon ongkir, aman gas lanjut');
+
+        } else { // Ini mencakup kasus count === 0
+            console.log('Ga ada kupon sama sekali???');
         }
 
-        // Cek apakah delete_product_icon ada di page
-        const deleteIconLocator = this.page.locator(this.delete_product_icon);
-        const deleteIconCount = await deleteIconLocator.count();
+        const productRowLocator = this.page.locator(this.product_container);
+        const productCount = await productRowLocator.count();
         
-        if (deleteIconCount > 0) {
-            console.log(`prodaknya ada, hapus dulu ges`);
-            await this.page.locator(this.delete_product_icon).nth(0).click();
-            await this.page.waitForTimeout(2000);
-        } else {
-            console.log(`propdak ga ada aman aja`);
-            await this.page.waitForTimeout(2000);
-        }
+        if (productCount > 0) {
+            console.log(`Ada ${productCount} produk di keranjang, hapus dulu gess...`);
 
+            // Loop akan terus berjalan selama masih ada produk di keranjang
+            while (await productRowLocator.count() > 0) {
+                const firstProductRow = productRowLocator.first();
+                const qtyInput = firstProductRow.locator(this.qtt);
+                const minusButton = firstProductRow.locator(this.minus_button);
+
+                let currentQty = parseInt(await qtyInput.inputValue());
+                while (currentQty > 1) {
+                    await minusButton.click();
+                    await expect(qtyInput).toHaveValue(String(--currentQty), { timeout: 5000 });
+                }
+
+                await minusButton.click();
+
+                const confirmButton = this.page.locator(this.confirm_delete_button);
+                await expect(confirmButton).toBeVisible();
+                await confirmButton.click();
+
+                await this.page.waitForLoadState('networkidle');
+            }
+            
+            console.log('Keranjang udah kosong, gas lanjut');
+
+        } else {
+            // Jika tidak ada produk dari awal
+            console.log('Ga ada produk di keranjang, gas lanjut');
+        }
     }
 
     async userCheckfirstProductInCheckout(cart_data, pdp_data){
