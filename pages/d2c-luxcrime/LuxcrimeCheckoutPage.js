@@ -18,11 +18,11 @@ class LuxcrimeCheckoutPage {
         this.terapkan_voucher_button = '[class="heim-woocommerce-checkout-coupon-form-button button"]'
         this.tnc_radio_button = '[id="terms"]'
 
-        this.product_name = '[class="product-name"]'
-        this.product_qtt = '[class="product-quantity"]'
+        this.product_name = '[data-testid="checkout-text-product-name"]'
+        this.product_qtt = '[data-testid="checkout-product-quantity"]'
         this.base_price_product = '[class="product-total"]'
 
-        this.sub_total_price = '[class="cart-subtotal"]'
+        this.sub_total_price = 'xpath=//*[@id="order_review"]/table/tfoot/tr[2]/td/span'
         this.voucher_ammount = '[class="cart-discount"]'   
         this.voucher_value = '.cart-discount.coupon-'
         this.diskon_ongkir_value = '.shipping-total .woocommerce-Price-amount.amount bdi'
@@ -30,7 +30,7 @@ class LuxcrimeCheckoutPage {
         this.biaya_layanan = '[class="fee"]'
         this.shipping_method = '[class="woocommerce-shipping-methods"]'
         this.fee_amount = '[class="woocommerce-Price-amount amount"]'
-        this.total_product_price = '[class="product-total"]'
+        this.total_product_price = 'xpath=//*[@id="order_review"]/table/tbody/tr[1]/td[1]/div/div[2]/div/span[1]/span/bdi'
         this.cart_name = 'tr[class="cart_ item"] td.product-name'
         this.free_product_value = '[class="variation-Discount"]'
         this.bayar_sekarang_Button = '[name="woocommerce_checkout_place_order"]'
@@ -40,21 +40,13 @@ class LuxcrimeCheckoutPage {
 
     }
 
-    async UserInputFirstName(buyer_data){
+    async UserInputRecipientName(buyer_data){
         console.log(`------------------------------------`); 
-        console.log(`User Input First Name`);
+        console.log(`User Input Recipient Name`);
         console.log(`------------------------------------`);
         await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.First_name_field).fill(buyer_data.first_name);
-        console.log(`First Name filled`);
-    }
-    async UserInputLastName(buyer_data){
-        console.log(`------------------------------------`); 
-        console.log(`User Input Last Name`);
-        console.log(`------------------------------------`);
-
-        await this.page.locator(this.Last_name_field).fill(buyer_data.last_name);
-        console.log(`Last Name filled`);
+        await this.page.locator(this.First_name_field).fill(buyer_data.recipient_name);
+        console.log(`Recipient Name filled`);
     }
 
     async UserInputWilayahAddress(buyer_data){
@@ -108,7 +100,7 @@ class LuxcrimeCheckoutPage {
         console.log(`User Choose Shipping Method That Support COD`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.shipping_method, { hasText: 'JNE REG' }).click();
+        await this.page.locator(this.shipping_method).getByText('JNE REG').click();
         console.log(`JNE REG Shipping Selected`);
     }
 
@@ -153,17 +145,17 @@ class LuxcrimeCheckoutPage {
                 checkout_data.product_Free_name = normalize(Product_name);
                 console.log(`checkout_data.product_free_name found >>>> : ${checkout_data.product_Free_name}`);
                 // Ambil total harga produk pertama
-                var fee_amount = await this.page.locator(this.fee_amount).nth(i-1).textContent();
+                var fee_amount = await this.page.locator(this.fee_amount).nth(i).textContent();
                 var fee_amount_int  = parseInt(fee_amount.replace(/\D/g, ""));
                 checkout_data.total_first_Free_product_price = fee_amount_int;
                 console.log(`total_first_Free_product_price = `, checkout_data.total_first_Free_product_price);
                 // ambil qtt produk
-                const qtt = await this.page.locator(this.product_qtt).nth(i-1).textContent();
+                const qtt = await this.page.locator(this.product_qtt).nth(i).textContent();
                 var product_qtt_int  = parseInt(qtt.replace(/\D/g, ""));
                 checkout_data.qtt_free_product = product_qtt_int;
                 console.log(`qtt_free_product = `, checkout_data.qtt_free_product);
 
-                const free_product_value = await this.page.locator(this.free_product_value).nth(i-1).textContent();
+                const free_product_value = await this.page.locator(this.free_product_value).nth(i).textContent();
                 console.log(`free_product_value = `, free_product_value);
                 checkout_data.free_product_value = free_product_value;
                 break
@@ -206,12 +198,12 @@ class LuxcrimeCheckoutPage {
                 checkout_data.product_name = Product_name;
                 console.log(`checkout_data.product_name found >>>> : ${checkout_data.product_name}`);
                 // Ambil total harga produk pertama
-                var fee_amount = await this.page.locator(this.total_product_price).nth(1).textContent();
+                var fee_amount = await this.page.locator(this.total_product_price).textContent();
                 var fee_amount_int  = parseInt(fee_amount.replace(/\D/g, ""));
                 checkout_data.total_first_product_price = fee_amount_int;
                 console.log(`fee_amount_int = `, fee_amount_int);
                 // ambil qtt produk
-                const qtt = await this.page.locator(this.product_qtt).nth(i-1).textContent();
+                const qtt = await this.page.locator(this.product_qtt).nth(0).textContent();
                 var product_qtt_int  = parseInt(qtt.replace(/\D/g, ""));
                 checkout_data.qtt_first_product = product_qtt_int;
                 console.log(`product_qtt_int = `, product_qtt_int);

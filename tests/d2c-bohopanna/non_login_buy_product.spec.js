@@ -23,7 +23,7 @@ test('Buyer buy single product non login from home page ( tags:@d2cBoho @bohonon
 {
     const d2c_boho_url = 'https://stagingbohopanna.kinsta.cloud/'
     const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'bronto', size: '11-12Y' };
-    const buyer_data = {first_name:'jajang', last_name:'sodara', email:'kuntulgandul@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
+    const buyer_data = {recipient_name:'jajang sodara', email:'kuntulgandul@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
     const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
     const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
     const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
@@ -45,24 +45,23 @@ test('Buyer buy single product non login from home page ( tags:@d2cBoho @bohonon
     await bohoProductDetailPage.userClickCartIcon();
 
     await bohoCartPage.userCheckPromotionAplied(promotion);
-    await bohoCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+    await bohoCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await bohoCartPage.userInputAndValidateVoucherCode(voucher_code)
     await bohoCartPage.userClickCheckoutButton();
 
-    await bohoCheckoutpage.UserInputFirstName(buyer_data);
-    await bohoCheckoutpage.UserInputLastName(buyer_data);
-    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputEmail(buyer_data);
     await bohoCheckoutpage.UserInputPhone(buyer_data);
+    await bohoCheckoutpage.UserInputRecipientName(buyer_data);
     await bohoCheckoutpage.UserInputAddress(buyer_data);
+    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputComment(buyer_data);
     await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
     await bohoCheckoutpage.userValidateFreeProduct(promotion,checkout_data);
     await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
     await bohoCheckoutpage.userValidateTotalPrice(checkout_data, voucher_code, promotion);
     await bohoCheckoutpage.userClickTNC();
-
     await bohoCheckoutpage.userClickBayarSekarangButton();
+
     await bohoOrderPaymentPage.viewAllDataOrderInPopupPayment()
     await bohoOrderPaymentPage.validateFirstProductInPopupPayment(cart_data, order_payment_data);
     await bohoOrderPaymentPage.validatePromotionProductInPopupPayment(order_payment_data);

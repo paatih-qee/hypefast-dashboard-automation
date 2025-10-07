@@ -6,7 +6,8 @@ class LuxcrimeCartPage{
         
         this.product_name = '[class="product-base-name"]'
         this.product_container = '[class="woocommerce-cart-form__cart-item cart_item"]'
-        this.product_price = '[class="woocommerce-Price-amount amount"]'
+        this.product_price = '[class="product-price hide-in-mobile"]'
+        this.subtotal_price = '[class="product-subtotal hide-in-mobile"]'
         this.qtt = '[class="input-text qty text"]'
         this.voucher_field = '[class="input-text"]'
         this.sku = '[class="sku_wrapper"]'
@@ -18,7 +19,7 @@ class LuxcrimeCartPage{
         this.promotion_ongkir_value = '[class="cart-discount coupon-shippingdiscount"]'
         this.free_product_value = '[class="variation-Discount"]'
         this.product_name_list = '[class="product-base-name"]'
-        this.product_qtt = '[class="product-quantity"]'
+        this.product_qtt = '[class="product-quantity hide-in-mobile"]'
         this.delete_product_icon = '[class="delete"]'
         this.delete_coupon_icon = '[class="woocommerce-remove-coupon"]'
         this.minus_button = '[data-testid="quantity-decrease"]'
@@ -100,6 +101,7 @@ class LuxcrimeCartPage{
             
             const locators_product_name_list = this.page.locator(this.product_name_list);
             const locators_product_price_list = this.page.locator(this.product_price);
+            const locators_product_subtotal_list = this.page.locator(this.subtotal_price);
             const locators_product_Qtt_list = this.page.locator(this.product_qtt);
 
             const count = await locators_product_name_list.count()
@@ -114,12 +116,12 @@ class LuxcrimeCartPage{
             const product_free_name = lastProductName ? lastProductName.trim() : '';
             promotion.product_free_name = product_free_name;
 
-            const lastProductPrice = await locators_product_price_list.nth(count + 3).textContent();
+            const lastProductPrice = await locators_product_price_list.last().textContent();
             console.log(`harga produk terakhir di cart: ${lastProductPrice ? lastProductPrice.trim() : ''}`);
             const lastProductPriceInt = parseInt(lastProductPrice.replace(/\D/g, ""));
             promotion.product_free_price = lastProductPriceInt;
 
-            const lastTotalProductPrice = await locators_product_price_list.nth(count + 4).textContent();
+            const lastTotalProductPrice = await locators_product_subtotal_list.last().textContent();
             console.log(`subtotal produk terakhir di cart: ${lastTotalProductPrice ? lastTotalProductPrice.trim() : ''}`);
             const lastTotalProductPriceInt = parseInt(lastTotalProductPrice.replace(/\D/g, ""));
             promotion.product_free_total_price = lastTotalProductPriceInt;    
@@ -158,13 +160,13 @@ class LuxcrimeCartPage{
         console.log(`first Product name   : ${product_name}`)
         
         const product_price = await this.page.locator(this.product_price).nth(0).textContent();
-        console.log(`first Product price  : ${product_price}`)
+        console.log(`first Product price  : ${product_price.trim()}`)
 
         const product_qtt = await this.page.locator(this.qtt).nth(0).inputValue();
         console.log(`first Product qtt    : ${product_qtt}`)
 
-        const total_price_first_product = await this.page.locator(this.product_price).nth(4).textContent();
-        console.log(`first Product total price : ${total_price_first_product}`)
+        const total_price_first_product = await this.page.locator(this.subtotal_price).first().textContent();
+        console.log(`first Product total price : ${total_price_first_product.trim()}`)
 
         const calculate_total_price = parseInt(product_price.replace(/\D/g, "")) * parseInt(product_qtt);
         console.log(`calculate total price : ${calculate_total_price}`) 

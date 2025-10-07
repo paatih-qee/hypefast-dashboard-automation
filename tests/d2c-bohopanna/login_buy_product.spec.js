@@ -25,7 +25,7 @@ test('Login Buyer buy single product ( tags: @bohoLogin @d2cBoho @BohoLogin1 )',
 {
     const d2c_boho_url = 'https://stagingbohopanna.kinsta.cloud/'
     const user_data = {username:'sdetautomation', password:'Masuk123!'}
-    const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
+    const buyer_data = {recipient_name:'jajang sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
     const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'bronto', size: '11-12Y' };
     const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
     const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
@@ -59,22 +59,20 @@ test('Login Buyer buy single product ( tags: @bohoLogin @d2cBoho @BohoLogin1 )',
     await bohoProductDetailPage.userClickCartIcon();
 
     await bohoCartPage.userCheckPromotionAplied(promotion);
-    await bohoCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+    await bohoCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await bohoCartPage.userInputAndValidateVoucherCode(voucher_code)
     await bohoCartPage.userClickCheckoutButton();
 
-    await bohoCheckoutpage.UserInputFirstName(buyer_data);
-    await bohoCheckoutpage.UserInputLastName(buyer_data);
-    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputEmail(buyer_data);
     await bohoCheckoutpage.UserInputPhone(buyer_data);
+    await bohoCheckoutpage.UserInputRecipientName(buyer_data);
     await bohoCheckoutpage.UserInputAddress(buyer_data);
+    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputComment(buyer_data);
     await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
     await bohoCheckoutpage.userValidateFreeProduct(promotion,checkout_data);
     await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
     await bohoCheckoutpage.userValidateTotalPrice(checkout_data, voucher_code, promotion);
-    //await bohoCheckoutpage.userClickTNC();
 
     await bohoCheckoutpage.userClickBayarSekarangButton();
     await bohoOrderPaymentPage.viewAllDataOrderInPopupPayment()
@@ -83,6 +81,12 @@ test('Login Buyer buy single product ( tags: @bohoLogin @d2cBoho @BohoLogin1 )',
     await bohoOrderPaymentPage.userClickProcessPaymentButton();
     await bohoOrderPaymentPage.userChoosePaymentMetode(payment_metode);
     await bohoOrderPaymentPage.userChooceBankPayment(payment_metode);
+    await bohoOrderPaymentPage.userClickPaymentSimulationButton();
+
+    await bohoOrderReceivedPage.userSeeSucessOrderPage();
+    await bohoOrderReceivedPage.getDataOrderReceivedPage(SucessOrderData);
+
+    await bohoMyAccountPage.getdatacontainerOrderDetail(SucessOrderData);
 
 });
 
@@ -90,7 +94,7 @@ test('Login Buyer buy single product using COD ( tags: @bohoLogin @d2cBoho @Boho
     {
         const d2c_boho_url = 'https://stagingbohopanna.kinsta.cloud/'
         const user_data = {username:'sdetautomation', password:'Masuk123!'}
-        const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
+        const buyer_data = {recipient_name:'jajang sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
         const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'bronto', size: '11-12Y' };
         const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
         const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
@@ -123,18 +127,18 @@ test('Login Buyer buy single product using COD ( tags: @bohoLogin @d2cBoho @Boho
         await bohoProductDetailPage.userClickCartIcon();
     
         await bohoCartPage.userCheckPromotionAplied(promotion);
-        await bohoCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+        await bohoCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
         await bohoCartPage.userInputAndValidateVoucherCode(voucher_code)
         await bohoCartPage.userClickCheckoutButton();
 
-        await bohoCheckoutpage.UserInputFirstName(buyer_data);
-        await bohoCheckoutpage.UserInputLastName(buyer_data);
-        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputEmail(buyer_data);
         await bohoCheckoutpage.UserInputPhone(buyer_data);
+        await bohoCheckoutpage.UserInputRecipientName(buyer_data);
         await bohoCheckoutpage.UserInputAddress(buyer_data);
+        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputComment(buyer_data);
 
+        await bohoCheckoutpage.userChooseCodSupportedShippingOption();
         await bohoCheckoutpage.userClickCODPaymentMethod();
 
         await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
@@ -157,7 +161,7 @@ test('Login Buyer Batalkan Pesanan x  ( tags: @bohoLogin @d2cBoho @BohoLogin3 @b
     {
         const d2c_boho_url = 'https://stagingbohopanna.kinsta.cloud/'
         const user_data = {username:'sdetautomation', password:'Masuk123!'}
-        const buyer_data = {first_name:'jajang', last_name:'sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
+        const buyer_data = {recipient_name:'jajang sodara', email:'jajang@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
         const product_data = { search: 'ANDY SET', name: 'ANDY SET', color: 'bronto', size: '11-12Y' };
         const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
         const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
@@ -190,16 +194,15 @@ test('Login Buyer Batalkan Pesanan x  ( tags: @bohoLogin @d2cBoho @BohoLogin3 @b
         await bohoProductDetailPage.userClickCartIcon();
     
         await bohoCartPage.userCheckPromotionAplied(promotion);
-        await bohoCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+        await bohoCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
         await bohoCartPage.userInputAndValidateVoucherCode(voucher_code)
         await bohoCartPage.userClickCheckoutButton();
-    
-        await bohoCheckoutpage.UserInputFirstName(buyer_data);
-        await bohoCheckoutpage.UserInputLastName(buyer_data);
-        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
+
         await bohoCheckoutpage.UserInputEmail(buyer_data);
         await bohoCheckoutpage.UserInputPhone(buyer_data);
+        await bohoCheckoutpage.UserInputRecipientName(buyer_data);
         await bohoCheckoutpage.UserInputAddress(buyer_data);
+        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputComment(buyer_data);
         await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
         await bohoCheckoutpage.userValidateFreeProduct(promotion,checkout_data);

@@ -29,7 +29,7 @@ test('Login Buyer buy single product ( tags: @luxcrimeLogin @d2cLuxcrime @luxcri
     const cart_data = { product_name: '', productName2: '', productName3: '', Product_qtt: '', Product_base_price: '', Product_subtotal_price: '', Product_total_base_price: '', product_sku: '' };
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''};
     const voucher_code = {code:'promolimapuluh', discountValue:''}
-    const buyer_data = {first_name:'Arip', last_name:'Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
+    const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
     const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
@@ -62,12 +62,11 @@ test('Login Buyer buy single product ( tags: @luxcrimeLogin @d2cLuxcrime @luxcri
     await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    await luxcrimeCheckoutPage.UserInputFirstName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputLastName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
+    await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProduct(promotion,checkout_data);
@@ -100,7 +99,7 @@ test('Login Buyer buy single product using COD ( tags: @luxcrimeLogin @d2cLuxcri
     const cart_data = { product_name: '', productName2: '', productName3: '', Product_qtt: '', Product_base_price: '', Product_subtotal_price: '', Product_total_base_price: '', product_sku: '' };
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''};
     const voucher_code = {code:'promolimapuluh', discountValue:''}
-    const buyer_data = {first_name:'Arip', last_name:'Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
+    const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
     const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
@@ -133,12 +132,11 @@ test('Login Buyer buy single product using COD ( tags: @luxcrimeLogin @d2cLuxcri
     await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    await luxcrimeCheckoutPage.UserInputFirstName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputLastName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
+    await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
     await luxcrimeCheckoutPage.userChooseCodSupportedShippingOption();
     await luxcrimeCheckoutPage.userClickCODPaymentMethod();
@@ -167,7 +165,7 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
     const cart_data = { product_name: '', productName2: '', productName3: '', Product_qtt: '', Product_base_price: '', Product_subtotal_price: '', Product_total_base_price: '', product_sku: '' };
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''};
     const voucher_code = {code:'promolimapuluh', discountValue:''}
-    const buyer_data = {first_name:'Arip', last_name:'Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
+    const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
     const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
@@ -200,12 +198,11 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
     await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    await luxcrimeCheckoutPage.UserInputFirstName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputLastName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
+    await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProduct(promotion,checkout_data);

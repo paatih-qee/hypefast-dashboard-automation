@@ -7,7 +7,8 @@ class BohoCartPage{
         
         this.product_name = '[class="product-name"]'
         this.product_container = '[class="woocommerce-cart-form__cart-item cart_item"]'
-        this.product_price = '[class="woocommerce-Price-amount amount"]'
+        this.product_price = '[class="product-price hide-in-mobile"]'
+        this.subtotal_price = '[class="product-subtotal hide-in-mobile"]'
         this.qtt = '[class="input-text qty text"]'
         this.voucher_field = '[class="input-text"]'
         this.sku = '[class="sku_wrapper"]'
@@ -19,7 +20,7 @@ class BohoCartPage{
         this.promotion_ongkir_value = '[class="woocommerce-Price-amount amount"]'
         this.free_product_value = '[class="variation-Discount"]'
         this.product_name_list = '.product-name a'
-        this.product_qtt = '[class="product-quantity"]'
+        this.product_qtt = '[class="product-quantity hide-in-mobile"]'
         this.delete_product_icon = '[class="delete"]'
         this.delete_coupon_icon = 'xpath=//html/body/div[6]/div/main/div/div/div/div/div/div/div/div/div/div[2]/div/div/table/tbody/tr[2]/td/a'
         this.minus_button = '[data-testid="quantity-decrease"]'
@@ -104,6 +105,7 @@ class BohoCartPage{
             
             const locators_product_name_list = this.page.locator(this.product_name_list);
             const locators_product_price_list = this.page.locator(this.product_price);
+            const locators_product_subtotal_list = this.page.locator(this.subtotal_price);
             const locators_product_Qtt_list = this.page.locator(this.product_qtt);
 
             const count = await locators_product_name_list.count();
@@ -118,17 +120,17 @@ class BohoCartPage{
             const product_free_name = lastProductName ? lastProductName.trim() : '';
             promotion.product_free_name = product_free_name;
 
-            const lastProductPrice = await locators_product_price_list.nth(count + 1).textContent();
+            const lastProductPrice = await locators_product_price_list.last().textContent();
             console.log(`harga produk terakhir di cart: ${lastProductPrice ? lastProductPrice.trim() : ''}`);
             const lastProductPriceInt = parseInt(lastProductPrice.replace(/\D/g, ""));
             promotion.product_free_price = lastProductPriceInt;
 
-            const lastTotalProductPrice = await locators_product_price_list.nth(count + 2).textContent();
-            console.log(`harga total produk terakhir di cart: ${lastTotalProductPrice ? lastTotalProductPrice.trim() : ''}`);
+            const lastTotalProductPrice = await locators_product_subtotal_list.last().textContent();
+            console.log(`subtotal produk terakhir di cart: ${lastTotalProductPrice ? lastTotalProductPrice.trim() : ''}`);
             const lastTotalProductPriceInt = parseInt(lastTotalProductPrice.replace(/\D/g, ""));
             promotion.product_free_total_price = lastTotalProductPriceInt;    
 
-            const lastProductQtt = await locators_product_Qtt_list.nth(count - 2).textContent();
+            const lastProductQtt = await locators_product_Qtt_list.nth(count - 3).textContent();
             console.log(`qtt free prodak : ${lastProductQtt ? lastProductQtt.trim() : ''}`);
             const product_free_qtt = lastProductQtt ? lastProductQtt.trim() : '';
             promotion.product_free_qtt = product_free_qtt;
@@ -153,6 +155,50 @@ class BohoCartPage{
             console.log(`Diskon ongkir tidak ditemukan`);
             promotion.diskon_ongkir_value = 0;
         }
+    }
+
+    async userCheckfirstProductInCart(cart_data, pdp_data){
+        console.log(`------------------------------------`); 
+        console.log(`user Check first Product In Cart`);
+        console.log(`------------------------------------`);
+
+        console.log(`steps : userCheckfirstProductInCart`);
+        const product_name = await this.page.locator(this.product_name_list).nth(0).textContent();
+        console.log(`first Product name   : ${product_name}`)
+        
+        const product_price = await this.page.locator(this.product_price).nth(0).textContent();
+        console.log(`first Product price  : ${product_price.trim()}`)
+
+        const product_qtt = await this.page.locator(this.qtt).nth(0).inputValue();
+        console.log(`first Product qtt    : ${product_qtt}`)
+
+        const total_price_first_product = await this.page.locator(this.subtotal_price).first().textContent();
+        console.log(`first Product total price : ${total_price_first_product.trim()}`)
+
+        const calculate_total_price = parseInt(product_price.replace(/\D/g, "")) * parseInt(product_qtt);
+        console.log(`calculate total price : ${calculate_total_price}`) 
+
+        expect(parseInt(total_price_first_product.replace(/\D/g, ""))).toBe(calculate_total_price);
+
+        // memasukan data prodak pertama ke cart_data
+        cart_data.product_name = product_name;
+        cart_data.Product_base_price = parseInt(product_price.replace(/\D/g, ""));
+        cart_data.Product_qtt = parseInt(product_qtt);
+        cart_data.Product_subtotal_price = parseInt(total_price_first_product.replace(/\D/g, ""));
+        cart_data.Product_total_base_price = parseInt(total_price_first_product.replace(/\D/g, ""));
+
+        const normalize = str => str
+            ? str.replace(/[\u2013\u2014\-]/g, '-') // semua dash jadi '-'
+                .replace(/\s+/g, ' ')
+                .trim()
+            : '';
+        
+        //validate prodak di cart dengan data prodak
+        expect(cart_data.product_name).toBe(normalize(pdp_data.product_name));
+        expect(cart_data.Product_base_price).toBe(parseInt(pdp_data.Product_base_price.replace(/\D/g, "")));
+        expect(cart_data.Product_qtt).toBe(parseInt(pdp_data.qtt_value));
+        console.log(`Cart data validated with product data`);   
+
     }
 
     async userInputAndValidateVoucherCode(voucher_code) {
