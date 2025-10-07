@@ -27,7 +27,7 @@ class BohoCartPage{
         this.confirm_delete_button = '[data-testid="qty-confirm-yes"]'
     }
 
-    async userCheckCartIsEmpty(){
+    async userCheckCartIsEmpty() {
         console.log(`------------------------------------`);
         console.log(`User Check Cart Is Empty`);
         console.log(`------------------------------------`);
@@ -56,36 +56,31 @@ class BohoCartPage{
 
         const productRowLocator = this.page.locator(this.product_container);
         const productCount = await productRowLocator.count();
-        
-        if (productCount > 0) {
-            console.log(`Ada ${productCount} produk di keranjang, hapus dulu gess...`);
 
-            // Loop akan terus berjalan selama masih ada produk di keranjang
+        if (productCount > 0) {
             while (await productRowLocator.count() > 0) {
+                console.log(`Ada produknya, hapus dulu ges...`);
+
                 const firstProductRow = productRowLocator.first();
                 const qtyInput = firstProductRow.locator(this.qtt).nth(1);
-                const minusButton = firstProductRow.locator(this.minus_button).nth(1);
 
-                let currentQty = parseInt(await qtyInput.inputValue());
-                while (currentQty > 1) {
-                    await minusButton.click();
-                    await expect(qtyInput).toHaveValue(String(--currentQty), { timeout: 5000 });
-                }
+                await qtyInput.click();
 
-                await minusButton.click();
+                await qtyInput.clear();
 
+                await this.page.locator('body').click(); 
+                
                 const confirmButton = this.page.locator(this.confirm_delete_button);
                 await expect(confirmButton).toBeVisible();
+                console.log('Modal konfirmasi muncul, klik...');
+
                 await confirmButton.click();
 
-                await this.page.waitForLoadState('networkidle');
+                await this.page.waitForTimeout(5000);
+                console.log('Produknya udah dihapus, gas lanjut lagi...');
             }
-            
-            console.log('Keranjang udah kosong, gas lanjut');
-
         } else {
-            // Jika tidak ada produk dari awal
-            console.log('Ga ada produk di keranjang, gas lanjut');
+            console.log('Ga ada produk di cart, gas lanjut');
         }
     }
 
