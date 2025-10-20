@@ -16,7 +16,7 @@ class LuxcrimeCartPage{
         this.snackbar = '[class="content-wrapper"]'
         this.terapkan_voucher_button = 'button[name="apply_coupon"][value="Apply coupon"]'
         this.voucher_value = '.cart-discount.coupon-'
-        this.promotion_ongkir_value = '[class="cart-discount coupon-shippingdiscount"]'
+        this.promotion_ongkir_value = '[class="cart-discount coupon-free-shipping"]'
         this.free_product_value = '[class="variation-Discount"]'
         this.product_name_list = '[class="product-base-name"]'
         this.product_qtt = '[class="product-quantity hide-in-mobile"]'

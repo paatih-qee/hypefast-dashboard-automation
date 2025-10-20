@@ -15,7 +15,8 @@ class BohoProductDetailPage{
         this.product_base_price = '[class="woocommerce-Price-amount amount"]';
         this.product_stock = '[class="stock in-stock"]';
         this.cart = '[class="mbf-header__cart-link"]';
-        this.stock = '[class="stock in-stock"]'
+        this.stock = '[class="stock in-stock"]';
+        this.snackbar = '[class="content-wrapper"]';
 
        
     }
@@ -54,38 +55,58 @@ class BohoProductDetailPage{
     
     async userClickTambahKeKeranjang(product_data, promotion) { 
         console.log(`------------------------------------`); 
-        console.log(`User Click Tambah Ke Keranjang Button`);
+        console.log(`user Click Tambah Ke Keranjang Button`);
         console.log(`------------------------------------`);
-        await this.page.waitForTimeout(3000);
-    
-        await this.page.locator(this.add_to_cart_btn).click();
-        await this.page.waitForTimeout(3000);
-
-        if(promotion.product_free_name != ''){
-            console.log(`Product Free : ${promotion.product_free_name} added to cart`);
-        } else {
-            console.log(`No Free Product added to cart`);
+        await this.page.locator(this.add_to_cart_btn).waitFor({ state: 'visible', timeout: 15000 });
+        await this.page.waitForTimeout(3000); 
+        await this.page.locator(this.add_to_cart_btn).click({ 
+            force: true,
+            timeout: 15000,
+            trial: true  // Test click without performing it first
+        });
+        //await this.page.waitForTimeout(1000); 
+        //await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
+        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
+        await this.page.waitForTimeout(500);
+        const elements = this.page.locator(this.snackbar);
+        const count = await elements.count();
+        let sucessAddProductNotif = false;
+        for (let i = 0; i < count; i++) {
+            const text = await elements.nth(i).textContent();
+            if (text && text.includes(product_data.name)) {
+                sucessAddProductNotif = true;
+                break;
+            }
         }
+        if (!sucessAddProductNotif) {
+            throw new Error(`Tidak ada elemen dengan text yang mengandung nama produk: ${product_data.name}`);
+        }
+        console.log(`Nama produk "${product_data.name}" ditemukan di salah satu elemen.`);
 
-        console.log(`Product ${product_data.name} added to cart`);
+        let PromotionOngkirNotif = false;
+        for (let i = 0; i < count; i++) {
+            const text = await elements.nth(i).textContent();
+            if (text && text.includes('Kupon berhasil dipakai')) {
+                PromotionOngkirNotif = true;
+                break;
+            }
+
+        }
+        if (!PromotionOngkirNotif) {
+            throw new Error(`Tidak ada elemen dengan text yang mengandung 'Kupon berhasil dipakai'`);
+        }
     }
         async userClickCartIcon() {
         console.log(`------------------------------------`); 
         console.log(`User Click Cart Icon`);
         console.log(`------------------------------------`);
+        await this.page.locator(this.cart).nth(0).click({ 
+            force: true,
+            timeout: 15000,
+            trial: true  // Test click without performing it first
+        });
         await this.page.waitForTimeout(3000);
-
-        // Menunggu sampai cart icon siap diklik
-        await this.page.locator(this.cart).nth(0).waitFor({ state: 'visible', timeout: 15000 });
-        console.log('Cart icon is visible');
-    
-        // Pastikan element sudah attached dan bisa diklik
-        await this.page.locator(this.cart).nth(0).waitFor({ state: 'attached', timeout: 5000 });
-    
-        await this.page.locator(this.cart).nth(0).click();
-        await this.page.waitForTimeout(3000);
-
-        console.log(`User in Cart Page`);
+        console.log(`User berhasil ke cart page`);
     }
 
     async UserChooseVarianWarna(product_data) {

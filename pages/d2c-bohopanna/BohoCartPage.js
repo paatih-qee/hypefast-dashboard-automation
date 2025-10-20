@@ -94,9 +94,9 @@ class BohoCartPage{
         if (snackbarCount > 0) {
         // cek apakah ada notifikasi diskon gratis prodak 
         //await this.page.locator(this.snackbar).waitFor({ state: 'visible', timeout: 30000 });
-        const snackbarText = await this.page.locator(this.snackbar).textContent();
+        const snackbarText = (await this.page.locator(this.snackbar).textContent()).trim();
         console.log(`Snackbar message: ${snackbarText}`);
-        if (snackbarText.includes('Promo Gratis Produk Random terpakai di keranjang anda.')) {
+        if (snackbarText.startsWith('Promo Gratis Produk')) {
             
             const locators_product_name_list = this.page.locator(this.product_name_list);
             const locators_product_price_list = this.page.locator(this.product_price);

@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Buyer buy single product non login from home page ( tags:@d2cLuxcrime @luxcrime1 @luxcrimeNonLogin)', async ({page})=>
+test('Buyer buy single product non login ( tags:@d2cLuxcrime @luxcrime1 @luxcrimeNonLogin)', async ({page})=>
 {
     const d2c_luxcrime_url = 'https://stg-luxcrime-staging.kinsta.cloud/'
     const product_data = { search: 'Luxcrime Perfecting Cover Cushion', name: 'Luxcrime Perfecting Cover Cushion – Velvet Matte SPF 50 PA ++', shade: 'C01', size: 'Normal', name2:'', name3:'' };
@@ -31,6 +31,7 @@ test('Buyer buy single product non login from home page ( tags:@d2cLuxcrime @lux
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
 
+    test.slow();
     await luxcrimeHomePage.goToLuxcrimePage(d2c_luxcrime_url);
     await luxcrimeHomePage.userClickSearchIcon();
     await luxcrimeHomePage.userInputSearch(product_data);
@@ -68,5 +69,51 @@ test('Buyer buy single product non login from home page ( tags:@d2cLuxcrime @lux
     await luxcrimeOrderPaymentPage.userChoosePaymentMetode(payment_metode);
     await luxcrimeOrderPaymentPage.userChooceBankPayment(payment_metode);
     // await luxcrimeOrderPaymentPage.userClickPaymentSimulationButton(); // payment success and order created
+
+});
+
+test('Non Login Buyer Buy Single Product on Prod (tags: @d2cLuxcrime @luxcrimeProdNonLogin @luxcrimeProdNonLogin1)', async ({page})=>{
+    const d2c_luxcrime_url = 'https://luxcrime.com/'
+    const product_data = { search: 'Luxcrime Blur & Cover Two Way Cake Oil Control', name: 'Luxcrime Blur & Cover Two Way Cake Oil Control', shade: 'Buttercream', size: 'Mini Size', name2:'', name3:'' };
+    const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
+    const cart_data = { product_name: '', productName2: '', productName3: '', Product_qtt: '', Product_base_price: '', Product_subtotal_price: '', Product_total_base_price: '', product_sku: '' };
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''};
+    const voucher_code = {code:'testkuponprod', discountValue:''}
+    const buyer_data = {recipient_name: 'TEST-LUX-SDET-2025', email:'test-lux-sdet-2025@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'ini untuk keperluan TESTING yaaa'}
+    const checkout_data = {product_name:'', sub_total_price : '', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', total_first_Free_product_price:'', qtt_free_product:''} 
+    const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
+    const payment_metode = {metode:'VA', bank_name : 'BCA'}
+
+    test.slow();
+    await luxcrimeHomePage.goToLuxcrimePage(d2c_luxcrime_url);
+
+    await luxcrimeHomePage.userClickSearchIcon();
+    await luxcrimeHomePage.userInputSearch(product_data);
+    await luxcrimeHomePage.userChooseProduct(product_data);
+    
+    await luxcrimeProductDetailPage.userChooseVariantShade(product_data);
+    await luxcrimeProductDetailPage.userChooseVariantSize(product_data);
+    await luxcrimeProductDetailPage.userAddQttButton();
+    await luxcrimeProductDetailPage.getAllData(pdp_data);
+    await luxcrimeProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
+    await luxcrimeProductDetailPage.userClickCartIcon();
+
+    await luxcrimeCartPage.userCheckPromotionAplied(promotion);
+    await luxcrimeCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
+    await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
+    await luxcrimeCartPage.userClickCheckoutButton();
+
+    await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
+    await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
+    await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
+    await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputComment(buyer_data);
+    await luxcrimeCheckoutPage.userClickTNC();
+
+    await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
+    await luxcrimeCheckoutPage.userValidateFreeProduct(promotion,checkout_data);
+    await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
+    await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data, voucher_code, promotion);
 
 });

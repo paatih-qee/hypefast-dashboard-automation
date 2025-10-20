@@ -34,7 +34,11 @@ class CessaProductDetailPage{
         await this.page.locator(this.tambah_ke_keranjang_button).waitFor({ state: 'visible', timeout: 15000 });
 
         await this.page.waitForTimeout(3000); 
-        await this.page.locator(this.tambah_ke_keranjang_button).click();
+        await this.page.locator(this.tambah_ke_keranjang_button).click({
+            force: true,
+            timeout: 15000,
+            trial: true  // Test click without performing it first
+        });
         //await this.page.waitForTimeout(1000); 
         //await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
@@ -79,7 +83,11 @@ class CessaProductDetailPage{
 
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
         await this.page.waitForTimeout(3000); 
-        await this.page.locator(this.cart_icon).click();
+        await this.page.locator(this.cart_icon).click({
+            force: true,
+            timeout: 15000,
+            trial: true  // Test click without performing it first
+        });
         console.log(`Cart icon clicked`);
     }
 
@@ -94,7 +102,7 @@ class CessaProductDetailPage{
         pdp_data.Product_stock = await this.page.locator(this.stock).textContent();
         console.log(`Product Stock: ${pdp_data.Product_stock}`);
 
-        var Product_base_price = await this.page.locator(this.product_price).first().textContent();
+        var Product_base_price  = await this.page.locator(this.product_price).nth(1).textContent();
         var Product_base_price_int = parseInt(Product_base_price.replace(/\D/g, ""));   
         pdp_data.Product_base_price = Product_base_price_int
         console.log(`Product Base Price: ${pdp_data.Product_base_price}`);

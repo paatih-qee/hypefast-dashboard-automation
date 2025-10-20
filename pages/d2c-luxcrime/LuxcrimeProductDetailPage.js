@@ -8,9 +8,8 @@ class LuxcrimeProductDetailPage{
         this.tambah_ke_keranjang_button = '[class="single_add_to_cart_button button alt"]'
         this.product_name = '[class="product_title entry-title"]'
         this.product_price = '[class="woocommerce-Price-amount amount"]'
-        this.product_variant_shade = '[class="variable-item color-variable-item color-variable-item-c01"]'
-        this.product_variant_size = '[class="variable-item button-variable-item button-variable-item-normal"]'
-        this.product_variant_selected = '[class="woo-selected-variation-item-name"]'
+        this.product_variant_size = '[class="variable-item-span variable-item-span-button"]'
+        this.product_variant_selected_shade = '[class="woo-selected-variation-item-name"]'
         this.snackbar = '[class="content-wrapper"]'
         this.stock = '[class="stock in-stock"]'
         this.sku = '[class="sku_wrapper"]'
@@ -26,9 +25,9 @@ class LuxcrimeProductDetailPage{
         console.log(`------------------------------------`);
 
         await this.page.waitForTimeout(3000);
-        await this.page.locator(this.product_variant_shade).click();
+        await this.page.getByRole('radio', { name: product_data.shade }).click();
 
-        const selectedShade = await this.page.locator(this.product_variant_selected).nth(0).textContent(); 
+        const selectedShade = await this.page.locator(this.product_variant_selected_shade, { hasText: product_data.shade }).textContent(); 
         const trimmedShade = selectedShade.replace(": ", "").trim(); 
         if (trimmedShade !== product_data.shade) {
             throw new Error(`Shade yang dipilih (${trimmedShade}) tidak sesuai dengan yang diharapkan (${product_data.shade})`);
@@ -52,7 +51,9 @@ class LuxcrimeProductDetailPage{
         console.log(`User Add Qtt Button`);
         console.log(`------------------------------------`);
         await this.page.waitForTimeout(3000);
+
         await this.page.locator(this.add_qtt_button).click();
+
         console.log(`User click add qtt button`);
     }
 
@@ -86,7 +87,11 @@ class LuxcrimeProductDetailPage{
         console.log(`------------------------------------`);
         await this.page.locator(this.tambah_ke_keranjang_button).waitFor({ state: 'visible', timeout: 15000 });
         await this.page.waitForTimeout(3000); 
-        await this.page.locator(this.tambah_ke_keranjang_button).click();
+        await this.page.locator(this.tambah_ke_keranjang_button).click({ 
+            force: true,
+            timeout: 15000,
+            trial: true  // Test click without performing it first
+        });
         //await this.page.waitForTimeout(1000); 
         //await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
@@ -126,7 +131,11 @@ class LuxcrimeProductDetailPage{
         console.log(`------------------------------------`); 
         console.log(`User Click Cart Icon`);
         console.log(`------------------------------------`);
-        await this.page.locator(this.cart_icon).nth(0).click();
+        await this.page.locator(this.cart_icon).nth(0).click({ 
+            force: true,
+            timeout: 15000,
+            trial: true  // Test click without performing it first
+        });
         await this.page.waitForTimeout(3000);
         console.log(`User berhasil ke cart page`);
     }

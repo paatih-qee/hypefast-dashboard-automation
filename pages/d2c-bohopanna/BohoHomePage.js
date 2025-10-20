@@ -5,8 +5,8 @@ class BohoHomePage{
     constructor(page){
         this.page = page;
         
-        this.product_list = '[class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"]'
-        this.product_name_list = '[class="has-text-align-center wp-block-post-title has-medium-font-size"]'
+        this.product_list = '[class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"]';
+        this.product_name_list = '[class="woocommerce-loop-product__title"]';
         this.user_icon = '[alt="myaccount"]';
         this.search_icon = '[class="mbf-header__search-toggle"]';
         this.search_input = '[class="mbf-search__input"]';
@@ -69,7 +69,7 @@ class BohoHomePage{
         console.log(`goTo Boho Page`);
         console.log(`------------------------------------`);
 
-        console.log('Cessa D2C url = '+d2c_boho_url)
+        console.log('Bohopanna D2C url = '+d2c_boho_url)
         await this.page.goto(d2c_boho_url, {timeout:60000});
         await this.page.waitForTimeout(3000);
         console.log(`Successfully open URL`);
@@ -83,7 +83,7 @@ class BohoHomePage{
 
         console.log(`User choose product: ${product_data.name}`);
         await this.page.waitForTimeout(3000);
-        await this.page.locator(this.product_name_list, { hasText: product_data.name }).click();
+        await this.page.locator(this.product_name_list, { hasText: product_data.name }).nth(0).click();
         console.log(`Product ${product_data.name} selected`);
     }
 
