@@ -254,7 +254,7 @@ class HomePage {
 
     // pengaturan menu
     this.pengaturan_menu = '[data-testid="home__menu__settings"]';
-    this.persetujuan_pesanan_submenu = '[data-testid="home__submenu__order-approval"]';
+    this.persetujuan_pesanan_submenu = '[data-testid="home__submenu__settings-approvals"]';
   }
 
   async userGoToProductSubMenu(){

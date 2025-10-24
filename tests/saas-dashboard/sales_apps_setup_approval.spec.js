@@ -24,15 +24,15 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('User validates B2B order when approval setup is toggle off and then setup the approval (without minimum) data when the toggle on ( tags: @sales-apps-setup-approval-smoketest @sales-apps-toggle-off)', async ({page})=>
+test('User validates B2B order when approval setup is toggle off and then setup the approval (without minimum) data when the toggle on ( tags: @sales-apps-setup-approval-smoketest @sales-apps-toggle-off  @flacky-test-only)', async ({page})=>
 {
     //approver account (should have access for Persetujuan Pesanan menu)
-    const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
+    const account = {email:'akbar.jati+5@hypefast.id', password:'Masuk123!'}
     //salesperson account
-    const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
-    const catalog_url = {url: 'https://c.market.staging.melaka.io/6144-automation-catalog-no-shipment', name:'Automation Catalog'}
-    const sales_apps = {url: 'https://c.sales.staging.melaka.app'}
-    const approval_data ={approver_name_1: 'Hypefast Admin', approver_name_2: 'Melaka Sub Jubelio', approver_name_3: 'Hypefast Admin 2'}
+    const sales = {email:'salessatu@gmail.com', password:'masuk123', name: 'sales satu'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8029-b2b-automation-sales-apps', name:'B2B Automation Sales Apps'}
+    const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
+    const approval_data ={approver_name_1: 'approver one automation', approver_name_2: 'approver two automation', approver_name_3: 'approver three automation'}
     const OrderData = {
         voucherCode : 'VOUCHERSKUAUTOMATION1', 
         voucherAmount : '5000',
@@ -53,6 +53,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         service_fee : '',
         dropshipper_location : 'HDN Akbar Jati +2',
         shipping_method_b2b : 'Dengan Pengiriman',
+        voucherAmountProduct: 0
     }
     const ProductData = 
     {
@@ -65,16 +66,30 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         base_price_product_2 : '',
         initial_price_product1:'',
         initial_price_product2:'' ,
-        product_name1:'SKU tanpa variasi',
-        varian_product_name1 : 'SKU tanpa variasi',
+        product_name1:'Air Jordan 1 LowXY Lala',
+        varian_product_name1 : 'Air Jordan 1 LowXY Lala',
         product_sku1:'', quantity1:'1',
         product_name2:'Air Jordan 1 Low',
         varian_product_name2 : 'Air Jordan 1 Low',
         product_sku2:'',
-        quantity2:'1',
-        voucherAmountProduct1: '',
-        voucherAmountProduct2: ''
+        quantity2:'1'
     }
+    const priceUpdate= {product1:'5000', product2:''}
+    const price_perproduct = {product1 : '', product2 : ''}
+    const CustomerData = 
+    {
+        post_code :'13420', 
+        city:'Jakarta Timur, DKI Jakarta', 
+        profinsi:'jakarta',
+        kecamatan : 'Jatinegara', 
+        addres:'jalan wibawamukti residence', 
+        name:'Jajang Nurjaman', 
+        no_tlp:'899798765787',
+        email:'kuntoro@mail.com',
+        sels_name:'Point Grooming',
+        informasi_pesanan:'buat testing sales apps toggle off'
+    }
+    const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
 
     test.slow();
     await loginPage.goToLoginPage();
@@ -93,9 +108,6 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
-    await melakaCatalogPromotionBuyerPage.sellerSearchFScondProduct(ProductData)
-    await melakaCatalogPromotionBuyerPage.selsChangeSecondProductPrice(priceUpdate)
-    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData, price_perproduct)
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
     await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
@@ -107,6 +119,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
     await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.buyerClickOnBuatPesananBaruBtn()
@@ -114,7 +127,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogPromotionBuyerPage.buyerClickKeluarButton();
 
     //login as approver
-    await salesAppsLoginPage.openSalesAppsURL(sales_apps.url);
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
     await salesAppsLoginPage.loginViaSalesAppsLoginPage(account);
     await salesAppsPesananPage.validateOrderNoNeedApprovalInList(OrderData);
     await salesAppsPesananPage.userClickLihatDetailButton();
@@ -130,27 +143,30 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await salesAppsSetupApprovalPage.userValidateApprovalSummaryLevel1(approval_data);
     await salesAppsSetupApprovalPage.userClickTambahLevelApproverButton();
     await salesAppsSetupApprovalPage.userChooseApproverNameLevel2(approval_data);
+    await salesAppsSetupApprovalPage.userValidateApprovalSummaryLevel2(approval_data);
     await salesAppsSetupApprovalPage.userClickTambahLevelApproverButton();
     await salesAppsSetupApprovalPage.userChooseApproverNameLevel3(approval_data);
-    await salesAppsSetupApprovalPage.userClickSimpanButton();
-    await salesAppsSetupApprovalPage.userClickRemoveApproverLevel2();
+    await salesAppsSetupApprovalPage.userValidateApprovalSummaryLevel3(approval_data);
+    await salesAppsSetupApprovalPage.userRemovesApproverLevel2(approval_data);
     await salesAppsSetupApprovalPage.userClickSimpanButton();
     await salesAppsSetupApprovalPage.userTurnOffPersetujuanPesanan();
 });
 
-test('User setup approval data and apply minimum transaction in level 2 and level 3 ( tags: @sales-apps-setup-approval-smoketest @case-1-setup-approval)', async ({page})=>
+test('User setup approval data and apply minimum transaction in level 2 and level 3 ( tags: @sales-apps-setup-approval-smoketest @case-2-setup-approval @flacky-test-only)', async ({page})=>
 {
     //approver account (should have access for persetujuan pesanan menu)
-    const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
+    const account = {email:'akbar.jati+5@hypefast.id', password:'Masuk123!'}
     //sales account
-    const sales = {email:'salesperson@mail.com', password:'Testingdev123!', name: 'Automation Salesperson'}
-    const catalog_url = {url: 'https://c.market.staging.melaka.io/6144-automation-catalog-no-shipment', name:'Automation Catalog'}
-    const approval_data ={approver_name_1: 'Hypefast Admin', approver_name_2: 'Melaka Sub Jubelio', approver_name_3: 'Hypefast Admin 2', min_transaction_level2: 100000, min_transaction_level3: 500000}
+    const sales = {email:'salessatu@gmail.com', password:'masuk123', name: 'sales satu'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8029-b2b-automation-sales-apps', name:'B2B Automation Sales Apps'}
+    const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
+    const approval_data ={approver_name_1: 'approver one automation', approver_name_2: 'approver two automation', approver_name_3: 'approver three automation', nilai_transaksi_level2: '100000', nilai_transaksi_level3: '200000'}
     
     test.slow();
     await loginPage.goToLoginPage();
     //login as approver
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToPengaturanMenu();
     await homePage.goToPersetujuanPesananSubmenu();
     await salesAppsSetupApprovalPage.userTurnOffPersetujuanPesanan();
     await salesAppsSetupApprovalPage.userTurnOnPersetujuanPesanan();

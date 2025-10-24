@@ -333,7 +333,7 @@ test('Customer Demography - Filter data by date range for all marketplaces ( tag
     await customerDemographyPage.verifyFooterData();
 });
 
-test('Customer Demography - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @e2e-customer-analysis-dekstop-parallel @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel )', async ({page})=>
+test('Customer Demography - Verify DKI Jakarta detail infographic for all marketplaces ( tags: @e2e-customer-analysis-dekstop-parallel @melaka-cust-analysis @melaka-regression-cust-analysis-parallel @smoke-test-cust-analysis-parallel @test-cust)', async ({page})=>
 {
     // Test data
     // Need to fill the data

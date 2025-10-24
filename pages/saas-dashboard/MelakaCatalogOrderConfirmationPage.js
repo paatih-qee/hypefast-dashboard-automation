@@ -208,7 +208,14 @@ constructor(page) {
     const total_pembayaran = await this.page.textContent(this.total_pembayaran);
     const total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
     console.log('Total Pembayaran = ' + total_pembayaran_int);
-    expect(total_pembayaran_int).toEqual(subTotalHargaProduk_int)
+    
+    if (OrderData.voucherAmount > 0){
+      const total_pembayaran_int_cal = subTotalHargaProduk_int - OrderData.voucherAmount
+      console.log('Total Pembayaran setelah voucher transaksi = ' + total_pembayaran_int_cal);
+      expect(total_pembayaran_int_cal).toEqual(total_pembayaran_int)
+    } else {
+      expect(total_pembayaran_int).toEqual(subTotalHargaProduk_int)
+    }
   }
 
   async buyerInputValidVoucherProduct(OrderData){
@@ -236,9 +243,9 @@ constructor(page) {
     expect(voucher_product_code_apply).toContain(OrderData.voucherCode);
 
     var voucher_product_amount_popup = await this.page.textContent(this.voucher_product_amount_popup)
-    var voucher_product_amount_popup_number = voucher_product_amount_popup.replace(/.*Rp([0-9,.]+).*/g, '$1').replace(/\D/g, '');//ambil amount voucher setelah Rp
+    var voucher_product_amount_popup_number = parseInt(voucher_product_amount_popup.replace(/.*Rp([0-9,.]+).*/g, '$1').replace(/\D/g, ''));//ambil amount voucher setelah Rp
     console.log("voucher_product_amount_in_popup = ", voucher_product_amount_popup_number)
-    expect(voucher_product_amount_popup_number).toEqual(OrderData.voucherAmount)
+    expect(voucher_product_amount_popup_number).toEqual(OrderData.voucherAmountProduct)
 
     await this.page.click(this.close_popup_voucher)
     await this.page.waitForTimeout(1000); 
@@ -444,8 +451,14 @@ constructor(page) {
       var harga_setelah_diubah_sels_int = parseInt(harga_setelah_diubah_sels.replace(/\D/g, ""));
       console.log("diskon value per prodak (harga setelah diubah sales) :", harga_setelah_diubah_sels_int);
       expect(harga_setelah_diubah_sels_int).toBe(Number(priceUpdate.product1));
+
+      //selisih harga setelah sales ubah harga product
+      var selisih_harga_setelah_diubah_sels = hargaCoret_int - harga_setelah_diubah_sels_int
+      console.log("selisih_harga_setelah_diubah_sels = ", selisih_harga_setelah_diubah_sels);
+      OrderData.price_gap_custom_price_product1 = selisih_harga_setelah_diubah_sels;
     } else {
       console.log("harga ga di ubah oleh sels person");
+      OrderData.price_gap_custom_price_product1 = 0;
     }
 
   //voucher product code
@@ -462,11 +475,9 @@ constructor(page) {
     const voucher_diskon_produk_amount = testIdValues[this.voucher_diskon_produk_amount]
     var voucher_diskon_produk_amount_int = parseInt(voucher_diskon_produk_amount.replace(/\D/g, ""));
     console.log("voucher diskon produk amount :", voucher_diskon_produk_amount_int);
-    expect(voucher_diskon_produk_amount_int.toString()).toEqual(OrderData.voucherAmount);
-    ProductData.voucherAmountProduct1 = voucher_diskon_produk_amount_int;
+    expect(voucher_diskon_produk_amount_int).toEqual(OrderData.voucherAmountProduct);
   } else {
     console.log("voucher diskon produk amount tidak ditemukan");
-    ProductData.voucherAmountProduct1 = 0;
   }
 
   //checking total price per product
@@ -621,8 +632,14 @@ constructor(page) {
         var harga_setelah_diubah_sels_int = parseInt(harga_setelah_diubah_sels.replace(/\D/g, ""));
         console.log("diskon value per prodak (harga setelah diubah sales):", harga_setelah_diubah_sels_int);
         expect(harga_setelah_diubah_sels_int).toBe(Number(priceUpdate.product2))
+
+        //selisih harga setelah sales ubah harga product
+        var selisih_harga_setelah_diubah_sels = hargaCoret_int - harga_setelah_diubah_sels_int
+        console.log("selisih_harga_setelah_diubah_sels = ", selisih_harga_setelah_diubah_sels);
+        OrderData.price_gap_custom_price_product2 = selisih_harga_setelah_diubah_sels;
       } else {
         console.log("harga ga di ubah oleh sels person");
+        OrderData.price_gap_custom_price_product2 = 0;
       }
     
       //voucher per product code
@@ -639,11 +656,9 @@ constructor(page) {
         const voucher_diskon_produk_amount = testIdValues[this.voucher_diskon_produk_amount]
         var voucher_diskon_produk_amount_int = parseInt(voucher_diskon_produk_amount.replace(/\D/g, ""));
         console.log("voucher diskon produk amount :", voucher_diskon_produk_amount_int);
-        expect(voucher_diskon_produk_amount_int.toString()).toEqual(OrderData.voucherAmount);
-        ProductData.voucherAmountProduct2 = voucher_diskon_produk_amount_int;
+        expect(voucher_diskon_produk_amount_int).toEqual(OrderData.voucherAmountProduct);
       } else {
         console.log("voucher diskon produk amount tidak ditemukan");
-        ProductData.voucherAmountProduct2 = 0;
       }
 
       //checking total price per product
@@ -1053,7 +1068,7 @@ async buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
       const voucher_diskon_produk_amount = testIdValues[this.voucher_diskon_produk_amount]
       var voucher_diskon_produk_amount_int = parseInt(voucher_diskon_produk_amount.replace(/\D/g, ""));
       console.log("voucher diskon produk amount :", voucher_diskon_produk_amount_int);
-      expect(voucher_diskon_produk_amount_int.toString()).toEqual(OrderData.voucherAmount);
+      expect(voucher_diskon_produk_amount_int).toEqual(OrderData.voucherAmountProduct);
     } else {
       console.log("voucher diskon produk amount tidak ditemukan");
     }
@@ -1240,7 +1255,7 @@ async buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
       const voucher_diskon_produk_amount = testIdValues[this.voucher_diskon_produk_amount]
       var voucher_diskon_produk_amount_int = parseInt(voucher_diskon_produk_amount.replace(/\D/g, ""));
       console.log("voucher diskon produk amount :", voucher_diskon_produk_amount_int);
-      expect(voucher_diskon_produk_amount_int.toString()).toEqual(OrderData.voucherAmount);
+      expect(voucher_diskon_produk_amount_int).toEqual(OrderData.voucherAmountProduct);
     } else {
       console.log("voucher diskon produk amount tidak ditemukan");
     }

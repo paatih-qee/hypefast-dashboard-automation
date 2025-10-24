@@ -1118,8 +1118,10 @@ async selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate){
         ) {
             var hargaSebelumDiskon_int = parseInt(hargaSebelumDiskon.replace(/\D/g, ""));
             console.log("harga coret product : ", hargaSebelumDiskon_int);
+            ProductData.base_price_before_discount2 = hargaSebelumDiskon_int;
         } else {
             console.log("Produk tidak memiliki harga coret");
+            ProductData.base_price_before_discount2 = 0;
         }
 
         //original price
@@ -1128,8 +1130,10 @@ async selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate){
             const originalPriceElement = await originalPrice.textContent();
             var original_price_int = parseInt(originalPriceElement.replace(/\D/g, ""));
             console.log("original price product : ", original_price_int);
+            ProductData.original_price_product_2 = original_price_int;
         } else {
             console.log("Produk tidak memiliki original price");
+            ProductData.original_price_product_2 = 0;
         }
     
         //harga diubah oleh sales
@@ -1150,7 +1154,7 @@ async selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate){
             const discountPerproduct = await voucherElement.textContent();
             console.log("voucher product amount : ", discountPerproduct);
             var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
-            expect(discountPerproduct_int.toString()).toEqual(OrderData.voucherAmount);
+            expect(discountPerproduct_int).toEqual(OrderData.voucherAmountProduct);
         } else {
             console.log("Produk tidak memiliki voucher per product");
         }
@@ -1257,8 +1261,10 @@ async selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate){
         ) {
             var hargaSebelumDiskon_int = parseInt(hargaSebelumDiskon.replace(/\D/g, ""));
             console.log("harga coret product : ", hargaSebelumDiskon_int);
+            ProductData.base_price_before_discount1 = hargaSebelumDiskon_int;
         } else {
             console.log("Produk tidak memiliki harga coret");
+            ProductData.base_price_before_discount1 = 0;
         }
 
         //original price
@@ -1267,8 +1273,10 @@ async selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate){
             const originalPriceElement = await originalPrice.textContent();
             var original_price_int = parseInt(originalPriceElement.replace(/\D/g, ""));
             console.log("original price product : ", original_price_int);
+            ProductData.original_price_product_1 = original_price_int;
         } else {
             console.log("Produk tidak memiliki original price");
+            ProductData.original_price_product_1 = 0;
         }
         
         //harga diubah oleh sales
@@ -1289,7 +1297,7 @@ async selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate){
             const discountPerproduct = await voucherElement.textContent();
             console.log("voucher product amount : ", discountPerproduct);
             var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
-            expect(discountPerproduct_int.toString()).toEqual(OrderData.voucherAmount);
+            expect(discountPerproduct_int).toEqual(OrderData.voucherAmountProduct);
         } else {
             console.log("Produk tidak memiliki voucher per product");
         }
@@ -1598,6 +1606,7 @@ async selsValidateOrderDataInOrderList(OrderData, CustomerData){
         }
     else if (OrderData.approval_need == 'yes')
     {
+        console.log("Order status in order list OMS = " + order_list_status)
         expect(order_list_status).toEqual("Menunggu Persetujuan");
     }
     else
@@ -1905,7 +1914,7 @@ async selsConfirmPembayaranTransfermanual(){
 
 
 
-async selsValidateListOrderFirstProductInOms(ProductData, priceUpdate){
+async selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData){
     console.log("")
     console.log(" --------------- ada ada di step : selsValidateListOrderFirstProductInOms -----------------")
 
@@ -1927,7 +1936,8 @@ async selsValidateListOrderFirstProductInOms(ProductData, priceUpdate){
     var order_list_product_variant_price1_int = parseInt(order_list_product_variant_price1.replace(/\D/g, ""));
     console.log('harga prodak pertama di list oms  = ' + order_list_product_variant_price1_int)
 
-    const final_price_per_product = ProductData.base_price_product_1 - ProductData.discount_perproduct1 - ProductData.voucherAmountProduct1
+    const final_price_per_product = ProductData.base_price_product_1 - ProductData.discount_perproduct1 - OrderData.voucherAmountProduct
+
     console.log("final price product 1 = " + final_price_per_product)
     
     if  ( order_list_product_variant_price1_int === ProductData.base_price_product_1){
@@ -1941,7 +1951,7 @@ async selsValidateListOrderFirstProductInOms(ProductData, priceUpdate){
     
 }
 
-async selsValidateListOrderscondProductInOms(ProductData, priceUpdate){
+async selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData){
     console.log("")
     console.log(" --------------- ada ada di step : selsValidateListOrderscondProductInOms -----------------")
 
@@ -1965,9 +1975,9 @@ async selsValidateListOrderscondProductInOms(ProductData, priceUpdate){
 
     console.log('ProductData.base_price_product_2', ProductData.base_price_product_2)
     console.log('ProductData.discount_perproduct2', ProductData.discount_perproduct2)
-    console.log('ProductData.voucherAmountProduct2', ProductData.voucherAmountProduct2)
+    console.log('OrderData.voucherAmountProduct2', OrderData.voucherAmountProduct)
 
-    const final_price_per_product = ProductData.base_price_product_2 - ProductData.discount_perproduct2 - ProductData.voucherAmountProduct2
+    const final_price_per_product = ProductData.base_price_product_1 - ProductData.discount_perproduct1 - OrderData.voucherAmountProduct
     console.log("final price product 2 = " + final_price_per_product)
 
     if  ( order_list_product_variant_price2_int === ProductData.base_price_product_2){

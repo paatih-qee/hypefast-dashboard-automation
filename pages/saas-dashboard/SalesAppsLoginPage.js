@@ -11,12 +11,10 @@ class salesAppsLoginPage{
         this.login_button = '[data-testid="login__button__login"]';
     }
 
-    async openSalesAppsURL () {
-        const pageUrl = this.url + '/sales-apps';
-        await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
-        console.log("=========================================");
-        console.log("Open Sales Apps URL: " + pageUrl);
-        console.log("=========================================");
+    async openSalesAppsURL (sales_apps_url) {
+        console.log('Sales Apps url = '+sales_apps_url)
+        await this.page.goto(sales_apps_url, {timeout:60000});
+        console.log(`Successfully open URL`);
     }
 
     async loginViaSalesAppsLoginPage(account) {
@@ -26,6 +24,16 @@ class salesAppsLoginPage{
 
         await this.page.fill(this.email_field, account.email);
         await this.page.fill(this.password_field, account.password);
+        await this.page.click(this.login_button);
+    }
+
+    async loginAsApproverInSalesAppsLoginPage(email, password) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP loginAsApproverInSalesAppsLoginPage-----");
+        console.log("=========================================");
+
+        await this.page.fill(this.email_field, email);
+        await this.page.fill(this.password_field, password);
         await this.page.click(this.login_button);
     }
 }

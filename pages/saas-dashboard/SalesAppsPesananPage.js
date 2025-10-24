@@ -7,51 +7,69 @@ class salesAppsPesananPage{
         this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
 
         //Order List Page
-        this.order_list_card = '[data-testid="sales-app__order-card"]';
-        this.order_id_in_list = '[data-testid="sales-app__order-card__text__order-id"]';
-        this.order_status_in_list = '[data-testid="sales-app__order-card__text__order-status"]';
+        this.order_list_card = 'xpath=/html/body/main/div/div/div/div/div[2]/div[1]'
+        this.order_id_in_list = '[data-testid="sales-app__order-card___text__order-id"]';
+        this.order_status_in_list = 'xpath=/html/body/main/div/div/div/div/div[2]/div[1]/div[2]/span';
         this.approve_button = '[data-testid="sales-app__order-card__button__approve"]';
         this.reject_button = '[data-testid="sales-app__order-card__button__reject"]';
-        this.lihat_detail_button = '[data-testid="orders__button__view-details"]';
-        this.search_field = '[data-testid="sales-app__orders__search__input"]';
-        this.pending_tab = '[data-testid="sales-app__orders__tab__pending"]';
-        this.disetujui_tab = '[data-testid="sales-app__orders__tab__approved"]';
-        this.ditolak_tab = '[data-testid="sales-app__orders__tab__rejected"]';
-        this.customer_name_in_list = '[data-testid="sales-app__order-card__text__customer-name"]';
-        this.total_harga_in_list = '[data-testid="sales-app__order-card__text__total-price"]';
-        this.total_diskon_in_list = '[data-testid="sales-app__order-card__text__total-discount"]';
-        this.total_product_in_list = '[data-testid="sales-app__order-card__text__total-product"]';
-        this.total_item_in_list = '[data-testid="sales-app__order-card__text__total-item"]';
-        this.metode_pembayaran_in_list = '[data-testid="sales-app__order-card__text__payment-method"]';
-        this.catatan_in_list = '[data-testid="sales-app__order-card__text__note"]';
-        this.ongkos_kirim_in_list = '[data-testid="sales-app__order-card__text__ongkos-kirim"]';
-
+        this.lihat_detail_button = '[data-testid="sales-app__order-card__button__view-detail"]';
+        this.search_field = '[data-testid="sales-app__order-list__search"]';
+        this.pending_tab = '[data-testid="sales-app__order-tabs__pending"]';
+        this.disetujui_tab = '[data-testid="sales-app__order-tabs__approved"]';
+        this.ditolak_tab = '[data-testid="sales-app__order-tabs__rejected"]';
+        this.level2_tab = '[data-testid="sales-order-tabs__child__pending_level_2"]';
+        this.level3_tab = '[data-testid="sales-order-tabs__child__pending_level_3"]';
+        this.customer_name_in_list = '[data-testid="sales-app__order-card___text__customer-name"]';
+        this.total_harga_in_list = '[data-testid="order-info__text__value-total-price"]';
+        this.total_diskon_in_list = '[data-testid="order-info__text__value-total-discount"]';
+        this.total_product_in_list = '[data-testid="order-info__text__value-total-product"]';
+        this.total_item_in_list = '[data-testid="order-info__text__value-total-item"]';
+        this.metode_pembayaran_in_list = '[data-testid="order-info__text__value-payment-method"]';
+        this.catatan_in_list = '[data-testid="order-info__text__value-note"]';
+        this.reject_reason_field = '[data-testid="sales-app__approval-modal__input__reason"]';
+        this.reject_submit_button = '[data-testid="sales-app__approval-modal__button__reject"]';
+        this.reject_confirm_modal = '[data-testid="sales-app__approval-modal"]';
+        this.reject_confirm_button = '[data-testid="sales-app__order-reject-modal__button__confirm"]';
+        this.approve_confirm_modal = '[data-testid="sales-app__approval-modal"]';
+        this.approve_confirm_button = '[data-testid="sales-app__approval-modal__button__confirm"]';
+        
         //Order Detail Page
-        this.order_detail_modal = '[data-testid="order-detail-modal"]';
-        this.order_id_in_detail = '[data-testid="order__detail__id"]';
-        this.order_status_in_detail = '[data-testid="order__detail__status"]';
-        this.salesperson_name_in_detail = '[data-testid="order__detail__salesperson-name"]';
-        this.customer_name_in_detail = '[data-testid="order__detail__customer-name"]';
-        this.no_telp_in_detail = '[data-testid="order__detail__customer-phone"]';
-        this.address_in_detail = '[data-testid="order__detail__customer-address"]';
-        this.metode_pembayaran_in_detail = '[data-testid="order__detail__payment-method"]';
-        this.catatan_in_detail = '[data-testid="order__detail__note"]';
-        this.subtotal_harga_in_detail = '[data-testid="order__detail__subtotal-price"]';
+        this.order_detail_modal = '[data-testid="sales-order-detail-modal"]';
+        this.order_id_in_detail = '[data-testid="sales-order-detail-modal__order-number__value"]';
+        this.order_status_in_detail = '[data-testid="sales-order-detail-modal__approval-status"]';
+        this.salesperson_name_in_detail = '[data-testid="sales-order-detail-modal__salesperson-info"]';
+        this.customer_name_in_detail = '[data-testid="sales-order-detail-modal__customer-name"]';
+        this.no_telp_in_detail = '[data-testid="sales-order-detail-modal__customer-phone__value"]';
+        this.address_in_detail = '[data-testid="sales-order-detail-modal__customer-address__value"]';
+        this.metode_pembayaran_in_detail = '[data-testid="sales-order-detail-modal__payment-method__value"]';
+        this.subtotal_harga_in_detail = '[data-testid="sales-order-detail-modal__subtotal__value"]';
         this.total_diskon_promotion_in_list = '[data-testid="order__detail__total-discount--promotion"]';
         this.total_diskon_voucher_in_list = '[data-testid="order__detail__total-discount--voucher"]';
+        this.catatan_in_detail = '[data-testid="sales-order-detail-modal__note-0"]';
         this.voucher_code_in_list = '[data-testid="order__detail__voucher-code"]';
-        this.total_pembayaran_in_detail = '[data-testid="order__detail__total-payment"]';
-        this.product_detail_info = '[data-testid="order__detail__product-item"]';
-        this.product_name_in_detail = '[data-testid="order__detail__product-name"]';
-        this.product_qty_in_detail = '[data-testid="order__detail__product-quantity"]';
-        this.base_price_before_discount_perproduct = '[data-testid="order__detail__product-original-price"]';
-        this.original_price_product = '[data-testid="order__detail__product-original-price"]';
-        this.harga_diubah_sales = '[data-testid="order__detail__product-initial-price"]';
-        this.discount_perproduct = '[data-testid="order__detail__product-discount"]';
-        this.detail_promo_per_product_price = '[data-testid="order__detail__product-promo"]';
-        this.total_payment_perproduct = '[data-testid="order__detail__product-total-price"]';
-        this.ongkos_kirim_in_detail = '[data-testid="order__detail__shipping-cost"]';
-    }
+        this.total_pembayaran_in_detail = '[data-testid="sales-order-detail-modal__total-payment__value"]';
+        this.product_detail_info = '[data-testid="sales-order-detail-modal__products__product-0"]';
+        this.product_detail_info_2 = '[data-testid="sales-order-detail-modal__products__product-1"]';
+        this.product_name_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__product-name"]';
+        this.product_name_in_detail_2 = '[data-testid="sales-order-detail-modal__products__1-0__product-name"]';
+        this.product_qty_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__original-price__label"]';
+        this.product_qty_in_detail_2 = '[data-testid="sales-order-detail-modal__products__1-0__original-price__label"]';
+        this.original_price_product_1 = '[data-testid="sales-order-detail-modal__products__0-0__original-price__value"]';
+        this.original_price_product_2 = '[data-testid="sales-order-detail-modal__products__1-0__original-price__value"]';
+        this.harga_diubah_sales = '[data-testid="sales-order-detail-modal__products__0-0__discounted-price__value"]';
+        this.harga_diubah_sales_2 = '[data-testid="sales-order-detail-modal__products__1-0__discounted-price__value"]';
+        this.discount_perproduct = '[data-testid="sales-order-detail-modal__products__promo-0-0-0__value"]';
+        this.discount_perproduct_2 = '[data-testid="sales-order-detail-modal__products__promo-1-0-0__value"]';
+        this.promo_product_1_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__promo__value"]';
+        this.promo_product_2_in_detail = '[data-testid="sales-order-detail-modal__products__1-0__promo__value"]';
+        this.total_payment_perproduct = '[data-testid="sales-order-detail-modal__products__0-0__total__value"]';
+        this.total_payment_perproduct_2 = '[data-testid="sales-order-detail-modal__products__1-0__total__value"]';
+        this.ongkos_kirim_in_detail = '[data-testid="sales-order-detail-modal__delivery-fee__value"]';
+        this.voucher_transaction_in_detail = '[data-testid="sales-order-detail-modal__promo-0__value"]';
+        this.voucher_transaction_code_in_detail = '[data-testid="sales-order-detail-modal__promo-0__label"]';
+        this.voucher_product_1_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__voucher__value"]';
+        this.voucher_product_2_in_detail = '[data-testid="sales-order-detail-modal__products__1-0__voucher__value"]';
+    }   
 
     async validateOrderNoNeedApprovalInList(OrderData) {
         console.log("=========================================");
@@ -64,7 +82,7 @@ class salesAppsPesananPage{
         expect(order_id).toEqual(OrderData.Order_id);
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
         console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual('Diproses');
+        expect(order_status).toEqual('Disetujui');
 
         await expect(this.page.locator(this.approve_button + '>> nth=0')).not.toBeVisible();
         await expect(this.page.locator(this.reject_button + '>> nth=0')).not.toBeVisible();
@@ -80,10 +98,8 @@ class salesAppsPesananPage{
         const order_id = await this.page.textContent(this.order_id_in_detail + '>> nth=0');
         console.log("Order ID in detail: " + order_id);
         expect(order_id).toEqual(OrderData.Order_id);
-        const order_status = await this.page.textContent(this.order_status_in_detail + '>> nth=0');
-        console.log("Order Status in detail: " + order_status);
-        expect(order_status).toEqual('Diproses');
-
+        
+        expect(this.page.locator(this.order_status_in_detail + '>> nth=0')).not.toBeVisible();
         expect(this.page.locator(this.approve_button + '>> nth=0')).not.toBeVisible();
         expect(this.page.locator(this.reject_button + '>> nth=0')).not.toBeVisible();
         console.log("Order tidak perlu persetujuan, approve & reject button tidak ditampilkan");
@@ -104,6 +120,7 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         await this.page.fill(this.search_field, OrderData.Order_id);
+        await this.page.waitForTimeout(3000);
         await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
         await expect(this.page.locator(this.order_id_in_list)).toContainText(OrderData.Order_id);
     }
@@ -124,6 +141,7 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         await this.page.click(this.pending_tab);
+        await this.page.waitForTimeout(2000);
     }
 
     async userClickDisetujuiTab() {
@@ -132,6 +150,7 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         await this.page.click(this.disetujui_tab);
+        await this.page.waitForTimeout(2000);
     }
 
     async userClickDitolakTab() {
@@ -140,6 +159,23 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         await this.page.click(this.ditolak_tab);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async userClickLevel2Tab() {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userClickLevel2Tab-----");
+        console.log("=========================================");
+        await this.page.click(this.level2_tab);
+        await this.page.waitForTimeout(2000);
+    }
+
+    async userClickLevel3Tab() {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userClickLevel3Tab-----");
+        console.log("=========================================");
+        await this.page.click(this.level3_tab);
+        await this.page.waitForTimeout(2000);
     }
 
     async userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData) {
@@ -174,27 +210,30 @@ class salesAppsPesananPage{
             const total_diskon_number = parseFloat(total_diskon_clean);
             console.log("Total Diskon number: " + total_diskon_number);
 
-            const promotionAutoApply = parseInt(OrderData.promotionAutoApply.replace(/\D/g, ""));
-            const voucherAmount = parseInt(OrderData.voucherAmount.replace(/\D/g, ""));
-            const voucherAmountProduct1 = parseInt(ProductData.voucherAmountProduct1.replace(/\D/g, ""));
-            const voucherAmountProduct2 = parseInt(ProductData.voucherAmountProduct2.replace(/\D/g, ""));
-            const discount_perproduct1 = parseInt(ProductData.discount_perproduct1.replace(/\D/g, ""));
-            const discount_perproduct2 = parseInt(ProductData.discount_perproduct2.replace(/\D/g, ""));
-            const based_price_product_1 = parseInt(ProductData.base_price_product_1.replace(/\D/g, ""));
-            const based_price_product_2 = parseInt(ProductData.base_price_product_2.replace(/\D/g, ""));
-
             //calculate total harga before discount
-            const total_harga_before_discount_calculation = based_price_product_1 + based_price_product_2;
+            const total_harga_before_discount_calculation = ProductData.base_price_before_discount1 + ProductData.base_price_before_discount2 + ProductData.original_price_product_1 + ProductData.original_price_product_2;
+            console.log(typeof ProductData.base_price_before_discount1);
+            console.log(typeof ProductData.base_price_before_discount2);
+            console.log(typeof ProductData.original_price_product_1);
+            console.log(typeof ProductData.original_price_product_2);
             console.log("Total Harga before discount calculation: " + total_harga_before_discount_calculation);
 
             //calculate total discount
-            const total_diskon_calculation = promotionAutoApply + voucherAmount + voucherAmountProduct1 + voucherAmountProduct2 + discount_perproduct1 + discount_perproduct2;
+            const total_diskon_calculation = OrderData.promotionAutoApply + OrderData.voucherAmount + OrderData.voucherAmountProduct + ProductData.discount_perproduct1 + ProductData.discount_perproduct2 + OrderData.price_gap_custom_price_product1 + OrderData.price_gap_custom_price_product2;
+            console.log(typeof OrderData.promotionAutoApply);
+            console.log(typeof OrderData.voucherAmount);
+            console.log(typeof OrderData.voucherAmountProduct);
+            console.log(typeof ProductData.discount_perproduct1);
+            console.log(typeof ProductData.discount_perproduct2);
+            console.log(typeof OrderData.price_gap_custom_price_product1);
+            console.log(typeof OrderData.price_gap_custom_price_product2);
+
             console.log("Total Diskon calculation: " + total_diskon_calculation);
 
             //calculate total discount percentage
             const discount_percentage = (total_diskon_calculation / total_harga_before_discount_calculation) * 100;
             console.log("Discount percentage: " + discount_percentage);
-            const discount_percentage_truncated = Math.floor(discount_percentage * 100) / 100; //memotong jadi 2 angka dibelakang koma tanpa pembulatan, misal 5.6789 jadi 5.67
+            const discount_percentage_truncated = Math.round(discount_percentage * 100) / 100; //memotong jadi 2 angka dibelakang koma dan pembulatan, misal 5.6789 jadi 5.67
             console.log("Discount percentage truncated: " + discount_percentage_truncated);
             expect(total_diskon_number).toEqual(discount_percentage_truncated);
             console.log("Total diskon is correct as calculated");
@@ -234,7 +273,7 @@ class salesAppsPesananPage{
 
         const salesperson_name = await this.page.textContent(this.salesperson_name_in_detail);
         console.log("Salesperson Name in detail: " + salesperson_name);
-        expect(salesperson_name).toEqual(CustomerData.sels_name);
+        expect(salesperson_name).toEqual(`Salesperson: ${CustomerData.sels_name}`);
 
         const customer_name = await this.page.textContent(this.customer_name_in_detail);
         console.log("Customer Name in list: " + customer_name);
@@ -245,23 +284,24 @@ class salesAppsPesananPage{
         expect(order_id).toEqual(OrderData.Order_id);
 
         const no_telp = await this.page.textContent(this.no_telp_in_detail);
+        const no_telp_without_country_code = no_telp.replace(/^\+62/, '');
         console.log("No Telp in detail: " + no_telp);
-        expect(no_telp).toEqual(CustomerData.no_tlp);
+        expect(no_telp_without_country_code).toEqual(CustomerData.no_tlp);
 
         const address = await this.page.textContent(this.address_in_detail);
         console.log("Address in detail: " + address);
         expect(address).toContain(CustomerData.addres)
 
-        const metode_pembayaran = this.page.textContent(this.metode_pembayaran_in_detail);
+        const metode_pembayaran = await this.page.textContent(this.metode_pembayaran_in_detail);
         console.log("Metode Pembayaran in detail: " + metode_pembayaran);
         expect(metode_pembayaran).toEqual(PaymentMetode.type);
 
-        const catatan_pembeli = this.page.textContent(this.catatan_in_detail);
+        const catatan_pembeli = await this.page.textContent(this.catatan_in_detail);
         console.log("Catatan in detail: " + catatan_pembeli);
         expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
     }
 
-    async userValidateFirstProductInSalesAppsDetail(ProductData) {
+    async userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData) {
         console.log("=========================================");
         console.log("------ANDA BERADA DI STEP userValidateFirstProductInSalesAppsDetail-----");
         console.log("=========================================");
@@ -304,35 +344,12 @@ class salesAppsPesananPage{
             //product qtt
             if (testIdValues.hasOwnProperty(this.product_qty_in_detail)) {
                 var quantity = testIdValues[this.product_qty_in_detail];
-                var quantity_int = parseInt(quantity.replace(/\D/g, ""));
+                var match = quantity.match(/x\s*(\d+)/); //mengambil angka setelah x
+                var quantity_int = parseInt(match[1]);
                 console.log("product quantity 1 : ", quantity_int);
                 expect(quantity_int).toEqual(parseInt(ProductData.quantity1));
             } else {
                 console.log("product quantity tidak ditemukan.");
-            }
-
-            //harga coret
-            const hargaSebelumDiskon = testIdValues[this.base_price_before_discount_perproduct];
-            //karena id selalu ada walaupun valuenya kosong, jadi cek value ada atau tidak terlebih dahulu
-            if (
-                testIdValues.hasOwnProperty(this.base_price_before_discount_perproduct) &&
-                hargaSebelumDiskon && hargaSebelumDiskon.trim() !== ""
-            ) {
-                var hargaSebelumDiskon_int = parseInt(hargaSebelumDiskon.replace(/\D/g, ""));
-                console.log("harga coret product : ", hargaSebelumDiskon_int);
-                expect(hargaSebelumDiskon_int).toEqual(parseInt(ProductData.base_price_before_discount1));
-            } else {
-                console.log("Produk tidak memiliki harga coret");
-            }
-
-            //original price
-            const originalPrice = await container.$(this.original_price_product);
-            if (originalPrice) {
-                const originalPriceElement = await originalPrice.textContent();
-                var original_price_int = parseInt(originalPriceElement.replace(/\D/g, ""));
-                console.log("original price product : ", original_price_int);
-            } else {
-                console.log("Produk tidak memiliki original price");
             }
             
             //harga diubah oleh sales
@@ -343,23 +360,35 @@ class salesAppsPesananPage{
                 var HargaInisial_int = parseInt(HargaInisialElement.replace(/\D/g, ""));
                 console.log("harga inisial prodak (diubah oleh sales) : ", HargaInisial_int);
                 expect(HargaInisial_int).toBe(Number(priceUpdate.product1))
+
+                const hargaCoret = await container.$(this.original_price_product_1);
+                const hargaCoretElement = await hargaCoret.textContent();
+                const hargaCoretElement_int = parseInt(hargaCoretElement.replace(/\D/g, ""));
+                console.log("harga coret produk : ", hargaCoretElement_int);
+                expect(hargaCoretElement_int).toBe(ProductData.base_price_before_discount1);
             } else {
                 console.log("Harga inisial prodak (diubah oleh sales) tidak ditemukan.");
+               
+                const originalPrice = await container.$(this.original_price_product_1);
+                const originalPriceElement = await originalPrice.textContent();
+                const originalPrice_int = parseInt(originalPriceElement.replace(/\D/g, ""));
+                console.log("harga original produk : ", originalPrice_int);
+                expect(originalPrice_int).toBe(ProductData.original_price_product_1);
             }
             
             //voucher per product
-            const voucherElement = await container.$(this.discount_perproduct);
+            const voucherElement = await container.$(this.voucher_product_1_in_detail);
             if (voucherElement) {
-                const discountPerproduct = await voucherElement.textContent();
-                console.log("voucher product amount : ", discountPerproduct);
-                var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
-                expect(discountPerproduct_int.toString()).toEqual(OrderData.voucherAmount);
+                const voucherProduct = await voucherElement.textContent();
+                console.log("voucher product amount : ", voucherProduct);
+                var voucherProduct_int = parseInt(voucherProduct.replace(/\D/g, ""));
+                expect(voucherProduct_int).toEqual(OrderData.voucherAmountProduct);
             } else {
                 console.log("Produk tidak memiliki voucher per product");
             }
 
             //promo per product
-            const promoElement = await container.$(this.detail_promo_per_product_price);
+            const promoElement = await container.$(this.promo_product_1_in_detail);
             if (promoElement) {
                 const promoProduct = await promoElement.textContent();
                 console.log("promo product amount : ", promoProduct);
@@ -381,14 +410,14 @@ class salesAppsPesananPage{
         }
     }
 
-    async userValidateSecondProductInSalesAppsDetail(ProductData) {
+    async userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData) {
         console.log("=========================================");
         console.log("------ANDA BERADA DI STEP userValidateSecondProductInSalesAppsDetail-----");
         console.log("=========================================");
         await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
 
         var i = "0"
-        const containerElements = await this.page.$$(this.product_detail_info+">> nth="+i);
+        const containerElements = await this.page.$$(this.product_detail_info_2+">> nth="+i);
         for (const container of containerElements) {
             const testIdElements = await container.$$('[data-testid]');
             const testIdValues = {}
@@ -400,8 +429,8 @@ class salesAppsPesananPage{
             console.log(testIdValues)
 
             //product name
-            if (testIdValues.hasOwnProperty(this.product_name_in_detail)) {
-                var name = testIdValues[this.product_name_in_detail]
+            if (testIdValues.hasOwnProperty(this.product_name_in_detail_2)) {
+                var name = testIdValues[this.product_name_in_detail_2]
                 var cleanProductName = name.replace(/[\s-]+/g, '');
                 console.log("product Name :", cleanProductName);
                 var productName2 = ProductData.product_name2.replace(/[\s-]+/g, '');
@@ -422,79 +451,68 @@ class salesAppsPesananPage{
             }
 
             //product qtt
-            if (testIdValues.hasOwnProperty(this.product_qty_in_detail)) {
-                var quantity = testIdValues[this.product_qty_in_detail];
-                var quantity_int = parseInt(quantity.replace(/\D/g, ""));
+            if (testIdValues.hasOwnProperty(this.product_qty_in_detail_2)) {
+                var quantity = testIdValues[this.product_qty_in_detail_2];
+                var match = quantity.match(/x\s*(\d+)/); //mengambil angka setelah x
+                var quantity_int = parseInt(match[1]);
                 console.log("product quantity 2 : ", quantity_int);
                 expect(quantity_int).toEqual(parseInt(ProductData.quantity2));
             } else {
                 console.log("product quantity tidak ditemukan.");
             }
-
-            //harga coret
-            const hargaSebelumDiskon = testIdValues[this.base_price_before_discount_perproduct];
-            //karena id selalu ada walaupun valuenya kosong, jadi cek value ada atau tidak terlebih dahulu
-            if (
-                testIdValues.hasOwnProperty(this.base_price_before_discount_perproduct) &&
-                hargaSebelumDiskon && hargaSebelumDiskon.trim() !== ""
-            ) {
-                var hargaSebelumDiskon_int = parseInt(hargaSebelumDiskon.replace(/\D/g, ""));
-                console.log("harga coret product : ", hargaSebelumDiskon_int);
-                expect(hargaSebelumDiskon_int).toEqual(parseInt(ProductData.base_price_before_discount2));
-            } else {
-                console.log("Produk tidak memiliki harga coret");
-            }
-
-            //original price
-            const originalPrice = await container.$(this.original_price_product);
-            if (originalPrice) {
-                const originalPriceElement = await originalPrice.textContent();
-                var original_price_int = parseInt(originalPriceElement.replace(/\D/g, ""));
-                console.log("original price product : ", original_price_int);
-            } else {
-                console.log("Produk tidak memiliki original price");
-            }
             
             //harga diubah oleh sales
-            const hargaInisial = await container.$(this.harga_diubah_sales);
+            const hargaInisial = await container.$(this.harga_diubah_sales_2);
             if (hargaInisial) {
                 const HargaInisialElement = await hargaInisial.textContent();
                 
                 var HargaInisial_int = parseInt(HargaInisialElement.replace(/\D/g, ""));
                 console.log("harga inisial prodak (diubah oleh sales) : ", HargaInisial_int);
-                expect(HargaInisial_int).toBe(Number(priceUpdate.product1))
+                console.log("Harga inisial prodak (diubah oleh sales) tidak ditemukan.");
+
+                const hargaCoret = await container.$(this.original_price_product_2);
+                const hargaCoretElement = await hargaCoret.textContent();
+                const hargaCoretElement_int = parseInt(hargaCoretElement.replace(/\D/g, ""));
+                console.log("harga coret produk : ", hargaCoretElement_int);
+                expect(hargaCoretElement_int).toBe(ProductData.base_price_before_discount2);
             } else {
                 console.log("Harga inisial prodak (diubah oleh sales) tidak ditemukan.");
+
+                const originalPrice = await container.$(this.original_price_product_2);
+                const originalPriceElement = await originalPrice.textContent();
+                const originalPrice_int = parseInt(originalPriceElement.replace(/\D/g, ""));
+                console.log("original price product : ", originalPrice_int);
+                expect(originalPrice_int).toBe(ProductData.original_price_product_2);
             }
             
             //voucher per product
-            const voucherElement = await container.$(this.discount_perproduct);
+            const voucherElement = await container.$(this.voucher_product_2_in_detail);
             if (voucherElement) {
-                const discountPerproduct = await voucherElement.textContent();
-                console.log("voucher product amount : ", discountPerproduct);
-                var discountPerproduct_int = parseInt(discountPerproduct.replace(/\D/g, ""));
-                expect(discountPerproduct_int.toString()).toEqual(OrderData.voucherAmount);
+                const voucherProduct = await voucherElement.textContent();
+                console.log("voucher product amount : ", voucherProduct);
+                var voucherProduct_int = parseInt(voucherProduct.replace(/\D/g, ""));
+                expect(voucherProduct_int).toEqual(OrderData.voucherAmountProduct);
             } else {
                 console.log("Produk tidak memiliki voucher per product");
             }
 
             //promo per product
-            const promoElement = await container.$(this.detail_promo_per_product_price);
+            const promoElement = await container.$(this.promo_product_2_in_detail);
             if (promoElement) {
                 const promoProduct = await promoElement.textContent();
                 console.log("promo product amount : ", promoProduct);
                 var promoProduct_int = parseInt(promoProduct.replace(/\D/g, ""));
-                expect(promoProduct_int).toBe(ProductData.discount_perproduct1)       
+                expect(promoProduct_int).toBe(ProductData.discount_perproduct2);
             } else {
                 console.log("Produk tidak memiliki promo per product");
             }
             
             //checking total price per product
-            if (testIdValues.hasOwnProperty(this.total_payment_perproduct)) {
-                const totalPaymentPerproduct = testIdValues[this.total_payment_perproduct]
+            if (testIdValues.hasOwnProperty(this.total_payment_perproduct_2)) {
+                const totalPaymentPerproduct = testIdValues[this.total_payment_perproduct_2]
                 console.log("total payment produk :", totalPaymentPerproduct);
                 var totalPaymentPerproduct_int = parseInt(totalPaymentPerproduct.replace(/\D/g, ""));
-                expect(parseInt(totalPaymentPerproduct_int)).toEqual(ProductData.initial_price_product1);
+                expect(parseInt(totalPaymentPerproduct_int)).toEqual(ProductData.initial_price_product2);
             } else {
                 console.log("total payment tidak ditemukan.");
             }
@@ -508,7 +526,7 @@ class salesAppsPesananPage{
         await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
 
         const subtotal_harga = await this.page.textContent(this.subtotal_harga_in_detail);
-        const subtotal_harga_number = subtotal_harga.replace(/\D/g, "");
+        const subtotal_harga_number = parseInt(subtotal_harga.replace(/\D/g, ""));
         console.log("Subtotal Harga in detail: " + subtotal_harga_number);
         expect(subtotal_harga_number).toEqual(OrderData.subtotal_harga_produk);
     }
@@ -532,15 +550,15 @@ class salesAppsPesananPage{
         }
 
         //voucher transaction
-        const total_diskon_voucher = this.page.locator(this.total_diskon_voucher_in_list + ' >> nth=0');
-        const isVoucherVisible = await total_diskon_voucher.isVisible();
+        const voucher_transaction_in_detail = this.page.locator(this.voucher_transaction_in_detail + ' >> nth=0');
+        const isVoucherVisible = await voucher_transaction_in_detail.isVisible();
         if (isVoucherVisible) {
-            const diskon_voucher = await total_diskon_voucher.textContent();
-            const diskon_voucher_number = diskon_voucher.replace(/\D/g, "");
+            const diskon_voucher = await voucher_transaction_in_detail.textContent();
+            const diskon_voucher_number = parseInt(diskon_voucher.replace(/\D/g, ""));
             console.log("Diskon Voucher in detail: " + diskon_voucher_number);
             expect(diskon_voucher_number).toEqual(OrderData.voucherAmount);
 
-            const voucher_code = await this.page.textContent(this.voucher_code_in_list);
+            const voucher_code = await this.page.textContent(this.voucher_transaction_code_in_detail);
             console.log("Voucher Code in detail: " + voucher_code);
             expect(voucher_code).toEqual(OrderData.voucherCode);
         } else {
@@ -553,15 +571,15 @@ class salesAppsPesananPage{
         console.log("------ANDA BERADA DI STEP userValidateOngkosKirimInSalesAppsDetail-----");
         console.log("=========================================");
         await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
-
+        
+        const ongkos_kirim = await this.page.textContent(this.ongkos_kirim_in_detail);
         if (OrderData.coureer_fee > 0) {
-            const ongkos_kirim = await this.page.textContent(this.ongkos_kirim_in_detail);
             const ongkos_kirim_number = ongkos_kirim.replace(/\D/g, "");
             console.log("Ongkos Kirim in detail: " + ongkos_kirim);
             expect(ongkos_kirim_number).toEqual(OrderData.coureer_fee);
         } else {
             console.log("Transaction does not have ongkos kirim");
-            expect(this.ongkos_kirim_in_detail).toEqual('Rp0');
+            expect(ongkos_kirim).toEqual('Rp0');
         }
     }
 
@@ -572,10 +590,166 @@ class salesAppsPesananPage{
         await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
 
         const total_pembayaran = await this.page.textContent(this.total_pembayaran_in_detail);
-        const total_pembayaran_number = total_pembayaran.replace(/\D/g, "");
+        const total_pembayaran_number = parseInt(total_pembayaran.replace(/\D/g, ""));
         console.log("Total Pembayaran in detail: " + total_pembayaran);
         expect(total_pembayaran_number).toEqual(OrderData.total_price);
     }
-}
+    async userApprovesOrderInLevel1(approval_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userApproveOrderInLevel1-----");
+        console.log("=========================================");
 
+        const order_status = await this.page.textContent(this.order_status_in_list);
+        console.log("Order Status in list before approve: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`);
+
+        await this.page.click(this.approve_button, { timeout: 10000 });
+        await this.page.waitForTimeout(2000);
+        const approve_confirm_popup = await this.page.locator(this.approve_confirm_modal);
+        const isVisible = await approve_confirm_popup.isVisible();
+        if (isVisible) {
+            await this.page.click(this.approve_confirm_button);
+            await this.page.waitForTimeout(2000);
+            console.log("Order already approved in level 1");
+            expect(this.page.locator(this.order_id_in_list)).not.toBeVisible();
+        } else {
+            throw new Error("Approve confirm popup level 1 tidak muncul");
+        }
+    }
+
+    async userApprovesOrderInLevel2(approval_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userApproveOrderInLevel2-----");
+        console.log("=========================================");
+
+        const order_status = await this.page.textContent(this.order_status_in_list);
+        console.log("Order Status in list before approve: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_2}`);
+
+        await this.page.click(this.approve_button, { timeout: 10000 });
+        await this.page.waitForTimeout(2000);
+        const approve_confirm_popup = await this.page.locator(this.approve_confirm_modal);
+        const isVisible = await approve_confirm_popup.isVisible();
+        if (isVisible) {
+            await this.page.click(this.approve_confirm_button);
+            await this.page.waitForTimeout(2000);
+            console.log("Order already approved in level 2");
+            expect(this.page.locator(this.order_id_in_list)).not.toBeVisible();
+        } else {
+            throw new Error("Approve confirm popup level 2 tidak muncul");
+        }
+    }
+
+    async userApprovesOrderInLevel3(approval_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userApproveOrderInLevel3-----");
+        console.log("=========================================");
+
+        const order_status = await this.page.textContent(this.order_status_in_list);
+        console.log("Order Status in list before approve: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_3}`);
+
+        await this.page.click(this.approve_button, { timeout: 10000 });
+        await this.page.waitForTimeout(2000);
+        const approve_confirm_popup = await this.page.locator(this.approve_confirm_modal);
+        const isVisible = await approve_confirm_popup.isVisible();
+        if (isVisible) {
+            await this.page.click(this.approve_confirm_button);
+            await this.page.waitForTimeout(2000);
+            console.log("Order already approved in level 3");
+            expect(this.page.locator(this.order_id_in_list)).not.toBeVisible();
+        } else {
+            throw new Error("Approve confirm popup level 3 tidak muncul");
+        }
+    }
+
+    async userValidateStatusInListAfterAllLevelsApproved(approval_data) {
+        // Validasi order list jika semua level approval untuk order tersebut sudah disetujui
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateStatusInListAfterAllLevelsApproved-----");
+        console.log("=========================================");
+
+        await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
+        const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
+        console.log("Order Status in list after approve: " + order_status);
+
+        //order hanya butuh approval sampai level 1 saja
+        if (approval_data.approval_levels_completed == '1'){
+            expect(order_status).toEqual('Disetujui: '+approval_data.approver_name_1);
+            console.log("Approval levels completed is 1");
+        } 
+        //order hanya butuh approval sampai level 2 saja
+        else if (approval_data.approval_levels_completed == '2'){
+            expect(order_status).toEqual('Disetujui: '+approval_data.approver_name_2);
+            console.log("Approval levels completed is 2");
+        }
+        //order hanya butuh approval sampai level 3
+        else if (approval_data.approval_levels_completed == '3'){
+            expect(order_status).toEqual('Disetujui: '+approval_data.approver_name_3);
+            console.log("Approval levels completed is 3");
+        }
+        
+        expect(this.page.locator(this.approve_button)).not.toBeVisible();
+        expect(this.page.locator(this.reject_button)).not.toBeVisible();
+        console.log("Approve & Reject button not visible after order approved");
+    }
+
+    async userRejectOrder(approval_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userRejectOrder-----");
+        console.log("=========================================");
+
+        await this.page.click(this.reject_button, { timeout: 10000 });
+        await this.page.waitForTimeout(2000);
+        const reject_modal = await this.page.locator(this.reject_confirm_modal);
+        const isVisible = await reject_modal.isVisible();
+        if (isVisible) {
+            const reject_reason_field = await this.page.locator(this.reject_reason_field);
+            await reject_reason_field.fill(approval_data.reject_reason);
+            await this.page.click(this.reject_submit_button);
+            await this.page.waitForTimeout(2000);
+            console.log("Order already rejected");
+            expect(this.page.locator(this.order_id_in_list)).not.toBeVisible();
+        } else {
+            throw new Error("Reject modal tidak muncul");
+        }
+    }
+
+    async userValidateStatusAfterRejectedInList(approval_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateStatusAfterRejectedInList-----");
+        console.log("=========================================");
+
+        await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
+        const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
+        console.log("Order Status in list after reject: " + order_status);
+
+        if (approval_data.rejected_in_level == '1'){
+            expect(order_status).toEqual('Ditolak: '+approval_data.approver_name_1);
+            console.log("Rejected in level 1");
+        } else if (approval_data.rejected_in_level == '2'){
+            expect(order_status).toEqual('Ditolak: '+approval_data.approver_name_2);
+            console.log("Rejected in level 2");
+        } else if (approval_data.rejected_in_level == '3'){
+            expect(order_status).toEqual('Ditolak: '+approval_data.approver_name_3);
+            console.log("Rejected in level 3");
+        }
+        
+        expect(this.page.locator(this.approve_button)).not.toBeVisible();
+        expect(this.page.locator(this.reject_button)).not.toBeVisible();
+        console.log("Approve & Reject button not visible after order rejected");
+    }
+
+    async userValidateActionButtonNotVisible() {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateActionButtonNotVisible-----");
+        console.log("=========================================");
+
+        await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
+
+        await expect(this.page.locator(this.approve_button)).not.toBeVisible();
+        await expect(this.page.locator(this.reject_button)).not.toBeVisible();
+        console.log("Approve and Reject button not visible as expected");
+    }
+}
 module.exports = { salesAppsPesananPage };

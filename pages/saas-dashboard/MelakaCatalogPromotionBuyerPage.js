@@ -149,6 +149,7 @@ constructor(page) {
     this.entry_point_loyalty_btn = 'xpath=//div[@class="flex w-full flex-row justify-between"]'
     this.entry_point_login_b2c = '[data-testid="__button__b2c-login"]'
     this.total_voucher_digunakan = '[data-testid="catalog-loyalty-details__text__claimed-vouchers"]'
+    this.keluar_akun_button = '[data-testid="__button__logout"]'
 }
 
 async userGoToLoyaltyPage(){
@@ -2134,6 +2135,16 @@ async verifyB2bCatalog(catalog_data, ProductData){
     const productName = await this.page.locator(this.b2b_product_name_list).allTextContents();
     expect(productName).toContain(ProductData.product_name1);
     console.log("Product Name = " + productName)
+}
+
+async buyerClickKeluarButton(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP buyerClickKeluarButton-----");
+    console.log("=========================================");
+
+    await this.page.click(this.keluar_akun_button)
+    await this.page.waitForTimeout(3000); 
+    console.log("Klik tombol Keluar");
 }
 
 }
