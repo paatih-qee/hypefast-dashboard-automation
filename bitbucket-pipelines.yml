@@ -291,6 +291,28 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+#e2e-d2c-Cessa-sanity-test-non-login
+  - step: &e2e-d2c-Cessa-sanity-test-non-login
+      name: 'E2E D2C Cessa Sanity Test Non Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @cessaProdNonLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#e2e-d2c-Cessa-sanity-test-login
+  - step: &e2e-d2c-Cessa-sanity-test-login
+      name: 'E2E D2C Cessa Sanity Test Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @cessaProdLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
 #e2e-d2c-cessa-smoke-test-login
   - step: &e2e-d2c-cessa-smoke-test-login
       name: 'E2E D2C Cessa Smoke Test Login'
@@ -299,6 +321,50 @@ steps:
         - node
       script:
         - npx playwright test --grep @cessaLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#e2e-d2c-luxcrime-sanity-test-non-login
+  - step: &e2e-d2c-luxcrime-sanity-test-non-login
+      name: 'E2E D2C Luxcrime Sanity Test Non Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @luxcrimeProdNonLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#e2e-d2c-luxcrime-sanity-test-login
+  - step: &e2e-d2c-luxcrime-sanity-test-login
+      name: 'E2E D2C Luxcrime Sanity Test Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @luxcrimeProdLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#e2e-d2c-bohopanna-sanity-test-non-login
+  - step: &e2e-d2c-bohopanna-sanity-test-non-login
+      name: 'E2E D2C Bohopanna Sanity Test Non Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @bohoProdNonLogin --project=desktop --retries=1 --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
+#e2e-d2c-bohopanna-sanity-test-login
+  - step: &e2e-d2c-bohopanna-sanity-test-login
+      name: 'E2E D2C Bohopanna Sanity Test Login'
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @bohoProdLogin --project=desktop --retries=1 --reporter=line,html
       artifacts:
         - playwright-report/**
         - test-results/**
@@ -731,7 +797,7 @@ pipelines:
         - step: *trigger-watch-pipeline
         - step: *prod-pipeline-test
         - step: *end-check
-    # test automation untuk sanity deployment ---------------------------------------------------------------
+    # test automation untuk sanity Melaka deployment ---------------------------------------------------------------
     for-deployment-melaka-sanity-test:
       - variables:
         - name: JIRA_ISSUE_KEY
@@ -753,6 +819,66 @@ pipelines:
         - step: *production-promosi-ongkir-e2e-dekstop-serial
         - step: *production-cashier-promotion
         - step: *e2e_inventory_stock_in_dekstop_production
+      # must be final step
+      - step: *end-check
+    # test automation untuk sanity Cessa deployment ---------------------------------------------------------------
+    for-deployment-cessa-sanity-test:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=sanity_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *trigger-watch-pipeline
+        - step: *e2e-d2c-Cessa-sanity-test-non-login
+        - step: *e2e-d2c-Cessa-sanity-test-login
+        - step: *end-check
+      # must be final step
+      - step: *end-check
+  # test automation untuk sanity Luxcrime deployment ---------------------------------------------------------------
+    for-deployment-luxcrime-sanity-test:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=sanity_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *trigger-watch-pipeline
+        - step: *e2e-d2c-luxcrime-sanity-test-non-login
+        - step: *e2e-d2c-luxcrime-sanity-test-login
+        - step: *end-check
+      # must be final step
+      - step: *end-check
+  # test automation untuk sanity Bohopanna deployment ---------------------------------------------------------------
+    for-deployment-bohopanna-sanity-test:
+      - variables:
+        - name: JIRA_ISSUE_KEY
+          default: ""
+      - step: *jira-issue-check
+      - step:
+          name: "Setup environment variables"
+          script:
+            - echo "export CURRENT_TEST=sanity_test CURRENT_STATE=test_running" > .envs
+          artifacts:
+            - .envs
+      - step: *install-dependencies
+      - parallel:
+        - step: *trigger-watch-pipeline
+        - step: *e2e-d2c-bohopanna-sanity-test-non-login
+        - step: *e2e-d2c-bohopanna-sanity-test-login
+        - step: *end-check
       # must be final step
       - step: *end-check
     watch-pipeline:
