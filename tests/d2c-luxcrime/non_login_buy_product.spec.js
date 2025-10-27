@@ -18,7 +18,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Buyer buy single product non login ( tags:@d2cLuxcrime @luxcrime1 @luxcrimeNonLogin)', async ({page})=>
+test('Buyer buy single product non login ( tags:@d2cLuxcrime @luxcrime1 @luxcrimeNonLogin @luxcrimeNonLogin1)', async ({page})=>
 {
     const d2c_luxcrime_url = 'https://stg-luxcrime-staging.kinsta.cloud/'
     const product_data = { search: 'Luxcrime Perfecting Cover Cushion', name: 'Luxcrime Perfecting Cover Cushion – Velvet Matte SPF 50 PA ++', shade: 'C01', size: 'Normal', name2:'', name3:'' };

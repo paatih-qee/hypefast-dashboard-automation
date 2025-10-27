@@ -234,7 +234,7 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
 
 });
 
-test('Login Buyer buy single product on prod ( tags: @d2cLuxcrime @luxcrimeLogin @luxcrimeProdLogin @luxcrimeProdLogin1 )', async ({page})=>
+test('Login Buyer buy single product on prod ( tags: @d2cLuxcrime @luxcrimeProdLogin @luxcrimeProdLogin1 )', async ({page})=>
 {
     const d2c_luxcrime_url = 'https://luxcrime.com/'
     const user_data = {username:'muhamad.fatih@freelance.hypefast.id', password:'Masuk123!'}

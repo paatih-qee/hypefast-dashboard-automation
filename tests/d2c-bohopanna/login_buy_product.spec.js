@@ -239,7 +239,7 @@ test('Login Buyer Batalkan Pesanan x  ( tags: @bohoLogin @d2cBoho @BohoLogin3 @b
     });
 
 
-test('Login Buyer buy single product on prod ( tags: @bohoLogin @bohoProdLogin @d2cBoho @bohoProdLogin1 )', async ({page})=>
+test('Login Buyer buy single product on prod ( tags: @d2cBoho @bohoProdLogin  @bohoProdLogin1 )', async ({page})=>
 {
     const d2c_boho_url = 'https://bohopanna.com/'
     const user_data = {username:'muhamad.fatih@freelance.hypefast.id', password:'Masuk123!'}

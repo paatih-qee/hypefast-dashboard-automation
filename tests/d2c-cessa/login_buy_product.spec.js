@@ -236,22 +236,7 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
 
     });
 
-    test('Login Buyer Batalkan Pesanan  ( tags: @detaillog )', async ({page})=>
-        {
-            const d2c_cessa_url = 'https://stg-cessa-stgcessa.kinsta.cloud/'
-            const user_data = {username:'sdetautomation', password:'Masuk123!'}
-            
-            await cessaHomePage.goToCessaPage(d2c_cessa_url);
-            await cessaHomePage.userClickUserIcon();
-        
-            await cessaMyAccountPage.userInputUserName(user_data);
-            await cessaMyAccountPage.userInputPassword(user_data);
-            await cessaMyAccountPage.userClickLoginButton();
-            await cessaMyAccountPage.getdatacontainerOrderDetail()
-});
-
-
-test('Login Buyer buy single product on prod ( tags: @cessaLogin @d2cCessa @cessaProdLogin @cessaProdLogin1 )', async ({page})=>
+test('Login Buyer buy single product on prod ( tags: @d2cCessa @cessaProdLogin @cessaProdLogin1 )', async ({page})=>
 {
     const d2c_cessa_url = 'https://cessanatural.com/'
     const user_data = {username:'muhamad.fatih@freelance.hypefast.id', password:'Masuk123!'}
@@ -305,21 +290,3 @@ test('Login Buyer buy single product on prod ( tags: @cessaLogin @d2cCessa @cess
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data, voucher_code, promotion);
 
 });
-
-
-    test('Login Buyer Melihat Pesanan ( tags: @cessaLihatOrder )', async ({page})=>
-        {
-            const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud/'
-            const user_data = {username:'sdetautomation2', password:'Masuk123!'}
-            const SucessOrderData = { order_number:'4278', transaction_date:'', order_total:'', email_order:'', payment_method:''}
-
-            await cessaHomePage.goToCessaPage(d2c_cessa_url);
-            await cessaHomePage.userClickUserIcon();
-
-            await cessaMyAccountPage.userInputUserName(user_data);
-            await cessaMyAccountPage.userInputPassword(user_data);
-            await cessaMyAccountPage.userClickLoginButton();
-            await cessaMyAccountPage.buyerGoToMyAccountPage();
-            await cessaMyAccountPage.userClickPesananSaya();
-            await cessaMyAccountPage.userClickLihatOrderanButton(SucessOrderData);
-    });

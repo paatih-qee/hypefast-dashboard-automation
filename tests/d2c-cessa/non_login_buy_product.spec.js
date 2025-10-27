@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('Buyer buy single product non login ( tags:@d2cCessa @cessa1 @cessaNonLogin)', async ({page})=>
+test('Buyer buy single product non login ( tags:@d2cCessa @cessaNonLogin1 @cessaNonLogin)', async ({page})=>
 {
     const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
     const buyer_data = {first_name:'jajang', last_name:'sodara', email:'kuntulgandul@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
@@ -71,7 +71,7 @@ test('Buyer buy single product non login ( tags:@d2cCessa @cessa1 @cessaNonLogin
 
 });
 
-test('Buyer buy single product non login on Prod ( tags:@d2cCessa @cessa2 @cessaProdNonLogin @cessaProdNonLogin1)', async ({page})=>
+test('Buyer buy single product non login on Prod ( tags:@d2cCessa @cessaProdNonLogin @cessaProdNonLogin1)', async ({page})=>
 {
     const d2c_cessa_url = 'https://cessanatural.com/'
     const buyer_data = {first_name:'TEST-CES-SDET-2025', last_name:'', email:'test-ces-sdet-2025@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'ini untuk keperluan TESTING yaaa'}
@@ -114,8 +114,4 @@ test('Buyer buy single product non login on Prod ( tags:@d2cCessa @cessa2 @cessa
 
 });
 
-test('checkoutpayment  ( tags: @cessa2)', async ({page})=>{
-    await cessaOrderPaymentPage.payment();
-    await cessaOrderPaymentPage.viewAllDataOrderInPopupPayment()
-    await cessaOrderPaymentPage.getdataproduct1();
-});
+
