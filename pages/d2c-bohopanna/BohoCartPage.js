@@ -84,71 +84,113 @@ class BohoCartPage{
         }
     }
 
-    async userCheckPromotionAplied(promotion){
-        console.log(`--------------------------------`);
-        console.log(`steps : userCheckPromotionAplied`);
+    async userCheckFreeProductInCart(promotion){
         console.log(`------------------------------------`); 
-        await this.page.waitForTimeout(3000);
+        console.log(`user Check Free Product In Cart`);
+        console.log(`------------------------------------`);
+        
+        try {
+            // periksa snackbar free product
+            const snackbarPromo = this.page.locator(this.snackbar, { hasText: 'Promo Gratis' });
+            const snackbarPromoCount = await snackbarPromo.count();
 
-        const snackbarCount = await this.page.locator(this.snackbar).count();
-        if (snackbarCount > 0) {
-        // cek apakah ada notifikasi diskon gratis prodak 
-        //await this.page.locator(this.snackbar).waitFor({ state: 'visible', timeout: 30000 });
-        const snackbarText = (await this.page.locator(this.snackbar).textContent()).trim();
-        console.log(`Snackbar message: ${snackbarText}`);
-        if (snackbarText.startsWith('Promo Gratis Produk')) {
-            
-            const locators_product_name_list = this.page.locator(this.product_name_list);
-            const locators_product_price_list = this.page.locator(this.product_price);
-            const locators_product_subtotal_list = this.page.locator(this.subtotal_price);
-            const locators_product_Qtt_list = this.page.locator(this.product_qtt);
+            console.log(`Ada ${snackbarPromoCount} snackbar promo gratis produk ditemukan`);
 
-            const count = await locators_product_name_list.count();
-            console.log(count);
-
-                if (count === 0) {
-                    console.log("Tidak ada produk di cart.");
-                    return;
+            if (snackbarPromoCount > 0) {
+                for (let i = 0; i < snackbarPromoCount; i++) {
+                    const currentSnackbar = snackbarPromo.nth(i);
+                    
+                    const snackbarText = await currentSnackbar.textContent();
+                    console.log(`Snackbar ${i+1} Text: ${snackbarText.trim()}`);
                 }
-            const lastProductName = await locators_product_name_list.nth(count-2 ).textContent();
-            console.log(`Nama produk terakhir di cart: ${lastProductName ? lastProductName.trim() : ''}`);
-            const product_free_name = lastProductName ? lastProductName.trim() : '';
-            promotion.product_free_name = product_free_name;
+            }
 
-            const lastProductPrice = await locators_product_price_list.last().textContent();
-            console.log(`harga produk terakhir di cart: ${lastProductPrice ? lastProductPrice.trim() : ''}`);
-            const lastProductPriceInt = parseInt(lastProductPrice.replace(/\D/g, ""));
-            promotion.product_free_price = lastProductPriceInt;
+            // periksa free product dan ambil datanya
+            const freeProducts = this.page.locator(this.product_container, { hasText: 'Free' });
+            const freeProductCount = await freeProducts.count();
 
-            const lastTotalProductPrice = await locators_product_subtotal_list.last().textContent();
-            console.log(`subtotal produk terakhir di cart: ${lastTotalProductPrice ? lastTotalProductPrice.trim() : ''}`);
-            const lastTotalProductPriceInt = parseInt(lastTotalProductPrice.replace(/\D/g, ""));
-            promotion.product_free_total_price = lastTotalProductPriceInt;    
+            if (freeProductCount === 0 && snackbarPromoCount > 0) {
+                throw new Error('Inconsistent state: ada snackbar promo tapi gaada produk gratisnya');
+            }
 
-            const lastProductQtt = await locators_product_Qtt_list.nth(count - 3).textContent();
-            console.log(`qtt free prodak : ${lastProductQtt ? lastProductQtt.trim() : ''}`);
-            const product_free_qtt = lastProductQtt ? lastProductQtt.trim() : '';
-            promotion.product_free_qtt = product_free_qtt;
+            if (freeProductCount > 0) {
+                console.log(`\nAda ${freeProductCount} produk gratis nih, mengambil datanya...`);
 
-            var free_product_value = await this.page.locator(this.free_product_value).nth(3).textContent();
-            console.log(`discount free product  : `, free_product_value);
-            promotion.free_product_value = free_product_value;
-        }      
-        else{
-            console.log(`Promo Gratis Produk tidak ditemukan`);
+                for (let i = 0; i < freeProductCount; i++) {
+                    const currentProduct = freeProducts.nth(i);
+                    const suffix = i === 0 ? '' : `_${i + 1}`;
+
+                    // ambil product name
+                    const nameElement = await currentProduct.locator(this.product_name + ' a:not(.delete)').count() > 0 
+                        ? currentProduct.locator(this.product_name + ' a:not(.delete)')
+                        : currentProduct.locator(this.product_name);
+                    const name = (await nameElement.textContent()).split('Hapus')[0].trim();
+
+                    // ambil data lainnya
+                    const price = await currentProduct.locator(this.product_price).textContent();
+                    const qty = await currentProduct.locator(this.product_qtt).textContent();
+                    const subtotal = await currentProduct.locator(this.subtotal_price).textContent();
+                    const discount = await currentProduct.getByRole('definition').textContent();
+
+                    // simpen ke data testing
+                    promotion[`product_free_name${suffix}`] = name;
+                    promotion[`product_free_price${suffix}`] = parseInt(price.replace(/\D/g, ""));
+                    promotion[`product_free_qtt${suffix}`] = parseInt(qty);
+                    promotion[`product_free_total_price${suffix}`] = parseInt(subtotal.replace(/\D/g, ""));
+                    promotion[`free_product_value${suffix}`] = discount.trim();
+
+                    console.log(`\n--- Free Product ${i + 1} ---`);
+                    console.log(`Name     : ${promotion[`product_free_name${suffix}`]}`);
+                    console.log(`Price    : ${promotion[`product_free_price${suffix}`]}`);
+                    console.log(`Quantity : ${promotion[`product_free_qtt${suffix}`]}`);
+                    console.log(`Subtotal : ${promotion[`product_free_total_price${suffix}`]}`);
+                    console.log(`Discount : ${promotion[`free_product_value${suffix}`]}`);
+                }
+            } else {
+                console.log('Ga ada produk gratis nih?');
+            }
+        } catch (error) {
+            console.log('Error checking free products:', error);
+            throw error;
         }
-        } else {
-            console.log(`No snackbar notification found`);
-        }
-        // cek value diskon ongkir 
-        if (promotion.diskon_ongkir = 'yes'){
-            const promotion_ongkir_value = await this.page.locator(this.promotion_ongkir_value).nth(8).textContent();
-            promotion.diskon_ongkir_value = parseInt(promotion_ongkir_value.replace(/\D/g, ""));
-            console.log(`Diskon ongkir value extracted : ${promotion.diskon_ongkir_value}`);
-        }
-        else { 
-            console.log(`Diskon ongkir tidak ditemukan`);
-            promotion.diskon_ongkir_value = 0;
+    }
+
+    async userCheckAppliedCoupon(promotion) {
+        console.log(`------------------------------------`); 
+        console.log(`user Check Coupon Applied In Cart`);
+        console.log(`------------------------------------`);
+
+        try {
+            // periksa kupon dan ambil datanya
+            const coupons = this.page.locator('tr[class^="cart-discount coupon-"]');
+            const couponCount = await coupons.count();
+
+            if (couponCount > 0) {
+                console.log(`\nFound ${couponCount} coupons`);
+
+                for (let i = 0; i < couponCount; i++) {
+                    const currentCoupon = coupons.nth(i);
+                    const suffix = i === 0 ? '' : `_${i + 1}`;
+
+                    const name = await currentCoupon.locator('th').textContent();
+                    const value = await currentCoupon.locator(`[data-title='${name.trim()}']`).textContent();
+
+                    promotion[`voucher_name${suffix}`] = name.trim();
+                    promotion[`voucher_value${suffix}`] = parseInt(value.replace(/\D/g, ""));
+
+                    console.log(`\n--- Coupon ${i + 1} ---`);
+                    console.log(`Name  : ${name.trim()}`);
+                    console.log(`Value : ${parseInt(value.replace(/\D/g, ""))}`);
+                }
+            } else {
+                console.log('\nNo coupons applied');
+            }
+
+            return promotion;
+
+        } catch (error) {
+            console.error('Error checking coupons:', error);
+            throw error;
         }
     }
 

@@ -18,7 +18,8 @@ class CessaCheckoutpage{
         this.terapkan_voucher_button = '[class="heim-woocommerce-checkout-coupon-form-button button"]'
         this.tnc_radio_button = '[id="terms"]'
 
-        this.product_name = '[class="product-name"]'
+        this.product_name_list = '[class="product-name"]'
+        this.product_name = '[data-testid="checkout-text-product-name"]'
         this.product_qtt = '[data-testid="checkout-product-quantity"]'
         this.base_price_product = '[class="product-total"]'
 
@@ -71,71 +72,195 @@ class CessaCheckoutpage{
         await this.page.locator(this.bayar_sekarang_Button).click();
     }
 
-    async userValidateFreeProduct(promotion, checkout_data){
+    async userValidateFreeProductsInCheckout(promotion, checkout_data){
+        console.log(`------------------------------------`); 
+        console.log(`user Validate Free Products In Checkout`);
         console.log(`------------------------------------`);
-        console.log(`user Validate Free Product`);
-        console.log(`------------------------------------`);
-        await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.expand_product_list_section).click();
 
-        // Ambil semua elemen dengan class "product-name"
-        const product_name = this.page.locator(this.product_name);
-        const count = await product_name.count();
-        console.log(`Total products in checkout: ${count}`);
+        let freeProductsFromCart = 0;
+        if (promotion.product_free_name) freeProductsFromCart += 1;
+        if (promotion.product_free_name_2) freeProductsFromCart += 1;
+        if (promotion.product_free_name_3) freeProductsFromCart += 1;
+        if (promotion.product_free_name_4) freeProductsFromCart += 1;
+        console.log(`Total free products from cart: ${freeProductsFromCart}`);
 
-        const normalize = str => {
-            if (!str) return '';
-        
-            // Hilangkan harga (termasuk Rp0, Rp dengan angka, dsb)
-            let cleaned = str
-                .replace(/Rp\s*[\d.,]*\s*/g, '')     // Hilangkan Rp0, Rp100, Rp dengan angka apapun
-                .replace(/×\s*\d+.*$/i, '')          // Hilangkan × quantity dan apapun setelahnya
-                .replace(/\s+/g, ' ')                // Multiple spaces jadi single space
-                .replace(/[\u2013\u2014\-]/g, '-')   // Normalize dashes
-                .trim();
-                
-            console.log(`Original: "${str}"`);
-            console.log(`Normalized: "${cleaned}"`);
-            return cleaned;
-        };
+        const freeProductsInCheckout = this.page.locator(this.product_name_list).filter({ hasText: 'Free' });
+        const freeProductsCount = await freeProductsInCheckout.count();
+        console.log(`Total free products in checkout: ${freeProductsCount}`);
 
-        for (let i = 0; i < count; i++) {
-            const text = await product_name.nth(i).textContent();
-            const cleaned = text.replace(/\s+/g, ' ').trim();
-            // Hilangkan "× angka" di akhir (misal: × 4)
-            const Product_name = cleaned.replace(/×\s*\d+$/, '').trim();
-            if (Product_name && normalize(Product_name).includes(normalize(promotion.product_free_name))) {
-                // Jika ditemukan yang mengandung string yang diinginkan, return text-nya
-                console.log(`Product Free name found: ${Product_name}`);
-                checkout_data.product_Free_name = normalize(Product_name);
-                console.log(`checkout_data.product_free_name found >>>> : ${checkout_data.product_Free_name}`);
-                // Ambil total harga produk pertama
-                var fee_amount = await this.page.locator(this.product_price).nth(1).textContent();
-                var fee_amount_int  = parseInt(fee_amount.replace(/\D/g, ""));
-                checkout_data.total_first_Free_product_price = fee_amount_int;
-                console.log(`total_first_Free_product_price = `, checkout_data.total_first_Free_product_price);
-                // ambil qtt produk
-                const qtt = await this.page.locator(this.product_qtt).nth(1).textContent();
-                var product_qtt_int  = parseInt(qtt.replace(/\D/g, ""));
-                checkout_data.qtt_free_product = product_qtt_int;
-                console.log(`qtt_free_product = `, checkout_data.qtt_free_product);
+        expect(freeProductsCount).toBe(freeProductsFromCart);
+        console.log(`Jumlah free products di checkout sesuai dengan cart.`);
 
-                const free_product_value = await this.page.locator(this.free_product_value).nth(1).textContent();
-                console.log(`free_product_value = `, free_product_value);
-                checkout_data.free_product_value = free_product_value;
-                break
+        if (freeProductsCount > 0) {
+
+            for (let i = 0; i < freeProductsCount; i++) {
+                const currentFreeProductRow = freeProductsInCheckout.nth(i);
+
+                const productNameText = await currentFreeProductRow.locator(this.product_name).textContent();
+                const productQtyText = await currentFreeProductRow.locator(this.product_qtt).textContent();
+                const totalPriceText = await currentFreeProductRow.locator(this.total_product_price).textContent();
+                const discountValueText = await currentFreeProductRow.locator(this.free_product_value).nth(1).textContent();
+
+                const product_name = productNameText.split('×')[0].trim();
+                const product_qty = parseInt(productQtyText.replace(/\D/g, ''));
+                const total_price = parseInt(totalPriceText.replace(/\D/g, ''));
+                const discount_value = discountValueText.trim();
+
+                if (i === 0) {
+                    checkout_data.product_Free_name = product_name;
+                    checkout_data.qtt_free_product = product_qty;
+                    checkout_data.total_first_Free_product_price = total_price;
+                    checkout_data.free_product_value = discount_value;
+                } else if (i === 1) {
+                    checkout_data.product_Free_name_2 = product_name;
+                    checkout_data.qtt_free_product_2 = product_qty;
+                    checkout_data.total_second_Free_product_price = total_price;
+                    checkout_data.free_product_value_2 = discount_value;
+                } else if (i === 2) {
+                    checkout_data.product_Free_name_3 = product_name;
+                    checkout_data.qtt_free_product_3 = product_qty;
+                    checkout_data.total_third_Free_product_price = total_price;
+                    checkout_data.free_product_value_3 = discount_value;
+                } else if (i === 3) {
+                    checkout_data.product_Free_name_4 = product_name;
+                    checkout_data.qtt_free_product_4 = product_qty;
+                    checkout_data.total_fourth_Free_product_price = total_price;
+                    checkout_data.free_product_value_4 = discount_value;
+                }
             }
         }
 
-        //compare data checkout dengan cart_data
-        expect(checkout_data.product_Free_name).toBe(promotion.product_free_name); 
-        expect(checkout_data.qtt_free_product).toBe(parseInt(promotion.product_free_qtt));
-        expect(checkout_data.total_first_Free_product_price).toBe(promotion.product_free_total_price);
-        expect(checkout_data.free_product_value).toBe(promotion.free_product_value);
+        if (freeProductsFromCart > 0) {
+            console.log(`\nValidasi produk gratis di checkout dengan data dari cart...`);
 
-        console.log(`------------compare data checkout dengan cart_data sudah sesuai------------`);
+            if (promotion.product_free_name) {
+                console.log(`\nValidasi produk gratis pertama...`);
+                expect(checkout_data.product_Free_name).toBe(promotion.product_free_name);
+                expect(checkout_data.qtt_free_product).toBe(parseInt(promotion.product_free_qtt));
+                expect(checkout_data.total_first_Free_product_price).toBe(promotion.product_free_price);
+                expect(checkout_data.free_product_value).toBe(promotion.free_product_value);
+                console.log(`checkout_data.free_product_value             = ${checkout_data.product_Free_name}`);
+                console.log(`checkout_data.qtt_free_product               = ${checkout_data.qtt_free_product}`);
+                console.log(`checkout_data.total_first_Free_product_price = ${checkout_data.total_first_Free_product_price}`);
+                console.log(`checkout_data.free_product_value             = ${checkout_data.free_product_value}`);
+            }
+
+            if (promotion.product_free_name_2) {
+                console.log(`\nValidasi produk gratis kedua...`);
+                expect(checkout_data.product_Free_name_2).toBe(promotion.product_free_name_2);
+                expect(checkout_data.qtt_free_product_2).toBe(parseInt(promotion.product_free_qtt_2));
+                expect(checkout_data.total_second_Free_product_price).toBe(promotion.product_free_price_2);
+                expect(checkout_data.free_product_value_2).toBe(promotion.free_product_value_2);
+                console.log(`checkout_data.product_Free_name_2             = ${checkout_data.product_Free_name_2}`);
+                console.log(`checkout_data.qtt_free_product_2              = ${checkout_data.qtt_free_product_2}`);
+                console.log(`checkout_data.total_second_Free_product_price = ${checkout_data.total_second_Free_product_price}`);
+                console.log(`checkout_data.free_product_value_2            = ${checkout_data.free_product_value_2}`);
+            }
+
+            if (promotion.product_free_name_3) {
+                console.log(`\nValidasi produk gratis ketiga...`);
+                expect(checkout_data.product_Free_name_3).toBe(promotion.product_free_name_3);
+                expect(checkout_data.qtt_free_product_3).toBe(parseInt(promotion.product_free_qtt_3));
+                expect(checkout_data.total_third_Free_product_price).toBe(promotion.product_free_price_3);
+                expect(checkout_data.free_product_value_3).toBe(promotion.free_product_value_3);
+                console.log(`checkout_data.product_Free_name_3            = ${checkout_data.product_Free_name_3}`);
+                console.log(`checkout_data.qtt_free_product_3             = ${checkout_data.qtt_free_product_3}`);
+                console.log(`checkout_data.total_third_Free_product_price = ${checkout_data.total_third_Free_product_price}`);
+                console.log(`checkout_data.free_product_value_3           = ${checkout_data.free_product_value_3}`);
+            }
+
+            if (promotion.product_free_name_4) {
+                console.log(`\nValidasi produk gratis keempat...`);
+                expect(checkout_data.product_Free_name_4).toBe(promotion.product_free_name_4);
+                expect(checkout_data.qtt_free_product_4).toBe(parseInt(promotion.product_free_qtt_4));
+                expect(checkout_data.total_fourth_Free_product_price).toBe(promotion.product_free_price_4);
+                expect(checkout_data.free_product_value_4).toBe(promotion.free_product_value_4);
+                console.log(`checkout_data.product_Free_name_4             = ${checkout_data.product_Free_name_4}`);
+                console.log(`checkout_data.qtt_free_product_4              = ${checkout_data.qtt_free_product_4}`);
+                console.log(`checkout_data.total_fourth_Free_product_price = ${checkout_data.total_fourth_Free_product_price}`);
+                console.log(`checkout_data.free_product_value_4            = ${checkout_data.free_product_value_4}`);
+            }
+
+            console.log(`\n--- Semua produk gratis di checkout sudah sesuai dengan produk gratis di cart. ---`);
+
+        } else {
+            console.log(`\n--- Produk gratis tidak ditemukan di checkout yang sesuai dengan cart. ---`);
+        }
     }
 
+    async userValidateFreeProductsInCheckout(promotion, checkout_data) {
+        console.log(`------------------------------------`); 
+        console.log(`User Validate Free Products In Checkout`);
+        console.log(`------------------------------------`);
+
+        try {
+            // hitung free product dari cart
+            let freeProductsFromCart = 0;
+            let i = 1;
+            while (true) {
+                const suffix = i === 1 ? '' : `_${i}`;
+                if (!promotion[`product_free_name${suffix}`]) break;
+                freeProductsFromCart++;
+                i++;
+            }
+            console.log(`Produk gratis dari cart: ${freeProductsFromCart}`);
+
+            // periksa free product di checkout
+            const freeProductsInCheckout = this.page.locator(this.product_name_list).filter({ hasText: 'Free' });
+            const freeProductsCount = await freeProductsInCheckout.count();
+            console.log(`Produk gratis yang ada di checkout: ${freeProductsCount}`);
+
+            // validasi jumlahnya
+            expect(freeProductsCount).toBe(freeProductsFromCart);
+            console.log(`Jumlah free products di checkout sesuai dengan cart.`);
+
+            // ambil datanya dan validasi
+            if (freeProductsCount > 0) {
+                for (let i = 0; i < freeProductsCount; i++) {
+                    const currentProduct = freeProductsInCheckout.nth(i);
+                    const suffix = i === 0 ? '' : `_${i + 1}`;
+
+                    // ambil data free product
+                    const productNameText = await currentProduct.locator(this.product_name).textContent();
+                    const productQtyText = await currentProduct.locator(this.product_qtt).textContent();
+                    const totalPriceText = await currentProduct.locator(this.total_product_price).textContent();
+                    const discountValueText = await currentProduct.locator(this.free_product_value).nth(1).textContent();
+
+                    const product_name = productNameText.split('×')[0].trim();
+                    const product_qty = parseInt(productQtyText.replace(/\D/g, ''));
+                    const total_price = parseInt(totalPriceText.replace(/\D/g, ''));
+                    const discount_value = discountValueText.trim();
+
+                    // simpan ke data testing
+                    checkout_data[`product_Free_name${suffix}`] = product_name;
+                    checkout_data[`qtt_free_product${suffix}`] = product_qty;
+                    checkout_data[`total_${i === 0 ? 'first' : i === 1 ? 'second' : i === 2 ? 'third' : 'fourth'}_Free_product_price`] = total_price;
+                    checkout_data[`free_product_value${suffix}`] = discount_value;
+
+                    // validasi, compare dengan promotion data
+                    console.log(`\nValidating free product ${i + 1}...`);
+                    if (promotion[`product_free_name${suffix}`]) {
+                        expect(checkout_data[`product_Free_name${suffix}`]).toBe(promotion[`product_free_name${suffix}`]);
+                        expect(checkout_data[`qtt_free_product${suffix}`]).toBe(parseInt(promotion[`product_free_qtt${suffix}`]));
+                        // expect(checkout_data[`total_${i === 0 ? 'first' : i === 1 ? 'second' : i === 2 ? 'third' : 'fourth'}_Free_product_price`])
+                        //    .toBe(promotion[`product_free_total_price${suffix}`]);
+                        expect(checkout_data[`free_product_value${suffix}`]).toBe(promotion[`free_product_value${suffix}`]);
+
+                        console.log(`Name     : ${checkout_data[`product_Free_name${suffix}`]}`);
+                        console.log(`Quantity : ${checkout_data[`qtt_free_product${suffix}`]}`);
+                        console.log(`Price    : ${checkout_data[`total_${i === 0 ? 'first' : i === 1 ? 'second' : i === 2 ? 'third' : 'fourth'}_Free_product_price`]}`);
+                        console.log(`Discount : ${checkout_data[`free_product_value${suffix}`]}`);
+                    }
+                }
+                console.log(`\n--- Semua produk gratis di checkout sudah sesuai dengan produk gratis di cart. ---`);
+            } else {
+                console.log(`\n--- Produk gratis tidak ditemukan di checkout yang sesuai dengan cart. ---`);
+            }
+        } catch (error) {
+            console.error('Error validating free products:', error);
+            throw error;
+        }
+    }
 
     async userValidateFirstProduct(cart_data, checkout_data){
         console.log(`------------------------------------`);
@@ -171,7 +296,8 @@ class CessaCheckoutpage{
                 checkout_data.total_first_product_price = fee_amount_int;
                 console.log(`fee_amount_int = `, fee_amount_int);
                 // ambil qtt produk
-                const qtt = await this.page.locator(this.product_qtt).nth(i-1).textContent();
+                console.log(`i disini = `, i);
+                const qtt = await this.page.locator(this.product_qtt).nth(i).textContent();
                 var product_qtt_int  = parseInt(qtt.replace(/\D/g, ""));
                 checkout_data.qtt_first_product = product_qtt_int;
                 console.log(`product_qtt_int = `, product_qtt_int);

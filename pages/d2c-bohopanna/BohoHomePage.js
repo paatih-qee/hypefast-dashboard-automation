@@ -14,6 +14,15 @@ class BohoHomePage{
 
     }
 
+    async userCloseBannerImageOnHomepage() {
+        console.log(`------------------------------------`); 
+        console.log(`user Close Banner Image on Homepage`);
+        console.log(`------------------------------------`);
+
+        await this.page.getByRole('button', { name: 'Close this module' }).click();
+        console.log("Banner Image Closed")
+    }
+
     async userChooseProduct(product_data) {
         console.log(`------------------------------------`); 
         console.log(`user Choose Product`);
@@ -34,7 +43,9 @@ class BohoHomePage{
         await this.page.locator(this.search_input).waitFor({ state: 'visible', timeout: 10000 });
         await this.page.waitForTimeout(2000);
         await this.page.locator(this.search_input).fill(product_data.search);
-        await this.page.locator(this.search_input).press('Enter');
+        await this.page.locator(this.search_input).press('Enter', {
+            timeout: 15000
+        });
         console.log(`Search text inputted: ${product_data.name}`);
     }
 
@@ -83,7 +94,11 @@ class BohoHomePage{
 
         console.log(`User choose product: ${product_data.name}`);
         await this.page.waitForTimeout(3000);
-        await this.page.locator(this.product_name_list, { hasText: product_data.name }).nth(0).click();
+        await this.page.locator(this.product_name_list, { hasText: product_data.name }).nth(0).click({
+            force: true,
+            timeout: 15000,
+            trial: true
+        });
         console.log(`Product ${product_data.name} selected`);
     }
 

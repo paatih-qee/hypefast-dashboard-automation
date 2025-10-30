@@ -12,6 +12,15 @@ class CessaHomePage{
         this.search_input = '[class="search-field"]';
     }
 
+    async userCloseBannerImageOnHomepage() {
+        console.log(`------------------------------------`); 
+        console.log(`user Close Banner Image on Homepage`);
+        console.log(`------------------------------------`);
+
+        await this.page.getByRole('button', { name: 'Close this module' }).click();
+        console.log("Banner Image Closed")
+    }
+
     async userInputSearch(product_data) {
         console.log(`------------------------------------`);
         console.log(`User Input Search`);       

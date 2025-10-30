@@ -145,6 +145,116 @@ class LuxcrimeCartPage{
         }
     }
 
+    async userCheckFreeProductInCart(promotion){
+        console.log(`------------------------------------`); 
+        console.log(`user Check Free Product In Cart`);
+        console.log(`------------------------------------`);
+        
+        try {
+            // periksa snackbar free product
+            const snackbarPromo = this.page.locator(this.snackbar, { hasText: 'Promo Freebies' });
+            const snackbarPromoCount = await snackbarPromo.count();
+
+            console.log(`Ada ${snackbarPromoCount} snackbar promo gratis produk ditemukan`);
+
+            if (snackbarPromoCount > 0) {
+                for (let i = 0; i < snackbarPromoCount; i++) {
+                    const currentSnackbar = snackbarPromo.nth(i);
+                    
+                    const snackbarText = await currentSnackbar.textContent();
+                    console.log(`Snackbar ${i+1} Text: ${snackbarText.trim()}`);
+                }
+            }
+
+            // periksa free product dan ambil datanya
+            const freeProducts = this.page.locator(this.product_container, { hasText: 'Free' });
+            const freeProductCount = await freeProducts.count();
+
+            if (freeProductCount === 0 && snackbarPromoCount > 0) {
+                throw new Error('Inconsistent state: ada snackbar promo tapi gaada produk gratisnya');
+            }
+
+            if (freeProductCount > 0) {
+                console.log(`\nAda ${freeProductCount} produk gratis nih, mengambil datanya...`);
+
+                for (let i = 0; i < freeProductCount; i++) {
+                    const currentProduct = freeProducts.nth(i);
+                    const suffix = i === 0 ? '' : `_${i + 1}`;
+
+                    // ambil product name
+                    const nameElement = await currentProduct.locator(this.product_name + ' a:not(.delete)').count() > 0 
+                        ? currentProduct.locator(this.product_name + ' a:not(.delete)')
+                        : currentProduct.locator(this.product_name);
+                    const name = (await nameElement.textContent()).split('Hapus')[0].trim();
+
+                    // ambil data lainnya
+                    const price = await currentProduct.locator(this.product_price).textContent();
+                    const qty = await currentProduct.locator(this.product_qtt).textContent();
+                    const subtotal = await currentProduct.locator(this.subtotal_price).textContent();
+                    const discount = await currentProduct.getByRole('definition').textContent();
+
+                    // simpen ke data testing
+                    promotion[`product_free_name${suffix}`] = name;
+                    promotion[`product_free_price${suffix}`] = parseInt(price.replace(/\D/g, ""));
+                    promotion[`product_free_qtt${suffix}`] = parseInt(qty);
+                    promotion[`product_free_total_price${suffix}`] = parseInt(subtotal.replace(/\D/g, ""));
+                    promotion[`free_product_value${suffix}`] = discount.trim();
+
+                    console.log(`\n--- Free Product ${i + 1} ---`);
+                    console.log(`Name     : ${promotion[`product_free_name${suffix}`]}`);
+                    console.log(`Price    : ${promotion[`product_free_price${suffix}`]}`);
+                    console.log(`Quantity : ${promotion[`product_free_qtt${suffix}`]}`);
+                    console.log(`Subtotal : ${promotion[`product_free_total_price${suffix}`]}`);
+                    console.log(`Discount : ${promotion[`free_product_value${suffix}`]}`);
+                }
+            } else {
+                console.log('Ga ada produk gratis nih?');
+            }
+        } catch (error) {
+            console.log('Error checking free products:', error);
+            throw error;
+        }
+    }
+
+    async userCheckAppliedCoupon(promotion) {
+        console.log(`------------------------------------`); 
+        console.log(`user Check Coupon Applied In Cart`);
+        console.log(`------------------------------------`);
+
+        try {
+            // periksa kupon dan ambil datanya
+            const coupons = this.page.locator('tr[class^="cart-discount coupon-"]');
+            const couponCount = await coupons.count();
+
+            if (couponCount > 0) {
+                console.log(`\nFound ${couponCount} coupons`);
+
+                for (let i = 0; i < couponCount; i++) {
+                    const currentCoupon = coupons.nth(i);
+                    const suffix = i === 0 ? '' : `_${i + 1}`;
+
+                    const name = await currentCoupon.locator('th').textContent();
+                    const value = await currentCoupon.locator(`[data-title='${name.trim()}']`).textContent();
+
+                    promotion[`voucher_name${suffix}`] = name.trim();
+                    promotion[`voucher_value${suffix}`] = parseInt(value.replace(/\D/g, ""));
+
+                    console.log(`\n--- Coupon ${i + 1} ---`);
+                    console.log(`Name  : ${name.trim()}`);
+                    console.log(`Value : ${parseInt(value.replace(/\D/g, ""))}`);
+                }
+            } else {
+                console.log('\nNo coupons applied');
+            }
+
+            return promotion;
+
+        } catch (error) {
+            console.error('Error checking coupons:', error);
+            throw error;
+        }
+    }
+
     async userCheckfirstProductInCart(cart_data, pdp_data){
         console.log(`------------------------------------`); 
         console.log(`user Check first Product In Cart`);
