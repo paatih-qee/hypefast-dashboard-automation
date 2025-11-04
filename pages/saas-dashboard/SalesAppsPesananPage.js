@@ -69,6 +69,7 @@ class salesAppsPesananPage{
         this.voucher_transaction_code_in_detail = '[data-testid="sales-order-detail-modal__promo-0__label"]';
         this.voucher_product_1_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__voucher__value"]';
         this.voucher_product_2_in_detail = '[data-testid="sales-order-detail-modal__products__1-0__voucher__value"]';
+        this.kembali_button_in_detail = '[data-testid="sales-order-detail-modal__button__back"]';
     }   
 
     async validateOrderNoNeedApprovalInList(OrderData) {
@@ -192,10 +193,6 @@ class salesAppsPesananPage{
         console.log("Order ID in list: " + order_id);
         expect(order_id).toEqual(OrderData.Order_id);
 
-        const order_status = await this.page.textContent(this.order_status_in_list);
-        console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`);
-
         const total_harga = await this.page.textContent(this.total_harga_in_list);
         const total_harga_int = parseInt(total_harga.replace(/\D/g, ""));
         console.log("Total Harga in list: " + total_harga);
@@ -261,15 +258,44 @@ class salesAppsPesananPage{
         expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
     }
 
+    async userValidateOrderNeedApprovalLevel1StatusInList(approval_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateOrderNeedApprovalLevel1StatusInList-----");
+        console.log("=========================================");
+        await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
+
+        const order_status = await this.page.textContent(this.order_status_in_list);
+        console.log("Order Status in list: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`);
+    }
+
+    async userValidateOrderNeedApprovalLevel2StatusInList(approval_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateOrderNeedApprovalLevel2StatusInList-----");
+        console.log("=========================================");
+        await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
+
+        const order_status = await this.page.textContent(this.order_status_in_list);
+        console.log("Order Status in list: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_2}`);
+    }
+
+    async userValidateOrderNeedApprovalLevel3StatusInList(approval_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateOrderNeedApprovalLevel3StatusInList-----");
+        console.log("=========================================");
+        await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
+
+        const order_status = await this.page.textContent(this.order_status_in_list);
+        console.log("Order Status in list: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_3}`);
+    }
+
     async userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode) {
         console.log("=========================================");
         console.log("------ANDA BERADA DI STEP userValidateOrderDetailInSalesApps-----");
         console.log("=========================================");
         await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
-
-        const order_status = await this.page.textContent(this.order_status_in_detail);
-        console.log("Order Status in detail: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`); 
 
         const salesperson_name = await this.page.textContent(this.salesperson_name_in_detail);
         console.log("Salesperson Name in detail: " + salesperson_name);
@@ -299,6 +325,39 @@ class salesAppsPesananPage{
         const catatan_pembeli = await this.page.textContent(this.catatan_in_detail);
         console.log("Catatan in detail: " + catatan_pembeli);
         expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
+    }
+
+    async userValidateOrderNeedApprovalLevel1StatusInDetail(approval_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateOrderNeedApprovalLevel1StatusInDetail-----");
+        console.log("=========================================");
+        await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
+
+        const order_status = await this.page.textContent(this.order_status_in_detail);
+        console.log("Order Status in detail: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`);
+    }
+    
+    async userValidateOrderNeedApprovalLevel2StatusInDetail(approval_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateOrderNeedApprovalLevel2StatusInDetail-----");
+        console.log("=========================================");
+        await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
+
+        const order_status = await this.page.textContent(this.order_status_in_detail);
+        console.log("Order Status in detail: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_2}`);
+    }
+
+    async userValidateOrderNeedApprovalLevel3StatusInDetail(approval_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateOrderNeedApprovalLevel3StatusInDetail-----");
+        console.log("=========================================");
+        await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
+
+        const order_status = await this.page.textContent(this.order_status_in_detail);
+        console.log("Order Status in detail: " + order_status);
+        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_3}`);
     }
 
     async userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData) {
@@ -673,20 +732,21 @@ class salesAppsPesananPage{
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
         console.log("Order Status in list after approve: " + order_status);
 
-        //order hanya butuh approval sampai level 1 saja
-        if (approval_data.approval_levels_completed == '1'){
-            expect(order_status).toEqual('Disetujui: '+approval_data.approver_name_1);
-            console.log("Approval levels completed is 1");
-        } 
-        //order hanya butuh approval sampai level 2 saja
-        else if (approval_data.approval_levels_completed == '2'){
-            expect(order_status).toEqual('Disetujui: '+approval_data.approver_name_2);
-            console.log("Approval levels completed is 2");
-        }
-        //order hanya butuh approval sampai level 3
-        else if (approval_data.approval_levels_completed == '3'){
-            expect(order_status).toEqual('Disetujui: '+approval_data.approver_name_3);
-            console.log("Approval levels completed is 3");
+        switch (approval_data.approval_levels_completed) {
+            case '1':
+                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_1);
+                console.log("Approval levels completed is 1");
+                break;
+            case '2':
+                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_2);
+                console.log("Approval levels completed is 2");
+                break;
+            case '3':
+                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_3);
+                console.log("Approval levels completed is 3");
+                break;
+            default:
+                throw new Error("Tidak ada approval level yang sesuai");
         }
         
         expect(this.page.locator(this.approve_button)).not.toBeVisible();
@@ -724,20 +784,89 @@ class salesAppsPesananPage{
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
         console.log("Order Status in list after reject: " + order_status);
 
-        if (approval_data.rejected_in_level == '1'){
-            expect(order_status).toEqual('Ditolak: '+approval_data.approver_name_1);
-            console.log("Rejected in level 1");
-        } else if (approval_data.rejected_in_level == '2'){
-            expect(order_status).toEqual('Ditolak: '+approval_data.approver_name_2);
-            console.log("Rejected in level 2");
-        } else if (approval_data.rejected_in_level == '3'){
-            expect(order_status).toEqual('Ditolak: '+approval_data.approver_name_3);
-            console.log("Rejected in level 3");
+        switch (approval_data.rejected_in_level) {
+            case '1':
+                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_1);
+                console.log("Rejected in level 1");
+                break;
+            case '2':
+                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_2);
+                console.log("Rejected in level 2");
+                break;
+            case '3':
+                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_3);
+                console.log("Rejected in level 3");
+                break;
+            default:
+                throw new Error("Tidak ada reject level yang sesuai");
         }
         
         expect(this.page.locator(this.approve_button)).not.toBeVisible();
         expect(this.page.locator(this.reject_button)).not.toBeVisible();
         console.log("Approve & Reject button not visible after order rejected");
+    }
+
+    async userValidateStatusAfterRejectedInDetail(approval_data) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateStatusAfterRejectedInDetail-----");
+        console.log("=========================================");
+
+        await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
+        const order_status = await this.page.textContent(this.order_status_in_detail);
+        console.log("Order Status in detail after reject: " + order_status);
+
+        switch (approval_data.rejected_in_level) {
+            case '1':
+                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_1);
+                console.log("Rejected in level 1");
+                break;
+            case '2':
+                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_2);
+                console.log("Rejected in level 2");
+                break;
+            case '3':
+                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_3);
+                console.log("Rejected in level 3");
+                break;
+            default:
+                throw new Error("Tidak ada reject level yang sesuai");
+        }
+        
+        expect(this.page.locator(this.approve_button)).not.toBeVisible();
+        expect(this.page.locator(this.reject_button)).not.toBeVisible();
+        console.log("Approve & Reject button not visible after order rejected");
+    }
+
+    async userValidateStatusInDetailAfterAllLevelsApproved(approval_data) {
+        // Validasi order detail jika semua level approval untuk order tersebut sudah disetujui
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateStatusInDetailAfterAllLevelsApproved-----");
+        console.log("=========================================");
+
+        await this.page.waitForSelector(this.order_detail_modal, { state: 'visible' });
+        const order_status = await this.page.textContent(this.order_status_in_detail);
+        console.log("Order Status in detail after approve: " + order_status);
+
+        switch (approval_data.approval_levels_completed) {
+            case '1':
+                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_1);
+                console.log("Approval levels completed is 1");
+                break;
+            case '2':
+                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_2);
+                console.log("Approval levels completed is 2");
+                break;
+            case '3':
+                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_3);
+                console.log("Approval levels completed is 3");
+                break;
+            default:
+                throw new Error("Tidak ada approval level yang sesuai");
+        }
+        
+        expect(this.page.locator(this.approve_button)).not.toBeVisible();
+        expect(this.page.locator(this.reject_button)).not.toBeVisible();
+        console.log("Approve & Reject button not visible after order approved");
     }
 
     async userValidateActionButtonNotVisible() {
@@ -750,6 +879,16 @@ class salesAppsPesananPage{
         await expect(this.page.locator(this.approve_button)).not.toBeVisible();
         await expect(this.page.locator(this.reject_button)).not.toBeVisible();
         console.log("Approve and Reject button not visible as expected");
+    }
+
+    async userClickKembaliButtonInSalesAppsDetail() {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userClickKembaliButtonInSalesAppsDetail-----");
+        console.log("=========================================");
+
+        await this.page.click(this.kembali_button_in_detail);
+        await this.page.waitForSelector(this.order_detail_modal, { state: 'hidden' });
+        console.log("Popup closed, back to order list page");
     }
 }
 module.exports = { salesAppsPesananPage };

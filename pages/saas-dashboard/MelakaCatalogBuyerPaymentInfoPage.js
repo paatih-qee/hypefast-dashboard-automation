@@ -50,6 +50,7 @@ constructor(page) {
     this.biaya_layanan = '[data-testid="catalog-melaka-promotion_buyer_checkout__service_fee"]'
     this.TnC_checkbox = '[data-testid="__text"]'
     this.total_pembayaran_footer = '[data-testid="__text__total-price"]'
+    this.order_loading_screen = '[data-testid="catalog-melaka-promotion_buyer_checkout__loading__title"]'
 
 }
 
@@ -219,11 +220,19 @@ async buyerClickTnC(){
     await this.page.click(this.TnC_checkbox)
 }
 async buyerClickConfirmationOrder(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerClickConfirmationOrder -----------------")
+    console.log("")
+
     await this.page.waitForTimeout(1000)
     await this.page.click(this.bayar_sekarang_button)
-    await this.page.waitForTimeout(4000)
 
+    // Tunggu loading screen muncul
+    await this.page.waitForSelector(this.order_loading_screen, { state: 'visible', timeout: 2000 });
+    console.log("Loading screen muncul saat checkout");
 
+    // Tunggu loading screen hilang
+    await this.page.waitForSelector(this.order_loading_screen, { state: 'hidden', timeout: 10000 });
 }
 
 async validateDefaultPaymentInfoPageHeader(shipping){

@@ -610,6 +610,11 @@ constructor(page) {
     this.service_fee_label = '[data-testid="my-order-detail-popup__text__service-fee__label"]'
 
     this.container_product_in_list = '[data-testid="my-order-detail-pop-up__container-promo-per-product"]'
+
+    //sales apps
+    this.order_list_approval_level = '[data-testid="my-order__text__order-list__text__approver-name"]';
+    this.buka_sales_app_btn = '[data-testid="my-order__tertiary-action-button"]';
+    this.order_list_reject_reason = '[data-testid="my-order__text__rejection-notes"]';
 }
 
 async selsValidatingListOrderFirstProductInOms(ProductData){
@@ -1590,44 +1595,108 @@ async selsValidateOrderDataInOrderList(OrderData, CustomerData){
     console.log("--------------- ada ada di step : selsValidateOrderDataInOrderList -----------------")
     await this.page.waitForTimeout(1000);
 
+    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
+    expect(order_list_orderid).toEqual(OrderData.Order_id);
+    console.log('Order ID = ' + order_list_orderid)
+
+    var customer_name = await this.page.textContent(this.customer_name+">> nth=0");
+    expect(customer_name).toEqual(CustomerData.name);
+    console.log('Customer Name = ' + customer_name)
+
     var order_list_status = await this.page.textContent(this.order_list_status);
-    if (order_list_status === 'Menunggu Dikirim')
+    console.log('Status Order = ' + order_list_status)
+
+    if (order_list_status == 'Menunggu Dikirim')
     {
         var order_list_awb_field = await this.page.textContent(this.order_list_awb_field);
-        console.log('order_list_awb_field = ' + order_list_awb_field)
-        console.log('OrderData.awb = ' + OrderData.awb)
-
+        console.log('Nomer resi / AWB = ' + order_list_awb_field)
         expect(order_list_awb_field).toEqual(OrderData.awb);
     }
-    else if (order_list_status === 'Menunggu Pembayaran')
+    else if (order_list_status == 'Menunggu Pembayaran')
         {
             var label_kirim_info_harga = await this.page.textContent(this.label_kirim_info_harga);
             expect(label_kirim_info_harga).toEqual("Kirim Info Harga Produk & Pengiriman");
         }
-    else if (OrderData.approval_need == 'yes')
-    {
-        console.log("Order status in order list OMS = " + order_list_status)
-        expect(order_list_status).toEqual("Menunggu Persetujuan");
+    else if (order_list_status == 'Menunggu Pengiriman'){
+        const order_list_awb_field = await this.page.textContent(this.order_list_awb_field);
+        console.log('order_list_awb_field = ' + order_list_awb_field)
+        expect(order_list_awb_field).toEqual(OrderData.awb);
+    }
+    else if (order_list_status == 'Menunggu Persetujuan'){
+        const sales_app_button = this.page.locator(this.buka_sales_app_btn);
+        await expect(sales_app_button).toBeVisible();
+        console.log('Tombol Buka Sales App ditampilkan di OMS');
     }
     else
     {
         expect(order_list_status).toEqual("Sudah Dibayar");
-
-        var my_order_awb_status = await this.page.textContent(this.my_order_awb_status);
-        console.log('my_order_awb_status = ' + my_order_awb_status)
-        console.log('OrderData.awb = ' + OrderData.awb)
-
-        expect(OrderData.awb).toEqual("Belum tersedia");
-        expect(my_order_awb_status).toEqual("Menunggu Aturan Pengiriman");
-        
+        //checking nomer resi atau AWB
+        if (['Tanpa Pengiriman', 'Pengiriman Manual'].includes(OrderData.courier)){
+            //B2B order (Tanpa Pengiriman / Pengiriman Manual)
+            console.log('Nomer Resi atau AWB = ' + OrderData.courier + ', sehingga tidak perlu menampilkan AWB' );
+            expect(this.page.locator(this.order_list_awb_field)).not.toBeVisible();
+        } 
+        else {
+            //B2C order tidak connect ke Jubelio (Pengiriman Online)
+            expect(this.page.locator(this.order_list_awb_field)).not.toBeVisible();
+            const my_order_awb_status = await this.page.textContent(this.my_order_awb_status);
+            console.log('AWB Status = ' + my_order_awb_status)
+            expect(my_order_awb_status).toBe('Menunggu Aturan Pengiriman')
+            console.log('B2C order tidak connect ke Jubelio');
+        }
     }
+}
 
-    var order_list_orderid = await this.page.textContent(this.order_list_orderid);
-    expect(order_list_orderid).toEqual(OrderData.Order_id);
+async salesValidateStatusNeedApprovalForLevel1inOMS(approval_data){
+    console.log("")
+    console.log("--------------- ada ada di step : salesValidateStatusNeedApprovalForLevel1inOMS -----------------")
+    await this.page.waitForTimeout(1000);
+    const order_list_status = await this.page.textContent(this.order_list_status);
+    console.log('Status Order = ' + order_list_status)
+    expect(order_list_status).toEqual("Menunggu Persetujuan");
 
-    var customer_name = await this.page.textContent(this.customer_name+">> nth=0");
-    expect(customer_name).toEqual(CustomerData.name);
+    const order_list_approval_level = await this.page.textContent(this.order_list_approval_level);
+    console.log('Need approval = ' + order_list_approval_level)
+    expect(order_list_approval_level).toEqual(`Level 1: ${approval_data.approver_name_1}`);
+}
 
+async salesValidateStatusNeedApprovalForLevel2inOMS(approval_data){
+    console.log("")
+    console.log("--------------- ada ada di step : salesValidateStatusNeedApprovalForLevel2inOMS -----------------")
+    await this.page.waitForTimeout(1000);
+    const order_list_status = await this.page.textContent(this.order_list_status);
+    console.log('Status Order = ' + order_list_status)
+    expect(order_list_status).toEqual("Menunggu Persetujuan");
+
+    const order_list_approval_level = await this.page.textContent(this.order_list_approval_level);
+    console.log('Need approval = ' + order_list_approval_level)
+    expect(order_list_approval_level).toEqual(`Level 2: ${approval_data.approver_name_2}`);
+}
+
+async salesValidateStatusNeedApprovalForLevel3inOMS(approval_data){
+    console.log("")
+    console.log("--------------- ada ada di step : salesValidateStatusNeedApprovalForLevel3inOMS -----------------")
+    await this.page.waitForTimeout(1000);
+    const order_list_status = await this.page.textContent(this.order_list_status);
+    console.log('Status Order = ' + order_list_status)
+    expect(order_list_status).toEqual("Menunggu Persetujuan");
+
+    const order_list_approval_level = await this.page.textContent(this.order_list_approval_level);
+    console.log('Need approval = ' + order_list_approval_level)
+    expect(order_list_approval_level).toEqual(`Level 3: ${approval_data.approver_name_3}`);
+}
+
+async salesValidateRejectedStatusInOMSOrderList(approval_data){
+    console.log("")
+    console.log("--------------- ada ada di step : salesValidateRejectedStatusInOMSOrderList -----------------")
+    await this.page.waitForTimeout(1000);
+    const order_list_status = await this.page.textContent(this.order_list_status);
+    console.log('Status Order = ' + order_list_status)
+    expect(order_list_status).toEqual("Pesanan Ditolak");
+
+    const order_list_reject_reason = await this.page.textContent(this.order_list_reject_reason);
+    console.log('Reject Reason = ' + order_list_reject_reason)
+    expect(order_list_reject_reason).toEqual(`Alasan Penolakan: ${approval_data.reject_reason}`);
 }
 
 async goToCashierMenu(){

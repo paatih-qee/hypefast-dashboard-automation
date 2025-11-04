@@ -37,6 +37,7 @@ constructor(page) {
     this.search_field_sels_droplist = '[data-testid="catalog-melaka-promotion__field__salesperson-name__search__field"]'
     this.search_sels_result = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[5]/ul/div/div[3]/li/div[1]/span/span/span'
     this.search_sels_result_login = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[1]/div[2]/div[6]/ul/div/div[3]/li/div[1]/span/span'
+    this.sales_name_field = 'xpath=//*[@data-testid="catalog-melaka-promotion__field__salesperson-name"]/div/div/input'
 
     this.alamat_field = '[data-testid="catalog-melaka-promotion__field__recipient-address"]'
     this.profinsi_field = 'xpath=/html/body/div/div/div[2]/div[1]/div/div/div[3]/div[1]/div/div[2]/div[2]/div[2]/button/div/div/input'
@@ -1799,6 +1800,21 @@ async salesChooseB2BShippingMethod (OrderData) {
   }
 }
 
+  async salesValidateSalesNameField(CustomerData) {
+    console.log("")
+    console.log("----------- anda ada di step : salesValidateSalesNameField ------------")
+    console.log("")
+
+    const sales_name_value = await this.page.inputValue(this.sales_name_field);
+    console.log("Sales name (autofill):", sales_name_value);
+    console.log("Sales name (expected):", CustomerData.sels_name);
+
+    // Validasi
+    if (sales_name_value !== CustomerData.sels_name) {
+      throw new Error(`Sales name tidak sesuai! Ditemukan "${sales_name_value}", seharusnya "${CustomerData.sels_name}"`);
+    }
+    console.log("Sales name field sudah sesuai dengan akun sales yang login.");
+  }
 }
 
 module.exports = {MelakaCatalogOrderConfirmationPage};

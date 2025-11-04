@@ -435,12 +435,18 @@ async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
     OrderData.Order_id = order_id 
     console.log('order id : ' + order_id)
 
-    //MASIH DEFECT
+    // //MASIH DEFECT
     // var status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    // if (OrderData.approval_need == 'yes') {
-    //     expect(status_pembayaran).toEqual('Menunggu Persetujuan');
-    // } else {
-    //     expect(status_pembayaran).toEqual('Sudah Dibayar');
+    // switch (OrderData.catalog_order) {
+    //     case 'B2B':
+    //         expect(status_pembayaran).toEqual('Menunggu Persetujuan');
+    //         break;
+    //     case 'B2B Dropship':
+    //     case 'B2C':
+    //         expect(status_pembayaran).toEqual('Sudah Dibayar');
+    //         break;
+    //     default:
+    //         throw new Error('Jenis catalog order tidak dikenali');
     // }
     // console.log('status pembayaran : ' + status_pembayaran)
 
@@ -692,10 +698,16 @@ async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData)
     expect(total_pembayaran_int).toEqual(setup_price); 
 
     var status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    if (OrderData.approval_need == 'yes') {
-        expect(status_pembayaran).toEqual('Menunggu Persetujuan');
-    } else {
-        expect(status_pembayaran).toEqual('Sudah Dibayar');
+    switch (OrderData.catalog_order) {
+        case 'B2B':
+            expect(status_pembayaran).toEqual('Menunggu Persetujuan');
+            break;
+        case 'B2B Dropship':
+        case 'B2C':
+            expect(status_pembayaran).toEqual('Sudah Dibayar');
+            break;
+        default:
+            throw new Error('Jenis catalog order tidak dikenali');
     }
     console.log('status pembayaran : ' + status_pembayaran);
 

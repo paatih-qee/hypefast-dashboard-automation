@@ -188,6 +188,7 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     const PaymentMetode = {type:'Virtual Account', payment_partner : 'BCA'}
     const OrderData = 
     {
+        catalog_order : 'B2C',
         voucherCode : '', 
         VoucherPercentage : '10',  
         VoucherCalculation : '',
