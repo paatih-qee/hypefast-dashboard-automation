@@ -24,6 +24,23 @@ class LuxcrimeHomePage{
         await this.page.setViewportSize({ width: 1220, height: 1080 });
     }
 
+    async userCloseBannerImageOnHomepage() {
+        console.log(`------------------------------------`); 
+        console.log(`user Close Banner Image on Homepage`);
+        console.log(`------------------------------------`);
+
+        const bannerCloseButton = this.page.getByRole('button', { name: 'Close this module' });
+
+        // cek apakah close button ada dan terlihat
+        if (await bannerCloseButton.isVisible()) {
+            await bannerCloseButton.click();
+            console.log("Banner Image Closed")
+        } else {
+            console.log("Banner Image not found or already closed");
+            return;
+        }
+    }    
+
     async userClickSearchIcon() {
         console.log(`------------------------------------`); 
         console.log(`User Click Search Icon`);

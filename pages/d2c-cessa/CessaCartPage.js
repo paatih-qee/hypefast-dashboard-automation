@@ -33,25 +33,25 @@ class CessaCartPage{
 
         await this.page.waitForLoadState('networkidle', { timeout: 20000 });
 
-        // Hapus kupon diskon selain ongkir terlebih dahulu
-        const deleteableCoupons = this.page.locator(this.delete_coupon_icon);
-        const couponCount = await deleteableCoupons.count();
+        // // Hapus kupon diskon selain ongkir terlebih dahulu
+        // const deleteableCoupons = this.page.locator(this.delete_coupon_icon);
+        // const couponCount = await deleteableCoupons.count();
 
-        if (couponCount > 1) {
+        // if (couponCount > 1) {
 
-            // Loop ini akan berjalan hingga hanya tersisa 1 kupon
-            while (await deleteableCoupons.count() > 1) {
-                await deleteableCoupons.last().click();
-                await this.page.waitForLoadState('networkidle');
-            }
-            console.log('Kupon selain diskon ongkir udah dihapus, gas lanjut');
+        //     // Loop ini akan berjalan hingga hanya tersisa 1 kupon
+        //     while (await deleteableCoupons.count() > 1) {
+        //         await deleteableCoupons.last().click();
+        //         await this.page.waitForLoadState('networkidle');
+        //     }
+        //     console.log('Kupon selain diskon ongkir udah dihapus, gas lanjut');
 
-        } else if (couponCount === 1) {
-            console.log('Cuma ada kupon diskon ongkir, aman gas lanjut');
+        // } else if (couponCount === 1) {
+        //     console.log('Cuma ada kupon diskon ongkir, aman gas lanjut');
 
-        } else { // Ini mencakup kasus count === 0
-            console.log('Ga ada kupon sama sekali???');
-        }
+        // } else { // Ini mencakup kasus count === 0
+        //     console.log('Ga ada kupon sama sekali???');
+        // }
 
         const productRowLocator = this.page.locator(this.product_container);
         const productCount = await productRowLocator.count();
@@ -179,14 +179,14 @@ class CessaCartPage{
                     promotion[`product_free_name${suffix}`] = name;
                     promotion[`product_free_price${suffix}`] = parseInt(price.replace(/\D/g, ""));
                     promotion[`product_free_qtt${suffix}`] = parseInt(qty);
-                    promotion[`product_free_total_price${suffix}`] = parseInt(subtotal.replace(/\D/g, ""));
+                    // promotion[`product_free_total_price${suffix}`] = parseInt(subtotal.replace(/\D/g, ""));
                     promotion[`free_product_value${suffix}`] = discount.trim();
 
                     console.log(`\n--- Free Product ${i + 1} ---`);
                     console.log(`Name     : ${promotion[`product_free_name${suffix}`]}`);
                     console.log(`Price    : ${promotion[`product_free_price${suffix}`]}`);
                     console.log(`Quantity : ${promotion[`product_free_qtt${suffix}`]}`);
-                    console.log(`Subtotal : ${promotion[`product_free_total_price${suffix}`]}`);
+                    // console.log(`Subtotal : ${promotion[`product_free_total_price${suffix}`]}`);
                     console.log(`Discount : ${promotion[`free_product_value${suffix}`]}`);
                 }
             } else {
@@ -198,35 +198,68 @@ class CessaCartPage{
         }
     }
 
-    async userCheckAppliedCoupon(promotion) {
+    async userCheckAppliedVoucherInCart(promotion) {
         console.log(`------------------------------------`); 
-        console.log(`user Check Coupon Applied In Cart`);
+        console.log(`user Check Voucher Applied In Cart`); // term: voucher = coupon
         console.log(`------------------------------------`);
 
         try {
-            // periksa kupon dan ambil datanya
-            const coupons = this.page.locator('tr[class^="cart-discount coupon-"]');
-            const couponCount = await coupons.count();
+            // periksa voucher
+            const vouchers = this.page.locator('tr[class^="cart-discount coupon-"]');
+            const voucherCount = await vouchers.count();
 
-            if (couponCount > 0) {
-                console.log(`\nFound ${couponCount} coupons`);
+            // jika ada voucher, ekstrak datanya
+            if (voucherCount > 0) {
+                console.log(`\nFound ${voucherCount} vouchers`);
 
-                for (let i = 0; i < couponCount; i++) {
-                    const currentCoupon = coupons.nth(i);
-                    const suffix = i === 0 ? '' : `_${i + 1}`;
+                let nonOngkirVoucher = 0;
+                let ongkirVoucher = 0;
 
-                    const name = await currentCoupon.locator('th').textContent();
-                    const value = await currentCoupon.locator(`[data-title='${name.trim()}']`).textContent();
+                for (let i = 0; i < voucherCount; i++) {
+                    const currentVoucher = vouchers.nth(i);
 
-                    promotion[`voucher_name${suffix}`] = name.trim();
-                    promotion[`voucher_value${suffix}`] = parseInt(value.replace(/\D/g, ""));
+                    const getVoucherName = await currentVoucher.locator('th').textContent();
+                    const name = getVoucherName.trim();
 
-                    console.log(`\n--- Coupon ${i + 1} ---`);
-                    console.log(`Name  : ${name.trim()}`);
-                    console.log(`Value : ${parseInt(value.replace(/\D/g, ""))}`);
+                    const getVoucherValue = await currentVoucher.locator(`[data-title='${name.trim()}']`).textContent();
+                    const value = parseInt(getVoucherValue.replace(/\D/g, ""));
+
+                    // cek apakah voucher diskon ongkir
+                    const isOngkir = name.toLowerCase().includes('ongkir');
+
+                    console.log(`\n--- Voucher ${i + 1} ---`);
+
+                    // simpan ke data testing, kecuali yang mengandung ongkir
+                    if (!isOngkir) {
+                        const suffix = nonOngkirVoucher === 0 ? '' : `_${nonOngkirVoucher + 1}`;
+                        promotion[`voucher_name${suffix}`] = name;
+                        promotion[`voucher_value${suffix}`] = value;
+
+                        console.log(`Name  : ${promotion[`voucher_name${suffix}`]}`);
+                        console.log(`Value : ${promotion[`voucher_value${suffix}`]}`);
+                        console.log(`Type  : Non-Ongkir`);
+
+                        nonOngkirVoucher++;
+                    }
+
+                    // yang mengandung ongkir disimpan terpisah
+                    if (isOngkir) {
+                        promotion.diskon_ongkir = name;
+                        promotion.diskon_ongkir_value = value;
+
+                        console.log(`Name  : ${promotion.diskon_ongkir}`);
+                        console.log(`Value : ${promotion.diskon_ongkir_value}`);
+                        console.log(`Type  : Ongkir`);
+
+                        ongkirVoucher++;
+                    }
                 }
+
+                console.log(`\n--- Summary of Vouchers ---`);
+                console.log(`Total Non-Ongkir Vouchers : ${nonOngkirVoucher}`);
+                console.log(`Total Ongkir Vouchers     : ${ongkirVoucher}`);
             } else {
-                console.log('\nNo coupons applied');
+                console.log('\nNo vouchers applied');
             }
 
             return promotion;

@@ -17,8 +17,16 @@ class CessaHomePage{
         console.log(`user Close Banner Image on Homepage`);
         console.log(`------------------------------------`);
 
-        await this.page.getByRole('button', { name: 'Close this module' }).click();
-        console.log("Banner Image Closed")
+        const bannerCloseButton = this.page.getByRole('button', { name: 'Close this module' });
+
+        // cek apakah close button ada dan terlihat
+        if (await bannerCloseButton.isVisible()) {
+            await bannerCloseButton.click();
+            console.log("Banner Image Closed")
+        } else {
+            console.log("Banner Image not found or already closed");
+            return;
+        }
     }
 
     async userInputSearch(product_data) {

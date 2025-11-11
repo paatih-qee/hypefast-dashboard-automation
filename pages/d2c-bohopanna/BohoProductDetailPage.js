@@ -43,7 +43,7 @@ class BohoProductDetailPage{
         pdp_data.product_name = await this.page.locator(this.product_name).innerText();
         pdp_data.product_sku = await this.page.locator(this.product_sku).innerText();
         pdp_data.Product_stock = await this.page.locator(this.product_stock).innerText();
-        pdp_data.Product_base_price = await this.page.locator(this.product_base_price).nth(3).innerText();
+        pdp_data.Product_base_price = await this.page.locator(this.product_base_price).nth(2).innerText();
         pdp_data.qtt_value = await this.page.locator(this.input_qtt_product).inputValue();
 
         console.log(`Product Name : ${pdp_data.product_name}`);

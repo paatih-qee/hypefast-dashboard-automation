@@ -155,35 +155,68 @@ class BohoCartPage{
         }
     }
 
-    async userCheckAppliedCoupon(promotion) {
+    async userCheckAppliedVoucherInCart(promotion) {
         console.log(`------------------------------------`); 
-        console.log(`user Check Coupon Applied In Cart`);
+        console.log(`user Check Voucher Applied In Cart`); // term: voucher = coupon
         console.log(`------------------------------------`);
 
         try {
-            // periksa kupon dan ambil datanya
-            const coupons = this.page.locator('tr[class^="cart-discount coupon-"]');
-            const couponCount = await coupons.count();
+            // periksa voucher
+            const vouchers = this.page.locator('tr[class^="cart-discount coupon-"]');
+            const voucherCount = await vouchers.count();
 
-            if (couponCount > 0) {
-                console.log(`\nFound ${couponCount} coupons`);
+            // jika ada voucher, ekstrak datanya
+            if (voucherCount > 0) {
+                console.log(`\nFound ${voucherCount} vouchers`);
 
-                for (let i = 0; i < couponCount; i++) {
-                    const currentCoupon = coupons.nth(i);
-                    const suffix = i === 0 ? '' : `_${i + 1}`;
+                let nonOngkirVoucher = 0;
+                let ongkirVoucher = 0;
 
-                    const name = await currentCoupon.locator('th').textContent();
-                    const value = await currentCoupon.locator(`[data-title='${name.trim()}']`).textContent();
+                for (let i = 0; i < voucherCount; i++) {
+                    const currentVoucher = vouchers.nth(i);
 
-                    promotion[`voucher_name${suffix}`] = name.trim();
-                    promotion[`voucher_value${suffix}`] = parseInt(value.replace(/\D/g, ""));
+                    const getVoucherName = await currentVoucher.locator('th').textContent();
+                    const name = getVoucherName.trim();
 
-                    console.log(`\n--- Coupon ${i + 1} ---`);
-                    console.log(`Name  : ${name.trim()}`);
-                    console.log(`Value : ${parseInt(value.replace(/\D/g, ""))}`);
+                    const getVoucherValue = await currentVoucher.locator(`[data-title='${name.trim()}']`).textContent();
+                    const value = parseInt(getVoucherValue.replace(/\D/g, ""));
+
+                    // cek apakah voucher diskon ongkir
+                    const isOngkir = name.toLowerCase().includes('ongkir');
+
+                    console.log(`\n--- Voucher ${i + 1} ---`);
+
+                    // simpan ke data testing, kecuali yang mengandung ongkir
+                    if (!isOngkir) {
+                        const suffix = nonOngkirVoucher === 0 ? '' : `_${nonOngkirVoucher + 1}`;
+                        promotion[`voucher_name${suffix}`] = name;
+                        promotion[`voucher_value${suffix}`] = value;
+
+                        console.log(`Name  : ${promotion[`voucher_name${suffix}`]}`);
+                        console.log(`Value : ${promotion[`voucher_value${suffix}`]}`);
+                        console.log(`Type  : Non-Ongkir`);
+
+                        nonOngkirVoucher++;
+                    }
+
+                    // yang mengandung ongkir disimpan terpisah
+                    if (isOngkir) {
+                        promotion.diskon_ongkir = name;
+                        promotion.diskon_ongkir_value = value;
+
+                        console.log(`Name  : ${promotion.diskon_ongkir}`);
+                        console.log(`Value : ${promotion.diskon_ongkir_value}`);
+                        console.log(`Type  : Ongkir`);
+
+                        ongkirVoucher++;
+                    }
                 }
+
+                console.log(`\n--- Summary of Vouchers ---`);
+                console.log(`Total Non-Ongkir Vouchers : ${nonOngkirVoucher}`);
+                console.log(`Total Ongkir Vouchers     : ${ongkirVoucher}`);
             } else {
-                console.log('\nNo coupons applied');
+                console.log('\nNo vouchers applied');
             }
 
             return promotion;
