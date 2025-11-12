@@ -252,6 +252,36 @@ constructor(page) {
     await this.page.waitForTimeout(1000); 
   }
 
+  async userValidateVoucherAppliedInAllProducts(OrderData){
+    console.log("===============================================");
+    console.log("Anda ada di step : userValidateVoucherAppliedInAllProducts");
+    console.log("===============================================");
+
+    const productContainers = await this.page.$$(this.container_product_list);
+
+    for (let i = 0; i < productContainers.length; i++) {
+      const container = productContainers[i];
+
+      const voucherCode = await container.$(this.voucher_diskon_produk_code);
+      const voucherAmount = await container.$(this.voucher_diskon_produk_amount);
+
+      // Cek apakah elemen voucher ada
+      if (!voucherCode || !voucherAmount) {
+        throw new Error(`Voucher tidak ditemukan di produk ke-${i + 1}`);
+      }
+
+      const voucherCodeText = (await voucherCode.textContent())?.replace("Voucher: ", "").trim();
+      expect(voucherCodeText).toEqual(OrderData.voucherCode);
+      const voucherAmountText = (await voucherAmount.textContent())?.replace(/\D/g, "");
+
+      console.log(`Produk ke-${i + 1}`);
+      console.log("Voucher Label:", voucherCodeText);
+      console.log("Voucher Amount:", voucherAmountText);
+
+      console.log(`Voucher sudah ter-apply di produk ke-${i + 1}`);
+    }
+  }
+
   async buyerInputValidVoucher(OrderData){
     console.log("")
     console.log(" --------------- ada ada di step : buyerInputValidVoucher -----------------")

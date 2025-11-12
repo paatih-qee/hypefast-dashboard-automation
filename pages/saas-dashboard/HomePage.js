@@ -298,6 +298,15 @@ class HomePage {
     }
   }
 
+  async goToVoucherMenuDashboard(voucher_menu_url) {
+        await this.page.waitForTimeout(1000); 
+        console.log('Voucher url = '+voucher_menu_url.url)
+        await this.page.goto(voucher_menu_url.url, {timeout:60000});
+        await this.page.waitForTimeout(1000); 
+    
+        console.log(`----------- Successfully open Voucher Menu URL-------------`);
+    }
+    
   async clickGoToLandingPage() {
     // Click akunku menu
     await this.page.click(this.akunku_menu);

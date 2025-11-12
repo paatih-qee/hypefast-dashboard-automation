@@ -26,7 +26,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('create Voucher using percentage,without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher1 @voucher_e2e_dekstop)', async ({page})=> {
+test('create Voucher using percentage,without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher1 @voucher_e2e_dekstop @testvoucher)', async ({page})=> {
     // not valid, because user create catalog with same name
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const voucher_data = {location : 'kasir' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '2029-08-12', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
@@ -70,7 +70,7 @@ test('create Voucher using percentage,without max potongan Voucher, using code s
     await voucher_DetailPage.validateVoucherEndDate(data_create);
     await voucher_DetailPage.validateMinimumPembelian(data_create);
     await voucher_DetailPage.validateQuotaVoucher(data_create);
-    await voucher_DetailPage.validateVoucherCode(data_create);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
     await voucher_DetailPage.backToList();
 
     await voucherPage.setVoucherNonAktif();
@@ -99,7 +99,7 @@ test('create Voucher using percentage,without max potongan Voucher, using code s
 
 })
 
-test('create Voucher using percentage,with max potongan Voucher, using code serupa, and voucher tidak terbatas (tags: @voucher2 @voucher_e2e_dekstop)', async ({page})=> {
+test('create Voucher using percentage,with max potongan Voucher, using code serupa, and voucher tidak terbatas (tags: @voucher2 @voucher_e2e_dekstop @testvoucher)', async ({page})=> {
     // not valid, because user create catalog with same name
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const voucher_data = {Maksimum_potongan : '10000', location : 'Kasir' ,voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '2029-09-01', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
@@ -144,7 +144,7 @@ test('create Voucher using percentage,with max potongan Voucher, using code seru
     await voucher_DetailPage.validateVoucherStartDate(data_create);
     await voucher_DetailPage.validateVoucherEndDate(data_create);
     await voucher_DetailPage.validateMinimumPembelian(data_create);
-    await voucher_DetailPage.validateVoucherCode(data_create);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
     await voucher_DetailPage.backToList();
 
     await voucherPage.setVoucherNonAktif();
@@ -286,7 +286,7 @@ test('check using same voucher code for unic code multiple quota (tags: @voucher
 })
 
 //Catalog voucher staging
-test('Create voucher diskon order, using percentage, without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher6 @voucher_e2e_dekstop @voucher_catalog_1)', async ({page})=> {
+test('Create voucher diskon order, using percentage, without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher6 @voucher_e2e_dekstop @voucher_catalog_1 @testvoucher)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
     const voucher_data = {location : 'Catalog Nona Online' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '10', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
     const data_create ={status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : '', value : ''};
@@ -335,12 +335,12 @@ test('Create voucher diskon order, using percentage, without max potongan Vouche
     await voucher_DetailPage.validateVoucherEndDate(data_create);
     await voucher_DetailPage.validateMinimumPembelian(data_create);
     await voucher_DetailPage.validateQuotaVoucher(data_create);
-    await voucher_DetailPage.validateVoucherCode(data_create);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
     await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
 })
 
 
-test('Create voucher diskon order, using percentage,with max potongan voucher, using code serupa, and voucher tidak terbatas (tags: @voucher7 @voucher_e2e_dekstop @voucher_catalog_2)', async ({page})=> {
+test('Create voucher diskon order, using percentage,with max potongan voucher, using code serupa, and voucher tidak terbatas (tags: @voucher7 @voucher_e2e_dekstop @voucher_catalog_2 @testvoucher)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
     const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online', voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", value : '10', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Order', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', percentage_value :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : 'Unlimited', voucher_code : ''};
@@ -388,7 +388,7 @@ test('Create voucher diskon order, using percentage,with max potongan voucher, u
     await voucher_DetailPage.validateVoucherEndDate(data_create);
     await voucher_DetailPage.validateMinimumPembelian(data_create);
     await voucher_DetailPage.validateQuotaVoucher(voucher_data);
-    await voucher_DetailPage.validateVoucherCode(data_create);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
     await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
 })
 
@@ -528,7 +528,7 @@ test('Create voucher diskon order, using nominal, using code uniq otomatis (tags
     await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
 })
 
-test('Create voucher diskon product, using kode serupa, voucher terbatas (tags: @voucher10 @voucher_e2e_dekstop @voucher_catalog_5)', async ({page})=> {
+test('Create voucher diskon product, using kode serupa, voucher terbatas (tags: @voucher10 @voucher_e2e_dekstop @voucher_catalog_5 @testvoucher)', async ({page})=> {
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
     const voucher_data = {Maksimum_potongan : '10000', location : 'Catalog Nona Online' ,voucher_quota : '2', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", discount_product1 : '10', discount_product2 : '1000', start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Produk', product1: 'Nona Rara Batik 1', product2: 'Nona Rara Batik 1', product2: 'Nona Rara Batik Kuning', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', discount_product1 :'', discount_product2 :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : ''};
@@ -587,7 +587,7 @@ test('Create voucher diskon product, using kode serupa, voucher terbatas (tags: 
     await voucher_DetailPage.validateVoucherEndDate(data_create);
     await voucher_DetailPage.validateMinimumPembelian(data_create);
     await voucher_DetailPage.validateQuotaVoucher(voucher_data);
-    await voucher_DetailPage.validateVoucherCode(data_create);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
     await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
 })
 
@@ -649,6 +649,205 @@ test('Create loyalty voucher, using kode uniq otomatis, voucher terbatas (tags: 
     await loyalty_MainPage.UserCheckVoucherTersediaBeforeClaim(VoucherData, voucher_data)
     await loyalty_MainPage.goToVoucherMenuDashboard(voucher_menu_url)
     //inactive voucher
+    await voucherPage.setVoucherNonAktif();
+    await voucherPage.confirmNonAktifPopup();
+    await voucherPage.checkStatusToNonAktif();
+})
+
+test('Create voucher all products percentage, using kode serupa, voucher terbatas (tags: @voucher12 @voucher_e2e_dekstop @voucher_catalog_7 @testvoucher)', async ({page})=> {
+    const account = {email:'super_royal@gmail.com', password:'Testing123!'};
+    const voucher_data = {Maksimum_potongan : '10000', location : 'B2B automation catalog' ,voucher_quota : '2', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Produk', product1: 'Nona Rara Batik 1', product2: 'Nona Rara Batik 1', product2: 'Nona Rara Batik Kuning', loyalty : 'false', total_days: ''} ;
+    const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', discount_product1 :'', discount_product2 :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
+    const OrderData = {voucherCode : '', voucherAmountProduct : 10};
+    const voucher_menu_url = {url: 'https://dashboard.staging.melaka.io/voucher'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
+    const price_perproduct = {product1 : ''}
+    const ProductData = 
+    {
+        product_name1:'Nona Rara Batik 1', 
+        varian_product_name1 : 'Nona Rara Batik 1', 
+        product_sku1:'', 
+        quantity1:'1',
+        product_name2:'Nona Rara Kebaya', 
+        varian_product_name2 : 'Nona Rara Kebaya', 
+        product_sku2:'', 
+        quantity2:'1'
+    }
+    const CustomerData = 
+    {
+        post_code :'13420', 
+        city:'Jakarta Timur, DKI Jakarta', 
+        profinsi:'jakarta',
+        kecamatan : 'Jatinegara', 
+        addres:'jalan wibawamukti residence', 
+        name:'Jajang Nurjaman', 
+        no_tlp:'899798765787',
+        email:'kuntoro@mail.com',
+        sels_name:'Zura Testing',
+        informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'
+    }
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToVoucherMenu();
+    await voucherPage.goToCreatVoucher();
+    //Create a voucher
+    await voucher_CreatePage.chooseCatalogLocation(voucher_data);
+    await voucher_CreatePage.inputVoucherName(voucher_data, data_create);
+    await voucher_CreatePage.inputVoucherDescription(voucher_data, data_create);
+    await voucher_CreatePage.clickTipeVoucherDiskonProduk();
+    await voucher_CreatePage.chooseSemuaProduk();
+    await voucher_CreatePage.inputNominalDiskonPercentageInSemuaProduk(OrderData);
+
+    await voucher_CreatePage.getStartDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
+    await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
+    await voucher_CreatePage.choiceCreateSameCode();
+    await voucher_CreatePage.choiceLimitedVoucherQuota();
+    await voucher_CreatePage.inputVoucherQuota(voucher_data, data_create);
+    await voucher_CreatePage.inputVoucherCode(voucher_data, data_create);
+    await voucher_CreatePage.createVoucher(data_create);
+    
+    await voucher_CreatePage.validateConfirmationModalCreateVoucher(voucher_data)
+    await voucher_CreatePage.validateVoucherDiskonProdukInPopupKonfirmasi(voucher_data, data_create)
+    await voucher_CreatePage.clickSimpanBtnInCreateVoucherModal()
+    
+    //Validate voucher in voucher list
+    await voucherPage.validateVoucherCreateName(data_create);
+    await voucherPage.validateTipeVoucherInVoucherList(voucher_data)
+    await voucherPage.validateLoyaltyInVoucherList(voucher_data)
+    await voucherPage.validateQuotaVouchercreate(data_create);
+    await voucherPage.validateTerpakaiVoucher();
+    await voucherPage.validateDurationVoucher(voucher_data);
+    await voucherPage.validateStatusVoucherCreate(data_create);
+
+    //Validate voucher in voucher details
+    await voucherPage.goToDetailVoucher();
+    await voucher_DetailPage.validateStatusVoucher();
+    await voucher_DetailPage.validateVoucherName(data_create);
+    await voucher_DetailPage.validateVoucherDescription(data_create);
+    await voucher_DetailPage.validateVoucherNominalPercentageSemuaProduk(OrderData);
+    await voucher_DetailPage.validateVoucherStartDate(data_create);
+    await voucher_DetailPage.validateVoucherEndDate(data_create);
+    await voucher_DetailPage.validateMinimumPembelian(data_create);
+    await voucher_DetailPage.validateQuotaVoucher(voucher_data);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
+    await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
+    
+    //Validate voucher can applied in catalog checkout page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFScondProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerInputValidVoucherProduct(OrderData)
+    await melakaCatalogOrderConfirmationPage.userValidateVoucherAppliedInAllProducts(OrderData)
+
+    //inactive voucher
+    await homePage.goToVoucherMenuDashboard(voucher_menu_url);
+    await voucherPage.setVoucherNonAktif();
+    await voucherPage.confirmNonAktifPopup();
+    await voucherPage.checkStatusToNonAktif();
+})
+
+test('Create voucher all products fix amount, using kode serupa, voucher tidak terbatas (tags: @voucher13 @voucher_e2e_dekstop @voucher_catalog_8 @testvoucher)', async ({page})=> {
+    const account = {email:'super_royal@gmail.com', password:'Testing123!'};
+    const voucher_data = {Maksimum_potongan : '10000', location : 'B2B automation catalog' ,voucher_quota : 'Tidak Terbatas', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Produk', product1: 'Nona Rara Batik 1', product2: 'Nona Rara Batik 1', product2: 'Nona Rara Batik Kuning', loyalty : 'false', total_days: ''} ;
+    const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', discount_product1 :'', discount_product2 :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : 'Unlimited'};
+    const OrderData = {voucherCode : '', voucherAmountProduct : 1000};
+    const voucher_menu_url = {url: 'https://dashboard.staging.melaka.io/voucher'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
+    const price_perproduct = {product1 : ''}
+    const ProductData = 
+    {
+        product_name1:'Nona Rara Batik 1', 
+        varian_product_name1 : 'Nona Rara Batik 1', 
+        product_sku1:'', 
+        quantity1:'1',
+        product_name2:'Nona Rara Kebaya', 
+        varian_product_name2 : 'Nona Rara Kebaya', 
+        product_sku2:'', 
+        quantity2:'1'
+    }
+    const CustomerData = 
+    {
+        post_code :'13420', 
+        city:'Jakarta Timur, DKI Jakarta', 
+        profinsi:'jakarta',
+        kecamatan : 'Jatinegara', 
+        addres:'jalan wibawamukti residence', 
+        name:'Jajang Nurjaman', 
+        no_tlp:'899798765787',
+        email:'kuntoro@mail.com',
+        sels_name:'Zura Testing',
+        informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'
+    }
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToVoucherMenu();
+    await voucherPage.goToCreatVoucher();
+    //Create a voucher
+    await voucher_CreatePage.chooseCatalogLocation(voucher_data);
+    await voucher_CreatePage.inputVoucherName(voucher_data, data_create);
+    await voucher_CreatePage.inputVoucherDescription(voucher_data, data_create);
+    await voucher_CreatePage.clickTipeVoucherDiskonProduk();
+    await voucher_CreatePage.chooseSemuaProduk();
+    await voucher_CreatePage.inputNominalDiskonFixAmountInSemuaProduk(OrderData);
+
+    await voucher_CreatePage.getStartDate(voucher_data, data_create);
+    await voucher_CreatePage.chooseEndDate(voucher_data);
+    await voucher_CreatePage.inputMinimumPembelian(voucher_data, data_create);
+    await voucher_CreatePage.choiceCreateSameCode();
+    await voucher_CreatePage.choiceUnlimitedVoucherQuota();
+    await voucher_CreatePage.inputVoucherCode(voucher_data, data_create);
+    await voucher_CreatePage.createVoucher(data_create);
+    
+    await voucher_CreatePage.validateConfirmationModalCreateVoucher(voucher_data)
+    await voucher_CreatePage.validateVoucherDiskonProdukInPopupKonfirmasi(voucher_data, data_create)
+    await voucher_CreatePage.clickSimpanBtnInCreateVoucherModal()
+
+    //Validate voucher in voucher list
+    await voucherPage.validateVoucherCreateName(data_create);
+    await voucherPage.validateTipeVoucherInVoucherList(voucher_data)
+    await voucherPage.validateLoyaltyInVoucherList(voucher_data)
+    await voucherPage.validateQuotaVouchercreate(data_create);
+    await voucherPage.validateTerpakaiVoucher();
+    await voucherPage.validateDurationVoucher(voucher_data);
+    await voucherPage.validateStatusVoucherCreate(data_create);
+
+    //Validate voucher in voucher details
+    await voucherPage.goToDetailVoucher();
+    await voucher_DetailPage.validateStatusVoucher();
+    await voucher_DetailPage.validateVoucherName(data_create);
+    await voucher_DetailPage.validateVoucherDescription(data_create);
+    await voucher_DetailPage.validateVoucherNominalFixAmountSemuaProduk(OrderData);
+    await voucher_DetailPage.validateVoucherStartDate(data_create);
+    await voucher_DetailPage.validateVoucherEndDate(data_create);
+    await voucher_DetailPage.validateMinimumPembelian(data_create);
+    await voucher_DetailPage.validateQuotaVoucher(voucher_data);
+    await voucher_DetailPage.validateVoucherCode(data_create, OrderData);
+    await voucher_DetailPage.validateLoyaltyPoint(voucher_data)
+
+    //Validate voucher can applied in catalog checkout page
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFScondProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerInputValidVoucherProduct(OrderData)
+    await melakaCatalogOrderConfirmationPage.userValidateVoucherAppliedInAllProducts(OrderData)
+
+    //inactive voucher
+    await homePage.goToVoucherMenuDashboard(voucher_menu_url)
     await voucherPage.setVoucherNonAktif();
     await voucherPage.confirmNonAktifPopup();
     await voucherPage.checkStatusToNonAktif();

@@ -36,7 +36,9 @@ class PromosiMelaka_Page{
         this.promotion_detail_min_order_schema = '[data-testid="melaka-promo__input__min-order-amount"]'
         this.popup_confirmation_ya_btn = '[data-testid="melaka-promo-table-active-modal__button__toggle-promo-active"]'
         this.simpan_button_inpoup = 'button:has(span:text("Simpan"))';
-        
+        this.promo_all_product_percentage_in_detail = '[data-testid="discount-all-products-inputs__input__percentage-discount"]'
+        this.promo_all_product_fix_amount_in_detail = '[data-testid="discount-all-products-inputs__input__nominal-discount"]'
+        this.promotion_detail_promo_rules_product = 'input[data-testid="melaka-promo__option--minimum_order_quantity"]'
     }
 
     async ClickSimpanButtonInPopupConfirmationCreatePromotion(){
@@ -195,6 +197,84 @@ class PromosiMelaka_Page{
         console.log("Promotion status berhasil di non-aktifkan")
     }
 
+    async validatePromotionPercentageSemuaProductInDetail(promotion_data, promotion_create_data){
+        console.log("===============================================");
+        console.log("Anda ada di step : validatePromotionPercentageSemuaProductInDetail");
+        console.log("===============================================");
+
+        var detail_promotion_promo_name = await this.page.inputValue(this.promotion_name_detail_popup_promotion_list);
+        expect(promotion_create_data.name).toEqual(detail_promotion_promo_name);
+        console.log("Promotion name= " + detail_promotion_promo_name)
+
+        var promotion_detail_start_date = await this.page.inputValue(this.promotion_detail_start_date);
+        expect(promotion_create_data.start_date).toEqual(promotion_detail_start_date);
+        console.log("Promotion start date= " + promotion_detail_start_date)
+
+        var promotion_detail_end_date = await this.page.inputValue(this.promotion_detail_end_date);
+        expect(promotion_create_data.end_date).toEqual(promotion_detail_end_date);
+        console.log("Promotion end date= " + promotion_detail_end_date)
+        
+        var promotion_detail_start_time = await this.page.inputValue(this.promotion_detail_start_time);
+        expect(promotion_create_data.start_time).toEqual(promotion_detail_start_time)
+        console.log("Promotion start time= " + promotion_detail_start_time)
+
+        var promotion_detail_end_time = await this.page.inputValue(this.promotion_detail_end_time);
+        expect(promotion_create_data.end_time).toEqual(promotion_detail_end_time)
+        console.log("Promotion end time= " + promotion_detail_end_time)
+
+        var promotion_detail_promo_rules = await this.page.inputValue(this.promotion_detail_promo_rules);
+        expect(promotion_create_data.promotion_rules).toEqual(promotion_detail_promo_rules)
+        console.log("Promotion rules= " + promotion_detail_promo_rules)
+
+        var promotion_detail_aktivasi_promo_otomatis = await this.page.textContent(this.promotion_detail_aktivasi_promo_otomatis);
+        expect(promotion_create_data.aktivasi_promosi).toEqual(promotion_detail_aktivasi_promo_otomatis)
+        console.log("Promotion activation= " + promotion_detail_aktivasi_promo_otomatis)
+
+        var promo_value_in_detail = await this.page.inputValue(this.promo_all_product_percentage_in_detail);
+        var promo_value_in_detail_int = parseInt(promo_value_in_detail.replace(/\D/g, ''));
+        console.log("Promo All Products Percentage Value = " + promo_value_in_detail_int)
+        expect(promo_value_in_detail_int).toEqual(parseInt(promotion_data.percent))
+    }
+
+    async validatePromotionFixAmountSemuaProductInDetail(promotion_data, promotion_create_data){
+        console.log("===============================================");
+        console.log("Anda ada di step : validatePromotionFixAmountSemuaProductInDetail");
+        console.log("===============================================");
+
+        var detail_promotion_promo_name = await this.page.inputValue(this.promotion_name_detail_popup_promotion_list);
+        expect(promotion_create_data.name).toEqual(detail_promotion_promo_name);
+        console.log("Promotion name= " + detail_promotion_promo_name)
+
+        var promotion_detail_start_date = await this.page.inputValue(this.promotion_detail_start_date);
+        expect(promotion_create_data.start_date).toEqual(promotion_detail_start_date);
+        console.log("Promotion start date= " + promotion_detail_start_date)
+
+        var promotion_detail_end_date = await this.page.inputValue(this.promotion_detail_end_date);
+        expect(promotion_create_data.end_date).toEqual(promotion_detail_end_date);
+        console.log("Promotion end date= " + promotion_detail_end_date)
+        
+        var promotion_detail_start_time = await this.page.inputValue(this.promotion_detail_start_time);
+        expect(promotion_create_data.start_time).toEqual(promotion_detail_start_time)
+        console.log("Promotion start time= " + promotion_detail_start_time)
+
+        var promotion_detail_end_time = await this.page.inputValue(this.promotion_detail_end_time);
+        expect(promotion_create_data.end_time).toEqual(promotion_detail_end_time)
+        console.log("Promotion end time= " + promotion_detail_end_time)
+
+        var promotion_detail_promo_rules = await this.page.inputValue(this.promotion_detail_promo_rules);
+        expect(promotion_create_data.promotion_rules).toEqual(promotion_detail_promo_rules)
+        console.log("Promotion rules= " + promotion_detail_promo_rules)
+
+        var promotion_detail_aktivasi_promo_otomatis = await this.page.textContent(this.promotion_detail_aktivasi_promo_otomatis);
+        expect(promotion_create_data.aktivasi_promosi).toEqual(promotion_detail_aktivasi_promo_otomatis)
+        console.log("Promotion activation= " + promotion_detail_aktivasi_promo_otomatis)
+
+        var promo_value_in_detail = await this.page.inputValue(this.promo_all_product_fix_amount_in_detail);
+        var promo_value_in_detail_int = parseInt(promo_value_in_detail.replace(/\D/g, ''));
+        console.log("Promo All Products Fix Amount Value = " + promo_value_in_detail_int)
+
+        expect(promo_value_in_detail_int).toEqual(parseInt(promotion_data.nominal))
+    }
 
 }
 module.exports = {PromosiMelaka_Page};

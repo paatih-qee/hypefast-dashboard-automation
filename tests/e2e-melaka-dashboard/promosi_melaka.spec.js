@@ -214,6 +214,144 @@ test('Create promosi ongkir and inactivate the promotion on staging (tags: @ship
     await melakaCatalogPromotionBuyerPage.buyerValidatePromoOngkirNotAvailable()
 });
 
+//Promotion all products (percentage) - staging
+test('Create Promosi all products menggunakan persentase (tags: @promosiallproduct1 @promosi-perprodak-e2e-dekstop-serial)', async ({page})=> {
+    const account = {email: 'super_royal@gmail.com', password: 'Testing123!'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B automation catalog', percent:'5'};
+    const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Otomatis'}
+    const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+
+    // create promo prodak yang di buat
+    await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
+    await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
+    await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
+    await promosiMelaka_CreatePage.searchChannelInDroplistChannel(promotion_data);
+    await promosiMelaka_CreatePage.selectCatalogInDroplist();
+    await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
+    await promosiMelaka_CreatePage.setEndDate()
+    await promosiMelaka_CreatePage.getEndDate(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
+    await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
+    await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
+    await promosiMelaka_CreatePage.chooseSemuaProduk()
+    await promosiMelaka_CreatePage.inputPercentageValueInSemuaProduk(promotion_data)
+
+    await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
+    await promosiMelaka_CreatePage.clickSimpanButton()
+
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+
+    await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
+    await promosiMelaka_Page.validateLocationCatalogPromotionInList(promotion_data)
+    await promosiMelaka_Page.validateAturanPromosiPromotionInList(promotion_create_data)
+    await promosiMelaka_Page.checkStatusPromotionActive()
+    await promosiMelaka_Page.clickLihatDetailPromotionInList()
+    await promosiMelaka_Page.validateAturanPromosiInPopupDetailPromotion(promotion_create_data)
+    await promosiMelaka_Page.validatePromotionPercentageSemuaProductInDetail(promotion_data, promotion_create_data)
+    
+    //Validate promo all products applied di catalog
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validatePromoAllProductsAppliedOnCatalog(promotion_data)
+
+    //Nonaktifkan promotion
+    await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
+    await promosiMelaka_Page.NonaktifkanPromotion()
+    await promosiMelaka_Page.KonfirmationNonaktifPromotionInPopupConfirmatio()
+    await promosiMelaka_Page.checkStatusPromotionNonaktif()
+});
+
+//Promotion all products (fix amount) - staging
+test('Create Promosi all products menggunakan fix amount (tags: @promosiallproduct2 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
+    const account = {email: 'super_royal@gmail.com', password: 'Testing123!'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B automation catalog', nominal:'1000'};
+    const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Otomatis'}
+    const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+
+    // create promo prodak yang di buat
+    await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
+    await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
+    await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
+    await promosiMelaka_CreatePage.searchChannelInDroplistChannel(promotion_data);
+    await promosiMelaka_CreatePage.selectCatalogInDroplist();
+    await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
+    await promosiMelaka_CreatePage.setEndDate()
+    await promosiMelaka_CreatePage.getEndDate(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
+    await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
+    await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
+    await promosiMelaka_CreatePage.chooseSemuaProduk()
+    await promosiMelaka_CreatePage.inputFixAmountValueInSemuaProduk(promotion_data)
+
+    await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
+    await promosiMelaka_CreatePage.clickSimpanButton()
+
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+
+    await promosiMelaka_Page.validateNamePromotionInList(promotion_create_data)
+    await promosiMelaka_Page.validateLocationCatalogPromotionInList(promotion_data)
+    await promosiMelaka_Page.validateAturanPromosiPromotionInList(promotion_create_data)
+    await promosiMelaka_Page.checkStatusPromotionActive()
+    await promosiMelaka_Page.clickLihatDetailPromotionInList()
+    await promosiMelaka_Page.validateAturanPromosiInPopupDetailPromotion(promotion_create_data)
+    await promosiMelaka_Page.validatePromotionFixAmountSemuaProductInDetail(promotion_data, promotion_create_data)
+    
+    //Validate promo all products applied di catalog
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.validatePromoAllProductsAppliedOnCatalog(promotion_data)
+
+    //Nonaktifkan promotion
+    await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
+    await promosiMelaka_Page.NonaktifkanPromotion()
+    await promosiMelaka_Page.KonfirmationNonaktifPromotionInPopupConfirmatio()
+    await promosiMelaka_Page.checkStatusPromotionNonaktif()
+});
+
+//Promotion all products - negative case - staging
+test('Create Promosi all products di catalog yang sama dengan periode yang sama dan promo aktif (tags: @promosiallproduct3 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
+    const account = {email: 'super_royal@gmail.com', password: 'Testing123!'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B Katalog', nominal:'1000'};
+    const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Otomatis'}
+
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+
+    // create promo prodak yang di buat
+    await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
+    await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
+    await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
+    await promosiMelaka_CreatePage.searchChannelInDroplistChannel(promotion_data);
+    await promosiMelaka_CreatePage.selectCatalogInDroplist();
+    await promosiMelaka_CreatePage.getStartDate(promotion_create_data)
+    await promosiMelaka_CreatePage.setEndDate()
+    await promosiMelaka_CreatePage.getEndDate(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPilihSemuaHariCheckbox()
+    await promosiMelaka_CreatePage.getStartTime(promotion_create_data)
+    await promosiMelaka_CreatePage.getEndTime(promotion_create_data)
+    await promosiMelaka_CreatePage.selectPromotionRule(promotion_create_data)
+    await promosiMelaka_CreatePage.chooseSemuaProduk()
+    await promosiMelaka_CreatePage.inputFixAmountValueInSemuaProduk(promotion_data)
+    await promosiMelaka_CreatePage.clickAktifasiOtomatisRadioButton()
+    await promosiMelaka_CreatePage.clickSimpanButton()
+    await promosiMelaka_CreatePage.validatePopupKonfirmastiCreatePromotion(promotion_create_data, promotion_data)
+    await promosiMelaka_CreatePage.clickSimpanButtonOnPopupKonfirmasi()
+    await promosiMelaka_CreatePage.validateErrorDuplicateActivePromotion() 
+});
+
 //Shipping Promo Production
 test('Create promosi ongkir and inactivate the promotion on production (tags: @production-shipping-promotion @production-promosi-ongkir-e2e-dekstop-serial)', async ({page})=> {
     const account = {email:'sdetproductionb@gmail.com', password:'Testingprod123!'};

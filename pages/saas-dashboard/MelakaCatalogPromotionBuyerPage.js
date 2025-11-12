@@ -150,6 +150,9 @@ constructor(page) {
     this.entry_point_login_b2c = '[data-testid="__button__b2c-login"]'
     this.total_voucher_digunakan = '[data-testid="catalog-loyalty-details__text__claimed-vouchers"]'
     this.keluar_akun_button = '[data-testid="__button__logout"]'
+
+    this.catalog_product_item = 'xpath=//div[contains(@class, "gap-8")]'
+    this.promotion_all_products_applied = '[data-testid="catalog-detail__text__product-percentage"]'
 }
 
 async userGoToLoyaltyPage(){
@@ -2146,6 +2149,89 @@ async buyerClickKeluarButton(){
     await this.page.waitForTimeout(3000); 
     console.log("Klik tombol Keluar");
 }
+
+async validatePromoAllProductsAppliedOnCatalog(promotion_data) {
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP validatePromoAllProductsAppliedOnCatalog-----");
+    console.log("=========================================");
+
+    const productsLocator = this.page.locator(this.catalog_product_item);
+
+    //Scrolling to the bottom to load all products
+    await this.page.evaluate(async () => {
+        await new Promise((resolve) => {
+            const distance = window.innerHeight;
+            const delay = 300;
+            const timer = setInterval(() => {
+                const scrollPosition = window.scrollY + window.innerHeight;
+                const bottom = document.body.scrollHeight;
+                window.scrollBy(0, distance);
+                if (scrollPosition >= bottom) {
+                    clearInterval(timer);
+                    resolve();
+                }
+            }, delay);
+        });
+    });
+    await this.page.waitForTimeout(1000);
+
+    //Ambil semua produk
+    const count = await productsLocator.count();
+    console.log(`Total produk: ${count}`);
+
+    for (let i = 0; i < count; i++) {
+    const product = productsLocator.nth(i);
+    const promoBadge = product.locator(this.promotion_all_products_applied); //lokasi promo pada produk di catalog
+
+    const isVisible = await promoBadge.isVisible();
+    if (!isVisible) {
+        throw new Error(`Promo tidak tampil di produk ke ${i + 1}`);
+    }
+
+    console.log(`Promo tampil di produk ke ${i + 1}`);
+
+    const hargaCoretText = await product.locator(this.promotion_melaka_catalog_buyer_strike_price_text).innerText();
+    const hargaCoret_int = parseInt (hargaCoretText.replace(/\D/g, ""));
+    console.log(`Harga Coret: ${hargaCoret_int}`);
+
+    const hargaSetelahPromo = await product.locator(this.promotion_melaka_catalog_buyer_list_product_price_text).innerText();
+    const hargaSetelahPromo_int = parseInt (hargaSetelahPromo.replace(/\D/g, ""));
+    console.log(`Harga Setelah Promo: ${hargaSetelahPromo_int}`);
+
+    // Validasi berdasarkan tipe promo
+    if (promotion_data.nominal) {
+        const nominalPromo = parseInt(promotion_data.nominal.replace(/[^0-9]/g, ""));
+        console.log(`Nominal Promo: ${nominalPromo}`);
+        // Hitung dan validasi harga setelah promo
+        const expectedHargaSetelahPromo = hargaCoret_int - nominalPromo;
+        console.log(`Expected Harga Setelah Promo: ${expectedHargaSetelahPromo}`);
+        console.log(`Actual Harga Setelah Promo: ${hargaSetelahPromo_int}`);
+        expect(hargaSetelahPromo_int).toBe(expectedHargaSetelahPromo);
+
+        // Hitung dan validasi persen promo
+        const calculatedPercent = Math.max(1, Math.ceil((nominalPromo / hargaCoret_int) * 100));
+        console.log(`Promo Percentage: ${calculatedPercent}%`);
+        const badgeText = await promoBadge.innerText();
+        const badgePercent = parseInt(badgeText.replace(/[^0-9]/g, ""));
+        expect(badgePercent).toBe(calculatedPercent);
+
+        console.log(`Produk ke ${i + 1}: nominal promo valid ${calculatedPercent}%`);
+    } else if (promotion_data.percent) {
+        const percentPromo = parseInt(promotion_data.percent.replace(/[^0-9]/g, ""), 10);
+        const badgeText = await promoBadge.innerText();
+        const badgePercent = parseInt(badgeText.replace(/[^0-9]/g, ""));
+        expect(badgePercent).toBe(percentPromo);
+
+        // Hitung dan validasi harga setelah promo
+        const expectedHargaSetelahPromo = Math.round(hargaCoret_int * (1 - percentPromo / 100));
+        expect(hargaSetelahPromo_int).toBe(expectedHargaSetelahPromo);
+
+        console.log(`Produk ke ${i + 1}: persen promo valid ${percentPromo}%`);
+    }
+}
+    console.log(`Semua produk memiliki promo dan perhitungan yang valid`);
+}
+
 
 }
 module.exports = {MelakaCatalogPromotionBuyerPage};

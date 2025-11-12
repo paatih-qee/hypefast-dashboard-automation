@@ -89,6 +89,9 @@ class PromosiMelaka_CreatePage{
         this.popup_konfirmasi_promo_max_disc = '[data-testid="melaka-vocher__confirmation-modal__promotion-shipping-discount__text__value"]'
         this.popup_konfirmasi_simpan_btn = 'xpath=//*[@data-testid="melaka-vocher__confirmation-modal"]//button/span[text()="Simpan"]'
         this.popup_konfirmasi_min_order_schema = '[data-testid="melaka-vocher__confirmation-modal__promotion-minimum-purchase__text__value"]'
+        this.semua_produk_button = '[data-testid="melaka-promo__option--minimum_order_quantity"]'
+        this.percentage_value_semua_produk_field = '[data-testid="discount-all-products-inputs__input__percentage-discount"]'
+        this.fix_amount_value_semua_produk_field = '[data-testid="discount-all-products-inputs__input__nominal-discount"]'
     }
 
     async setEndDate(){
@@ -368,5 +371,42 @@ class PromosiMelaka_CreatePage{
         await this.page.click(this.popup_konfirmasi_simpan_btn);
     }
 
+    async chooseSemuaProduk(){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP chooseSemuaProduk In Promo Creation page-----");
+        console.log("=========================================");
+
+        await this.page.waitForTimeout(1000);
+        await this.page.click(this.semua_produk_button, { timeout: 10000 });
+    }
+
+    async inputPercentageValueInSemuaProduk(promotion_data){
+        await this.page.waitForTimeout(2000);
+        await this.page.fill(this.percentage_value_semua_produk_field, promotion_data.percent);
+    }
+
+    async inputFixAmountValueInSemuaProduk(promotion_data){
+        await this.page.waitForTimeout(2000);
+        await this.page.fill(this.fix_amount_value_semua_produk_field, promotion_data.nominal);
+    }
+
+    async validateErrorDuplicateActivePromotion(){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP validateErrorDuplicateActivePromotion-----");
+        console.log("=========================================");
+
+        //error ini muncul ketika monca membuat promosi product di catalog yang sama dan periode yang sama dengan promosi product yang masih aktif    
+        await this.page.waitForTimeout(1000);
+        const errorMessage = 'Promosi tidak dapat disimpan karena ada promo produk yg aktif di katalog yg sama.';
+        const snackbar = this.page.locator(`text=${errorMessage}`);
+
+        const isVisible = await snackbar.isVisible();
+        if (isVisible) {
+            console.log('Snackbar muncul:', errorMessage);
+            await expect(snackbar).toHaveText(errorMessage);
+        } else {
+            throw new Error('Snackbar tidak muncul');
+        }
+    }
 }
 module.exports = {PromosiMelaka_CreatePage};

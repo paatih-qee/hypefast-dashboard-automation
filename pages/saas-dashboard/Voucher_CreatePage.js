@@ -61,6 +61,9 @@ class Voucher_CreatePage{
         this.simpan_button_in_modal = '[data-testid="save-voucher-confirmation-modal__button__save"]'
         this.voucher_loyalty_point_toggle = '[data-testid="melaka-voucher__field__settings__loyalty-point__toggle"]'
         this.voucher_loyalty_min_point_field = '[data-testid="melaka-voucher__field__settings__loyalty-point__field__points-required"]'
+        this.tipe_voucher_semua_produk = '[data-testid="voucher-product-discount-selection__option--minimum_order_quantity"]'
+        this.voucher_percentage_all_products_field = '[data-testid="voucher-all-products-discount-input__input__percentage-discount"]'
+        this.voucher_fix_amount_all_products_field = '[data-testid="voucher-all-products-discount-input__input__nominal-discount"]'
     }
 
     async errorSameNameVoucher(){
@@ -449,6 +452,31 @@ class Voucher_CreatePage{
     async clickSimpanBtnInCreateVoucherModal(){
         await this.page.click(this.simpan_button_in_modal);
         await this.page.waitForTimeout(2000);
+    }
+
+    async chooseSemuaProduk(){
+        await this.page.waitForSelector(this.tipe_voucher_semua_produk);
+        await this.page.click(this.tipe_voucher_semua_produk);
+    }
+
+    async inputNominalDiskonPercentageInSemuaProduk(OrderData){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP inputNominalDiskonPercentageInSemuaProduk In Promo Creation page-----");
+        console.log("=========================================");
+
+        await this.page.waitForSelector(this.voucher_percentage_all_products_field);
+        const voucherAmountString = OrderData.voucherAmountProduct.toString();
+        await this.page.fill(this.voucher_percentage_all_products_field, voucherAmountString)
+    }
+
+    async inputNominalDiskonFixAmountInSemuaProduk(OrderData){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP inputNominalDiskonFixAmountInSemuaProduk In Promo Creation page-----");
+        console.log("=========================================");
+        
+        await this.page.waitForSelector(this.voucher_fix_amount_all_products_field);
+        const voucherAmountString = OrderData.voucherAmountProduct.toString();
+        await this.page.fill(this.voucher_fix_amount_all_products_field, voucherAmountString)
     }
 }
 module.exports = {Voucher_CreatePage};
