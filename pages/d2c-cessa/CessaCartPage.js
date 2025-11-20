@@ -83,22 +83,25 @@ class CessaCartPage{
         }
     }
 
-    async userCheckfirstProductInCheckout(cart_data, pdp_data){
+    async userCheckfirstProductInCart(cart_data, pdp_data){
         console.log(`------------------------------------`); 
         console.log(`user Check first Product In Checkout`);
         console.log(`------------------------------------`);
 
-        console.log(`steps : userCheckfirstProductInCheckout`);
-        const product_name = await this.page.locator(this.product_name_list).nth(0).textContent();
+        console.log(`steps : userCheckfirstProductInCart`);
+
+        const productContainer = await this.page.locator(this.product_container).nth(0);
+
+        const product_name = await productContainer.locator(this.product_name_list).textContent();
         console.log(`first Product name   : ${product_name}`)
         
-        const product_price = await this.page.locator(this.product_price).nth(0).textContent();
+        const product_price = await productContainer.locator(this.product_price).textContent();
         console.log(`first Product price  : ${product_price}`)
 
-        const product_qtt = await this.page.locator(this.qtt).nth(0).inputValue();
+        const product_qtt = await productContainer.locator(this.qtt).inputValue();
         console.log(`first Product qtt    : ${product_qtt}`)
 
-        const total_price_first_product = await this.page.locator(this.product_price).nth(2).textContent();
+        const total_price_first_product = await this.page.locator('td[data-title="Subtotal"]').textContent();
         console.log(`first Product total price : ${total_price_first_product}`)
 
         const calculate_total_price = parseInt(product_price.replace(/\D/g, "")) * parseInt(product_qtt);

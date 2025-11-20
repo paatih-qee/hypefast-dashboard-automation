@@ -216,6 +216,7 @@ class CessaOrderPaymentPage{
         console.log(`validate First Product In Popup Payment`);
         console.log(`------------------------------------`);       
         await this.page.waitForTimeout(3000); 
+        await this.page.waitForLoadState('networkidle');
         await this.page.setViewportSize({ width: 1020, height: 820 });
 
         const frames = this.page.frames();

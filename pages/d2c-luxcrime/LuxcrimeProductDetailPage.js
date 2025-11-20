@@ -25,7 +25,7 @@ class LuxcrimeProductDetailPage{
         console.log(`------------------------------------`);
 
         await this.page.waitForTimeout(3000);
-        await this.page.getByRole('radio', { name: product_data.shade }).click();
+        await this.page.getByRole('radio', { name: product_data.shade }).nth(0).click();
 
         const selectedShade = await this.page.locator(this.product_variant_selected_shade, { hasText: product_data.shade }).textContent(); 
         const trimmedShade = selectedShade.replace(": ", "").trim(); 
@@ -120,11 +120,13 @@ class LuxcrimeProductDetailPage{
             }
 
         }
-        if (!PromotionOngkirNotif) {
-            throw new Error(`Tidak ada elemen dengan text yang mengandung 'Coupon code applied successfully'`);
+        if (PromotionOngkirNotif) {
+            console.log(`Kupon berhasil dipakai : Diskon Ongkir ditemukan`);
+            promotion.diskon_ongkir = 'yes';
+        } else {
+            console.log(`Kupon berhasil dipakai : Diskon Ongkir tidak ditemukan`);
+            promotion.diskon_ongkir = 'No';
         }
-        console.log(`Coupon code applied successfully : Shippingdiscount ditemukan di salah satu elemen.`);
-
     }
 
     async userClickCartIcon(){

@@ -30,7 +30,7 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     const product_data = {search : 'Cessa Hair & Body Wash', name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
     const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
     const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
     const voucher_code = {code:'internaltest', discountValue:''}
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
@@ -60,7 +60,7 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await cessaProductDetailPage.userClickCartIcon();
 
-    await cessaCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+    await cessaCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await cessaCartPage.userCheckFreeProductInCart(promotion);
     await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
@@ -77,7 +77,7 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
     await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+    await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
     await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -107,7 +107,7 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         const product_data = {search : 'Cessa Hair & Body Wash', name:'Cessa Hair & Body Wash – Healthy Skin & Silky Smooth Hair', name2:'', name3:''}
         const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
         const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
-        const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+        const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
         const voucher_code = {code:'internaltest', discountValue:''}
         const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
         const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
@@ -136,7 +136,7 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
         await cessaProductDetailPage.userClickCartIcon();
     
-        await cessaCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+        await cessaCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
         await cessaCartPage.userCheckFreeProductInCart(promotion);
         await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
@@ -155,7 +155,8 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
         await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
         await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-        await cessaCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+        await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+        await cessaCheckoutPage.userCheckandValidateCODPayment(checkout_data);
         await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
         await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -179,7 +180,7 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         const product_data = {search : 'Cessa Moms Breathe Easy', name:'Cessa Moms Breathe Easy – Melegakan Pernapasan', name2:'', name3:''}
         const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
         const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
-        const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+        const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
         const voucher_code = {code:'internaltest', discountValue:''}
         const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
         const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
@@ -208,7 +209,7 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
         await cessaProductDetailPage.userClickCartIcon();
     
-        await cessaCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+        await cessaCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
         await cessaCartPage.userCheckFreeProductInCart(promotion);
         await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
@@ -225,7 +226,7 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
         await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
         await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-        await cessaCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+        await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
         await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
         await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -263,7 +264,7 @@ test('Login Buyer buy single product on prod ( tags: @d2cCessa @cessaProdLogin @
     const product_data = {search : 'Cessa Baby Itch Away', name:'Cessa Baby Itch Away – Natural Essential Oil Menghidari Nyamuk/Serangga', name2:'', name3:''}
     const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
     const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
     const voucher_code = {code:'internaltest', discountValue:''}
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
@@ -295,7 +296,7 @@ test('Login Buyer buy single product on prod ( tags: @d2cCessa @cessaProdLogin @
     await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await cessaProductDetailPage.userClickCartIcon();
 
-    await cessaCartPage.userCheckfirstProductInCheckout(cart_data, pdp_data);
+    await cessaCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await cessaCartPage.userCheckFreeProductInCart(promotion);
     // await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
@@ -312,7 +313,7 @@ test('Login Buyer buy single product on prod ( tags: @d2cCessa @cessaProdLogin @
     await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
     await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+    await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
     await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 

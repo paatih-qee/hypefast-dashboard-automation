@@ -30,7 +30,7 @@ test('Login Buyer buy single product ( tags: @luxcrimeLogin @d2cLuxcrime @luxcri
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const voucher_code = {code:'promolimapuluh', discountValue:''}
     const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
     const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
@@ -75,7 +75,7 @@ test('Login Buyer buy single product ( tags: @luxcrimeLogin @d2cLuxcrime @luxcri
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -107,7 +107,7 @@ test('Login Buyer buy single product using COD ( tags: @luxcrimeLogin @d2cLuxcri
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const voucher_code = {code:'promolimapuluh', discountValue:''}
     const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
     const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
@@ -154,7 +154,8 @@ test('Login Buyer buy single product using COD ( tags: @luxcrimeLogin @d2cLuxcri
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userCheckandValidateCODPayment(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -180,7 +181,7 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const voucher_code = {code:'promolimapuluh', discountValue:''}
     const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
     const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
@@ -225,7 +226,7 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -265,7 +266,7 @@ test('Login Buyer buy single product on prod ( tags: @d2cLuxcrime @luxcrimeProdL
     const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
     const voucher_code = {code:'testkuponprod', discountValue:''}
     const buyer_data = {recipient_name: 'TEST-LUX-SDET-2025', email:'test-lux-sdet-2025@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'ini untuk keperluan TESTING yaaa'}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee:'', total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
+    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
     const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
     const payment_metode = {metode:'VA', bank_name : 'BCA'}
     const SucessOrderData = { order_number:'', transaction_date:'', order_total:'', email_order:'', payment_method:''}
@@ -310,7 +311,7 @@ test('Login Buyer buy single product on prod ( tags: @d2cLuxcrime @luxcrimeProdL
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingFee(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 

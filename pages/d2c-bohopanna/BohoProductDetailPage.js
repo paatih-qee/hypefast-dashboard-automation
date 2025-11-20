@@ -92,8 +92,12 @@ class BohoProductDetailPage{
             }
 
         }
-        if (!PromotionOngkirNotif) {
-            throw new Error(`Tidak ada elemen dengan text yang mengandung 'Kupon berhasil dipakai'`);
+        if (PromotionOngkirNotif) {
+            console.log(`Kupon berhasil dipakai : Diskon Ongkir ditemukan`);
+            promotion.diskon_ongkir = 'yes';
+        } else {
+            console.log(`Kupon berhasil dipakai : Diskon Ongkir tidak ditemukan`);
+            promotion.diskon_ongkir = 'No';
         }
     }
         async userClickCartIcon() {
