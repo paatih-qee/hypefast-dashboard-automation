@@ -99,6 +99,12 @@ constructor(page) {
 
     //b2b delivery fee
     this.ongkos_kirim_on_metode_pengiriman = '[data-testid="catalog-buyer-shipping-info__fee"]'
+    this.edit_ongkos_kirim_button = '[data-testid="catalog-buyer-shipping-info__edit-button"]'
+    this.nama_kurir_field = '[data-testid="catalog-buyer-shipping-info__courier-input"]'
+    this.ongkos_kirim_field = '[data-testid="catalog-buyer-shipping-info__fee-input"]'
+    this.simpan_ongkos_kirim_button = '[data-testid="catalog-buyer-shipping-info__save-button"]'
+    this.kurir_info = '[data-testid="catalog-buyer-shipping-info__courier"]'
+    this.ongkos_kirim_info = '[data-testid="catalog-buyer-shipping-info__fee"]'
 }
 
 
@@ -113,8 +119,8 @@ async buyerChooseShipingCourier(OrderData)
         await this.page.click(this.Kurir_JnE_OKE)
         var JnE_OKE_fee =  await this.page.textContent(this.JnE_OKE_fee);
         console.log(' JNE_OKE_shipping_fee : ' + JnE_OKE_fee )
-        var JnE_OKE_fee_int = parseInt(JnE_OKE_fee.replace(/\D/g, ""));
-        OrderData.coureer_fee = JnE_OKE_fee_int
+        var JnE_OKE_fee_value = JnE_OKE_fee.replace(/\D/g, "");
+        OrderData.coureer_fee = JnE_OKE_fee_value
 
         await this.page.waitForSelector(this.discounted_shiping_fee_JNE_list,{timeout: 5000 });
         const discounted_shiping_fee_JNE_list = await this.page.locator(this.discounted_shiping_fee_JNE_list);
@@ -140,22 +146,22 @@ async buyerChooseShipingCourier(OrderData)
         await this.page.click(this.shipping_sicepat_reg)
         var sicepat_shipping_fee =  await this.page.textContent(this.sicepat_shipping_fee);
         console.log(' sicepat_shipping_fee : ' + sicepat_shipping_fee )
-        var sicepat_shipping_fee_int = parseInt(sicepat_shipping_fee.replace(/\D/g, ""));
-        OrderData.coureer_fee = sicepat_shipping_fee_int
+        var sicepat_shipping_fee_value = sicepat_shipping_fee.replace(/\D/g, "");
+        OrderData.coureer_fee = sicepat_shipping_fee_value
     }
     if(OrderData.courier=='J&T Express EZ'){
         await this.page.click(this.shipping_JnT_reg)
         var JnT_shippint_fee =  await this.page.textContent(this.JnT_shippint_fee);
         console.log(' JnT_shipping_fee : ' + JnT_shippint_fee )
-        var JnT_shippint_fee_int = parseInt(JnT_shippint_fee.replace(/\D/g, ""));
-        OrderData.coureer_fee = JnT_shippint_fee_int
+        var JnT_shippint_fee_value = JnT_shippint_fee.replace(/\D/g, "");
+        OrderData.coureer_fee = JnT_shippint_fee_value
     }
     if(OrderData.courier=='Ninja Express Reguler'){
         await this.page.click(this.shipping_NinjaExpressReguler)
         var ninja_cargo_service_fee =  await this.page.textContent(this.ninja_cargo_service_fee);
         console.log(' shipping_NinjaExpressReguler_fee : ' + ninja_cargo_service_fee )
-        var ninja_cargo_service_fee_int = parseInt(ninja_cargo_service_fee.replace(/\D/g, ""));
-        OrderData.coureer_fee = ninja_cargo_service_fee_int
+        var ninja_cargo_service_fee_value = ninja_cargo_service_fee.replace(/\D/g, "");
+        OrderData.coureer_fee = ninja_cargo_service_fee_value
 
         await this.page.waitForSelector(this.discounted_shiping_fee_Ninja_list,{timeout: 5000 });
         const discounted_shiping_fee_Ninja_list = await this.page.locator(this.discounted_shiping_fee_Ninja_list);
@@ -183,8 +189,8 @@ async buyerChooseShipingCourier(OrderData)
         await this.page.click(this.Kurir_JNE_Reguler)
         var JNE_Reguler_fee =  await this.page.textContent(this.JNE_Reguler_fee);
         console.log(' JNE_Reguler_shipping_fee : ' + JNE_Reguler_fee )
-        var JNE_Reguler_fee_int = parseInt(JNE_Reguler_fee.replace(/\D/g, ""));
-        OrderData.coureer_fee = JNE_Reguler_fee_int
+        var JNE_Reguler_fee_value = JNE_Reguler_fee.replace(/\D/g, "");
+        OrderData.coureer_fee = JNE_Reguler_fee_value;
 
         await this.page.waitForSelector(this.discounted_shipping_fee_JNE_Reg_list,{timeout: 5000 });
         const discounted_shipping_fee_JNE_Reg_list = await this.page.locator(this.discounted_shipping_fee_JNE_Reg_list);
@@ -787,6 +793,44 @@ async salesValidateOngkosKirim(){
     var total_ongkos_kirim_detail_pesanan_int = parseInt(total_ongkos_kirim_detail_pesanan.replace(/\D/g, ""));
     console.log("Total ongkos kirim detail pesanan : " , total_ongkos_kirim_detail_pesanan_int);
     expect(total_ongkos_kirim_detail_pesanan_int).toBe(OrderData.coureer_fee)
+}
+
+async salesModifyOngkosKirim(OrderData){
+    await this.page.waitForTimeout(1000); 
+    console.log("")
+    console.log("----------- anda ada di step : salesModifyOngkosKirim ------------")
+    console.log("")
+
+    await this.page.click(this.edit_ongkos_kirim_button)
+    await this.page.waitForTimeout(500);
+    await this.page.fill(this.nama_kurir_field, OrderData.courier);
+    await this.page.fill(this.ongkos_kirim_field, OrderData.coureer_fee);
+    await this.page.click(this.simpan_ongkos_kirim_button);
+    await this.page.waitForTimeout(1000);
+}
+
+async validateOngkosKirimAfterModification(OrderData){
+    console.log("")
+    console.log("----------- anda ada di step : validateOngkosKirimAfterModification ------------")
+    console.log("")
+
+    const courier_name = await this.page.textContent(this.kurir_info);
+    console.log("courier : " + courier_name)
+    expect(courier_name).toBe(OrderData.courier);
+
+    const ongkos_kirim = await this.page.textContent(this.ongkos_kirim_info);
+    const ongkos_kirim_value = (ongkos_kirim.replace(/\D/g, ""));
+    console.log("ongkos kirim info : " + ongkos_kirim_value)
+    expect(ongkos_kirim_value).toBe(OrderData.coureer_fee);
+    console.log("kurir dan ongkos kirim setelah dimodifikasi sudah sesuai dengan inputan");
+
+    const ongkos_kirim_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
+    const ongkos_kirim_detail_pesanan_value = (ongkos_kirim_detail_pesanan.replace(/\D/g, ""));
+    console.log("ongkos kirim di detail pesanan : " + ongkos_kirim_detail_pesanan_value)
+    expect(ongkos_kirim_detail_pesanan_value).toBe(OrderData.coureer_fee);
+    console.log("ongkos kirim di detail pesanan section sudah sesuai dengan inputan");
+
+    OrderData.courier_modified = true;
 }
 
 }

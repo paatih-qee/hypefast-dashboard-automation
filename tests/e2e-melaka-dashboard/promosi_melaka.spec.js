@@ -3,12 +3,16 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { ProductListPage } = require('../../pages/saas-dashboard/ProductListPage');
 
-let pointOfSalesProductListpage, managementInventoryAddMelakaProductPage, productListPage, saaSDashboard, landingPage, homePage, loginPage, env, promosiMelaka_CreatePage, promosiMelaka_Page, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, melakaCatalogBuyerDeliveryInfoPage
+let pointOfSalesProductListpage, managementInventoryAddMelakaProductPage, productListPage, saaSDashboard, landingPage, homePage, loginPage, env, promosiMelaka_CreatePage, promosiMelaka_Page, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, melakaCatalogBuyerDeliveryInfoPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionPage
 
 test.describe.configure({ mode: 'parallel' });
 
 //tags @promosi-perprodak-e2e-dekstop-serial
 // tags @promosi-ongkir-e2e-dekstop-serial
+
+test.use({
+    permissions: ['clipboard-read', 'clipboard-write']
+});
 
 test.beforeEach(async({page}, testInfo)=>
 {
@@ -26,6 +30,8 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogPromotionBuyerPage = saaSDashboard.getMelakaCatalogPromotionBuyerPage();
     melakaCatalogOrderConfirmationPage = saaSDashboard.getMelakaCatalogOrderConfirmationPage();
     melakaCatalogBuyerDeliveryInfoPage = saaSDashboard.getMelakaCatalogBuyerDeliveryInfoPage();
+    melakaCatalogPromotionCreatePage = saaSDashboard.getMelakaCatalogPromotionCreatePage();
+    melakaCatalogPromotionPage = saaSDashboard.getMelakaCatalogPromotionPage();
     env = process.env.ENV;
 });
 
@@ -227,6 +233,7 @@ test('Create Promosi all products menggunakan persentase (tags: @promosiallprodu
 
     // create promo prodak yang di buat
     await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.validatePromotionStatusShouldInactive(promotion_data);
     await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
     await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
     await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
@@ -274,12 +281,20 @@ test('Create Promosi all products menggunakan fix amount (tags: @promosiallprodu
     const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Otomatis'}
     const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
+    const melaka_catalog_menu_url = {url: 'https://dashboard.staging.melaka.io/catalog'}
+    const product = {product_name: 'Box Tisu Rajut'}
+    const collection_data = {totalProductCollection1:''}
+    const ProductData = 
+    {
+        product_name1:'Box Tisu Rajut'
+    }
 
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
 
-    // create promo prodak yang di buat
+    //create promo prodak yang di buat
     await homePage.userGoToPromosiMelakaMenu();
+    await promosiMelaka_Page.validatePromotionStatusShouldInactive(promotion_data);
     await promosiMelaka_Page.ClickTambahPromosiBaruButton();    
     await promosiMelaka_CreatePage.inputPromotionname(promotion_data, promotion_create_data);
     await promosiMelaka_CreatePage.pilihChannelPromotionDroplist();
@@ -313,6 +328,33 @@ test('Create Promosi all products menggunakan fix amount (tags: @promosiallprodu
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
     await melakaCatalogPromotionBuyerPage.validatePromoAllProductsAppliedOnCatalog(promotion_data)
 
+    //add new product to catalog
+    await homePage.goToMelakaCatalogMenuDashboard(melaka_catalog_menu_url);
+    await melakaCatalogPromotionCreatePage.clickSeeMoreButtonCatalogCard(catalog_url);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.chooseProductNonVarianinPopupAddProduct(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+
+    //Validate promo all productsn applied di product yang baru ditambahkan
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.validatePromoAllProductsAppliedOnCatalog(promotion_data)
+
+    //remove product yang baru ditambahkan dari catalog
+    await homePage.goToMelakaCatalogMenuDashboard(melaka_catalog_menu_url);
+    await melakaCatalogPromotionCreatePage.clickSeeMoreButtonCatalogCard(catalog_url);
+    await melakaCatalogPromotionPage.clickEditCataloglButton();
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.chooseProductNonVarianinPopupAddProduct(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+
+    //Validate product yang ditambahkan berhasil di remove dari catalog
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.salesSearchFirstProductNoResult(ProductData)
+    
     //Nonaktifkan promotion
     await melakaCatalogPromotionBuyerPage.goToPromosiMelakaDashboard(promotion_menu_url)
     await promosiMelaka_Page.NonaktifkanPromotion()

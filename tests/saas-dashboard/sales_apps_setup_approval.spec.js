@@ -24,6 +24,10 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
+test.use({
+    permissions: ['clipboard-read', 'clipboard-write']
+});
+
 test('User validates B2B order when approval setup is toggle off and then setup the approval (without minimum) data when the toggle on ( tags: @sales-apps-setup-approval-smoketest @sales-apps-toggle-off  @flacky-test-only)', async ({page})=>
 {
     //approver account (should have access for Persetujuan Pesanan menu)
@@ -34,8 +38,8 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
     const approval_data ={approver_name_1: 'approver one automation', approver_name_2: 'approver two automation', approver_name_3: 'approver three automation'}
     const OrderData = {
-        voucherCode : 'VOUCHERSKUAUTOMATION1', 
-        voucherAmount : '5000',
+        voucherCode : '', 
+        voucherAmount : 0,
         subtotal_after_discount : '',
         awb :'', 
         VoucherPercentage : '',  
@@ -44,7 +48,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         paymenIncludeCoureerFee : '', 
         serviceFee : 'Gratis!' , 
         coureer_fee : '' , 
-        courier : 'JNE OKE', 
+        courier : 'Pengiriman Manual', 
         Order_id :'', 
         shiping_cost : '', 
         total_price : '', 
@@ -53,7 +57,8 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         service_fee : '',
         dropshipper_location : 'HDN Akbar Jati +2',
         shipping_method_b2b : 'Dengan Pengiriman',
-        voucherAmountProduct: 0
+        voucherCodeProductAmount1: 0,
+        voucherCodeProductAmount2: 0
     }
     const ProductData = 
     {
@@ -66,8 +71,8 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         base_price_product_2 : '',
         initial_price_product1:'',
         initial_price_product2:'' ,
-        product_name1:'Air Jordan 1 LowXY Lala',
-        varian_product_name1 : 'Air Jordan 1 LowXY Lala',
+        product_name1:'Armor Berlian',
+        varian_product_name1 : 'Armor Berlian',
         product_sku1:'', quantity1:'1',
         product_name2:'Air Jordan 1 Low',
         varian_product_name2 : 'Air Jordan 1 Low',
@@ -122,6 +127,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
+    await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BInSuccessPage(PaymentMetode)
     await melakaCatalogPromotionOrderSuccess.buyerClickOnBuatPesananBaruBtn()
     //logout as salesperson
     await melakaCatalogPromotionBuyerPage.buyerClickKeluarButton();

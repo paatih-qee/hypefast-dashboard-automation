@@ -2046,6 +2046,15 @@ class HomePage {
     await this.page.click(this.persetujuan_pesanan_submenu, { timeout: 10000 });
     console.log('Now in Persetujuan Pesanan Submenu');
   }
+
+  async goToMelakaCatalogMenuDashboard(melaka_catalog_menu_url) {
+        await this.page.waitForTimeout(1000); 
+        console.log('Melaka catalog url = '+melaka_catalog_menu_url.url)
+        await this.page.goto(melaka_catalog_menu_url.url, {timeout:60000});
+        await this.page.waitForTimeout(1000); 
+    
+        console.log(`----------- Successfully open Melaka Catalog Menu URL-------------`);
+  }
 }
 
 module.exports = { HomePage };

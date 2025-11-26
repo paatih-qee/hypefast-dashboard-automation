@@ -70,6 +70,7 @@ class salesAppsPesananPage{
         this.voucher_product_1_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__voucher__value"]';
         this.voucher_product_2_in_detail = '[data-testid="sales-order-detail-modal__products__1-0__voucher__value"]';
         this.kembali_button_in_detail = '[data-testid="sales-order-detail-modal__button__back"]';
+        this.courier_in_detail = '[data-testid="sales-order-detail-modal__delivery-provider__value"]';
     }   
 
     async validateOrderNoNeedApprovalInList(OrderData) {
@@ -216,10 +217,11 @@ class salesAppsPesananPage{
             console.log("Total Harga before discount calculation: " + total_harga_before_discount_calculation);
 
             //calculate total discount
-            const total_diskon_calculation = OrderData.promotionAutoApply + OrderData.voucherAmount + OrderData.voucherAmountProduct + ProductData.discount_perproduct1 + ProductData.discount_perproduct2 + OrderData.price_gap_custom_price_product1 + OrderData.price_gap_custom_price_product2;
+            const total_diskon_calculation = OrderData.promotionAutoApply + OrderData.voucherAmount + OrderData.voucherCodeProductAmount1 + OrderData.voucherCodeProductAmount2 + ProductData.discount_perproduct1 + ProductData.discount_perproduct2 + OrderData.price_gap_custom_price_product1 + OrderData.price_gap_custom_price_product2;
             console.log(typeof OrderData.promotionAutoApply);
             console.log(typeof OrderData.voucherAmount);
-            console.log(typeof OrderData.voucherAmountProduct);
+            console.log(typeof OrderData.voucherCodeProductAmount1);
+            console.log(typeof OrderData.voucherCodeProductAmount2);
             console.log(typeof ProductData.discount_perproduct1);
             console.log(typeof ProductData.discount_perproduct2);
             console.log(typeof OrderData.price_gap_custom_price_product1);
@@ -325,6 +327,10 @@ class salesAppsPesananPage{
         const catatan_pembeli = await this.page.textContent(this.catatan_in_detail);
         console.log("Catatan in detail: " + catatan_pembeli);
         expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
+
+        const courier = await this.page.textContent(this.courier_in_detail);
+        console.log("Courier in detail: " + courier);
+        expect(courier).toEqual(OrderData.courier);
     }
 
     async userValidateOrderNeedApprovalLevel1StatusInDetail(approval_data){
@@ -441,7 +447,7 @@ class salesAppsPesananPage{
                 const voucherProduct = await voucherElement.textContent();
                 console.log("voucher product amount : ", voucherProduct);
                 var voucherProduct_int = parseInt(voucherProduct.replace(/\D/g, ""));
-                expect(voucherProduct_int).toEqual(OrderData.voucherAmountProduct);
+                expect(voucherProduct_int).toEqual(OrderData.voucherCodeProductAmount1);
             } else {
                 console.log("Produk tidak memiliki voucher per product");
             }
@@ -550,7 +556,7 @@ class salesAppsPesananPage{
                 const voucherProduct = await voucherElement.textContent();
                 console.log("voucher product amount : ", voucherProduct);
                 var voucherProduct_int = parseInt(voucherProduct.replace(/\D/g, ""));
-                expect(voucherProduct_int).toEqual(OrderData.voucherAmountProduct);
+                expect(voucherProduct_int).toEqual(OrderData.voucherCodeProductAmount2);
             } else {
                 console.log("Produk tidak memiliki voucher per product");
             }

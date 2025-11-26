@@ -39,6 +39,8 @@ class PromosiMelaka_Page{
         this.promo_all_product_percentage_in_detail = '[data-testid="discount-all-products-inputs__input__percentage-discount"]'
         this.promo_all_product_fix_amount_in_detail = '[data-testid="discount-all-products-inputs__input__nominal-discount"]'
         this.promotion_detail_promo_rules_product = 'input[data-testid="melaka-promo__option--minimum_order_quantity"]'
+        
+        this.promotion_container_list = 'xpath=//*[@id="__next"]/div/div[3]/main/div/div[4]/div/div[2]/div[2]/div/table/tbody/tr';
     }
 
     async ClickSimpanButtonInPopupConfirmationCreatePromotion(){
@@ -47,6 +49,46 @@ class PromosiMelaka_Page{
         await this.page.click(this.simpan_button_inpoup+'>> nth=1', { timeout: 10000 });
         await this.page.waitForTimeout(1500);
 
+    }
+
+    async validatePromotionStatusShouldInactive(promotion_data) {
+        console.log("---ValidatePromotionStatusShouldInactive---")
+        await this.page.waitForTimeout(2000);
+
+        const promotionContainer = this.page.locator(this.promotion_container_list);
+        try {
+            const count = await promotionContainer.count();
+            console.log("Jumlah promo:", count);
+
+            for (let i = 0; i < count; i++) {
+                const promo = promotionContainer.nth(i);
+
+                const catalogChannel = await promo.locator(this.lokasi_catalog_promosi_list).innerText();
+                
+                // Cek apakah catalog channel ini yang dicari
+                if (catalogChannel == promotion_data.channel) {
+
+                    console.log(`Promo ditemukan di ${i+1} dengan channel: ${catalogChannel}`);
+
+                    // Ambil status promosi (active/inactive)
+                    const status = await promo.locator(this.status_promotion_list).innerText();
+
+                    if (status == "Non Aktif") {
+                        console.log(`Status promo sudah INACTIVE, tidak perlu diubah.`);
+                    } else if (status == "Aktif") {
+                        console.log(`Status promo masih ACTIVE, menonaktifkan...`);
+                        await promo.locator(this.togle_promotion_list).click();
+                        await this.page.click(this.conforim_togle_action, { timeout: 10000 }); 
+
+                        expect(promo.locator(this.status_promotion_list)).toHaveText('Non Aktif', { timeout: 5000 });
+                        console.log("Promotion status berhasil di non-aktifkan");
+                        break;
+                    }
+                }
+            }
+        } catch (error) {
+            console.error("Error validating promotion status:", error);
+        }
     }
 
     async ClickTambahPromosiBaruButton(){

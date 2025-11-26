@@ -1685,7 +1685,20 @@ async searchProduct(nameSKU) {
     await this.page.waitForTimeout(1000);
 }
 
-async validateSearchWithNoResult() {
+async salesSearchFirstProductNoResult(ProductData) {
+    console.log('=======Search First Product No Result=======');
+    await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name1)
+    await this.page.waitForTimeout(2000);
+    // validate search with no result
+    await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_search_no_result);
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_search_no_result)).toHaveText('Maaf, tidak ada hasil sesuai pencarian.');
+    await expect(this.page.locator(this.promotion_melaka_catalog_buyer_search_no_result + ' + p')).toHaveText('Ubah pencarian untuk menampilkan produk.')
+}
+
+async salesSearchSecondProductNoResult(ProductData) {
+    console.log('=======Search Second Product No Result=======');
+    await this.page.fill(this.promotion_melaka_catalog_buyer_search_bar,ProductData.product_name2)
+    await this.page.waitForTimeout(2000);
     // validate search with no result
     await this.page.waitForSelector(this.promotion_melaka_catalog_buyer_search_no_result);
     await expect(this.page.locator(this.promotion_melaka_catalog_buyer_search_no_result)).toHaveText('Maaf, tidak ada hasil sesuai pencarian.');

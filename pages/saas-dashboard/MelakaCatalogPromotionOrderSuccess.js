@@ -34,6 +34,9 @@ constructor(page) {
     this.buat_pesanan_baru_btn = 'xpath=//button/span[text()="Buat Pesanan Baru"]'
     this.harga_setelah_diubah_sales = '[data-testid="catalog-buyer-order-tracking__products-price__text"]'
     this.harga_coret_product = '[data-testid="catalog-buyer-order-tracking__products-original-price__text"]'
+    this.ongkos_kirim = '[data-testid="catalog-buyer-order-tracking__delivery-fee-amount__text"]'
+    this.order_promotion_amount = '[data-testid="catalog-buyer-order-tracking__promotion-amount__text"]'
+    this.order_voucher_amount = '[data-testid="catalog-buyer-order-tracking__voucher-amount__text"]'
 }
 
 async BuyyerValidateAWB(OrderData){
@@ -153,20 +156,10 @@ async BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpd
         const voucher_product_amount = testIdValues[this.voucher_product_amount]
         var voucher_product_amount_int = parseInt(voucher_product_amount.replace(/\D/g, ""));
         console.log("voucher_product_amount :", voucher_product_amount_int);
-        expect(voucher_product_amount_int).toEqual(OrderData.voucherAmountProduct);
+        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmount1);
     } else {
         console.log("voucher_product_amount_int tidak ditemukan.");
     }
-
-    // if (testIdValues.hasOwnProperty(this.total_price_product)) {
-    //     const total_price_product = testIdValues[this.total_price_product]
-    //     var total_price_product_int = parseInt(total_price_product.replace(/\D/g, ""));
-    //     console.log("total_price_product_int :", total_price_product_int);
-    //     expect(total_price_product_int).toEqual(ProductData.initial_price_product1);
-
-    // } else {
-    //     console.log("total_price_product tidak ditemukan.");
-    // }
 
     //harga coret
     const hargaSebelumDiskon = testIdValues[this.harga_coret_product];
@@ -344,7 +337,7 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUp
         const voucher_product_amount = testIdValues[this.voucher_product_amount]
         var voucher_product_amount_int = parseInt(voucher_product_amount.replace(/\D/g, ""));
         console.log("voucher_product_amount :", voucher_product_amount_int);
-        expect(voucher_product_amount_int).toEqual(OrderData.voucherAmountProduct);
+        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmount2);
     } else {
         console.log("voucher_product_amount_int tidak ditemukan.");
     }
@@ -430,34 +423,95 @@ async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
     console.log("")
     console.log(" --------------- ada ada di step : BuyerValidateOrderDataInSucessPage -----------------")
 
+    //Checking order id
     await this.page.waitForSelector(this.order_id,{timeout:30000});
     var order_id = await this.page.textContent(this.order_id);
     OrderData.Order_id = order_id 
     console.log('order id : ' + order_id)
 
-    // //MASIH DEFECT
-    // var status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    // switch (OrderData.catalog_order) {
-    //     case 'B2B':
-    //         expect(status_pembayaran).toEqual('Menunggu Persetujuan');
-    //         break;
-    //     case 'B2B Dropship':
-    //     case 'B2C':
-    //         expect(status_pembayaran).toEqual('Sudah Dibayar');
-    //         break;
-    //     default:
-    //         throw new Error('Jenis catalog order tidak dikenali');
-    // }
-    // console.log('status pembayaran : ' + status_pembayaran)
-
+    //Checking catatan pembeli
     var catatan_pembeli = await this.page.textContent(this.catatan_pembeli);
     expect(catatan_pembeli).toEqual(CustomerData.informasi_pesanan);
     console.log('catatan pembeli  : ' + catatan_pembeli)
 
+    //Checking courier visibility
+    if (OrderData.courier != 'Pengiriman Manual' && OrderData.courier != 'Tanpa Pengiriman') {
+        // B2B dengan courier modified → courier name harus visible
+        // B2C order pengiriman online → courier name harus visible
+        const courier = await this.page.textContent(this.shipping_partner);
+        console.log('Courier = ' + courier);
+        expect(courier).toEqual(OrderData.courier);
+    } else {
+        // B2B (courier tidak di modified)
+        await expect(this.page.locator(this.shipping_partner)).not.toBeVisible();
+        console.log('Courier tidak ditampilkan karena menggunakan pengiriman manual/tanpa pengiriman');
+    }
+
+    //MASIH NGEBUG JIKA ONGKIR GRATIS
+    // var ongkos_kirim = await this.page.textContent(this.ongkos_kirim);
+    // var ongkos_kirim_int = (ongkos_kirim.replace(/\D/g, ""));
+    // expect(ongkos_kirim_int).toEqual(OrderData.coureer_fee);
+    // console.log('ongkos kirim : ' + ongkos_kirim)
+
+    //Checking order promotion
+    if (OrderData.promotionAutoApply > 0){
+        var order_promotion_amount = await this.page.textContent(this.order_promotion_amount);
+        var order_promotion_amount_int = parseInt(order_promotion_amount.replace(/\D/g, ""));
+        expect(order_promotion_amount_int).toEqual(OrderData.promotionAutoApply);
+        console.log('order promotion amount : ' + order_promotion_amount)
+    } else {
+        console.log('tidak ada order promotion')
+    }
+    
+    //Checking order voucher
+    if (OrderData.voucherAmount > 0){
+        var order_voucher_amount = await this.page.textContent(this.order_voucher_amount);
+        var order_voucher_amount_int = parseInt(order_voucher_amount.replace(/\D/g, ""));
+        expect(order_voucher_amount_int).toEqual(OrderData.voucherAmount);
+        console.log('order voucher amount : ' + order_voucher_amount)
+    } else {
+        console.log('tidak ada order voucher')
+    }
+    
+    //Checking total pembayaran
     var total_pembayaran = await this.page.textContent(this.total_pembayaran);
     var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
     expect(total_pembayaran_int).toEqual(OrderData.total_price); 
     console.log('total pembayaran : ' + total_pembayaran)
+}
+
+async salesValidateOrderStatusB2BNeedApprovalInSuccessPage(){
+    console.log("")
+    console.log(" --------------- ada ada di step : salesValidateOrderStatusB2BNeedApprovalInSuccessPage -----------------")
+    //untuk B2B dengan approval schema on, dan payment method Tunai, Bank Transfer, dan Bayar Tempo
+    const status_pembayaran = await this.page.textContent(this.status_pembayaran);
+    expect(status_pembayaran).toEqual('Menunggu Persetujuan');
+    console.log('status pembayaran : ' + status_pembayaran);
+}
+
+async salesValidateOrderStatusB2BInSuccessPage(PaymentMetode){
+    console.log("")
+    console.log(" --------------- ada ada di step : salesValidateOrderStatusB2BInSuccessPage -----------------")
+    //Untuk B2B Dropship
+    //Untuk B2B dengan approval schema off
+
+    const status_pembayaran = await this.page.textContent(this.status_pembayaran);
+    if (PaymentMetode.Type == 'Tunai' || PaymentMetode.Type == 'Tempo') {
+        expect(status_pembayaran).toEqual('Sudah Dibayar');
+    } else if (PaymentMetode.Type == 'Bank Transfer') {
+        expect(status_pembayaran).toEqual('Menunggu Pembayaran');
+    }
+    console.log('status pembayaran : ' + status_pembayaran);
+}
+
+async buyerValidateOrderStatusB2CInSuccessPage(){
+    console.log("")
+    console.log(" --------------- ada ada di step : buyerValidateOrderStatusB2CInSuccessPage -----------------")
+    //Untuk B2C dengan pembayaran tunai, bank transfer, dan bayar tempo - sudah paid
+
+    const status_pembayaran = await this.page.textContent(this.status_pembayaran);
+    expect(status_pembayaran).toEqual('Sudah Dibayar');
+    console.log('status pembayaran : ' + status_pembayaran);
 }
 
 async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
@@ -696,20 +750,6 @@ async selsValidateOrderInSuccessPage(OrderData,DiscountPrice, ProductData)
     var total_pembayaran = await this.page.textContent(this.total_pembayaran);
     var total_pembayaran_int = parseInt(total_pembayaran.replace(/\D/g, ""));
     expect(total_pembayaran_int).toEqual(setup_price); 
-
-    var status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    switch (OrderData.catalog_order) {
-        case 'B2B':
-            expect(status_pembayaran).toEqual('Menunggu Persetujuan');
-            break;
-        case 'B2B Dropship':
-        case 'B2C':
-            expect(status_pembayaran).toEqual('Sudah Dibayar');
-            break;
-        default:
-            throw new Error('Jenis catalog order tidak dikenali');
-    }
-    console.log('status pembayaran : ' + status_pembayaran);
 
     var product_price_list_detail_pesanan1 = await this.page.textContent(this.product_price_list_detail_pesanan+">> nth=0");
     const product_price_list_detail_pesanan1_cal = product_price_list_detail_pesanan1.slice(0, -1);

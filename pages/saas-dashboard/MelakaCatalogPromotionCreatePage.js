@@ -89,6 +89,9 @@ constructor(page) {
     this.create_catalog_type_label = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-type"]';
     this.copy_link_catalog_button = '[data-testid="catalog-melaka-promotion__catalog-card__button__copy-link"]';
     this.catalog_name_on_card = '[data-testid="catalog-melaka-promotion__catalog-card__text__catalog-name"]'
+    this.catalog_card = 'xpath=//*[@id="__next"]/div/div[3]/main/div/div[4]/div/div[2]/div[2]/div[2]/div/div[4]/div[1]/div'
+    this.save_catalog_confirmation_popup = '[data-testid="edit-catalog-melaka-promotion"]'
+    this.save_catalog_button_in_popup = '[data-testid="edit-catalog-melaka-promotion__save-button"]'
 
     // delete catalog
     this.see_more_button_catalog_card = 'xpath=//span[@data-testid="catalog-melaka-promotion__catalog-card__button__see-more-button"]/ancestor::button[1]';
@@ -236,8 +239,22 @@ async clickSaveButtonFromMasterSkuPopup() {
 }
 
 async clickSaveCatalogButton() {
+    console.log("==========================================")
+    console.log("Step: Clicking Save Catalog Button")
+    console.log("==========================================")
+    
     await this.page.locator(this.promotion_melaka_catalog_save_catalog_button).first().waitFor();
     await this.page.click(this.promotion_melaka_catalog_save_catalog_button);
+    await this.page.waitForTimeout(2000);
+
+    const popupVisible = await this.page.locator(this.save_catalog_confirmation_popup).isVisible();
+
+    if (popupVisible) {
+        console.log("Popup muncul, klik Save di popup");
+        await this.page.locator(this.save_catalog_button_in_popup).click();
+    } else {
+        throw new Error("Popup tidak muncul setelah klik Save Catalog");
+    }
 }
 
 async checkEmptyStockLabelOnMasterSkuPopup(product) {
@@ -991,6 +1008,32 @@ async deleteCatalog(catalog_data){
     await expect(catalogLocator).not.toHaveText(catalog_data.catalog_name);
     console.log("Catalog successfully deleted!")
 }
+
+async clickSeeMoreButtonCatalogCard(catalog_url) {
+    console.log("==========================================")
+    console.log("Step: Clicking See More Button on Catalog Card")
+    console.log("==========================================")
+
+    const catalogName = catalog_url.name;  // nama katalog yang dicari
+
+    // Get semua catalog card
+    const cards = this.page.locator(this.catalog_card);
+    const count = await cards.count();
+
+    for (let i = 0; i < count; i++) {
+        const card = cards.nth(i);
+        const name = await card.locator(this.catalog_name_on_card).innerText();
+
+        // Jika nama catalog sesuai, klik tombol see more
+        if (name == catalogName) {
+            await card.locator(this.see_more_button_catalog_card).click();
+            console.log(`Clicked See More for catalog: ${catalogName}`);
+            return;
+        }
+    }
+    throw new Error(`Catalog with name "${catalogName}" not found`);
+}
+
 
 }
 module.exports = {MelakaCatalogPromotionCreatePage};

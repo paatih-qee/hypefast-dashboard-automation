@@ -467,6 +467,7 @@ async acceessToStockMovement(){
 }
 
 async validateStockInPembelianData(product, stock_movement_data){
+    await this.page.waitForTimeout(2000);
     await this.page.waitForSelector(this.stock_type_movement_list, { state: 'visible' });
 
     await expect(this.page.locator(this.stock_type_movement_list+">> nth=0")).toHaveText("Stok Masuk");
