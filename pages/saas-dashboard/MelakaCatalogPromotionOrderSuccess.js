@@ -144,21 +144,28 @@ async BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpd
         console.log("promotion_ammount_int tidak ditemukan.");
     }
 
+    // voucher product code dan amount
     if (testIdValues.hasOwnProperty(this.voucher_product_code)) {
-        const voucher_product_code = testIdValues[this.voucher_product_code]
-        console.log("voucher_product_code :", voucher_product_code);
-        expect(voucher_product_code).toContain(OrderData.voucherCode);
-    } else {
-        console.log("voucher_product_code tidak ditemukan.");
-    }
+        const voucher_product_code = testIdValues[this.voucher_product_code];
+        console.log("voucher product code :", voucher_product_code);
+        expect(voucher_product_code).toContain(OrderData.voucherCodeProduct);
 
-    if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
         const voucher_product_amount = testIdValues[this.voucher_product_amount]
         var voucher_product_amount_int = parseInt(voucher_product_amount.replace(/\D/g, ""));
-        console.log("voucher_product_amount :", voucher_product_amount_int);
-        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmount1);
+
+      // Jika voucher berupa percentage
+      if (OrderData.voucherCodeProductAmountPercentage1 > 0) {
+        console.log("voucher diskon produk amount after percentage :", voucher_product_amount_int);
+        expect(voucher_product_amount_int).toEqual(OrderData.voucherProductAmountAfterPercentage1);
+
+      } else if (OrderData.voucherCodeProductAmountNominal1 > 0) {
+        // Jika voucher berupa nominal
+        console.log("voucher diskon produk amount nominal :", voucher_product_amount_int);
+        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmountNominal1);
+      }
     } else {
-        console.log("voucher_product_amount_int tidak ditemukan.");
+      console.log("voucher diskon produk code tidak ditemukan");
+      console.log("voucher diskon produk amount tidak ditemukan");
     }
 
     //harga coret
@@ -325,21 +332,28 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUp
         console.log("promotion_ammount_int tidak ditemukan.");
     }
 
+    // voucher product code dan amount
     if (testIdValues.hasOwnProperty(this.voucher_product_code)) {
-        const voucher_product_code = testIdValues[this.voucher_product_code]
-        console.log("voucher_product_code :", voucher_product_code);
-        expect(voucher_product_code).toContain(OrderData.voucherCode);
-    } else {
-        console.log("voucher_product_code tidak ditemukan.");
-    }
+        const voucher_product_code = testIdValues[this.voucher_product_code];
+        console.log("voucher product code :", voucher_product_code);
+        expect(voucher_product_code).toContain(OrderData.voucherCodeProduct);
 
-    if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
         const voucher_product_amount = testIdValues[this.voucher_product_amount]
         var voucher_product_amount_int = parseInt(voucher_product_amount.replace(/\D/g, ""));
-        console.log("voucher_product_amount :", voucher_product_amount_int);
-        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmount2);
+
+      // Jika voucher berupa percentage
+      if (OrderData.voucherCodeProductAmountPercentage2 > 0) {
+        console.log("voucher diskon produk amount after percentage :", voucher_product_amount_int);
+        expect(voucher_product_amount_int).toEqual(OrderData.voucherProductAmountAfterPercentage2);
+
+      } else if (OrderData.voucherCodeProductAmountNominal2 > 0) {
+        // Jika voucher berupa nominal
+        console.log("voucher diskon produk amount nominal :", voucher_product_amount_int);
+        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmountNominal2);
+      }
     } else {
-        console.log("voucher_product_amount_int tidak ditemukan.");
+      console.log("voucher diskon produk code tidak ditemukan");
+      console.log("voucher diskon produk amount tidak ditemukan");
     }
 
     //harga coret

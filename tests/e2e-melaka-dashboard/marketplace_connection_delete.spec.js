@@ -29,7 +29,6 @@ test.skip("Tokopedia Delete - Can't Delete Connection if have active promotion (
     const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
@@ -67,7 +66,6 @@ test.skip("Shopee Delete - Can't Delete Connection if have active promotion ( ta
     const product2 = {product_name:'Produk B', product_sku:'', product_stock:'',product_price:'', product_variant:'', product_promotion_stock:'', product_nominal_discount:'', product_limit_transaction:'', product_status: true, product_variant_list:[]}
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithVerifiedAccountToSaaSDashboard();
@@ -106,7 +104,6 @@ test('[Defect - SAAS-13631] Validate Delete process - Batalkan ( tags: @melaka-m
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     const shopee = {name:'Shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
 
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
 
     // Login using verified email
@@ -130,7 +127,6 @@ test('[splitted] Validate Delete process - Batalkan ( tags:@e2e-conn @melaka-mp-
     const tokopedia = {name:'Tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
     const shopee = {name:'Shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
 
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
 
     // Login using verified email
@@ -150,7 +146,6 @@ test.skip('Tokopedia Delete - Delete tokopedia connection ( tags: @melaka-jobs)'
     const tokopedia = {name:'tokopedia', shop_name:'SellerAPI-SaaS Staging', url:'/sellerapi-saasstaging'};
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -173,7 +168,6 @@ test.skip('Shopee Delete - Delete shopee connection ( tags: @melaka-jobs)', asyn
     const shopee = {name:'shopee', shop_name:'Adii Shop', url:'/shop/859209688'};
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -200,7 +194,6 @@ test('Tiktok Delete - Delete Tiktok connection if user still connected ()', asyn
     const tiktok = {name:'TikTok Shop', shop_name:'hypetest50', connection_state:'connected'};
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -224,7 +217,6 @@ test('Tiktok Delete - Delete Tiktok connection if user already expired ( tags: @
     const tiktok =  {name:'TikTok Shop', shop_name:'Hypetest013', connection_state:'expired'};
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
@@ -247,7 +239,6 @@ test('[SAAS-8930] Tiktok Delete - Delete Tiktok connection if user unverified ( 
     const tiktok = {name:'TikTok Shop', shop_name:'Dummy Tiktok Unverified', connection_state:'connected'};
 
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // Login using verified email
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);

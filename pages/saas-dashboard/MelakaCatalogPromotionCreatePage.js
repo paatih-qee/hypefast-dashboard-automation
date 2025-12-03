@@ -246,7 +246,14 @@ async clickSaveCatalogButton() {
     await this.page.locator(this.promotion_melaka_catalog_save_catalog_button).first().waitFor();
     await this.page.click(this.promotion_melaka_catalog_save_catalog_button);
     await this.page.waitForTimeout(2000);
+}
 
+async clickSaveCatalogOnConfirmationPopup() {
+    console.log("==========================================")
+    console.log("Step: clickSaveCatalogOnConfirmationPopup")
+    console.log("==========================================")
+    //popup akan muncul jika case edit catalog
+    
     const popupVisible = await this.page.locator(this.save_catalog_confirmation_popup).isVisible();
 
     if (popupVisible) {

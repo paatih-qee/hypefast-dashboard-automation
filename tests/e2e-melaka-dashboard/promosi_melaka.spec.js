@@ -336,6 +336,7 @@ test('Create Promosi all products menggunakan fix amount (tags: @promosiallprodu
     await melakaCatalogPromotionCreatePage.chooseProductNonVarianinPopupAddProduct(product);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogOnConfirmationPopup();
 
     //Validate promo all productsn applied di product yang baru ditambahkan
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
@@ -350,6 +351,7 @@ test('Create Promosi all products menggunakan fix amount (tags: @promosiallprodu
     await melakaCatalogPromotionCreatePage.chooseProductNonVarianinPopupAddProduct(product);
     await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
     await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogOnConfirmationPopup();
 
     //Validate product yang ditambahkan berhasil di remove dari catalog
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)

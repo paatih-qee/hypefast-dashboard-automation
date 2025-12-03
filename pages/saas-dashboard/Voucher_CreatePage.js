@@ -465,7 +465,7 @@ class Voucher_CreatePage{
         console.log("=========================================");
 
         await this.page.waitForSelector(this.voucher_percentage_all_products_field);
-        const voucherAmountString = OrderData.voucherCodeProductAmount1.toString();
+        const voucherAmountString = OrderData.voucherCodeProductAmountPercentage1.toString();
         await this.page.fill(this.voucher_percentage_all_products_field, voucherAmountString)
     }
 
@@ -475,7 +475,7 @@ class Voucher_CreatePage{
         console.log("=========================================");
         
         await this.page.waitForSelector(this.voucher_fix_amount_all_products_field);
-        const voucherAmountString = OrderData.voucherCodeProductAmount1.toString();
+        const voucherAmountString = OrderData.voucherCodeProductAmountNominal1.toString();
         await this.page.fill(this.voucher_fix_amount_all_products_field, voucherAmountString)
     }
 }

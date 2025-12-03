@@ -149,9 +149,9 @@ class Voucher_DetailPage{
             OrderData.voucherCode = voucher_code_clean;
             console.log("Voucher Code for Order = " + OrderData.voucherCode);
 
-        } else if ("voucherCodeProduct1" in OrderData) { //if the voucher code is voucher for product
-            OrderData.voucherCodeProduct1 = voucher_code_clean;
-            console.log("Voucher Code for Product = " + OrderData.voucherCodeProduct1);
+        } else if ("voucherCodeProduct" in OrderData) { //if the voucher code is voucher for product
+            OrderData.voucherCodeProduct = voucher_code_clean;
+            console.log("Voucher Code for Product = " + OrderData.voucherCodeProduct);
 
         } else {
             throw new Error("No valid voucher code field found in OrderData");
@@ -191,7 +191,7 @@ class Voucher_DetailPage{
         var voucher_value_in_detail = await this.page.inputValue(this.voucher_all_product_percentage_in_detail);
         var voucher_value_in_detail_int = parseInt(voucher_value_in_detail.replace(/\D/g, ''));
         console.log("Voucher All Products Percentage Value = " + voucher_value_in_detail_int)
-        expect(voucher_value_in_detail_int).toEqual(parseInt(OrderData.voucherCodeProductAmount1))
+        expect(voucher_value_in_detail_int).toEqual(parseInt(OrderData.voucherCodeProductAmountPercentage1))
     }
 
     async validateVoucherNominalFixAmountSemuaProduk(OrderData){
@@ -202,7 +202,7 @@ class Voucher_DetailPage{
         var voucher_value_in_detail = await this.page.inputValue(this.voucher_all_products_fix_amount_in_detail);
         var voucher_value_in_detail_int = parseInt(voucher_value_in_detail.replace(/\D/g, ''));
         console.log("Voucher All Products Fix Amount Value = " + voucher_value_in_detail_int)
-        expect(voucher_value_in_detail_int).toEqual(parseInt(OrderData.voucherCodeProductAmount1))
+        expect(voucher_value_in_detail_int).toEqual(parseInt(OrderData.voucherCodeProductAmountNominal1))
     }
 }
 module.exports = {Voucher_DetailPage};

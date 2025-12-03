@@ -48,7 +48,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         paymenIncludeCoureerFee : '', 
         serviceFee : 'Gratis!' , 
         coureer_fee : '' , 
-        courier : 'Pengiriman Manual', 
+        courier : '', 
         Order_id :'', 
         shiping_cost : '', 
         total_price : '', 
@@ -56,9 +56,8 @@ test('User validates B2B order when approval setup is toggle off and then setup 
         promo_product2 : '', 
         service_fee : '',
         dropshipper_location : 'HDN Akbar Jati +2',
-        shipping_method_b2b : 'Dengan Pengiriman',
-        voucherCodeProductAmount1: 0,
-        voucherCodeProductAmount2: 0
+        voucherCodeProductAmountNominal1: 0,
+        voucherCodeProductAmountNominal2: 0
     }
     const ProductData = 
     {
@@ -119,6 +118,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)

@@ -71,6 +71,8 @@ class salesAppsPesananPage{
         this.voucher_product_2_in_detail = '[data-testid="sales-order-detail-modal__products__1-0__voucher__value"]';
         this.kembali_button_in_detail = '[data-testid="sales-order-detail-modal__button__back"]';
         this.courier_in_detail = '[data-testid="sales-order-detail-modal__delivery-provider__value"]';
+        this.voucher_product_1_code_in_detail = '[data-testid="sales-order-detail-modal__products__0-0__voucher__label"]';
+        this.voucher_product_2_code_in_detail = '[data-testid="sales-order-detail-modal__products__1-0__voucher__label"]';
     }   
 
     async validateOrderNoNeedApprovalInList(OrderData) {
@@ -217,15 +219,29 @@ class salesAppsPesananPage{
             console.log("Total Harga before discount calculation: " + total_harga_before_discount_calculation);
 
             //calculate total discount
-            const total_diskon_calculation = OrderData.promotionAutoApply + OrderData.voucherAmount + OrderData.voucherCodeProductAmount1 + OrderData.voucherCodeProductAmount2 + ProductData.discount_perproduct1 + ProductData.discount_perproduct2 + OrderData.price_gap_custom_price_product1 + OrderData.price_gap_custom_price_product2;
+            const total_diskon_calculation = OrderData.promotionAutoApply + OrderData.voucherAmount + OrderData.voucherCodeProductAmountNominal1 + OrderData.voucherCodeProductAmountNominal2 + OrderData.voucherProductAmountAfterPercentage1 + OrderData.voucherProductAmountAfterPercentage2 + ProductData.discount_perproduct1 + ProductData.discount_perproduct2 + OrderData.price_gap_custom_price_product1 + OrderData.price_gap_custom_price_product2;
             console.log(typeof OrderData.promotionAutoApply);
             console.log(typeof OrderData.voucherAmount);
-            console.log(typeof OrderData.voucherCodeProductAmount1);
-            console.log(typeof OrderData.voucherCodeProductAmount2);
+            console.log(typeof OrderData.voucherCodeProductAmountNominal1);
+            console.log(typeof OrderData.voucherCodeProductAmountNominal2);
             console.log(typeof ProductData.discount_perproduct1);
             console.log(typeof ProductData.discount_perproduct2);
             console.log(typeof OrderData.price_gap_custom_price_product1);
             console.log(typeof OrderData.price_gap_custom_price_product2);
+            console.log(typeof OrderData.voucherProductAmountAfterPercentage1);
+            console.log(typeof OrderData.voucherProductAmountAfterPercentage2);
+
+            console.log("OrderData.promotionAutoApply: " + OrderData.promotionAutoApply);
+            console.log("OrderData.voucherAmount: " + OrderData.voucherAmount);
+            console.log("OrderData.voucherCodeProductAmountNominal1: " + OrderData.voucherCodeProductAmountNominal1);
+            console.log("OrderData.voucherCodeProductAmountNominal2: " + OrderData.voucherCodeProductAmountNominal2);
+            console.log("OrderData.voucherProductAmountAfterPercentage1: " + OrderData.voucherProductAmountAfterPercentage1);
+            console.log("OrderData.voucherProductAmountAfterPercentage2: " + OrderData.voucherProductAmountAfterPercentage2);
+            console.log("ProductData.discount_perproduct1: " + ProductData.discount_perproduct1);
+            console.log("ProductData.discount_perproduct2: " + ProductData.discount_perproduct2);
+            console.log("OrderData.price_gap_custom_price_product1: " + OrderData.price_gap_custom_price_product1);
+            console.log("OrderData.price_gap_custom_price_product2: " + OrderData.price_gap_custom_price_product2);
+    
 
             console.log("Total Diskon calculation: " + total_diskon_calculation);
 
@@ -441,15 +457,28 @@ class salesAppsPesananPage{
                 expect(originalPrice_int).toBe(ProductData.original_price_product_1);
             }
             
-            //voucher per product
-            const voucherElement = await container.$(this.voucher_product_1_in_detail);
-            if (voucherElement) {
-                const voucherProduct = await voucherElement.textContent();
-                console.log("voucher product amount : ", voucherProduct);
-                var voucherProduct_int = parseInt(voucherProduct.replace(/\D/g, ""));
-                expect(voucherProduct_int).toEqual(OrderData.voucherCodeProductAmount1);
+            //voucher per product code and amount
+            if (testIdValues.hasOwnProperty(this.voucher_product_1_code_in_detail)) {
+                const voucher_product_code = testIdValues[this.voucher_product_1_code_in_detail];
+                console.log("voucher product code :", voucher_product_code);
+                expect(voucher_product_code).toContain(OrderData.voucherCodeProduct);
+
+                const voucherElement = testIdValues[this.voucher_product_1_in_detail];
+                var discountPerproduct_int = parseInt(voucherElement.replace(/\D/g, ""), 10);
+
+                // Jika voucher berupa percentage
+                if (OrderData.voucherCodeProductAmountPercentage1 > 0) {
+                    console.log("voucher diskon produk amount after percentage :", discountPerproduct_int);
+                    expect(discountPerproduct_int).toEqual(OrderData.voucherProductAmountAfterPercentage1);
+
+                } else if (OrderData.voucherCodeProductAmountNominal1 > 0) {
+                    // Jika voucher berupa nominal
+                    console.log("voucher diskon produk amount nominal :", discountPerproduct_int);
+                    expect(discountPerproduct_int).toEqual(OrderData.voucherCodeProductAmountNominal1);
+                }
             } else {
-                console.log("Produk tidak memiliki voucher per product");
+                console.log("voucher diskon produk code tidak ditemukan");
+                console.log("voucher diskon produk amount tidak ditemukan");
             }
 
             //promo per product
@@ -551,14 +580,27 @@ class salesAppsPesananPage{
             }
             
             //voucher per product
-            const voucherElement = await container.$(this.voucher_product_2_in_detail);
-            if (voucherElement) {
-                const voucherProduct = await voucherElement.textContent();
-                console.log("voucher product amount : ", voucherProduct);
-                var voucherProduct_int = parseInt(voucherProduct.replace(/\D/g, ""));
-                expect(voucherProduct_int).toEqual(OrderData.voucherCodeProductAmount2);
+            if (testIdValues.hasOwnProperty(this.voucher_product_2_code_in_detail)) {
+                const voucher_product_code = testIdValues[this.voucher_product_2_code_in_detail];
+                console.log("voucher product code :", voucher_product_code);
+                expect(voucher_product_code).toContain(OrderData.voucherCodeProduct);
+
+                var voucherElement = testIdValues[this.voucher_product_2_in_detail];
+                var discountPerproduct_int = parseInt(voucherElement.replace(/\D/g, ""));
+
+                // Jika voucher berupa percentage
+                if (OrderData.voucherCodeProductAmountPercentage2 > 0) {
+                    console.log("voucher diskon produk amount after percentage :", discountPerproduct_int);
+                    expect(discountPerproduct_int).toEqual(OrderData.voucherProductAmountAfterPercentage2);
+
+                } else if (OrderData.voucherCodeProductAmountNominal2 > 0) {
+                    // Jika voucher berupa nominal
+                    console.log("voucher diskon produk amount nominal :", discountPerproduct_int);
+                    expect(discountPerproduct_int).toEqual(OrderData.voucherCodeProductAmountNominal2);
+                }
             } else {
-                console.log("Produk tidak memiliki voucher per product");
+                console.log("voucher diskon produk code tidak ditemukan");
+                console.log("voucher diskon produk amount tidak ditemukan");
             }
 
             //promo per product

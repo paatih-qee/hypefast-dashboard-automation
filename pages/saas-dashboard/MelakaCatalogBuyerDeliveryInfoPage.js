@@ -781,18 +781,73 @@ async validateNotesIsMax() {
     await this.page.getByLabel('Catatan').fill('');
 }
 
-async salesValidateOngkosKirim(){
+async salesValidateOngkosKirim(OrderData){
     await this.page.waitForTimeout(1000); 
     console.log("")
     console.log(" --------------- ada ada di step : salesValidateOngkosKirim -----------------")
-    const ongkos_kirim_on_metode_pengiriman = await this.page.textContent(this.ongkos_kirim_on_metode_pengiriman);
-    var ongkos_kirim_on_metode_pengiriman_int = parseInt(ongkos_kirim_on_metode_pengiriman.replace(/\D/g, ""));
-    console.log('Ongkos Kirim : ' + ongkos_kirim_on_metode_pengiriman_int )
-    expect(ongkos_kirim_on_metode_pengiriman_int).toBe(OrderData.coureer_fee)
-    const total_ongkos_kirim_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
-    var total_ongkos_kirim_detail_pesanan_int = parseInt(total_ongkos_kirim_detail_pesanan.replace(/\D/g, ""));
-    console.log("Total ongkos kirim detail pesanan : " , total_ongkos_kirim_detail_pesanan_int);
-    expect(total_ongkos_kirim_detail_pesanan_int).toBe(OrderData.coureer_fee)
+
+    const courierNameLocator = this.page.locator(this.kurir_info);
+    const courierFeeLocator  = this.page.locator(this.ongkos_kirim_on_metode_pengiriman);
+    const detailCourierFeeLocator = this.page.locator(this.shipping_cost_in_detail_pesanan);
+    const detailFee = await detailCourierFeeLocator.textContent();
+    const detailFeeValue = detailFee.replace(/\D/g, "");
+
+    switch (OrderData.courier) {
+        case "Pengiriman Manual":
+            //Courier name
+            await expect(courierNameLocator).toHaveText("Belum ada kurir");
+            console.log("Belum ada kurir, karena nama kurir tidak diinputkan");
+
+            //Courier fee
+            if (!OrderData.coureer_fee || OrderData.coureer_fee === "") {
+                await expect(courierFeeLocator).toHaveText('Rp0');
+                OrderData.coureer_fee = "0";
+                console.log("Ongkos kirim Rp " + OrderData.coureer_fee);
+            } else {
+                await expect(courierFeeLocator).toHaveText(OrderData.coureer_fee);
+                console.log("Ongkos kirim sesuai input: " + courierFeeText);
+            }
+
+            expect(detailFeeValue).toBe(OrderData.coureer_fee);
+            console.log("Detail pesanan ongkos kirim: " + detailFeeValue + " (sesuai)");
+            break;
+
+        case "Tanpa Pengiriman":
+            //Courier name
+            await expect(courierNameLocator).toBeHidden();
+
+            //Courier fee
+            await expect(courierFeeLocator).toBeHidden();
+
+            console.log("Tanpa pengiriman / Diterima ditempat, nama kurir & ongkos kirim tidak ada");
+
+            await expect(detailCourierFeeLocator).toHaveText("Diterima Di Tempat");
+            console.log("Detail pesanan: Diterima ditempat.");
+            break;
+
+        default:
+            //Courier modified
+            //Courier name
+            await expect(courierNameLocator).toHaveText(OrderData.courier);
+            const courierName = await courierNameLocator.textContent();
+            console.log("Nama kurir : " + courierName + ", sudah sesuai.");
+
+            //Courier fee
+            if (!OrderData.coureer_fee || OrderData.coureer_fee === "") {
+                await expect(courierFeeLocator).toHaveText('0');
+                OrderData.coureer_fee = '0';
+                console.log("Ongkos kirim Rp 0");
+            } else {
+                const courierFee = await courierFeeLocator.textContent();
+                const courierFeeText = courierFee.replace(/\D/g, "");
+                expect(courierFeeText).toBe(OrderData.coureer_fee);
+                console.log("Ongkos kirim : " + courierFeeText + ", sudah sesuai.");
+            }
+
+            expect(detailFeeValue).toBe(OrderData.coureer_fee);
+            console.log("Detail pesanan ongkos kirim: " + detailFeeValue + ", sudah sesuai");
+            break;
+    }
 }
 
 async salesModifyOngkosKirim(OrderData){
@@ -807,28 +862,6 @@ async salesModifyOngkosKirim(OrderData){
     await this.page.fill(this.ongkos_kirim_field, OrderData.coureer_fee);
     await this.page.click(this.simpan_ongkos_kirim_button);
     await this.page.waitForTimeout(1000);
-}
-
-async validateOngkosKirimAfterModification(OrderData){
-    console.log("")
-    console.log("----------- anda ada di step : validateOngkosKirimAfterModification ------------")
-    console.log("")
-
-    const courier_name = await this.page.textContent(this.kurir_info);
-    console.log("courier : " + courier_name)
-    expect(courier_name).toBe(OrderData.courier);
-
-    const ongkos_kirim = await this.page.textContent(this.ongkos_kirim_info);
-    const ongkos_kirim_value = (ongkos_kirim.replace(/\D/g, ""));
-    console.log("ongkos kirim info : " + ongkos_kirim_value)
-    expect(ongkos_kirim_value).toBe(OrderData.coureer_fee);
-    console.log("kurir dan ongkos kirim setelah dimodifikasi sudah sesuai dengan inputan");
-
-    const ongkos_kirim_detail_pesanan = await this.page.textContent(this.shipping_cost_in_detail_pesanan);
-    const ongkos_kirim_detail_pesanan_value = (ongkos_kirim_detail_pesanan.replace(/\D/g, ""));
-    console.log("ongkos kirim di detail pesanan : " + ongkos_kirim_detail_pesanan_value)
-    expect(ongkos_kirim_detail_pesanan_value).toBe(OrderData.coureer_fee);
-    console.log("ongkos kirim di detail pesanan section sudah sesuai dengan inputan");
 
     OrderData.courier_modified = true;
 }

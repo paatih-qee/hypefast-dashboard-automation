@@ -42,7 +42,6 @@ test('Verified user validate add product form - wrong input (tags: @e2e_inventor
 
     // saas-224
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -64,7 +63,6 @@ test('Verified user validate add product with variant form - wrong input(tags: @
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -84,7 +82,6 @@ test('Verified user validate add product with variant form - valid input(tags: @
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -164,7 +161,6 @@ test('Verified user validate add product shop - validate delete shopee form (tag
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -270,7 +266,6 @@ test('Verified user validate detach product - validate detach tokopedia form pop
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -296,7 +291,6 @@ test('Verified user validate detach product - validate detach shopee form popup(
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -324,7 +318,6 @@ test('Verified user validate hint product shop - validate hint and product link 
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();
@@ -351,7 +344,6 @@ test('Verified user validate hint product shop - validate hint and product link 
 
     // saas-224 , saas-3988 , saas-3989
     // Go to login page from landing page
-    await landingPage.goToLandingpage();
     await landingPage.goToLoginPage();
     // login using verified user (no connection to any marketplace)
     await loginPage.loginWithPromotionAccount();

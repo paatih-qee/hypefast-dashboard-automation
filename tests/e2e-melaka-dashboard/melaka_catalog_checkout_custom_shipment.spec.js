@@ -1236,7 +1236,6 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     const CustomerData = {post_code :'34813', city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'catalog1_a',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Virtual Account', payment_partner : 'BCA'}
     const OrderData = {
-        catalog_order : 'B2B',
         voucherCode : 'VOUCHER10', 
         awb :'', 
         VoucherPercentage : '10',  

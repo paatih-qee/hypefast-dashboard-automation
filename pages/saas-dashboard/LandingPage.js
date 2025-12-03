@@ -141,11 +141,6 @@ constructor(page) {
     this.video_start_now_btn = '[data-testid="landing-video__button__sign-up"]';
 }
 
-async goToLandingpage() {
-    await this.page.goto(this.url);
-    await this.page.waitForTimeout(2000);
-}
-
 async goToDashboardPage(newTab = 'No New Tab') {
     this.page = newTab !== 'No New Tab' ? newTab : this.page
 
