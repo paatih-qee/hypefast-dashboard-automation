@@ -33,26 +33,6 @@ class CessaCartPage{
 
         await this.page.waitForLoadState('networkidle', { timeout: 20000 });
 
-        // // Hapus kupon diskon selain ongkir terlebih dahulu
-        // const deleteableCoupons = this.page.locator(this.delete_coupon_icon);
-        // const couponCount = await deleteableCoupons.count();
-
-        // if (couponCount > 1) {
-
-        //     // Loop ini akan berjalan hingga hanya tersisa 1 kupon
-        //     while (await deleteableCoupons.count() > 1) {
-        //         await deleteableCoupons.last().click();
-        //         await this.page.waitForLoadState('networkidle');
-        //     }
-        //     console.log('Kupon selain diskon ongkir udah dihapus, gas lanjut');
-
-        // } else if (couponCount === 1) {
-        //     console.log('Cuma ada kupon diskon ongkir, aman gas lanjut');
-
-        // } else { // Ini mencakup kasus count === 0
-        //     console.log('Ga ada kupon sama sekali???');
-        // }
-
         const productRowLocator = this.page.locator(this.product_container);
         const productCount = await productRowLocator.count();
 
@@ -311,7 +291,11 @@ class CessaCartPage{
         console.log(`user Click Checkout Button`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.checkout_button).click();
+        const checkoutBtn = this.page.locator(this.checkout_button);
+
+        await checkoutBtn.click({ force: true, timeout: 8000 });
+        await this.page.waitForURL(/checkout/, { timeout: 15000 });
+        
         console.log(`Checkout button clicked`);
     }
 

@@ -1,5 +1,5 @@
 const { expect } = require("@playwright/test");
-const { error } = require("console");
+const { error, time } = require("console");
 
 class CessaCheckoutpage{
 
@@ -42,6 +42,37 @@ class CessaCheckoutpage{
         this.expand_product_list_section = '[class="expand-text"]'
         this.product_price = '[class="woocommerce-Price-amount amount"]'
 
+        this.price_element = '.woocommerce-Price-amount.amount'
+
+        this.shipping_fee_row_in_order_summary = 'td[data-title="Pengiriman"]'
+        this.final_shipping_fee_if_its_free = 'span:has-text("Gratis")'
+        this.crossed_shipping_fee = 'del .woocommerce-Price-amount.amount'
+
+        this.shipping_category = '[data-testid="shipping-rates__category"]'
+        this.shipping_name = '[data-testid="shipping-rates__category-title"]'
+        this.shipping_base_price = '[data-testid="shipping-rates__category-base-price"]'
+        this.shipping_final_price = '[data-testid="shipping-rates__category-final-price"]'
+        this.shipping_with_cod_eligibility = '[data-testid="shipping-rates__cod-eligibility"]'
+
+    }
+
+    async userSelectShippingCategoryThatSupportCOD() {
+        console.log(`------------------------------------`);
+        console.log(`user select Shipping Category That Support COD`);
+        console.log(`------------------------------------`);
+
+        const shippingCategory = this.page
+            .locator(this.shipping_category)
+            .filter({ has: this.page.locator(this.shipping_with_cod_eligibility) })
+            .first()
+            .locator('input[type="radio"]');
+
+        try {
+            await shippingCategory.check({ timeout: 2000 });
+            console.log(`Kategori COD dipilih!`);
+        } catch {
+            throw new Error('Tidak ada kategori shipping yang support COD');
+        }
     }
 
     async userConfirmCODPaymentMethod(){
@@ -295,82 +326,140 @@ class CessaCheckoutpage{
         }
     }
 
-    async userValidateShippingDiscount(promotion, checkout_data){ // ganti judulnya jadi validasi shipping discount, bikin fungsi baru buat handle shipping fee tanpa discount
-        console.log(`------------------------------------`); 
-        console.log(`user Validate Shipping Discount`);
-        console.log(`------------------------------------`);
+    async userCheckSelectedShippingCategory(checkout_data) {
+        console.log(`---------------------------------------`); 
+        console.log(`User Check Selected Shipping Category`);
+        console.log(`---------------------------------------`);
+
+        // buat waktu tunggu untuk load shipping options
+        await this.page.waitForTimeout(5000);
 
         try {
-            // cek diskon ongkir dari promotion
-            if (promotion.diskon_ongkir) {
-                console.log(`\nDiskon ongkir found in promotion`);
-                console.log(`\nDiskon ongkir value            : ${promotion.diskon_ongkir_value}`);
+            // periksa shipping category yang automatic selected
+            const shippingCatgeory = this.page.locator(this.shipping_category);
+            const selectedShipping = await shippingCatgeory.filter({ has: this.page.getByRole('radio', { checked: true }) }).first();
+            console.log('\nKategori Pengiriman dipilih otomatis!')
 
-                // ambil nilai ongkir di checkout UI
-                const shipping_fee_row = this.page.locator('tr[class="shipping-total"]');
-                const shipping_fee_value_text = await shipping_fee_row.locator('span[class="woocommerce-Price-amount amount"]').textContent();
-                const shipping_fee_value_int = parseInt(shipping_fee_value_text.replace(/\D/g, ""));
-                console.log(`Shipping fee value in checkout : ${shipping_fee_value_int}`);
+            // ambil nama kategorinya
+            const categoryName = await selectedShipping.locator(this.shipping_name).textContent();
+            console.log('Kategori Pengiriman                : ' + categoryName);
 
-                // shipping fee setelah diskon ongkir
-                let shipping_fee_after_discount = shipping_fee_value_int - promotion.diskon_ongkir_value;
+            // ambil harga pengirimannya
+            const shippingFeeText = await selectedShipping.locator(this.shipping_final_price).textContent();
+            const shippingFeeInt = parseInt(shippingFeeText.replace(/\D/g, ""));
+            console.log('Harga pengiriman akhir             : ' + shippingFeeInt);
 
-                console.log(`\n--- Shipping fee after discount ---`);
+            // periksa apakah ada diskon dengan memeriksa apakah ada base price
+            const basePrice = selectedShipping.locator(this.shipping_base_price);
+            const isBasePriceVisible = await basePrice.isVisible();
 
-                // kalau hasilnya <= 0
-                if (shipping_fee_after_discount <= 0) {
-                    shipping_fee_after_discount = 'Gratis';
-                    console.log(`Note: Shipping fee after discount is less than or equal to 0, set to 'Gratis'`);
-                }
+            // periksa juga apakah ada icon diskon di kategorinya
+            const shippingDiscountIcon = selectedShipping.locator('svg');
+            const isDiscountIconVisible = shippingDiscountIcon.isVisible();
 
-                console.log(`Shipping fee value - diskon ongkir value = ${shipping_fee_value_int} - ${promotion.diskon_ongkir_value} = ${shipping_fee_after_discount}`);
+            // periksa apakah mendukung COD
+            const codEligibilityText = await selectedShipping.locator(this.shipping_with_cod_eligibility);
+            const isCodEligible = codEligibilityText.isVisible();
+            console.log('Mendukung COD                      : ' + (isCodEligible ? 'Ya, COD tersedia' : 'Tidak, COD tidak tersedia'));
 
-                // validasi shipping fee di checkout UI
-                const shipping_value = await shipping_fee_row.locator('span').nth(2).textContent(); // bisa 'Gratis' atau 'Rpx.xxxx'
-                expect(shipping_value.trim()).toBe(shipping_fee_after_discount.toString());
+            // karena gatau value diskonnya berapa, jadi hitung selisihnya
+            let amountSaved = 0;
 
-                console.log(`\nShipping discount validated`);
+            if(isBasePriceVisible && isDiscountIconVisible) {
+                const basePriceText = await basePrice.textContent();
+                const basePriceInt = parseInt(basePriceText.replace(/\D/g, ""));
 
-                // simpan ke data testing
-                shipping_fee_after_discount === 'Gratis' ? checkout_data.shipping_fee = 0 : checkout_data.shipping_fee = shipping_fee_after_discount;
+                console.log('Harga pengiriman before discount   : ' + basePriceInt);
+
+                console.log('\nKategori Pengiriman ini memiliki diskon!\n')
+
+                // kalkulasi penghematan
+                amountSaved = basePriceInt - shippingFeeInt;
+                console.log('User hemat biaya pengiriman sebesar ' + 'Rp. ' + amountSaved);
 
             } else {
-                throw new Error('Diskon ongkir not found in promotion');
+                console.log('\nKategori Pengiriman ini tidak mendapatkan diskon!\n')
             }
-            
+
+            // simpan ke data testing
+            checkout_data.shipping_fee = shippingFeeInt;
+            amountSaved === 0 ? checkout_data.shipping_discount_value = 0 : checkout_data.shipping_discount_value = amountSaved;
+
         } catch (error) {
-            console.error('Error validating shipping fee:', error);
+            console.error('Error checking and choosing shipping category:', error);
             throw error;
         }
+        
     }
 
-    async userValidateShippingFee(promotion, checkout_data) {
-        console.log(`------------------------------------`); 
-        console.log(`user Validate Shipping Fee`);
+    async userValidateShippingFee(checkout_data) {
+        console.log(`------------------------------------`);
+        console.log(`User Validate Shipping Fee`);
         console.log(`------------------------------------`);
 
-        // check diskon ongkir
-        console.log(`\nChecking diskon ongkir`);
+        // elemen baris ongkir di tabel ringkasan order
+        const shippingFeeRow = this.page.locator(this.shipping_fee_row_in_order_summary);
 
-        promotion.diskon_ongkir_value ? promotion.diskon_ongkir_value : promotion.diskon_ongkir_value = 0
-        console.log(`\nDiskon ongkir value : ${promotion.diskon_ongkir_value}`);
+        // helper untuk parsing harga
+        const parsePrice = (text) => {
+            if (!text) return null;
+            if (text.trim().toLowerCase() === "gratis") return 0;
+            return parseInt(text.replace(/\D/g, "")) || 0;
+        };
 
-        // ambil nilai ongkir di checkout UI
-        const shipping_fee_row = this.page.locator('tr[class="shipping-total"]');
-        const shipping_fee_value_text = await shipping_fee_row.locator('span[class="woocommerce-Price-amount amount"]').textContent();
-        const shipping_fee_value_int = parseInt(shipping_fee_value_text.replace(/\D/g, ""));
-        console.log(`Shipping fee value in checkout : ${shipping_fee_value_int}`);
+        let finalShippingFee = null;
+        let savedAmount = 0; // selisih harga pengiriman asli dan harga setelah diskon 
 
-        // karena ga ada diskon ongkir, hitung expected shipping fee
-        let shipping_fee_expected = shipping_fee_value_int - promotion.diskon_ongkir_value
+        // ambil final shipping fee
+        try {
+            const isGratis = await shippingFeeRow.locator(this.final_shipping_fee_if_its_free).isVisible(); // kalau gratis, locatornya beda, punya tag <span> dengan text "Free"
 
-        // simpan ke data testing
-        checkout_data.shipping_fee = shipping_fee_expected;
+            if (isGratis) {
+                finalShippingFee = 0;
+            } else {
+                const shippingFeeElements = shippingFeeRow.locator(this.price_element); // elemen harga shipping fee
+                const feeCount = await shippingFeeElements.count();
+                if (feeCount === 0) {
+                    throw new Error(`Tidak menemukan elemen harga shipping.`);
+                }
 
-        // validasi
-        expect(shipping_fee_value_int).toBe(checkout_data.shipping_fee);
+                const lastPriceText = await shippingFeeElements.nth(feeCount - 1).textContent(); // kalau tidak gratis, elemen harganya ada di posisi terakhir
+                finalShippingFee = parsePrice(lastPriceText);
+            }
+        } catch (err) {
+            throw new Error(`Gagal membaca final shipping fee: ${err.message}`);
+        }
 
-        console.log('\n--- Shipping Fee Validated! ---')
+        // hitung saved amount jika ada diskon
+        if (checkout_data.shipping_discount_value) {
+            try {
+                const crossedShippingFee = shippingFeeRow.locator(this.crossed_shipping_fee);
+
+                if (!(await crossedShippingFee.isVisible())) {
+                    throw new Error(`Data bilang ada diskon, tapi tag <del> tidak ditemukan di UI.`);
+                }
+
+                const originalShippingFee = parsePrice(await crossedShippingFee.textContent());
+                savedAmount = originalShippingFee - finalShippingFee; // selisih harga asli dan harga final setelah diskon
+
+                console.log(`Pengiriman memiliki diskon!`);
+                console.log(`Harga pengiriman asli (sebelum diskon)  : ${originalShippingFee}`);
+                console.log(`Harga pengiriman final (setelah diskon) : ${finalShippingFee}`);
+                console.log(`Amount yang dihemat karena diskon       : ${savedAmount}`);
+
+            } catch (err) {
+                throw new Error(`Gagal menghitung diskon shipping: ${err.message}`);
+            }
+        } else {
+            console.log(`Pengiriman tidak memiliki diskon.`);
+            console.log(`Harga pengiriman final (tanpa diskon)      : ${finalShippingFee}`);
+        }
+
+        // validasi final shipping fee dan saved amount
+        expect(finalShippingFee).toBe(checkout_data.shipping_fee);
+        expect(savedAmount).toBe(checkout_data.shipping_discount_value);
+
+        console.log(`\n--- Shipping Fee Validated ---\n`);
 
     }
 

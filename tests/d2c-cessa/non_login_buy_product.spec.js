@@ -51,9 +51,9 @@ test('Buyer buy single product non login ( tags:@d2cCessa @cessaNonLogin1 @cessa
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 
+    await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputFirstName(buyer_data);
     //await cessaCheckoutPage.UserInputLastName(buyer_data);
-    await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputEmail(buyer_data);
     await cessaCheckoutPage.UserInputPhone(buyer_data);
     await cessaCheckoutPage.UserInputAddress(buyer_data);
@@ -61,8 +61,9 @@ test('Buyer buy single product non login ( tags:@d2cCessa @cessaNonLogin1 @cessa
 
     await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await cessaCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await cessaCheckoutPage.userValidateShippingFee(checkout_data);
     await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -108,78 +109,23 @@ test('Buyer buy single product non login on Prod ( tags:@d2cCessa @cessaProdNonL
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 
+    await cessaCheckoutPage.UserInputAddress(buyer_data);
     await cessaCheckoutPage.UserInputFirstName(buyer_data);
     //await cessaCheckoutPage.UserInputLastName(buyer_data);
     await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputEmail(buyer_data);
     await cessaCheckoutPage.UserInputPhone(buyer_data);
-    await cessaCheckoutPage.UserInputAddress(buyer_data);
     await cessaCheckoutPage.UserInputComment(buyer_data);
     await cessaCheckoutPage.userClickTNC();
 
     await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await cessaCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await cessaCheckoutPage.userValidateShippingFee(checkout_data);
     await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
 });
 
 
-
-test('Non Login buyer buy single product without diskon ongkir ( tags:@d2cCessa @cessaNonLogin2 @cessaNonLogin @cessaNonOngkir )', async ({page})=>
-{
-    const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
-    const buyer_data = {first_name:'jajang', last_name:'sodara', email:'kuntulgandul@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
-    const product_data = {search : 'Cessa Baby Fedrop 5 Ml', name:'Cessa Baby Fedrop 5 Ml', name2:'', name3:''}
-    const pdp_data = {product_name :'', productName2:'', productName3:'', Product_stock:'', Product_base_price:'', product_sku:'', qtt_value:''}
-    const cart_data = {product_name :'',productName2:'', productName3:'', Product_qtt:'', Product_base_price:'', Product_subtotal_price:'', Product_total_base_price:'', product_sku:''}
-    const checkout_data = {product_name:'', sub_total_price : '', shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value:'', total_first_product_price:'', qtt_first_product:'',total_second_product_price:'0' , total_third_product_price:'0', product_Free_name:'', free_product_price:'', qtt_free_product:'', free_product_value:'', total_free_product_price:''}
-    const voucher_code = {code:'internaltest', discountValue:''}
-    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', product_free_name:'', product_free_sku:'', product_free_qtt:'', product_free_price:'', product_free_total_price:'', free_product_value:''}
-    const order_payment_data = {Product_name:'', Product_base_price:'', Product_qty:'', total_price:''}
-    const payment_metode = {metode:'VA', bank_name : 'BCA'}
-
-    await cessaHomePage.goToCessaPage(d2c_cessa_url);
-    await cessaHomePage.userCloseBannerImageOnHomepage();
-
-    await cessaHomePage.userClickSearchIcon();
-    await cessaHomePage.userInputSearch(product_data);
-    await cessaHomePage.userChooseProduct(product_data);
-
-    await cessaProductDetailPage.UseerAddQttButton();
-    await cessaProductDetailPage.getAllData(pdp_data);
-    await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
-    await cessaProductDetailPage.userClickCartIcon();
-
-    await cessaCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
-    await cessaCartPage.userCheckFreeProductInCart(promotion);
-    await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
-    await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
-    await cessaCartPage.userClickCheckoutButton();
-
-    await cessaCheckoutPage.UserInputFirstName(buyer_data);
-    //await cessaCheckoutPage.UserInputLastName(buyer_data);
-    await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
-    await cessaCheckoutPage.UserInputEmail(buyer_data);
-    await cessaCheckoutPage.UserInputPhone(buyer_data);
-    await cessaCheckoutPage.UserInputAddress(buyer_data);
-    await cessaCheckoutPage.UserInputComment(buyer_data);
-
-    await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
-    await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingFee(promotion, checkout_data);
-    await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data);
-    await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
-
-    await cessaCheckoutPage.userClickTNC();
-    await cessaCheckoutPage.userClickBayarSekarangButton();
-
-    await cessaOrderPaymentPage.validateFirstProductInPopupPayment(cart_data, order_payment_data);
-    await cessaOrderPaymentPage.userClickProcessPaymentButton();
-    await cessaOrderPaymentPage.userChoosePaymentMetode(payment_metode);
-    await cessaOrderPaymentPage.userChooceBankPayment(payment_metode);
-
-});

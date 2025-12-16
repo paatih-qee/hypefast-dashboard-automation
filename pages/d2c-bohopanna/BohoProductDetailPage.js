@@ -64,10 +64,10 @@ class BohoProductDetailPage{
             timeout: 15000,
             trial: true  // Test click without performing it first
         });
-        //await this.page.waitForTimeout(1000); 
-        //await this.page.locator(this.snackbar).nth(0).waitFor({ state: 'visible', timeout: 30000 });
+
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
         await this.page.waitForTimeout(500);
+        
         const elements = this.page.locator(this.snackbar);
         const count = await elements.count();
         let sucessAddProductNotif = false;
@@ -78,27 +78,13 @@ class BohoProductDetailPage{
                 break;
             }
         }
+
         if (!sucessAddProductNotif) {
             throw new Error(`Tidak ada elemen dengan text yang mengandung nama produk: ${product_data.name}`);
         }
+        
         console.log(`Nama produk "${product_data.name}" ditemukan di salah satu elemen.`);
-
-        let PromotionOngkirNotif = false;
-        for (let i = 0; i < count; i++) {
-            const text = await elements.nth(i).textContent();
-            if (text && text.includes('Kupon berhasil dipakai')) {
-                PromotionOngkirNotif = true;
-                break;
-            }
-
-        }
-        if (PromotionOngkirNotif) {
-            console.log(`Kupon berhasil dipakai : Diskon Ongkir ditemukan`);
-            promotion.diskon_ongkir = 'yes';
-        } else {
-            console.log(`Kupon berhasil dipakai : Diskon Ongkir tidak ditemukan`);
-            promotion.diskon_ongkir = 'No';
-        }
+        
     }
         async userClickCartIcon() {
         console.log(`------------------------------------`); 

@@ -6,8 +6,8 @@ class LuxcrimeCartPage{
         
         this.product_name = '[class="product-base-name"]'
         this.product_container = '[class="woocommerce-cart-form__cart-item cart_item"]'
-        this.product_price = '[class="product-price hide-in-mobile"]'
-        this.subtotal_price = '[class="product-subtotal hide-in-mobile"]'
+        this.product_price = '[data-title="Price"] span[class="woocommerce-Price-amount amount"]'
+        this.subtotal_price = '[class="cart-subtotal"] span[class="woocommerce-Price-amount amount"]'
         this.qtt = '[class="input-text qty text"]'
         this.voucher_field = '[class="input-text"]'
         this.sku = '[class="sku_wrapper"]'
@@ -19,7 +19,7 @@ class LuxcrimeCartPage{
         this.promotion_ongkir_value = '[class="cart-discount coupon-free-shipping"]'
         this.free_product_value = '[class="variation-Discount"]'
         this.product_name_list = '[class="product-base-name"]'
-        this.product_qtt = '[class="product-quantity hide-in-mobile"]'
+        this.product_qtt = '[data-title="Quantity"]'
         this.delete_product_icon = '[class="delete"]'
         this.delete_coupon_icon = '[class="woocommerce-remove-coupon"]'
         this.minus_button = '[data-testid="quantity-decrease"]'
@@ -33,26 +33,6 @@ class LuxcrimeCartPage{
 
         await this.page.waitForLoadState('networkidle', { timeout: 20000 });
 
-        // Hapus kupon diskon selain ongkir terlebih dahulu
-        // const deleteableCoupons = this.page.locator(this.delete_coupon_icon);
-        // const couponCount = await deleteableCoupons.count();
-
-        // if (couponCount > 1) {
-
-        //     // Loop ini akan berjalan hingga hanya tersisa 1 kupon
-        //     while (await deleteableCoupons.count() > 1) {
-        //         await deleteableCoupons.last().click();
-        //         await this.page.waitForLoadState('networkidle');
-        //     }
-        //     console.log('Kupon selain diskon ongkir udah dihapus, gas lanjut');
-
-        // } else if (couponCount === 1) {
-        //     console.log('Cuma ada kupon diskon ongkir, aman gas lanjut');
-
-        // } else { // Ini mencakup kasus count === 0
-        //     console.log('Ga ada kupon sama sekali???');
-        // }
-
         const productRowLocator = this.page.locator(this.product_container);
         const productCount = await productRowLocator.count();
 
@@ -61,7 +41,7 @@ class LuxcrimeCartPage{
                 console.log(`Ada produknya, hapus dulu ges...`);
 
                 const firstProductRow = productRowLocator.first();
-                const qtyInput = firstProductRow.locator(this.qtt).nth(1);
+                const qtyInput = firstProductRow.locator(this.qtt);
 
                 await qtyInput.click();
 
@@ -80,68 +60,6 @@ class LuxcrimeCartPage{
             }
         } else {
             console.log('Ga ada produk di cart, gas lanjut');
-        }
-    }
-
-    async userCheckPromotionAplied(promotion){
-        console.log(`--------------------------------`);
-        console.log(`steps : userCheckPromotionAplied`);
-        console.log(`------------------------------------`); 
-
-        // cek apakah ada notifikasi diskon gratis prodak 
-        await this.page.locator(this.snackbar).waitFor({ state: 'visible', timeout: 30000 });
-        const snackbarText = await this.page.locator(this.snackbar).textContent();
-        console.log(`Snackbar message: ${snackbarText}`);
-        if (snackbarText.includes('Promo Freebies is applied in your cart')){
-            
-            const locators_product_name_list = this.page.locator(this.product_name_list);
-            const locators_product_price_list = this.page.locator(this.product_price);
-            const locators_product_subtotal_list = this.page.locator(this.subtotal_price);
-            const locators_product_Qtt_list = this.page.locator(this.product_qtt);
-
-            const count = await locators_product_name_list.count()
-            console.log(count)
-
-                if (count === 0) {
-                    console.log("Tidak ada produk di cart.");
-                    return;
-                }
-            const lastProductName = await locators_product_name_list.nth(count - 1).textContent();
-            console.log(`Nama produk terakhir di cart: ${lastProductName ? lastProductName.trim() : ''}`);
-            const product_free_name = lastProductName ? lastProductName.trim() : '';
-            promotion.product_free_name = product_free_name;
-
-            const lastProductPrice = await locators_product_price_list.last().textContent();
-            console.log(`harga produk terakhir di cart: ${lastProductPrice ? lastProductPrice.trim() : ''}`);
-            const lastProductPriceInt = parseInt(lastProductPrice.replace(/\D/g, ""));
-            promotion.product_free_price = lastProductPriceInt;
-
-            const lastTotalProductPrice = await locators_product_subtotal_list.last().textContent();
-            console.log(`subtotal produk terakhir di cart: ${lastTotalProductPrice ? lastTotalProductPrice.trim() : ''}`);
-            const lastTotalProductPriceInt = parseInt(lastTotalProductPrice.replace(/\D/g, ""));
-            promotion.product_free_total_price = lastTotalProductPriceInt;    
-
-            const lastProductQtt = await locators_product_Qtt_list.last().textContent();
-            console.log(`qtt free prodak : ${lastProductQtt ? lastProductQtt.trim() : ''}`);
-            const product_free_qtt = lastProductQtt ? lastProductQtt.trim() : '';
-            promotion.product_free_qtt = product_free_qtt;
-
-            var free_product_value = await this.page.locator(this.free_product_value).nth(1).textContent();
-            console.log(`discount free product  : `, free_product_value);
-            promotion.free_product_value = free_product_value;
-        }      
-        else{
-            console.log(`Promo Gratis Produk tidak ditemukan`);
-        }
-        // cek value diskon ongkir 
-        if (promotion.diskon_ongkir = 'yes'){
-            const promotion_ongkir_value = await this.page.locator(this.promotion_ongkir_value).textContent();
-            promotion.diskon_ongkir_value = parseInt(promotion_ongkir_value.replace(/\D/g, ""));
-            console.log(`Diskon ongkir value extracted : ${promotion.diskon_ongkir_value}`);
-        }
-        else { 
-            console.log(`Diskon ongkir tidak ditemukan`);
-            promotion.diskon_ongkir_value = 0;
         }
     }
 
@@ -190,21 +108,18 @@ class LuxcrimeCartPage{
                     // ambil data lainnya
                     const price = await currentProduct.locator(this.product_price).textContent();
                     const qty = await currentProduct.locator(this.product_qtt).textContent();
-                    const subtotal = await currentProduct.locator(this.subtotal_price).textContent();
                     const discount = await currentProduct.getByRole('definition').textContent();
 
                     // simpen ke data testing
                     promotion[`product_free_name${suffix}`] = name;
                     promotion[`product_free_price${suffix}`] = parseInt(price.replace(/\D/g, ""));
                     promotion[`product_free_qtt${suffix}`] = parseInt(qty);
-                    promotion[`product_free_total_price${suffix}`] = parseInt(subtotal.replace(/\D/g, ""));
                     promotion[`free_product_value${suffix}`] = discount.trim();
 
                     console.log(`\n--- Free Product ${i + 1} ---`);
                     console.log(`Name     : ${promotion[`product_free_name${suffix}`]}`);
                     console.log(`Price    : ${promotion[`product_free_price${suffix}`]}`);
                     console.log(`Quantity : ${promotion[`product_free_qtt${suffix}`]}`);
-                    console.log(`Subtotal : ${promotion[`product_free_total_price${suffix}`]}`);
                     console.log(`Discount : ${promotion[`free_product_value${suffix}`]}`);
                 }
             } else {
@@ -369,7 +284,11 @@ class LuxcrimeCartPage{
         console.log(`user Click Checkout Button`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.checkout_button).click();
+        const checkoutBtn = this.page.locator(this.checkout_button);
+
+        await checkoutBtn.click({ force: true, timeout: 8000 });
+        await this.page.waitForURL(/checkout/, { timeout: 15000 });
+
         console.log(`Checkout button clicked`);
     }
 

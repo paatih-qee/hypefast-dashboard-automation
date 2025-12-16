@@ -309,7 +309,11 @@ class BohoCartPage{
         console.log(`user Click Checkout Button`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.checkout_button).click();
+        const checkoutBtn = this.page.locator(this.checkout_button);
+
+        await checkoutBtn.click({ force: true, timeout: 8000 });
+        await this.page.waitForURL(/checkout/, { timeout: 15000 });
+        
         console.log(`Checkout button clicked`);
     }
 

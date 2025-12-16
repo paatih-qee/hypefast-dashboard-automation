@@ -61,21 +61,22 @@ test('Login Buyer buy single product ( tags: @luxcrimeLogin @d2cLuxcrime @luxcri
 
     await luxcrimeCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await luxcrimeCartPage.userCheckFreeProductInCart(promotion);
-    await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
+    await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
     await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
     
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -138,23 +139,25 @@ test('Login Buyer buy single product using COD ( tags: @luxcrimeLogin @d2cLuxcri
 
     await luxcrimeCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await luxcrimeCartPage.userCheckFreeProductInCart(promotion);
-    await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
+    await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
     await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
-    await luxcrimeCheckoutPage.userChooseCodSupportedShippingOption();
+    
+    await luxcrimeCheckoutPage.userSelectShippingCategoryThatSupportCOD();
     await luxcrimeCheckoutPage.userClickCODPaymentMethod();
 
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.userCheckandValidateCODPayment(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
@@ -212,21 +215,22 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
 
     await luxcrimeCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await luxcrimeCartPage.userCheckFreeProductInCart(promotion);
-    await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
+    await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
     await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
 
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -297,21 +301,22 @@ test('Login Buyer buy single product on prod ( tags: @d2cLuxcrime @luxcrimeProdL
 
     await luxcrimeCartPage.userCheckfirstProductInCart(cart_data, pdp_data);
     await luxcrimeCartPage.userCheckFreeProductInCart(promotion);
-    // await luxcrimeCartPage.userInputAndValidateVoucherCode(voucher_code);
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
+    // await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
     await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
     await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputComment(buyer_data);
 
     await luxcrimeCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await luxcrimeCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await luxcrimeCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 

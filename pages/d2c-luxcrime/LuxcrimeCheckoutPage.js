@@ -14,8 +14,9 @@ class LuxcrimeCheckoutPage {
         this.City_field = '[class="select2-search__field"]'
         this.city_result = '[class="select2-results__option select2-results__option--highlighted"]'
         this.comment_field = '[name="order_comments"]'
-        this.voucher_field = '[id="coupon_code"]'
-        this.terapkan_voucher_button = '[class="heim-woocommerce-checkout-coupon-form-button button"]'
+        this.voucher_field = '[data-testid="checkout-input-coupon-code"]'
+        this.terapkan_voucher_button = '[data-testid="checkout-button-apply-coupon"]'
+        this.snackbar = '[class="content-wrapper"]'
         this.tnc_radio_button = '[id="terms"]'
 
         this.product_name_list = '[class="product-name"]'
@@ -27,7 +28,7 @@ class LuxcrimeCheckoutPage {
         this.voucher_ammount = '[class="cart-discount"]'   
         this.voucher_value = '.cart-discount.coupon-'
         this.diskon_ongkir_value = '.shipping-total .woocommerce-Price-amount.amount bdi'
-        this.total_price = '[class="order-total"]'
+        this.total_order_price = '.order-total span.woocommerce-Price-amount.amount'
         this.biaya_layanan = '[class="fee"]'
         this.shipping_method = '[class="woocommerce-shipping-methods"]'
         this.fee_amount = '[class="woocommerce-Price-amount amount"]'
@@ -38,6 +39,18 @@ class LuxcrimeCheckoutPage {
         this.payment_cod = '[class="payment_method_container_cod"]'
         this.cod_confirm = '[class="button button-primary"]'
         this.payment_metode_section = '[class="input-radio"]'
+
+        this.price_element = '.woocommerce-Price-amount.amount'
+
+        this.shipping_fee_row_in_order_summary = 'td[data-title="Shipping"]'
+        this.final_shipping_fee_if_its_free = 'span:has-text("Free")'
+        this.crossed_shipping_fee = 'del .woocommerce-Price-amount.amount'
+
+        this.shipping_category = '[data-testid="shipping-rates__category"]'
+        this.shipping_name = '[data-testid="shipping-rates__category-title"]'
+        this.shipping_base_price = '[data-testid="shipping-rates__category-base-price"]'
+        this.shipping_final_price = '[data-testid="shipping-rates__category-final-price"]'
+        this.shipping_with_cod_eligibility = '[data-testid="shipping-rates__cod-eligibility"]'
 
     }
 
@@ -96,13 +109,23 @@ class LuxcrimeCheckoutPage {
         console.log(`Comment filled`);
     }
 
-    async userChooseCodSupportedShippingOption(){
-        console.log(`------------------------------------`); 
-        console.log(`User Choose Shipping Method That Support COD`);
+    async userSelectShippingCategoryThatSupportCOD() {
+        console.log(`------------------------------------`);
+        console.log(`user select Shipping Category That Support COD`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.shipping_method).getByText('JNE REG').click();
-        console.log(`JNE REG Shipping Selected`);
+        const shippingCategory = this.page
+            .locator(this.shipping_category)
+            .filter({ has: this.page.locator(this.shipping_with_cod_eligibility) })
+            .first()
+            .locator('input[type="radio"]');
+
+        try {
+            await shippingCategory.check({ timeout: 2000 });
+            console.log(`Kategori COD dipilih!`);
+        } catch {
+            throw new Error('Tidak ada kategori shipping yang support COD');
+        }
     }
 
     async userClickTNC() {
@@ -170,7 +193,7 @@ class LuxcrimeCheckoutPage {
                     if (promotion[`product_free_name${suffix}`]) {
                         expect(checkout_data[`product_Free_name${suffix}`]).toBe(promotion[`product_free_name${suffix}`]);
                         expect(checkout_data[`qtt_free_product${suffix}`]).toBe(parseInt(promotion[`product_free_qtt${suffix}`]));
-                        expect(checkout_data[`free_product_price${suffix}`]).toBe(promotion[`product_free_total_price${suffix}`]);
+                        expect(checkout_data[`free_product_price${suffix}`]).toBe(promotion[`product_free_price${suffix}`]);
                         expect(checkout_data[`free_product_value${suffix}`]).toBe(promotion[`free_product_value${suffix}`]);
 
                         console.log(`Name     : ${checkout_data[`product_Free_name${suffix}`]}`);
@@ -248,6 +271,53 @@ class LuxcrimeCheckoutPage {
         console.log(`compare data checkout dengan cart_data sudah sesuai`);
     }
 
+    async userInputAndValidateVoucherInCheckout(voucher_code) {
+        console.log(`------------------------------------`); 
+        console.log(`user Input Voucher In Checkout`);
+        console.log(`------------------------------------`);
+
+        // periksa total order price sebelum apply voucher
+        const getOrderTotalBeforeDiscount = await this.page.locator(this.total_order_price).textContent();
+        const orderTotalBeforeDiscount_int = parseInt(getOrderTotalBeforeDiscount.replace(/\D/g, ""));
+        console.log(`\nTotal order price before apply voucher: ${orderTotalBeforeDiscount_int}`);
+        
+        // tunggu field voucher muncul
+        await this.page.waitForTimeout(5000);
+        
+        // cari field voucher dan input voucher code
+        console.log('\nMengingput kode voucher...');
+        await this.page.locator(this.voucher_field).fill(voucher_code.code);
+
+        // klik tombol apply/terapkan
+        console.log('\nMenerapkan voucher...');
+        await this.page.locator(this.terapkan_voucher_button).click();
+
+        // periksa notifikasi sukses
+        const successMessage = this.page.locator(this.snackbar).filter({ hasText: 'Coupon code applied successfully' });
+        await expect(successMessage).toBeVisible({ timeout: 5000 });
+        const messageText = await successMessage.textContent();
+        console.log(`Voucher diterapkan: ${messageText.trim()}`);
+
+        // ambil value voucher yang diapply
+        const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
+        await discountLocator.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+        if (await discountLocator.count() > 0) {
+            const getDiscountValue = await discountLocator.textContent();
+            
+            var discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
+            voucher_code.discountValue = discountValue_int; 
+        }
+
+        // periksa total order price di UI setelah apply voucher
+        const getOrderTotalAfterDiscount = await this.page.locator(this.total_order_price).textContent();
+        const orderTotalAfterDiscount_int = parseInt(getOrderTotalAfterDiscount.replace(/\D/g, ""));
+        console.log(`\nTotal order price after apply voucher : ${orderTotalAfterDiscount_int}`);
+
+        // validasi perubahan total order price setelah apply voucher
+        expect(orderTotalAfterDiscount_int).toBe(orderTotalBeforeDiscount_int - voucher_code.discountValue);
+        console.log('\n--- Voucher applied and validated ---');    
+    }
+
     async userValidateVoucherInCheckout(promotion, checkout_data){
         console.log(`------------------------------------`); 
         console.log(`user Validate Voucher In Checkout`);
@@ -302,14 +372,14 @@ class LuxcrimeCheckoutPage {
                     checkout_data[`voucher_name${suffix}`] = name;
                     checkout_data[`voucher_value${suffix}`] = valueInt;
 
+                    console.log(`\n--- Voucher ${i + 1} ---`);
+                    console.log(`Name  : ${checkout_data[`voucher_name${suffix}`]}`);
+                    console.log(`Value : ${checkout_data[`voucher_value${suffix}`]}`);
+
                     // validasi, compare dengan promotion data
                     if(promotion[`voucher_name${suffix}`]) {
                         expect(checkout_data[`voucher_name${suffix}`]).toBe(promotion[`voucher_name${suffix}`]);
                         expect(checkout_data[`voucher_value${suffix}`]).toBe(promotion[`voucher_value${suffix}`]);
-
-                        console.log(`\n--- Voucher ${i + 1} ---`);
-                        console.log(`Name  : ${checkout_data[`voucher_name${suffix}`]}`);
-                        console.log(`Value : ${checkout_data[`voucher_value${suffix}`]}`);
                     }
 
                     // hitung total value voucher (kecuali ongkir)
@@ -332,81 +402,140 @@ class LuxcrimeCheckoutPage {
         }
     }
 
-    async userValidateShippingDiscount(promotion, checkout_data){
-        console.log(`------------------------------------`); 
-        console.log(`user Validate Shipping Discount`);
-        console.log(`------------------------------------`);
+    async userCheckSelectedShippingCategory(checkout_data) {
+        console.log(`---------------------------------------`); 
+        console.log(`User Check Selected Shipping Category`);
+        console.log(`---------------------------------------`);
+
+        // buat waktu tunggu untuk load shipping options
+        await this.page.waitForTimeout(5000);
 
         try {
-            // cek diskon ongkir dari promotion
-            if (promotion.diskon_ongkir) {
-                console.log(`\nDiskon ongkir found in promotion`);
-                console.log(`\nDiskon ongkir value            : ${promotion.diskon_ongkir_value}`);
+            // periksa shipping category yang automatic selected
+            const shippingCatgeory = this.page.locator(this.shipping_category);
+            const selectedShipping = await shippingCatgeory.filter({ has: this.page.getByRole('radio', { checked: true }) }).first();
+            console.log('\nKategori Pengiriman dipilih otomatis!')
 
-                // ambil nilai ongkir di checkout UI
-                const shipping_fee_row = this.page.locator('tr[class="shipping-total"]');
-                const shipping_fee_value_text = await shipping_fee_row.locator('span[class="woocommerce-Price-amount amount"]').textContent();
-                const shipping_fee_value_int = parseInt(shipping_fee_value_text.replace(/\D/g, ""));
-                console.log(`Shipping fee value in checkout : ${shipping_fee_value_int}`);
+            // ambil nama kategorinya
+            const categoryName = await selectedShipping.locator(this.shipping_name).textContent();
+            console.log('Kategori Pengiriman                : ' + categoryName);
 
-                // shipping fee setelah diskon ongkir
-                let shipping_fee_after_discount = shipping_fee_value_int - promotion.diskon_ongkir_value;
+            // ambil harga pengirimannya
+            const shippingFeeText = await selectedShipping.locator(this.shipping_final_price).textContent();
+            const shippingFeeInt = parseInt(shippingFeeText.replace(/\D/g, ""));
+            console.log('Harga pengiriman akhir             : ' + shippingFeeInt);
 
-                console.log(`\n--- Shipping fee after discount ---`);
-                
-                if (shipping_fee_after_discount <= 0) {
-                    shipping_fee_after_discount = 'Free';
-                    console.log(`Note: Shipping fee after discount is less than or equal to 0, set to 'Free'`);
-                }
+            // periksa apakah ada diskon dengan memeriksa apakah ada base price
+            const basePrice = selectedShipping.locator(this.shipping_base_price);
+            const isBasePriceVisible = await basePrice.isVisible();
 
-                console.log(`Shipping fee value - diskon ongkir value = ${shipping_fee_value_int} - ${promotion.diskon_ongkir_value} = ${shipping_fee_after_discount}`);
+            // periksa juga apakah ada icon diskon di kategorinya
+            const shippingDiscountIcon = selectedShipping.locator('svg');
+            const isDiscountIconVisible = shippingDiscountIcon.isVisible();
 
-                // validasi shipping fee di checkout UI
-                const shipping_value = await shipping_fee_row.locator('span').nth(2).textContent(); // bisa 'Gratis' atau 'Rpx.xxxx'
-                expect(shipping_value.trim()).toBe(shipping_fee_after_discount.toString());
+            // periksa apakah mendukung COD
+            const codEligibilityText = await selectedShipping.locator(this.shipping_with_cod_eligibility);
+            const isCodEligible = codEligibilityText.isVisible();
+            console.log('Mendukung COD                      : ' + (isCodEligible ? 'Ya, COD tersedia' : 'Tidak, COD tidak tersedia'));
 
-                console.log(`\n--- Shipping discount validated ---`);
+            // karena gatau value diskonnya berapa, jadi hitung selisihnya
+            let amountSaved = 0;
 
-                // simpan ke data testing
-                shipping_fee_after_discount === 'Free' ? checkout_data.shipping_fee = 0 : checkout_data.shipping_fee = shipping_fee_after_discount;
+            if(isBasePriceVisible && isDiscountIconVisible) {
+                const basePriceText = await basePrice.textContent();
+                const basePriceInt = parseInt(basePriceText.replace(/\D/g, ""));
+
+                console.log('Harga pengiriman before discount   : ' + basePriceInt);
+
+                console.log('\nKategori Pengiriman ini memiliki diskon!\n')
+
+                // kalkulasi penghematan
+                amountSaved = basePriceInt - shippingFeeInt;
+                console.log('User hemat biaya pengiriman sebesar ' + 'Rp. ' + amountSaved);
 
             } else {
-                throw new Error('Diskon ongkir not found in promotion');
+                console.log('\nKategori Pengiriman ini tidak mendapatkan diskon!\n')
             }
-            
+
+            // simpan ke data testing
+            checkout_data.shipping_fee = shippingFeeInt;
+            amountSaved === 0 ? checkout_data.shipping_discount_value = 0 : checkout_data.shipping_discount_value = amountSaved;
+
         } catch (error) {
-            console.error('Error validating shipping fee:', error);
+            console.error('Error checking and choosing shipping category:', error);
             throw error;
         }
+        
     }
 
-    async userValidateShippingFee(promotion, checkout_data) {
-        console.log(`------------------------------------`); 
-        console.log(`user Validate Shipping Fee`);
+    async userValidateShippingFee(checkout_data) {
+        console.log(`------------------------------------`);
+        console.log(`User Validate Shipping Fee`);
         console.log(`------------------------------------`);
 
-        // check diskon ongkir
-        console.log(`\nChecking diskon ongkir`);
+        // elemen baris ongkir di tabel ringkasan order
+        const shippingFeeRow = this.page.locator(this.shipping_fee_row_in_order_summary);
 
-        promotion.diskon_ongkir_value ? promotion.diskon_ongkir_value : promotion.diskon_ongkir_value = 0
-        console.log(`\nDiskon ongkir value : ${promotion.diskon_ongkir_value}`);
+        // helper untuk parsing harga
+        const parsePrice = (text) => {
+            if (!text) return null;
+            if (text.trim().toLowerCase() === "free") return 0;
+            return parseInt(text.replace(/\D/g, "")) || 0;
+        };
 
-        // ambil nilai ongkir di checkout UI
-        const shipping_fee_row = this.page.locator('tr[class="shipping-total"]');
-        const shipping_fee_value_text = await shipping_fee_row.locator('span[class="woocommerce-Price-amount amount"]').textContent();
-        const shipping_fee_value_int = parseInt(shipping_fee_value_text.replace(/\D/g, ""));
-        console.log(`Shipping fee value in checkout : ${shipping_fee_value_int}`);
+        let finalShippingFee = null;
+        let savedAmount = 0; // selisih harga pengiriman asli dan harga setelah diskon 
 
-        // karena ga ada diskon ongkir, hitung expected shipping fee
-        let shipping_fee_expected = shipping_fee_value_int - promotion.diskon_ongkir_value
+        // ambil final shipping fee
+        try {
+            const isGratis = await shippingFeeRow.locator(this.final_shipping_fee_if_its_free).isVisible(); // kalau gratis, locatornya beda, punya tag <span> dengan text "Free"
 
-        // simpan ke data testing
-        checkout_data.shipping_fee = shipping_fee_expected;
+            if (isGratis) {
+                finalShippingFee = 0;
+            } else {
+                const shippingFeeElements = shippingFeeRow.locator(this.price_element); // elemen harga shipping fee
+                const feeCount = await shippingFeeElements.count();
+                if (feeCount === 0) {
+                    throw new Error(`Tidak menemukan elemen harga shipping.`);
+                }
 
-        // validasi
-        expect(shipping_fee_value_int).toBe(checkout_data.shipping_fee);
+                const lastPriceText = await shippingFeeElements.nth(feeCount - 1).textContent(); // kalau tidak gratis, elemen harganya ada di posisi terakhir
+                finalShippingFee = parsePrice(lastPriceText);
+            }
+        } catch (err) {
+            throw new Error(`Gagal membaca final shipping fee: ${err.message}`);
+        }
 
-        console.log('\n--- Shipping Fee Validated! ---')
+        // hitung saved amount jika ada diskon
+        if (checkout_data.shipping_discount_value) {
+            try {
+                const crossedShippingFee = shippingFeeRow.locator(this.crossed_shipping_fee);
+
+                if (!(await crossedShippingFee.isVisible())) {
+                    throw new Error(`Data bilang ada diskon, tapi tag <del> tidak ditemukan di UI.`);
+                }
+
+                const originalShippingFee = parsePrice(await crossedShippingFee.textContent());
+                savedAmount = originalShippingFee - finalShippingFee; // selisih harga asli dan harga final setelah diskon
+
+                console.log(`Pengiriman memiliki diskon!`);
+                console.log(`Harga pengiriman asli (sebelum diskon)  : ${originalShippingFee}`);
+                console.log(`Harga pengiriman final (setelah diskon) : ${finalShippingFee}`);
+                console.log(`Amount yang dihemat karena diskon       : ${savedAmount}`);
+
+            } catch (err) {
+                throw new Error(`Gagal menghitung diskon shipping: ${err.message}`);
+            }
+        } else {
+            console.log(`Pengiriman tidak memiliki diskon.`);
+            console.log(`Harga pengiriman final (tanpa diskon)      : ${finalShippingFee}`);
+        }
+
+        // validasi final shipping fee dan saved amount
+        expect(finalShippingFee).toBe(checkout_data.shipping_fee);
+        expect(savedAmount).toBe(checkout_data.shipping_discount_value);
+
+        console.log(`\n--- Shipping Fee Validated ---\n`);
 
     }
 
@@ -498,7 +627,7 @@ class LuxcrimeCheckoutPage {
         console.log(`user Confirm COD Payment Method`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.cod_confirm).click();
+        await this.page.locator(this.cod_confirm).nth(0).click();
         await this.page.waitForTimeout(2000);
         console.log(`COD payment method confirmed`);
     }
@@ -509,7 +638,7 @@ class LuxcrimeCheckoutPage {
         console.log(`------------------------------------`);
         // await this.page.waitForLoadState('networkidle', { timeout: 30000 });
         await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.payment_metode_section).nth(1).click();
+        await this.page.locator(this.payment_metode_section).nth(0).click();
         await this.page.waitForTimeout(2000);
         console.log(`COD payment method clicked`);
     }

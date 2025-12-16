@@ -66,17 +66,18 @@ test('Login Buyer buy single product ( tags: @bohoLogin @d2cBoho @BohoLogin1 )',
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
 
+    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputEmail(buyer_data);
     await bohoCheckoutpage.UserInputPhone(buyer_data);
     await bohoCheckoutpage.UserInputRecipientName(buyer_data);
     await bohoCheckoutpage.UserInputAddress(buyer_data);
-    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputComment(buyer_data);
 
     await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
     await bohoCheckoutpage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await bohoCheckoutpage.userCheckSelectedShippingCategory(checkout_data);
     await bohoCheckoutpage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await bohoCheckoutpage.userValidateShippingDiscount(promotion, checkout_data);
+    await bohoCheckoutpage.userValidateShippingFee(checkout_data);
     await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
     await bohoCheckoutpage.userValidateTotalPrice(checkout_data);
     
@@ -142,20 +143,21 @@ test('Login Buyer buy single product using COD ( tags: @bohoLogin @d2cBoho @Boho
         await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
         await bohoCartPage.userClickCheckoutButton();
 
+        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputEmail(buyer_data);
         await bohoCheckoutpage.UserInputPhone(buyer_data);
         await bohoCheckoutpage.UserInputRecipientName(buyer_data);
         await bohoCheckoutpage.UserInputAddress(buyer_data);
-        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputComment(buyer_data);
 
-        await bohoCheckoutpage.userChooseCodSupportedShippingOption();
+        await bohoCheckoutpage.userSelectShippingCategoryThatSupportCOD();
         await bohoCheckoutpage.userClickCODPaymentMethod();
 
         await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
         await bohoCheckoutpage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+        await bohoCheckoutpage.userCheckSelectedShippingCategory(checkout_data);
         await bohoCheckoutpage.userValidateVoucherInCheckout(promotion, checkout_data);
-        await bohoCheckoutpage.userValidateShippingDiscount(promotion, checkout_data);
+        await bohoCheckoutpage.userValidateShippingFee(checkout_data);
         await bohoCheckoutpage.userCheckandValidateCODPayment(checkout_data);
         await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
         await bohoCheckoutpage.userValidateTotalPrice(checkout_data);
@@ -217,17 +219,18 @@ test('Login Buyer Batalkan Pesanan x  ( tags: @bohoLogin @d2cBoho @BohoLogin3 @b
         await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
         await bohoCartPage.userClickCheckoutButton();
 
+        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputEmail(buyer_data);
         await bohoCheckoutpage.UserInputPhone(buyer_data);
         await bohoCheckoutpage.UserInputRecipientName(buyer_data);
         await bohoCheckoutpage.UserInputAddress(buyer_data);
-        await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
         await bohoCheckoutpage.UserInputComment(buyer_data);
 
         await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
         await bohoCheckoutpage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+        await bohoCheckoutpage.userCheckSelectedShippingCategory(checkout_data);
         await bohoCheckoutpage.userValidateVoucherInCheckout(promotion, checkout_data);
-        await bohoCheckoutpage.userValidateShippingDiscount(promotion, checkout_data);
+        await bohoCheckoutpage.userValidateShippingFee(checkout_data);
         await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
         await bohoCheckoutpage.userValidateTotalPrice(checkout_data);
 
@@ -302,17 +305,18 @@ test('Login Buyer buy single product on prod ( tags: @d2cBoho @bohoProdLogin  @b
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
 
+    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputEmail(buyer_data);
     await bohoCheckoutpage.UserInputPhone(buyer_data);
     await bohoCheckoutpage.UserInputRecipientName(buyer_data);
     await bohoCheckoutpage.UserInputAddress(buyer_data);
-    await bohoCheckoutpage.UserInputWilayahAddress(buyer_data);
     await bohoCheckoutpage.UserInputComment(buyer_data);
 
     await bohoCheckoutpage.userValidateFirstProduct(cart_data,checkout_data);
     await bohoCheckoutpage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await bohoCheckoutpage.userCheckSelectedShippingCategory(checkout_data);
     await bohoCheckoutpage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await bohoCheckoutpage.userValidateShippingDiscount(promotion, checkout_data);
+    await bohoCheckoutpage.userValidateShippingFee(checkout_data);
     await bohoCheckoutpage.UserValidateSubTotalPrice(checkout_data)
     await bohoCheckoutpage.userValidateTotalPrice(checkout_data);
 

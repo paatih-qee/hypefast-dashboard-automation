@@ -66,18 +66,19 @@ test('Login Buyer buy single product ( tags: @cessaLogin @d2cCessa @cessaLogin1 
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 
+    await cessaCheckoutPage.UserInputAddress(buyer_data);
     await cessaCheckoutPage.UserInputFirstName(buyer_data);
     //await cessaCheckoutPage.UserInputLastName(buyer_data);
     await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputEmail(buyer_data);
     await cessaCheckoutPage.UserInputPhone(buyer_data);
-    await cessaCheckoutPage.UserInputAddress(buyer_data);
     await cessaCheckoutPage.UserInputComment(buyer_data);
 
     await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await cessaCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await cessaCheckoutPage.userValidateShippingFee(checkout_data);
     await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -142,20 +143,22 @@ test('Login Buyer buy single product using COD ( tags: @cessaLogin @d2cCessa @ce
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
 
+        await cessaCheckoutPage.UserInputAddress(buyer_data);
         await cessaCheckoutPage.UserInputFirstName(buyer_data);
         //await cessaCheckoutPage.UserInputLastName(buyer_data);
         await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
         await cessaCheckoutPage.UserInputEmail(buyer_data);
         await cessaCheckoutPage.UserInputPhone(buyer_data);
-        await cessaCheckoutPage.UserInputAddress(buyer_data);
         await cessaCheckoutPage.UserInputComment(buyer_data);
 
+        await cessaCheckoutPage.userSelectShippingCategoryThatSupportCOD();
         await cessaCheckoutPage.userClickCODPaymentMethod();
 
         await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
         await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+        await cessaCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
         await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-        await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+        await cessaCheckoutPage.userValidateShippingFee(checkout_data);
         await cessaCheckoutPage.userCheckandValidateCODPayment(checkout_data);
         await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
         await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
@@ -215,18 +218,19 @@ test('Login Buyer Batalkan Pesanan  ( tags: @cessaLogin @d2cCessa @cessaLogin2 @
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
     
+        await cessaCheckoutPage.UserInputAddress(buyer_data);
         await cessaCheckoutPage.UserInputFirstName(buyer_data);
         //await cessaCheckoutPage.UserInputLastName(buyer_data);
         await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
         await cessaCheckoutPage.UserInputEmail(buyer_data);
         await cessaCheckoutPage.UserInputPhone(buyer_data);
-        await cessaCheckoutPage.UserInputAddress(buyer_data);
         await cessaCheckoutPage.UserInputComment(buyer_data);
 
         await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
         await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+        await cessaCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
         await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-        await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+        await cessaCheckoutPage.userValidateShippingFee(checkout_data);
         await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
         await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
@@ -302,18 +306,19 @@ test('Login Buyer buy single product on prod ( tags: @d2cCessa @cessaProdLogin @
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 
+    await cessaCheckoutPage.UserInputAddress(buyer_data);
     await cessaCheckoutPage.UserInputFirstName(buyer_data);
     //await cessaCheckoutPage.UserInputLastName(buyer_data);
     await cessaCheckoutPage.UserInputWilayahAddress(buyer_data);
     await cessaCheckoutPage.UserInputEmail(buyer_data);
     await cessaCheckoutPage.UserInputPhone(buyer_data);
-    await cessaCheckoutPage.UserInputAddress(buyer_data);
     await cessaCheckoutPage.UserInputComment(buyer_data);
 
     await cessaCheckoutPage.userValidateFirstProduct(cart_data,checkout_data);
     await cessaCheckoutPage.userValidateFreeProductsInCheckout(promotion, checkout_data);
+    await cessaCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
     await cessaCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
-    await cessaCheckoutPage.userValidateShippingDiscount(promotion, checkout_data);
+    await cessaCheckoutPage.userValidateShippingFee(checkout_data);
     await cessaCheckoutPage.UserValidateSubTotalPrice(checkout_data)
     await cessaCheckoutPage.userValidateTotalPrice(checkout_data);
 
