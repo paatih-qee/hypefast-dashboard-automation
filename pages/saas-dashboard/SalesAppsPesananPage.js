@@ -32,6 +32,8 @@ class salesAppsPesananPage{
         this.reject_confirm_button = '[data-testid="sales-app__order-reject-modal__button__confirm"]';
         this.approve_confirm_modal = '[data-testid="sales-app__approval-modal"]';
         this.approve_confirm_button = '[data-testid="sales-app__approval-modal__button__confirm"]';
+        this.cancel_order_button = '[data-testid="sales-app__order-card__button__cancel"]';
+        this.cancel_button_on_confirm_modal = '[data-testid="sales-app__approval-modal__button__cancel"]';
         
         //Order Detail Page
         this.order_detail_modal = '[data-testid="sales-order-detail-modal"]';
@@ -937,6 +939,25 @@ class salesAppsPesananPage{
         await this.page.click(this.kembali_button_in_detail);
         await this.page.waitForSelector(this.order_detail_modal, { state: 'hidden' });
         console.log("Popup closed, back to order list page");
+    }
+
+    async userCancelsOrder(){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userCancelsOrder-----");
+        console.log("=========================================");
+
+        await this.page.click(this.cancel_order_button, { timeout: 10000 });
+        await this.page.waitForTimeout(1000);
+        const cancel_order_confirm_popup = await this.page.locator(this.reject_confirm_modal);
+        if (await cancel_order_confirm_popup.isVisible()) {
+            await this.page.click(this.cancel_button_on_confirm_modal);
+            await this.page.waitForTimeout(1000);
+            
+            await expect(this.page.locator(this.order_status_in_list)).toHaveText('Pesanan Dibatalkan');
+            console.log("Order already cancelled");
+        } else {
+            throw new Error("Cancel order confirm popup tidak muncul");
+        }
     }
 }
 module.exports = { salesAppsPesananPage };

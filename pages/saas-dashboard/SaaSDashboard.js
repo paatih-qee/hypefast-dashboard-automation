@@ -113,6 +113,7 @@ const {salesAppsSetupApprovalPage} = require('./SalesAppsSetupApprovalPage');
 const {salesAppsCatalogPage} = require('./SalesAppsCatalogPage');
 const {salesAppsLoginPage} = require('./SalesAppsLoginPage');
 const {salesAppsPesananPage} = require('./SalesAppsPesananPage');
+const {FlexoIntegration} = require('../../utils/api/flexo/flexo-integration');
 
 class SaaSDashboard {
   constructor(page) {
@@ -226,6 +227,7 @@ class SaaSDashboard {
     this.salesAppsCatalogPage = new salesAppsCatalogPage(this.page);
     this.salesAppsLoginPage = new salesAppsLoginPage(this.page);
     this.salesAppsPesananPage = new salesAppsPesananPage(this.page);
+    this.flexoIntegration = new FlexoIntegration(this.page.request);
   }
 
   getLoyalty_Register(){
@@ -648,6 +650,10 @@ class SaaSDashboard {
 
   getSalesAppsPesananPage(){
     return this.salesAppsPesananPage;
+  }
+
+  getFlexoIntegration(){
+    return this.flexoIntegration;
   }
 }
 module.exports = { SaaSDashboard };

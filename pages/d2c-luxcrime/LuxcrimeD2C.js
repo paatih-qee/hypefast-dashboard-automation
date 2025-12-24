@@ -45,6 +45,7 @@ class LuxcrimeD2C {
   getLuxcrimeCartPage() {
     return this.luxcrimeCartPage;
   }
+  
 }
 
 module.exports = { LuxcrimeD2C };

@@ -94,8 +94,6 @@ test('Login Buyer buy single product ( tags: @luxcrimeLogin @d2cLuxcrime @luxcri
     await luxcrimeOrderReceivedPage.getDataOrderReceivedPage(SucessOrderData);
 
     await luxcrimeMyAccountPage.getdatacontainerOrderDetail(SucessOrderData);
-
-
 });
 
 test('Login Buyer buy single product using COD ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogin2 @luxcrimecod )', async ({page})=>
@@ -253,6 +251,7 @@ test('Login Buyer cancel order ( tags: @luxcrimeLogin @d2cLuxcrime @luxcrimeLogi
     await luxcrimeMyAccountPage.userClickBatalkanOrderButton();
     await luxcrimeMyAccountPage.userClickKonfirmasiBatalkanOrderButton();
     await luxcrimeMyAccountPage.userValidateCanceledOrder(SucessOrderData, checkout_data);
+
     await luxcrimeMyAccountPage.userClickFirstProductInOrderDetail();
         
     await luxcrimeProductDetailPage.userValidateStockAfterCancelOrder(pdp_data);

@@ -77,6 +77,7 @@ constructor(page) {
     this.stock_stok_master_title = '[data-testid="stock-master-stock__text__title"]';
     this.stock_stok_master_sort_icon = '[data-testid="stock-master-stock-sort__image__icon"]';
     this.stock_stok_master_value = '[data-testid="stock--master-stock__text__value"]';
+    this.stock_product_value = '[data-testid="stock--stock__text__value"]';
     // Stok Marketplace
     this.stock_stok_marketplace_title = '[data-testid="stock-marketplace-stock__text__title"]';
     this.stock_marketplace_icon = '[data-testid="stock-marketplace-icon__image__icon"]';
@@ -238,6 +239,40 @@ async searchExactSkuName(sku_name) {
     await this.page.waitForTimeout(1000);
     await this.page.fill(this.stock_cari_produk_title, sku_name.sku || sku_name, {timeout:5000})
     await this.page.keyboard.press('Enter');
+}
+
+async searchProduct(ProductData) {
+    await this.page.waitForTimeout(500);
+    await this.page.fill(this.stock_cari_produk_title, ProductData.product_name1, {timeout:10000})
+    await this.page.waitForTimeout(2000);
+}
+
+async getStockBeforeOrder(ProductData){
+    console.log('---------------- getStockBeforeOrder -----------------');
+    const productStock = await this.page.locator(this.stock_product_value).nth(0).textContent();
+    console.log(`Product Stock Before Order: ${productStock}`);
+    ProductData.product_stock_before_order = productStock;
+}
+
+async validateStockAfterOrder(ProductData){
+    console.log('---------------- validateStockAfterOrder -----------------');
+    const currentProductStock = await this.page.locator(this.stock_product_value).nth(0).textContent();
+    console.log(`Product Stock After Order: ${currentProductStock}`);
+
+    const stock_calculation = parseInt(ProductData.product_stock_before_order) - parseInt(ProductData.quantity1)
+    console.log(`Stock Calculation: ${stock_calculation}`);
+
+    expect(currentProductStock).toEqual(stock_calculation.toString());
+    console.log('Stock after order validated successfully');
+}
+
+async validateStockAfterOrderCancelled(ProductData){
+    console.log('---------------- validateStockAfterOrderCancelled -----------------');
+    const currentProductStock = await this.page.locator(this.stock_product_value).nth(0).textContent();
+    console.log(`Product Stock After Order Cancelled: ${currentProductStock}`);
+
+    expect(currentProductStock).toEqual(ProductData.product_stock_before_order);
+    console.log('Stock after order cancelled validated successfully');
 }
 
 async validateProductName(product_name) {

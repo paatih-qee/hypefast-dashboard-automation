@@ -433,6 +433,17 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUp
     }
 }
 
+async salesGetOrderIDInSuccessPage(OrderData){
+    console.log("")
+    console.log(" --------------- ada ada di step : salesGetOrderIDInSuccessPage -----------------")
+   
+    //Checking order id
+    await this.page.waitForSelector(this.order_id,{timeout:30000});
+    var order_id = await this.page.textContent(this.order_id);
+    OrderData.Order_id = order_id 
+    console.log('order id : ' + order_id)
+}
+
 async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
     console.log("")
     console.log(" --------------- ada ada di step : BuyerValidateOrderDataInSucessPage -----------------")

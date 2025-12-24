@@ -21,11 +21,13 @@ class LuxcrimeMyAccountPage{
         this.order_list_order_number = '[class="woocommerce-orders-table__cell woocommerce-orders-table__cell-order-number"]';
         this.order_detail_transaction_date = '[class="order-date"]';
         this.order_detail_order_status = '[class="order-status"]';
+
         this.order_detail_product_name = '[class="order-detail-product-name"]';
         this.order_detail_product_price = '[class="woocommerce-Price-amount amount"]';
         this.order_detail_variant_name = '[class="product-variation"]';
         this.order_detail_product_qty = '[class="product-quantity"]';
         this.order_detail_email_order = '[class="woocommerce-customer-details--email"]';
+
         this.button_action_batalkan_order = '[class="woocommerce-button button cancel order-actions-button"]';
         this.button_action_penukaran_order = '[class="woocommerce-button button order-actions-button"]';
         this.container_order_detail = '[class="woocommerce-table woocommerce-table--order-details shop_table order_details"]';

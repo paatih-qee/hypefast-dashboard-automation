@@ -76,7 +76,7 @@ test('Buyer buy single product non login ( tags:@d2cLuxcrime @luxcrime1 @luxcrim
     await luxcrimeOrderPaymentPage.userClickProcessPaymentButton();
     await luxcrimeOrderPaymentPage.userChoosePaymentMetode(payment_metode);
     await luxcrimeOrderPaymentPage.userChooceBankPayment(payment_metode);
-    // await luxcrimeOrderPaymentPage.userClickPaymentSimulationButton(); // payment success and order created
+    //await luxcrimeOrderPaymentPage.userClickPaymentSimulationButton(); // payment success and order created
 
 });
 

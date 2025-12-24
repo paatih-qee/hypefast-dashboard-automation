@@ -67,6 +67,13 @@ async sellerChoosePaymentMetode(PaymentMetode){
         await this.page.click(this.cash_radio_button)
         await this.page.waitForTimeout(3000)
     }
+
+    if (PaymentMetode.type === 'Bank Transfer'){
+        await this.page.waitForTimeout(900)
+        await this.page.click(this.bank_transfer_radio_button)
+        await this.page.waitForTimeout(3000)
+    }
+
     if (PaymentMetode.type === 'Tempo'){
         
         await this.page.waitForTimeout(900)

@@ -2,12 +2,13 @@ const {test, request} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {CatalogAPI} = require('../../utils/api/api-marketing-promotion/catalog');
-const randomizer = require('../../helper/randomizer_user_saas')
+const randomizer = require('../../helper/randomizer_user_saas');
+const { InventoryStockPage } = require('../../pages/saas-dashboard/Inventory_StockPage');
 
 let apiContext1, login1, apiContext2, login2, catalog
 let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage,
 melakaCatalogPromotionBuyerCheckoutPage, melakaCatalogPromotionBuyerPaymentPage, myOrderPage, env, melakaCatalogBuyerDeliveryInfoPage,
-melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess, melakaCatalogBuyerPaymentInfoPage, loyaltyLogin, loyaltyMainPage, salesAppsLoginPage, salesAppsPesananPage
+melakaCatalogBuyerShippingInfoPage, xenditPage, melakaCatalogBuyerOrderTrackingPage, melakaCatalogOrderConfirmationPage, melakaCatalogPromotionOrderSuccess, melakaCatalogBuyerPaymentInfoPage, loyaltyLogin, loyaltyMainPage, salesAppsLoginPage, salesAppsPesananPage, flexoIntegration, inventoryStockPage;
 
 //paralel
 //staging only
@@ -48,6 +49,8 @@ test.beforeEach(async({page}, testInfo)=>
     loyaltyMainPage = saaSDashboard.getLoyalty_MainPage();
     salesAppsLoginPage = saaSDashboard.getSalesAppsLoginPage();
     salesAppsPesananPage = saaSDashboard.getSalesAppsPesananPage();
+    flexoIntegration = saaSDashboard.getFlexoIntegration();
+    inventoryStockPage = saaSDashboard.getInventoryStockPage();
     env = process.env.ENV;
 });
 
@@ -1964,6 +1967,508 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
     await myOrderPage.salesValidateRejectedStatusInOMSOrderList(approval_data);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
+});
+
+//FLEXOFAST
+//CASE 1 FLEXOFAST
+test('Sales creates order and checking the flexofast - waiting for approval - payment Tunai (tags: @1-flexo-b2b-order)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const ProductData = 
+    {
+        product_name1:'tint test',
+        varian_product_name1 : 'tint test',
+        product_sku1:'', 
+        quantity1:'1',
+        product_name2:'Krim Putih Test 1 edits',
+        varian_product_name2 : 'Krim Putih Test 1 edits',
+        product_sku2:'',
+        quantity2:'1',
+    }
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa', post_code: '34813'}
+    const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
+    const OrderData = {
+        serviceFee : 'Gratis!' , 
+        coureer_fee : '10000' ,
+        courier_modified : '', 
+        courier : 'GOJEK', 
+        Order_id :'', 
+        current_date: ''
+    }
+    const price_perproduct = {product1 : '', product2 : ''}
+    const sales = {email:'budipca@gmail.com', password:'masuk123', name: 'Budi Sales'}
+    const successOrderData = {
+        meta: { orderNumber: '', orderStatus: '', orderDate: '' },
+        orderItem: {firstItem: '', qtyFirstItem: '', skuFirstItem: '', secondItem: '', qtySecondItem: '', skuSecondItem: ''},
+        delivery: { address: '', zipCode: ''},
+        customer: { name: '', phone: ''},
+        payment: { type: ''}
+    };
+    const flexo_config = {
+        host: 'https://luxcrimedev.flexofast.com', // ini env staging
+        username: 'microservices',
+        password: 'flexo!jaya2021',
+        shop_code: 'LUXCRIMEB2B',
+        connector_sales_id: 'MLK',
+        sku_id: 'LUX-123'
+    }
+    const flexo_response_data = {
+        orderMeta: {},
+        orderItem: {},
+        delivery: {},
+        customer: {},
+        payment: {}
+    };
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+
+    await melakaCatalogPromotionBuyerPage.sellerSearchFScondProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct2(ProductData, price_perproduct)
+
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    //shipping page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
+
+    //choose payment page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
+    
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    //order success page validation
+    await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BNeedApprovalInSuccessPage()
+    await melakaCatalogPromotionOrderSuccess.salesGetOrderIDInSuccessPage(OrderData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.getCurrentDate(OrderData)
+
+    //Checking flexo data after order waiting for payment
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+});
+
+//CASE 2 FLEXOFAST
+test('Sales creates order and checking the flexofast when completed (final approved) - payment Tunai (tags: @2-flexo-b2b-order-completed)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const ProductData = 
+    {
+        product_name1:'tint test',
+        varian_product_name1 : 'tint test',
+        product_sku1:'', 
+        quantity1:'3',
+    }
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa', post_code: '34813'}
+    const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
+    const OrderData = {
+        serviceFee : 'Gratis!' , 
+        coureer_fee : '10000' ,
+        courier_modified : '', 
+        courier : 'GOJEK', 
+        Order_id :'', 
+        current_date: ''
+    }
+    const price_perproduct = {product1 : '', product2 : ''}
+    const sales = {email:'budipca@gmail.com', password:'masuk123', name: 'Budi Sales'}
+    const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
+    const approval_data = {
+        approver_level_1_email: 'melakapcaapprover1@gmail.com',
+        approver_level_1_password: 'masuk123',
+        approval_levels_completed : '1',
+        approver_name_1 : 'approver 1'
+    }
+
+    const successOrderData = {
+        meta: { orderNumber: '', orderStatus: '', orderDate: '' },
+        orderItem: {firstItem: '', qtyFirstItem: '', skuFirstItem: ''},
+        delivery: { address: '', zipCode: ''},
+        customer: { name: '', phone: ''},
+        payment: { type: ''}
+    };
+
+    const flexo_config = {
+        host: 'https://luxcrimedev.flexofast.com', // ini env staging
+        username: 'microservices',
+        password: 'flexo!jaya2021',
+        shop_code: 'LUXCRIMEB2B',
+        connector_sales_id: 'MLK',
+        sku_id: 'LUX-123'
+    }
+
+    const flexo_response_data = {
+        orderMeta: {},
+        orderItem: {},
+        delivery: {},
+        customer: {},
+        payment: {}
+    };
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+
+    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    //shipping page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
+
+    //choose payment page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
+    
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    //Order success page validation
+    await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BNeedApprovalInSuccessPage()
+    await melakaCatalogPromotionOrderSuccess.salesGetOrderIDInSuccessPage(OrderData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData)
+
+    await myOrderPage.getCurrentDate(OrderData)
+
+    //Checking flexo data after order created
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+
+    await myOrderPage.selsCloseDetailPopupOrder()
+    await homePage.clickKeluarMenu();
+
+    //complete the order in Sales apps
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.userClickPendingTab();
+    await salesAppsPesananPage.userApprovesOrderInLevel1(approval_data);
+
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
+
+    //Checking flexo data after order completed
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+});
+
+//CASE 3 FLEXOFAST
+test('Sales creates order, checking the stock and also the flexofast when rejected - payment Bank Transfer (tags: @3-flexo-b2b-order-rejected)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const ProductData = 
+    {
+        product_name1:'tint test',
+        varian_product_name1 : 'tint test',
+        product_sku1:'', 
+        quantity1:'2',
+        product_stock_before_order : ''
+    }
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa', post_code: '34813'}
+    const PaymentMetode = {type:'Bank Transfer', payment_partner : 'BCA'}
+    const OrderData = {
+        serviceFee : 'Gratis!' , 
+        coureer_fee : '10000' ,
+        courier_modified : '', 
+        courier : 'GOJEK', 
+        Order_id :'', 
+        current_date: ''
+    }
+    const price_perproduct = {product1 : '', product2 : ''}
+    const sales = {email:'budipca@gmail.com', password:'masuk123', name: 'Budi Sales'}
+    const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
+    const approval_data = {
+        approver_level_1_email: 'melakapcaapprover1@gmail.com',
+        approver_level_1_password: 'masuk123',
+        approver_name_1 : 'approver 1',
+        rejected_in_level : '1',
+        reject_reason : 'testing reject'
+    }
+
+    const successOrderData = {
+        meta: { orderNumber: '', orderStatus: '', orderDate: '' },
+        orderItem: {firstItem: '', qtyFirstItem: '', skuFirstItem: ''},
+        delivery: { address: '', zipCode: ''},
+        customer: { name: '', phone: ''},
+        payment: { type: ''}
+    };
+
+    const flexo_config = {
+        host: 'https://luxcrimedev.flexofast.com', // ini env staging
+        username: 'microservices',
+        password: 'flexo!jaya2021',
+        shop_code: 'LUXCRIMEB2B',
+        connector_sales_id: 'MLK',
+        sku_id: 'LUX-123' //tint test, //15361
+    }
+
+    const flexo_response_data = {
+        orderMeta: {},
+        orderItem: {},
+        delivery: {},
+        customer: {},
+        payment: {}
+    };
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+
+    //Check stock before order
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchProduct(ProductData);
+    await inventoryStockPage.getStockBeforeOrder(ProductData);
+
+    //Create order
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    //shipping page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
+
+    //choose payment page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
+    
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    //Order success page validation
+    await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BNeedApprovalInSuccessPage()
+    await melakaCatalogPromotionOrderSuccess.salesGetOrderIDInSuccessPage(OrderData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
+
+    await myOrderPage.getCurrentDate(OrderData)
+
+    //Checking flexo data after order created
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+
+    await myOrderPage.selsCloseDetailPopupOrder()
+
+    //Check stock after order
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchProduct(ProductData);
+    await inventoryStockPage.validateStockAfterOrder(ProductData);
+
+    await homePage.clickKeluarMenu();
+
+    //reject the order in Sales apps
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.userClickPendingTab();
+     await salesAppsPesananPage.userRejectOrder(approval_data);;
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
+
+    //Checking flexo data after order rejected
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+
+    //Check stock after order rejected
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchProduct(ProductData);
+    await inventoryStockPage.validateStockAfterOrderCancelled(ProductData); //rejected
+});
+
+//CASE 4 FLEXOFAST
+test('Sales creates order, checking stock and also the flexofast when cancelled (tags: @4-flexo-b2b-order-cancelled)', async({page})=>{
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
+    const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
+    const ProductData = 
+    {
+        product_name1:'tint test',
+        varian_product_name1 : 'tint test',
+        product_sku1:'', 
+        quantity1:'1',
+        product_stock_before_order : ''
+    }
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa', post_code: '34813'}
+    const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
+    const OrderData = {
+        serviceFee : 'Gratis!' , 
+        coureer_fee : '10000' ,
+        courier_modified : '', 
+        courier : 'GOJEK', 
+        Order_id :'', 
+        current_date: ''
+    }
+    const price_perproduct = {product1 : '', product2 : ''}
+    const sales = {email:'budipca@gmail.com', password:'masuk123', name: 'Budi Sales'}
+    const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
+    const approval_data = {
+        approver_level_1_email: 'melakapcaapprover1@gmail.com',
+        approver_level_1_password: 'masuk123',
+    }
+    const successOrderData = {
+        meta: { orderNumber: '', orderStatus: '', orderDate: '' },
+        orderItem: {firstItem: '', qtyFirstItem: '', freeItem: '', qtyFreeItem: ''},
+        delivery: { address: '', courier: ''},
+        customer: { name: '', phone: '', email: '' },
+        totals: { subtotal: 0, total: 0 }
+    };
+    const flexo_config = {
+        host: 'https://luxcrimedev.flexofast.com', // ini env staging
+        username: 'microservices',
+        password: 'flexo!jaya2021',
+        shop_code: 'LUXCRIMEB2B',
+        connector_sales_id: 'MLK',
+        sku_id: 'LUX-123' //tint test, //15361
+    }
+    const flexo_response_data = {
+        orderMeta: {},
+        orderItem: {},
+        delivery: {},
+        customer: {},
+        payment: {}
+    };
+
+    test.slow()
+    // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
+    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
+
+    //Check stock before order
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchProduct(ProductData);
+    await inventoryStockPage.getStockBeforeOrder(ProductData);
+
+    //Back to catalog page to create order
+    await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
+    await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
+    await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
+    await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
+    await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
+
+    await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
+
+    //shipping page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
+
+    //choose payment page
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
+    
+    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+
+    //Order success page validation
+    await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BNeedApprovalInSuccessPage()
+    await melakaCatalogPromotionOrderSuccess.salesGetOrderIDInSuccessPage(OrderData)
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
+
+    await myOrderPage.getCurrentDate(OrderData)
+
+    //Checking flexo data after order created
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+
+    await myOrderPage.selsCloseDetailPopupOrder()
+
+    //Check stock after order
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchProduct(ProductData);
+    await inventoryStockPage.validateStockAfterOrder(ProductData);
+
+    await homePage.clickKeluarMenu();
+
+    //cancel the order in Sales apps
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.userCancelsOrder();
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
+
+    //Checking flexo data after order cancelled
+    await myOrderPage.getAllSuccessfulOrderDetails(successOrderData)
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.getMelakaOrderStatusAndData(flexo_config, flexo_response_data, successOrderData, OrderData);
+    await flexoIntegration.validateMelakaOrderDataFromFlexo(flexo_response_data, successOrderData);
+
+    //Check stock after order cancelled
+    await homePage.goToStockURL();
+    await inventoryStockPage.searchProduct(ProductData);
+    await inventoryStockPage.validateStockAfterOrderCancelled(ProductData);
 });
 
 //PRODUCTION

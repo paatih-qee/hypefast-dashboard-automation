@@ -534,7 +534,6 @@ class LuxcrimeCheckoutPage {
         // validasi final shipping fee dan saved amount
         expect(finalShippingFee).toBe(checkout_data.shipping_fee);
         expect(savedAmount).toBe(checkout_data.shipping_discount_value);
-
         console.log(`\n--- Shipping Fee Validated ---\n`);
 
     }

@@ -8874,6 +8874,151 @@ async salesGetDropshipOrderID(OrderData){
     OrderData.Order_id = dropshipperOrderID.toString();
 }
 
+async getAllSuccessfulOrderDetails(successOrderData){
+    console.log(`------------------------------------`);
+    console.log(`Get All Successful Order Details`);
+    console.log(`------------------------------------`);
+
+    // Normalize generic text
+        function normalizeText(text) {
+            return text
+                .replace(/\s+/g, ' ')
+                .replace(/\s-\s/g, ' - ')
+                .trim()
+                .toLowerCase();
+        }
+
+    // Normalize date "December 13, 2025" → ISO string
+    const normalizeDateToISO = (dateText) => {
+    const monthMap = {
+        Jan: "Jan",
+        Feb: "Feb",
+        Mar: "Mar",
+        Apr: "Apr",
+        Mei: "May",
+        Jun: "Jun",
+        Jul: "Jul",
+        Agu: "Aug",
+        Sep: "Sep",
+        Okt: "Oct",
+        Nov: "Nov",
+        Des: "Dec",
+    };
+
+    const [day, monthId, year] = dateText.split(" ");
+    const monthEn = monthMap[monthId];
+
+    if (!monthEn) {
+        throw new Error(`Invalid month: ${monthId}`);
+    }
+
+    const date = new Date(`${day} ${monthEn} ${year}`);
+    if (isNaN(date)) {
+        throw new Error(`Invalid date format from UI: ${dateText}`);
+    }
+
+    return date.toISOString();
+    };
+
+
+    //dapatkan metadata order: order number, order status, order date
+    const orderNumberRaw = await this.page.locator(this.order_list_orderid).textContent();
+    const orderStatusRaw = await this.page.locator(this.order_list_status).textContent();
+
+    // dapatkan order item data
+
+    const productCount = await this.page.locator(this.order_list_product_name).count();
+    let productName1, productQty1, productSKU1;
+    let productName2, productQty2, productSKU2;
+
+    // PRODUK PERTAMA
+    if (productCount >= 1) {
+        productName1 = await this.page.locator(this.order_list_product_name).nth(0).textContent();
+        const productQty_text1 = await this.page.textContent(`${this.order_list_product_variant_total} >> nth=0`);
+        productQty1 = productQty_text1.replace('x', '').trim();
+
+        productSKU1 = await this.page.locator(this.order_list_product_variant_sku_value).nth(0).textContent();
+    }
+
+    // PRODUK KEDUA
+    if (productCount >= 2) {
+        productName2 = await this.page.locator(this.order_list_product_name).nth(1).textContent();
+
+        const productQty_text2 = await this.page.textContent(`${this.order_list_product_variant_total} >> nth=1`);
+        productQty2 = productQty_text2.replace('x', '').trim();
+        productSKU2 = await this.page.locator(this.order_list_product_variant_sku_value).nth(1).textContent();
+    }
+
+    
+    //Action: klik lihat detail transaksi
+    const goToDetailTransaction = await this.selsGoToDetailTransaction();
+
+    // dapatkan order date
+    const orderDateTimeRaw = await this.page.locator(this.status_history_timestamp_detail_transaction).nth(0).textContent();
+    const orderDateRaw = orderDateTimeRaw.match(/^(\d{1,2}\s\w+\s\d{4})/)[1];
+    console.log("Order Date Raw: " + orderDateRaw);
+
+    // dapatkan delivery data
+    const addressStreet = await this.page.locator(this.my_order_detail_page_recipient_address).textContent();
+    const addressZipCode = await this.page.locator(this.my_order_detail_page_recipient_zip_code).textContent();
+    const courierRaw = await this.page.locator(this.my_order_detail_popup_delivery_provider_name).nth(1).textContent();
+
+    //dapatkan customer data
+    const customerNameRaw = await this.page.locator(this.my_order_detail_page_recipient_name).textContent();
+    const customerPhoneRaw = await this.page.locator(this.my_order_detail_popup_recipient_phone_number).textContent();
+
+    //dapatkan metode pembayaran data
+    const paymentMethodRaw = await this.page.locator(this.payment_metode_value).textContent();
+
+    // simpan ke dalam SuccessOrderData
+    successOrderData.meta = {
+        orderNumber: normalizeText(orderNumberRaw),
+        orderStatus: normalizeText(orderStatusRaw),
+        orderDate: normalizeDateToISO(orderDateRaw)
+    };
+
+    successOrderData.orderItem = {
+        firstItem: productName1 ? normalizeText(productName1) : null,
+        qtyFirstItem: productQty1 ? parseInt(productQty1) : 0,
+        skuFirstItem: productSKU1 ? normalizeText(productSKU1) : null,
+
+        secondItem: productName2 ? normalizeText(productName2) : null,
+        qtySecondItem: productQty2 ? parseInt(productQty2) : 0,
+        skuSecondItem: productSKU2 ? normalizeText(productSKU2) : null,
+    };
+
+    successOrderData.delivery = {
+        address: normalizeText(addressStreet),
+        courier: normalizeText(courierRaw),
+        zipCode: normalizeText(addressZipCode)
+    };
+
+    successOrderData.customer = {
+        name: normalizeText(customerNameRaw),
+        phone: normalizeText(customerPhoneRaw),
+    };
+
+    successOrderData.payment = {
+        type: normalizeText(paymentMethodRaw),
+    };
+
+
+    console.log('[UI] Normalized Order Data (ready to compare with Flexo API)');
+    console.log(JSON.stringify(successOrderData, null, 2));
+}
+
+async getCurrentDate(OrderData){
+    //Function ini untuk mendapatkan tanggal hari ini dalam format DDMMYY
+    const today = new Date();
+
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const yy = String(today.getFullYear()).slice(-2);
+    const dateDDMMYY = `${dd}${mm}${yy}`;
+    console.log("Current Date DDMMYY: " + dateDDMMYY);
+    OrderData.current_date = dateDDMMYY; // untuk digunakan saat hit endpoint flexo
+}
+
 }
 
 module.exports = {MyOrderPage};
