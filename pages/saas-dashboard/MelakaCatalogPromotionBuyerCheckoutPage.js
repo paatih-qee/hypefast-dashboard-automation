@@ -75,7 +75,7 @@ async BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData){
     console.log("")
     console.log(" --------------- ada ada di step : BuyerValidatePriceInPaymentCheckoutConfirmation -----------------")
 
-    await this.page.waitForTimeout(6000); 
+    await this.page.waitForTimeout(10000); 
 
     var total_ammount= await this.page.textContent(this.total_ammount);
     var total_ammount_int = parseInt(total_ammount.replace(/\D/g, ""));

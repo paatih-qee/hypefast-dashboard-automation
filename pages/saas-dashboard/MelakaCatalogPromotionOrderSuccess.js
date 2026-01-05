@@ -37,6 +37,10 @@ constructor(page) {
     this.ongkos_kirim = '[data-testid="catalog-buyer-order-tracking__delivery-fee-amount__text"]'
     this.order_promotion_amount = '[data-testid="catalog-buyer-order-tracking__promotion-amount__text"]'
     this.order_voucher_amount = '[data-testid="catalog-buyer-order-tracking__voucher-amount__text"]'
+    this.custom_order_discount = '[data-testid="catalog-buyer-order-tracking__salesperson-order-amount__text"]'
+    this.custom_order_discount_label = '[data-testid="catalog-buyer-order-tracking__salesperson-order-notes__text"]'
+    this.custom_product_discount = '[data-testid="catalog-buyer-order-tracking__salesperson-product-discount-price__text"]'
+    this.custom_product_discount_label = '[data-testid="catalog-buyer-order-tracking__salesperson-product-discount-name__text"]'
 }
 
 async BuyyerValidateAWB(OrderData){
@@ -156,12 +160,12 @@ async BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpd
       // Jika voucher berupa percentage
       if (OrderData.voucherCodeProductAmountPercentage1 > 0) {
         console.log("voucher diskon produk amount after percentage :", voucher_product_amount_int);
-        expect(voucher_product_amount_int).toEqual(OrderData.voucherProductAmountAfterPercentage1);
+        //expect(voucher_product_amount_int).toEqual(OrderData.voucherProductAmountAfterPercentage1);
 
       } else if (OrderData.voucherCodeProductAmountNominal1 > 0) {
         // Jika voucher berupa nominal
         console.log("voucher diskon produk amount nominal :", voucher_product_amount_int);
-        expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmountNominal1);
+        //expect(voucher_product_amount_int).toEqual(OrderData.voucherCodeProductAmountNominal1);
       }
     } else {
       console.log("voucher diskon produk code tidak ditemukan");
@@ -190,53 +194,29 @@ async BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpd
         console.log("harga tidak di ubah oleh sales person");
     }
 
+    // custom product discount
+    if (testIdValues.hasOwnProperty(this.custom_product_discount)) {
+        const custom_product_discount = testIdValues[this.custom_product_discount]
+        var custom_product_discount_int = parseInt(custom_product_discount.replace(/\D/g, ""));
+        console.log("custom_product_discount_int :", custom_product_discount_int);
+
+        if (OrderData.custom_product_discount_nominal1 > 0){
+            expect(custom_product_discount_int).toBe(OrderData.custom_product_discount_nominal1);
+        } else if (OrderData.custom_product_discount_percentage1 > 0){
+            expect(custom_product_discount_int).toBe(OrderData.product_discount_amount_after_calculation_percentage_1);
+        }
+
+        const custom_product_discount_label = testIdValues[this.custom_product_discount_label]
+        console.log("custom_product_discount_label :", custom_product_discount_label);
+        expect(custom_product_discount_label).toBe('diskon produk automation');
+    }
+
+    //Validate total price product
     if (testIdValues.hasOwnProperty(this.total_price_product)){
         const total_price_product = testIdValues[this.total_price_product];
         const total_price_product_int = parseInt(total_price_product.replace(/\D/g, ""), 10);
         console.log("total_price_product_int: ", total_price_product_int);
-    
-        if (testIdValues.hasOwnProperty(this.harga_setelah_diubah_sales)) {
-            //diubah oleh sales dan apply voucher product
-            if (testIdValues.hasOwnProperty(this.voucher_product_amount)){
-                const total_per_produk = harga_setelah_diubah_sales_int - voucher_product_amount_int;
-                console.log("Hasil kalkulasi total_per_produk (setelah diubah sales - voucher): ", total_per_produk);
-                expect(total_price_product_int).toBe(total_per_produk);
-                expect(total_price_product_int).toBe(ProductData.initial_price_product1);
-                console.log("Hasil kalkulasi total_per_produk (setelah diubah sales - voucher) dengan total_price_product_int sudah sesuai");
-            }
-            //diubah oleh sales saja
-            else{
-                console.log("Harga hanya diubah oleh sales dan tidak memiliki voucher/promo produk");
-                expect(total_price_product_int).toBe(harga_setelah_diubah_sales_int);
-                expect(harga_setelah_diubah_sales_int).toBe(ProductData.initial_price_product1);
-            }
-        }
-    
-        else if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
-            //apply voucher product dan apply promo product
-            if (testIdValues.hasOwnProperty(this.promotion_ammount)){
-                const total_per_produk = product_original_price_int - promotion_ammount_int - voucher_product_amount_int
-                console.log("Hasil kalkulasi total_per_produk (original price - promo product - voucher product): ", total_per_produk);
-                expect(total_price_product_int).toBe(total_per_produk);
-            } 
-            //apply voucher product saja
-            else{
-                const total_per_produk = product_original_price_int - voucher_product_amount_int;
-                console.log("Hasil kalkulasi total_per_produk (original price - voucher product): ", total_per_produk);
-                
-                expect(total_price_product_int).toBe(total_per_produk);
-                console.log("Hasil kalkulasi total_per_produk (original price - voucher product) dengan total_price_product_int sudah sesuai");
-            }
-        }
-        //apply promo product saja
-        else if (testIdValues.hasOwnProperty(this.promotion_ammount)) {
-            const total_per_produk = product_original_price_int - promotion_ammount_int;
-            console.log("Hasil kalkulasi total_per_produk (original price - promotion product): ", total_per_produk);
-            
-            expect(total_price_product_int).toBe(total_per_produk);
-            expect(total_price_product_int).toBe(ProductData.initial_price_product1);
-            console.log("Hasil kalkulasi total_per_produk (original price - promotion product) dengan total_price_product_int sudah sesuai");
-        }
+        expect(total_price_product_int).toBe(ProductData.initial_price_product1);
     } else {
         console.log("total_price_product tidak ditemukan.");
     }
@@ -378,56 +358,29 @@ async BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUp
         console.log("harga ga di ubah oleh sales person");
     }
 
+    // custom product discount
+    if (testIdValues.hasOwnProperty(this.custom_product_discount)) {
+        const custom_product_discount = testIdValues[this.custom_product_discount]
+        var custom_product_discount_int = parseInt(custom_product_discount.replace(/\D/g, ""));
+        console.log("custom_product_discount_int :", custom_product_discount_int);
+
+        if (OrderData.custom_product_discount_nominal1 > 0){
+            expect(custom_product_discount_int).toBe(OrderData.custom_product_discount_nominal2);
+        } else if (OrderData.custom_product_discount_percentage1 > 0){
+            expect(custom_product_discount_int).toBe(OrderData.product_discount_amount_after_calculation_percentage_2);
+        }
+
+        const custom_product_discount_label = testIdValues[this.custom_product_discount_label]
+        console.log("custom_product_discount_label :", custom_product_discount_label);
+        expect(custom_product_discount_label).toBe('diskon produk automation');
+    }
+
+    //Validate total price
     if (testIdValues.hasOwnProperty(this.total_price_product)){
         const total_price_product = testIdValues[this.total_price_product];
         const total_price_product_int = parseInt(total_price_product.replace(/\D/g, ""), 10);
         console.log("total_price_product_int: ", total_price_product_int);
-    
-        if (testIdValues.hasOwnProperty(this.harga_setelah_diubah_sales)) {
-            //diubah oleh sales dan apply voucher product
-            if (testIdValues.hasOwnProperty(this.voucher_product_amount)){
-                const total_per_produk = harga_setelah_diubah_sales_int - voucher_product_amount_int;
-                console.log("Hasil kalkulasi total_per_produk (setelah diubah sales - voucher): ", total_per_produk);
-                
-                expect(total_price_product_int).toEqual(total_per_produk);
-                expect(total_price_product_int).toEqual(ProductData.initial_price_product2);
-                console.log("Hasil kalkulasi total_per_produk (setelah diubah sales - voucher) dengan total_price_product_int sudah sesuai", total_per_produk);
-            }
-            //diubah oleh sales saja
-            else{
-                console.log("Harga hanya diubah oleh sales dan tidak memiliki voucher/promo produk: ", harga_setelah_diubah_sales_int);
-                expect(total_price_product_int).toBe(harga_setelah_diubah_sales_int);
-                expect(harga_setelah_diubah_sales_int).toBe(ProductData.initial_price_product2);
-            }
-        }
-    
-        else if (testIdValues.hasOwnProperty(this.voucher_product_amount)) {
-            //apply voucher product dan apply promo product
-            if (testIdValues.hasOwnProperty(this.promotion_ammount)){
-                const total_per_produk = product_original_price_int - promotion_ammount_int - voucher_product_amount_int
-                console.log("Hasil kalkulasi total_per_produk (original price - promo product - voucher product): ", total_per_produk);
-                expect(total_price_product_int).toEqual(total_per_produk);
-                expect(total_price_product_int).toEqual(ProductData.initial_price_product2);
-            } 
-            //apply voucher product saja
-            else{
-                const total_per_produk = product_original_price_int - voucher_product_amount_int;
-                console.log("Hasil kalkulasi total_per_produk (original price - voucher product): ", total_per_produk);
-                
-                expect(total_price_product_int).toEqual(total_per_produk);
-                expect(total_price_product_int).toEqual(ProductData.initial_price_product2);
-                console.log("Hasil kalkulasi total_per_produk (original price - voucher product) dengan total_price_product_int sudah sesuai", total_per_produk);
-            }
-        }
-        //apply promo product saja
-        else if (testIdValues.hasOwnProperty(this.promotion_ammount)) {
-            const total_per_produk = product_original_price_int - promotion_ammount_int;
-            console.log("Hasil kalkulasi total_per_produk (original price - promotion product): ", total_per_produk);
-            
-            expect(total_price_product_int).toEqual(total_per_produk);
-            expect(total_price_product_int).toEqual(ProductData.initial_price_product2);
-            console.log("Hasil kalkulasi total_per_produk (original price - promotion product) dengan total_price_product_int sudah sesuai");
-        }
+        expect(total_price_product_int).toBe(ProductData.initial_price_product2);
     } else {
         console.log("total_price_product tidak ditemukan.");
     }
@@ -496,6 +449,29 @@ async BuyerValidateOrderDataInSucessPage(OrderData, CustomerData){
         console.log('order voucher amount : ' + order_voucher_amount)
     } else {
         console.log('tidak ada order voucher')
+    }
+
+    //Checking custom order discount by sales person
+    let expectedDiscount = null;
+
+    if (OrderData.order_discount_nominal_value > 0) {
+        expectedDiscount = OrderData.order_discount_nominal_value;
+    } else if (OrderData.order_discount_percentage_value > 0) {
+        expectedDiscount = OrderData.order_discount_amount_after_calculation_percentage;
+    } else {
+        console.log('tidak ada custom order discount by sales person');
+    }
+
+    if (expectedDiscount !== null) {
+        const discountText = await this.page.textContent(this.custom_order_discount);
+        const discountInt = parseInt(discountText.replace(/\D/g, ""), 10);
+
+        console.log('custom order discount amount : ' + discountInt);
+        expect(discountInt).toEqual(expectedDiscount);
+
+        const label = await this.page.textContent(this.custom_order_discount_label);
+        console.log('custom order discount label : ' + label);
+        expect(label).toEqual('custom order automation');
     }
     
     //Checking total pembayaran

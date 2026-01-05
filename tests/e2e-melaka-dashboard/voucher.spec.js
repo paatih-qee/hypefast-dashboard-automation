@@ -32,7 +32,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('create Voucher using percentage,without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher1 @voucher_e2e_dekstop @testvoucher)', async ({page})=> {
+test('create Voucher using percentage,without max potongan Voucher, using code serupa, and voucher terbatas (tags: @voucher1 @voucher_e2e_dekstop @1-testvoucher)', async ({page})=> {
     // not valid, because user create catalog with same name
     const account = {email:process.env[env+'_SAAS_POS_1_EMAIL'], password:process.env[env+'_SAAS_POS_1_PASSWORD']};
     const voucher_data = {location : 'kasir' ,voucher_quota : '3', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "ini voucher buat testing smoke test and sanity aja sih", value : '5', start_date : '', end_date : '2029-08-12', minimum_pembelian_value : '30000', tipe_voucher: "Diskon Order", total_days: ''} ;
@@ -762,7 +762,8 @@ test('Create voucher all products percentage, checking voucher applied when ther
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucherProduct(OrderData)
-    await melakaCatalogOrderConfirmationPage.userValidateVoucherAppliedInAllProducts(OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherDetailAllProductsOnPopUp(OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherAppliedInAllProducts(OrderData)
 
     //remove product yang baru ditambahkan dari catalog
     await homePage.goToMelakaCatalogMenuDashboard(melaka_catalog_menu_url);
@@ -874,7 +875,8 @@ test('Create voucher all products fix amount, using kode serupa, voucher tidak t
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucherProduct(OrderData)
-    await melakaCatalogOrderConfirmationPage.userValidateVoucherAppliedInAllProducts(OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherDetailAllProductsOnPopUp (OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherAppliedInAllProducts(OrderData)
 
     //inactive voucher
     await homePage.goToVoucherMenuDashboard(voucher_menu_url)

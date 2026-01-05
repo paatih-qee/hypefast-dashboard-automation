@@ -840,6 +840,8 @@ async cashierValidateAutoPromotionApplied(promotion_create_data, promotion_data)
     await this.page.textContent(this.cashier_preview_promo_auto_applied_label);
     await this.page.click(this.cashier_preview_promo_auto_applied_label, {timeout:20000}); 
 
+    await this.page.waitForTimeout(3000);
+    
     var promotion_name = await this.page.textContent(this.cashier_preview_promo_auto_applied_name+">> nth=0");
     expect(promotion_name).toBe(promotion_data.name)
 

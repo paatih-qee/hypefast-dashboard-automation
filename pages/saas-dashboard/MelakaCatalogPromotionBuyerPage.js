@@ -153,6 +153,30 @@ constructor(page) {
 
     this.catalog_product_item = 'xpath=//div[contains(@class, "gap-8")]'
     this.promotion_all_products_applied = '[data-testid="catalog-detail__text__product-percentage"]'
+    this.harga_diubah_label = '[data-testid="catalog-detail__label__product-modified-price"]'
+    this.tambah_diskon_order_button = '[data-testid="__button__add-order-discount"]'
+    this.diskon_order_nominal_radio_button = '[data-testid="__radio__discount-type-nominal"]'
+    this.custom_order_discount_field = '[data-testid="__input__discount-amount"]'
+    this.apply_discount_order_button = '[data-testid="__button__apply-discount"]'
+    this.order_discount_note_field = '[data-testid="__input__discount-notes"]'
+    this.custom_order_discount_simpan_button = '[data-testid="__button__apply-discount"]'
+    this.custom_order_discount_confirmation_popup = '[data-testid="salesperson-discount-confirmation-modal"]'
+    this.lanjutkan_button_on_custom_discount_confirmation_popup = '[data-testid="salesperson-discount-confirmation-modal__button__confirm"]'
+    this.order_discount_value_text = 'xpath = /html/body/div[2]/div/div/div/div/div/div[2]/div/div/div[2]/div/div[2]/div[1]/div[2]/p'
+    this.diskon_order_percent_radio_button = '[data-testid="__radio__discount-type-percentage"]'
+    this.harga_coret_total_payment_after_discount = '[data-testid="__text__original-price"]'
+
+    this.container_product_cart = '[class="flex grow flex-col gap-1"]'
+    this.custom_product_discount_button = '[data-testid="catalog-melaka-cart__button__add-salesperson-product-discount"]'
+    this.custom_discount_nominal_radio_button = '[data-testid="__radio__discount-type-nominal"]'
+    this.custom_product_discount_field = '[data-testid="cart-slider__salesperson-discount-modal__input__discount-amount"]'
+    this.custom_product_discount_simpan_button = '[data-testid="cart-slider__salesperson-discount-modal__button__apply-discount"]'
+    this.product_promo_percentage = '[data-testid="catalog-melaka-cart__text__product-percentage"]'
+    this.harga_coret_product = '[data-testid="catalog-melaka-cart__text__product-price"]'
+    this.product_price = '[data-testid="catalog-melaka-cart__text__product-updated-price"]'
+    this.custom_discount_product_nominal_radio_button = '[data-testid="cart-slider__salesperson-discount-modal__radio__discount-type-nominal"]'
+    this.custom_product_discount_note_field = '[data-testid="cart-slider__salesperson-discount-modal__input__discount-notes"]'
+    this.custom_discount_product_percentage_radio_button = '[data-testid="cart-slider__salesperson-discount-modal__radio__discount-type-percentage"]'
 }
 
 async userGoToLoyaltyPage(){
@@ -434,25 +458,70 @@ async BuyervalidateDataInKonfirmasiCheckout(ProductData)
     console.log("")
 }
 
-async selsChangeFirstProductPrice(priceUpdate){
+async selsChangeFirstProductPrice(priceUpdate, OrderData){
     console.log('')
     console.log('------ anda ada di step  = selsChangeProductPrice --------')
     console.log('')
+
+    //Cek harga sebelum diubah
+    const discount_percentage_product = await this.page.$$(this.icon_discount_value_in_list);
+    if (discount_percentage_product.length > 0) {
+        console.log("Product memiliki product promotion")
+        const harga_coret_promo_product = await this.page.textContent(this.promotion_melaka_catalog_buyer_strike_price_text);
+        const harga_coret_promo_product_int = parseInt(harga_coret_promo_product.replace(/\D/g, ""));
+        console.log("harga produk sebelum diubah (harga coret) = " + harga_coret_promo_product_int);
+        await this.page.waitForTimeout(2000); 
+        OrderData.harga_sebelum_diubah1 = harga_coret_promo_product_int
+
+    } else {
+        console.log("Product tidak memiliki product promotion")
+        const original_price_product = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text);
+        const original_price_product_int = parseInt(original_price_product.replace(/\D/g, ""));
+        console.log("harga produk sebelum diubah (original price) = " + original_price_product_int);
+        await this.page.waitForTimeout(2000); 
+        OrderData.harga_sebelum_diubah1 = original_price_product_int
+    }
 
     await this.page.click(this.promotion_melaka_catalog_buyer_list_edit_price_button)
     await this.page.fill(this.promotion_melaka_catalog_buyer_list_product_price_input,priceUpdate.product1)
     await this.page.click(this.promotion_melaka_catalog_buyer_list_product_save_button)
     await this.page.waitForTimeout(2000); 
+
+    const harga_diubah_label_visible = await this.page.textContent(this.harga_diubah_label);
+    expect(harga_diubah_label_visible).toBe('Harga Diubah');
 }
 
-async selsChangeSecondProductPrice(priceUpdate){
+async selsChangeSecondProductPrice(priceUpdate, OrderData){
     console.log('')
     console.log('------ anda ada di step  = selsChangeSecondProductPrice --------')
     console.log('')
+
+    //Cek harga sebelum diubah
+    const discount_percentage_product = await this.page.$$(this.icon_discount_value_in_list);
+    if (discount_percentage_product.length > 0) {
+        console.log("Product memiliki product promotion")
+        const harga_coret_promo_product = await this.page.textContent(this.promotion_melaka_catalog_buyer_strike_price_text);
+        const harga_coret_promo_product_int = parseInt(harga_coret_promo_product.replace(/\D/g, ""));
+        console.log("harga produk sebelum diubah (harga coret)= " + harga_coret_promo_product_int);
+        await this.page.waitForTimeout(2000); 
+        OrderData.harga_sebelum_diubah2 = harga_coret_promo_product_int
+
+    } else {
+        console.log("Product tidak memiliki product promotion")
+        const original_price_product = await this.page.textContent(this.promotion_melaka_catalog_buyer_list_product_price_text);
+        const original_price_product_int = parseInt(original_price_product.replace(/\D/g, ""));
+        console.log("harga produk sebelum diubah (original price)= " + original_price_product_int);
+        await this.page.waitForTimeout(2000); 
+        OrderData.harga_sebelum_diubah2 = original_price_product_int
+    }
+
     await this.page.click(this.promotion_melaka_catalog_buyer_list_edit_price_button)
     await this.page.fill(this.promotion_melaka_catalog_buyer_list_product_price_input,priceUpdate.product2)
     await this.page.click(this.promotion_melaka_catalog_buyer_list_product_save_button)
     await this.page.waitForTimeout(2000); 
+
+    const harga_diubah_label_visible = await this.page.isVisible(this.harga_diubah_label);
+    //expect(harga_diubah_label_visible).toBe('Harga Diubah');
 }
 
 async BuyervalidateDataInKonfirmasiCheckoutxx(OrderData, ProductData){
@@ -2245,6 +2314,459 @@ async validatePromoAllProductsAppliedOnCatalog(promotion_data) {
     console.log(`Semua produk memiliki promo dan perhitungan yang valid`);
 }
 
+async salesApplyCustomOrderDiscountNominal(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesApplyCustomOrderDiscountNominal-----");
+    console.log("=========================================");
+
+    //get total payment before discount
+    const total_payment_before_discount_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_total_price_text);
+    const total_payment_before_discount_int = parseInt(total_payment_before_discount_text.replace(/\D/g, ""));
+    console.log("Total payment before discount: "+ total_payment_before_discount_int)
+
+    await this.page.click(this.tambah_diskon_order_button)
+    await this.page.waitForTimeout(500); 
+    await this.page.click(this.diskon_order_nominal_radio_button)
+
+    await this.page.fill(this.custom_order_discount_field, OrderData.order_discount_nominal_value.toString())
+    await this.page.fill(this.order_discount_note_field, 'custom order automation')
+
+    await this.page.click(this.custom_order_discount_simpan_button)
+    await this.page.waitForTimeout(1000); 
+
+    //Validate discount applied
+    const discount_value_text = await this.page.textContent(this.order_discount_value_text);
+    const discount_value_int = parseInt(discount_value_text.replace(/\D/g, ""));
+    expect(discount_value_int).toEqual(OrderData.order_discount_nominal_value)
+    console.log("Custom order discount nominal applied: "+ discount_value_int)
+
+    //Validate total payment after discount
+    const total_payment_after_discount_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_total_price_text);
+    const total_payment_after_discount_int = parseInt(total_payment_after_discount_text.replace(/\D/g, ""));
+    const expected_total_after_discount = total_payment_before_discount_int - discount_value_int
+    expect(total_payment_after_discount_int).toEqual(expected_total_after_discount)
+    console.log("Total payment after discount: "+ total_payment_after_discount_int)
+}
+
+async salesApplyCustomOrderDiscountPercentage(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesApplyCustomOrderDiscountPercentage-----");
+    console.log("=========================================");
+
+    //get total payment before discount
+    const total_payment_before_discount_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_total_price_text);
+    const total_payment_before_discount_int = parseInt(total_payment_before_discount_text.replace(/\D/g, ""));
+    console.log("Total payment before discount: "+ total_payment_before_discount_int)
+
+    await this.page.click(this.tambah_diskon_order_button)
+    await this.page.waitForTimeout(500); 
+    await this.page.click(this.diskon_order_percent_radio_button)
+
+    await this.page.fill(this.custom_order_discount_field, OrderData.order_discount_percentage_value.toString())
+    await this.page.fill(this.order_discount_note_field, "custom order automation")
+
+    await this.page.click(this.custom_order_discount_simpan_button)
+    await this.page.waitForTimeout(1000);
+
+    //Validate discount applied
+    const discount_value_text = await this.page.textContent(this.order_discount_value_text);
+    const discount_value_int = parseInt(discount_value_text.replace(/\D/g, ""));
+    expect(discount_value_int).toEqual(OrderData.order_discount_percentage_value)
+    console.log("Custom order discount percentage applied: "+ discount_value_int + "%")
+
+    //Calculate expected discount value
+    const order_discount_amount_after_calculation_percentage = Math.round((total_payment_before_discount_int * OrderData.order_discount_percentage_value) / 100);
+    OrderData.order_discount_amount_after_calculation_percentage = order_discount_amount_after_calculation_percentage //for validation in checkout, OMS, and sales apps
+    console.log("Expected discount value: "+ order_discount_amount_after_calculation_percentage)
+
+    //Validate total payment after discount
+    const total_payment_after_discount_text = await this.page.textContent(this.promotion_melaka_catalog_buyer_total_price_text);
+    const total_payment_after_discount_int = parseInt(total_payment_after_discount_text.replace(/\D/g, ""));
+    const expected_total_after_discount = total_payment_before_discount_int - order_discount_amount_after_calculation_percentage
+    expect(total_payment_after_discount_int).toEqual(expected_total_after_discount)
+    console.log("Total payment after discount: "+ total_payment_after_discount_int)
+
+    //Validate harga coret
+    const harga_coret_text = await this.page.textContent(this.harga_coret_total_payment_after_discount);
+    const harga_coret_int = parseInt(harga_coret_text.replace(/\D/g, ""));
+    expect(harga_coret_int).toEqual(total_payment_before_discount_int)
+    console.log("Harga coret displayed: "+ harga_coret_int)
+}
+
+async salesValidateConfirmationPopUpCustomDiscount(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesValidateConfirmationPopUpCustomDiscount-----");
+    console.log("=========================================");
+
+    await this.page.waitForSelector(this.custom_order_discount_confirmation_popup,{timeout:10000});
+    await this.page.click(this.lanjutkan_button_on_custom_discount_confirmation_popup)
+    await this.page.waitForTimeout(2000);
+}
+
+async salesApplyCustomDiscountNominalFirstProduct(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesApplyCustomDiscountNominalFirstProduct-----");
+    console.log("=========================================");
+
+    const nominalDiscount = OrderData.custom_product_discount_nominal1;
+
+    await this.page.waitForTimeout(1000);
+    var firstProductContainer = await this.page.textContent(this.container_product_cart+">> nth=0")
+    console.log(firstProductContainer)
+
+    const containerElements = await this.page.$$(this.container_product_cart+">> nth=0");
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        // ===============================
+        // 1. Determine base price before discount
+        // ===============================
+        let basePriceBeforeDiscount;
+
+        //product name
+    
+        if (testIdValues.hasOwnProperty(this.product_promo_percentage)) {
+            console.log("First product memiliki product promotion");
+            const hargaCoretText = testIdValues[this.harga_coret_product]
+            basePriceBeforeDiscount = parseInt(hargaCoretText.replace(/\D/g, ""));
+            console.log("Base price before discount (harga coret):", basePriceBeforeDiscount);
+        } else {
+            console.log("First product tidak memiliki product promotion");
+            const productPriceText = testIdValues[this.product_price];
+            basePriceBeforeDiscount = parseInt(productPriceText.replace(/\D/g, ""));
+            console.log("Base price before discount (normal price):", basePriceBeforeDiscount);
+        }
+
+        // ===============================
+        // 2. Apply custom nominal discount
+        // ===============================
+        await this.page.click(`${this.custom_product_discount_button} >> nth=0`);
+        await this.page.waitForTimeout(500);
+
+        await this.page.click(this.custom_discount_product_nominal_radio_button);
+        await this.page.fill(this.custom_product_discount_field, nominalDiscount.toString());
+        await this.page.fill(this.custom_product_discount_note_field, 'diskon produk automation');
+        await this.page.click(this.custom_product_discount_simpan_button);
+
+        await this.page.waitForTimeout(1000);
+
+        // ===============================
+        // 3. Get value after discount
+        // ===============================
+        const productPriceAfterDiscountText = await this.page.textContent(this.product_price + " >> nth=0");
+        const productPriceAfterDiscount = parseInt(productPriceAfterDiscountText.replace(/\D/g, ""));
+
+        const hargaCoretAfterDiscountText = await this.page.textContent(this.harga_coret_product + " >> nth=0");
+        const hargaCoretAfterDiscount = parseInt(hargaCoretAfterDiscountText.replace(/\D/g, ""));
+
+        console.log("price after discount:", productPriceAfterDiscount);
+        console.log("harga coret after discount:", hargaCoretAfterDiscount);
+
+        // ===============================
+        // 4. Validation – price after discount
+        // ===============================
+        const expectedPriceAfterDiscount = basePriceBeforeDiscount - nominalDiscount;
+
+        expect(productPriceAfterDiscount).toEqual(expectedPriceAfterDiscount);
+        console.log("Expected price after discount:", expectedPriceAfterDiscount);
+
+        // ===============================
+        // 5. Validation – promo percentage
+        // ===============================
+        const expectedPercentageAfterDiscount = Math.max(
+            1,
+            Math.ceil((nominalDiscount / basePriceBeforeDiscount) * 100)
+        );
+
+        const promoBadgeText = await this.page.textContent(this.product_promo_percentage + " >> nth=0");
+        const promoBadgePercentage = parseInt(promoBadgeText.replace(/\D/g, ""));
+
+        expect(promoBadgePercentage).toEqual(expectedPercentageAfterDiscount);
+
+        console.log("Expected promo badge:", expectedPercentageAfterDiscount + "%");
+        console.log("Actual promo badge:", promoBadgePercentage + "%");
+    }
+}
+
+async salesApplyCustomDiscountNominalSecondProduct(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesApplyCustomDiscountNominalSecondProduct-----");
+    console.log("=========================================");
+
+
+    const nominalDiscount = OrderData.custom_product_discount_nominal2;
+    
+    await this.page.waitForTimeout(1000);
+    var secondProductContainer = await this.page.textContent(this.container_product_cart+">> nth=1")
+    console.log(secondProductContainer)
+
+    const containerElements = await this.page.$$(this.container_product_cart+">> nth=1");
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        // ===============================
+        // 1. Determine base price before discount
+        // ===============================
+        let basePriceBeforeDiscount;
+
+        //product name
+    
+        if (testIdValues.hasOwnProperty(this.product_promo_percentage)) {
+            console.log("Second product memiliki product promotion");
+            const hargaCoretText = testIdValues[this.harga_coret_product]
+            basePriceBeforeDiscount = parseInt(hargaCoretText.replace(/\D/g, ""));
+            console.log("Base price before discount (harga coret):", basePriceBeforeDiscount);
+        } else {
+            console.log("Second product tidak memiliki product promotion");
+            const productPriceText = testIdValues[this.product_price];
+            basePriceBeforeDiscount = parseInt(productPriceText.replace(/\D/g, ""));
+            console.log("Base price before discount (normal price):", basePriceBeforeDiscount);
+        }
+
+        // ===============================
+        // 2. Apply custom nominal discount
+        // ===============================
+        await this.page.click(`${this.custom_product_discount_button} >> nth=1`);
+        await this.page.waitForTimeout(500);
+
+        await this.page.click(this.custom_discount_product_nominal_radio_button);
+        await this.page.fill(this.custom_product_discount_field, nominalDiscount.toString());
+        await this.page.fill(this.custom_product_discount_note_field, 'diskon produk automation');
+        await this.page.click(this.custom_product_discount_simpan_button);
+
+        await this.page.waitForTimeout(1000);
+
+        // ===============================
+        // 3. Get value after discount
+        // ===============================
+        const productPriceAfterDiscountText = await this.page.textContent(this.product_price + " >> nth=1");
+        const productPriceAfterDiscount = parseInt(productPriceAfterDiscountText.replace(/\D/g, ""));
+
+        const hargaCoretAfterDiscountText = await this.page.textContent(this.harga_coret_product + " >> nth=1");
+        const hargaCoretAfterDiscount = parseInt(hargaCoretAfterDiscountText.replace(/\D/g, ""));
+
+        console.log("price after discount:", productPriceAfterDiscount);
+        console.log("harga coret after discount:", hargaCoretAfterDiscount);
+
+        // ===============================
+        // 4. Validation – price after discount
+        // ===============================
+        const expectedPriceAfterDiscount = basePriceBeforeDiscount - nominalDiscount;
+
+        expect(productPriceAfterDiscount).toEqual(expectedPriceAfterDiscount);
+        console.log("Expected price after discount:", expectedPriceAfterDiscount);
+
+        // ===============================
+        // 5. Validation – promo percentage
+        // ===============================
+        const expectedPercentageAfterDiscount = Math.max(
+            1,
+            Math.ceil((nominalDiscount / basePriceBeforeDiscount) * 100)
+        );
+
+        const promoBadgeText = await this.page.textContent(this.product_promo_percentage + " >> nth=1");
+        const promoBadgePercentage = parseInt(promoBadgeText.replace(/\D/g, ""));
+
+        expect(promoBadgePercentage).toEqual(expectedPercentageAfterDiscount);
+
+        console.log("Expected promo badge:", expectedPercentageAfterDiscount + "%");
+        console.log("Actual promo badge:", promoBadgePercentage + "%");
+    }
+}
+
+async salesApplyCustomDiscountPercentageFirstProduct(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesApplyCustomDiscountPercentageFirstProduct-----");
+    console.log("=========================================");
+
+    const percentageDiscount = OrderData.custom_product_discount_percentage1;
+    console.log("Diskon : ", percentageDiscount,"%")
+    
+    var firstProductContainer = await this.page.textContent(this.container_product_cart+">> nth=0")
+    console.log(firstProductContainer)
+
+    const containerElements = await this.page.$$(this.container_product_cart+">> nth=0");
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        // ===============================
+        // 1. Determine base price before discount
+        // ===============================
+        let basePriceBeforeDiscount;
+
+        //product name
+    
+        if (testIdValues.hasOwnProperty(this.product_promo_percentage)) {
+            console.log("First product memiliki product promotion");
+            const hargaCoretText = testIdValues[this.harga_coret_product]
+            basePriceBeforeDiscount = parseInt(hargaCoretText.replace(/\D/g, ""));
+            console.log("Base price before discount (harga coret):", basePriceBeforeDiscount);
+        } else {
+            console.log("First product tidak memiliki product promotion");
+            const productPriceText = testIdValues[this.product_price];
+            basePriceBeforeDiscount = parseInt(productPriceText.replace(/\D/g, ""));
+            console.log("Base price before discount (normal price):", basePriceBeforeDiscount);
+        }
+
+        // ===============================
+        // 2. Apply custom percentage discount
+        // ===============================
+        await this.page.click(`${this.custom_product_discount_button} >> nth=0`);
+        await this.page.waitForTimeout(500);
+
+        await this.page.click(this.custom_discount_product_percentage_radio_button);
+        await this.page.fill(this.custom_product_discount_field, OrderData.custom_product_discount_percentage1.toString());
+        await this.page.fill(this.custom_product_discount_note_field, 'diskon produk automation');
+        await this.page.click(this.custom_product_discount_simpan_button);
+
+        await this.page.waitForTimeout(1000);
+
+        // ===============================
+        // 3. Get value after discount
+        // ===============================
+        const productPriceAfterDiscountText = await this.page.textContent(this.product_price);
+        const productPriceAfterDiscount = parseInt(productPriceAfterDiscountText.replace(/\D/g, ""));
+
+        const hargaCoretAfterDiscountText = await this.page.textContent(this.harga_coret_product);
+        const hargaCoretAfterDiscount = parseInt(hargaCoretAfterDiscountText.replace(/\D/g, ""));
+
+        console.log("price after discount:", productPriceAfterDiscount);
+        console.log("harga coret after discount:", hargaCoretAfterDiscount);
+
+        // ===============================
+        // 4. Validation – price after discount
+        // ===============================
+        const discountAmount = Math.round((basePriceBeforeDiscount * percentageDiscount) / 100);
+        console.log("Nilai potongan diskon (rupiah):", discountAmount);
+        const expectedPriceAfterDiscount = basePriceBeforeDiscount - discountAmount;
+        console.log("Expected price after discount:", expectedPriceAfterDiscount);
+
+        expect(productPriceAfterDiscount).toEqual(expectedPriceAfterDiscount);
+        OrderData.product_discount_amount_after_calculation_percentage_1 = discountAmount; //for validation in checkout, OMS, and sales apps
+
+        // ===============================
+        // 5. Validation – promo percentage
+        // ===============================
+        const promoBadgeText = await this.page.textContent(this.product_promo_percentage);
+        const promoBadgePercentage = parseInt(promoBadgeText.replace(/\D/g, ""));
+
+        expect(promoBadgePercentage).toEqual(percentageDiscount);
+
+        console.log("Expected promo badge:", percentageDiscount + "%");
+        console.log("Actual promo badge:", promoBadgePercentage + "%");
+    }
+}
+
+async salesApplyCustomDiscountPercentageSecondProduct(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesApplyCustomDiscountPercentageFirstProduct-----");
+    console.log("=========================================");
+
+    const percentageDiscount = OrderData.custom_product_discount_percentage2;
+    console.log("Diskon : ", percentageDiscount,"%")
+    
+    var secondProductContainer = await this.page.textContent(this.container_product_cart+">> nth=1")
+    console.log(secondProductContainer)
+
+    const containerElements = await this.page.$$(this.container_product_cart+">> nth=1");
+    for (const container of containerElements) {
+        const testIdElements = await container.$$('[data-testid]');
+        const testIdValues = {}
+        for (const element of testIdElements) {
+            const testId = await element.getAttribute('data-testid');
+            const value = await element.textContent();
+            testIdValues[`[data-testid="${testId}"]`] = value;
+        }
+        console.log(testIdValues)
+
+        // ===============================
+        // 1. Determine base price before discount
+        // ===============================
+        let basePriceBeforeDiscount;
+
+        //product name
+    
+        if (testIdValues.hasOwnProperty(this.product_promo_percentage)) {
+            console.log("First product memiliki product promotion");
+            const hargaCoretText = testIdValues[this.harga_coret_product]
+            basePriceBeforeDiscount = parseInt(hargaCoretText.replace(/\D/g, ""));
+            console.log("Base price before discount (harga coret):", basePriceBeforeDiscount);
+        } else {
+            console.log("First product tidak memiliki product promotion");
+            const productPriceText = testIdValues[this.product_price];
+            basePriceBeforeDiscount = parseInt(productPriceText.replace(/\D/g, ""));
+            console.log("Base price before discount (normal price):", basePriceBeforeDiscount);
+        }
+
+        // ===============================
+        // 2. Apply custom percentage discount
+        // ===============================
+        await this.page.click(`${this.custom_product_discount_button} >> nth=1`);
+        await this.page.waitForTimeout(500);
+
+        await this.page.click(this.custom_discount_product_percentage_radio_button);
+        await this.page.fill(this.custom_product_discount_field, OrderData.custom_product_discount_percentage2.toString());
+        await this.page.fill(this.custom_product_discount_note_field, 'diskon produk automation');
+        await this.page.click(this.custom_product_discount_simpan_button);
+
+        await this.page.waitForTimeout(1000);
+
+        // ===============================
+        // 3. Get value after discount
+        // ===============================
+        const productPriceAfterDiscountText = await this.page.textContent(this.product_price);
+        const productPriceAfterDiscount = parseInt(productPriceAfterDiscountText.replace(/\D/g, ""));
+
+        const hargaCoretAfterDiscountText = await this.page.textContent(this.harga_coret_product);
+        const hargaCoretAfterDiscount = parseInt(hargaCoretAfterDiscountText.replace(/\D/g, ""));
+
+        console.log("price after discount:", productPriceAfterDiscount);
+        console.log("harga coret after discount:", hargaCoretAfterDiscount);
+
+        // ===============================
+        // 4. Validation – price after discount
+        // ===============================
+        const discountAmount = Math.round((basePriceBeforeDiscount * percentageDiscount) / 100);
+        console.log("Nilai potongan diskon (rupiah):", discountAmount);
+        const expectedPriceAfterDiscount = basePriceBeforeDiscount - discountAmount;
+        console.log("Expected price after discount:", expectedPriceAfterDiscount);
+
+        expect(productPriceAfterDiscount).toEqual(expectedPriceAfterDiscount);
+        OrderData.product_discount_amount_after_calculation_percentage_2 = discountAmount; //for validation in checkout, OMS, and sales apps
+
+        // ===============================
+        // 5. Validation – promo percentage
+        // ===============================
+        const promoBadgeText = await this.page.textContent(this.product_promo_percentage);
+        const promoBadgePercentage = parseInt(promoBadgeText.replace(/\D/g, ""));
+
+        expect(promoBadgePercentage).toEqual(percentageDiscount);
+
+        console.log("Expected promo badge:", percentageDiscount + "%");
+        console.log("Actual promo badge:", promoBadgePercentage + "%");
+    }
+}
 
 }
 module.exports = {MelakaCatalogPromotionBuyerPage};

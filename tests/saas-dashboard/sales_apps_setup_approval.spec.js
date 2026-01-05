@@ -34,7 +34,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     const account = {email:'akbar.jati+5@hypefast.id', password:'Masuk123!'}
     //salesperson account
     const sales = {email:'salessatu@gmail.com', password:'masuk123', name: 'sales satu'}
-    const catalog_url = {url: 'https://c.market.staging.melaka.io/8029-b2b-automation-sales-apps', name:'B2B Automation Sales Apps'}
+    const catalog_url = {url: 'https://c.market.staging.melaka.io/8141-b2b-automation-sales-apps-2', name:'B2B Automation Sales Apps 2'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
     const approval_data ={approver_name_1: 'approver one automation', approver_name_2: 'approver two automation', approver_name_3: 'approver three automation'}
     const OrderData = {
@@ -110,13 +110,15 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
     await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
-    await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate)
+    await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate, OrderData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
     await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
+
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
@@ -124,7 +126,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
     await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
-    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData)
+    await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData, ProductData)
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BInSuccessPage(PaymentMetode)

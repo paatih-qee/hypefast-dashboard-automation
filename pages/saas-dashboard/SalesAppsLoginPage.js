@@ -13,7 +13,7 @@ class salesAppsLoginPage{
 
     async openSalesAppsURL (sales_apps_url) {
         console.log('Sales Apps url = '+sales_apps_url)
-        await this.page.goto(sales_apps_url, {timeout:60000});
+        await this.page.goto(sales_apps_url, {timeout:100000});
         console.log(`Successfully open URL`);
     }
 

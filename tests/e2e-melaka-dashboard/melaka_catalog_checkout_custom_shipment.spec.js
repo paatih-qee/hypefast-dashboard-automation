@@ -1266,7 +1266,7 @@ test('Buyer buy product in catalog and sels person change price in promotion pro
     await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
 
     await melakaCatalogPromotionBuyerPage.buyerSearchFirstProduct(ProductData)
-    await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate)
+    await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate, OrderData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
 
     await melakaCatalogPromotionBuyerPage.buyerSearchScondProduct(ProductData)
