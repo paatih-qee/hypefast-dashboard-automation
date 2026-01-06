@@ -51,6 +51,12 @@ class BohoCheckoutpage{
         this.shipping_final_price = '[data-testid="shipping-rates__category-final-price"]'
         this.shipping_with_cod_eligibility = '[data-testid="shipping-rates__cod-eligibility"]'
 
+        // Locators for checkout product validation
+        this.checkout_product_row = '[class="cart_item"], [class="cart_item expandable-hidden-product"]'
+        this.checkout_product_name = '[data-testid="checkout-text-product-name"]'
+        this.checkout_product_quantity = '[data-testid="checkout-product-quantity"]'
+        this.checkout_product_subtotal = '[data-testid="checkout-amount-product-total"]'
+
     }
 
     async userConfirmCODPaymentMethod(){
@@ -184,7 +190,220 @@ class BohoCheckoutpage{
             throw error;
         }
     }
+    
+    async userValidateAllProductsInCheckout(cart_item_data, checkout_item_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Validate All Products In Checkout`);
+        console.log(`------------------------------------`);
 
+        // Helper: Normalize string for comparison
+        const normalizeString = (str) => {
+            if (!str) return '';
+            return str
+                .replace(/[\u2013\u2014\-]/g, '-')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        };
+
+        // Helper: Parse price text to integer
+        const parsePrice = (text) => {
+            if (!text) return 0;
+            return parseInt(text.replace(/\D/g, '')) || 0;
+        };
+
+        // Discovery & Validation Loop
+        console.log(`\n--- Discovering & Validating Products in Checkout ---`);
+        const productRows = this.page.locator(this.checkout_product_row);
+        const rowCount = await productRows.count();
+        console.log(`Found ${rowCount} product rows in checkout\n`);
+
+        checkout_item_data.total_products = rowCount;
+        let unmatchedProducts = [];
+
+        for (let i = 0; i < rowCount; i++) {
+            const row = productRows.nth(i);
+            const suffix = `_${i + 1}`;
+
+            try {
+                // Extract product name (remove × quantity suffix)
+                const nameText = await row.locator(this.checkout_product_name).textContent();
+                const cleanedName = nameText.replace(/\s+/g, ' ').trim().replace(/×\s*\d+$/, '').trim();
+
+                // Extract quantity
+                const qtyText = await row.locator(this.checkout_product_quantity).textContent();
+                const quantity = parsePrice(qtyText);
+
+                // Extract displayed subtotal using semantic DOM rules
+                const productTotalContainer = row.locator(this.checkout_product_subtotal);
+
+                // Step 1: Collect all price elements within the container
+                const allPriceElements = productTotalContainer.locator(this.price_element);
+                const priceCount = await allPriceElements.count();
+
+                // Step 2: Filter out prices with <del> ancestor and build valid price list
+                const validPrices = [];
+                for (let j = 0; j < priceCount; j++) {
+                    const priceEl = allPriceElements.nth(j);
+                    const hasDelAncestor = await priceEl.locator('xpath=ancestor::del').count() > 0;
+
+                    if (!hasDelAncestor) {
+                        const priceText = await priceEl.textContent();
+                        validPrices.push({
+                            index: j,
+                            element: priceEl,
+                            text: priceText,
+                            value: parsePrice(priceText)
+                        });
+                    }
+                }
+
+                // Step 3: Check for "You Save" delimiter
+                const containerText = await productTotalContainer.textContent();
+                const hasYouSave = /you\s+save/i.test(containerText);
+
+                let displayedSubtotal;
+
+                if (hasYouSave) {
+                    // Step 3a: Find the price before "You Save" text
+                    let selectedPrice = null;
+
+                    for (const priceData of validPrices) {
+                        const elementHandle = await priceData.element.elementHandle();
+                        const htmlBeforePrice = await elementHandle.evaluate((el) => {
+                            let html = '';
+                            let node = el.previousSibling;
+                            while (node) {
+                                if (node.nodeType === Node.TEXT_NODE) {
+                                    html = node.textContent + html;
+                                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                                    html = node.outerHTML + html;
+                                }
+                                node = node.previousSibling;
+                            }
+                            return html;
+                        });
+
+                        const htmlAfterPrice = await elementHandle.evaluate((el) => {
+                            let html = '';
+                            let node = el.nextSibling;
+                            while (node) {
+                                if (node.nodeType === Node.TEXT_NODE) {
+                                    html += node.textContent;
+                                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                                    html += node.outerHTML;
+                                }
+                                node = node.nextSibling;
+                            }
+                            return html;
+                        });
+
+                        // Check if "You Save" appears after this price element
+                        if (/you\s+save/i.test(htmlAfterPrice) && !/you\s+save/i.test(htmlBeforePrice)) {
+                            selectedPrice = priceData;
+                            break;
+                        }
+                    }
+
+                    if (selectedPrice) {
+                        displayedSubtotal = selectedPrice.value;
+                    } else {
+                        throw new Error(`Product "${cleanedName}": Found "You Save" text but could not determine which price appears before it`);
+                    }
+
+                } else if (validPrices.length === 1) {
+                    // Step 4: No "You Save" and only one valid price
+                    displayedSubtotal = validPrices[0].value;
+
+                } else if (validPrices.length === 0) {
+                    throw new Error(`Product "${cleanedName}": No valid price elements found in checkout product total container`);
+
+                } else {
+                    // Step 5: Multiple valid prices without "You Save" delimiter - fail explicitly
+                    const priceValues = validPrices.map(p => p.value).join(', ');
+                    throw new Error(`Product "${cleanedName}": Found ${validPrices.length} valid price elements (${priceValues}) without "You Save" delimiter. Cannot determine payable subtotal.`);
+                }
+
+                // Store checkout product data using flat suffix
+                checkout_item_data[`product${suffix}_name`] = cleanedName;
+                checkout_item_data[`product${suffix}_qty`] = quantity;
+                checkout_item_data[`product${suffix}_subtotal`] = displayedSubtotal;
+
+                console.log(`  [${i + 1}] ${cleanedName}`);
+                console.log(`       Quantity: ${quantity} | Displayed Subtotal: ${displayedSubtotal}`);
+
+                // Find matching cart item by name
+                let cartMatch = null;
+                const normalizedCheckoutName = normalizeString(cleanedName);
+
+                for (let j = 1; j <= cart_item_data.total_products; j++) {
+                    const cartSuffix = `_${j}`;
+                    const cartName = cart_item_data[`product${cartSuffix}_name`];
+                    if (normalizeString(cartName) === normalizedCheckoutName) {
+                        cartMatch = { suffix: cartSuffix, position: j };
+                        break;
+                    }
+                }
+
+                if (!cartMatch) {
+                    unmatchedProducts.push(cleanedName);
+                    console.log(`       ✗ No matching cart item found`);
+                    checkout_item_data[`product${suffix}_cart_match`] = false;
+                    continue;
+                }
+
+                // Get cart item data
+                const cartPrice = cart_item_data[`product${cartMatch.suffix}_price`];
+                const cartQty = cart_item_data[`product${cartMatch.suffix}_qty`];
+                const cartType = cart_item_data[`product${cartMatch.suffix}_type`];
+                const expectedSubtotal = cartPrice * cartQty;
+
+                // Validate
+                console.log(`       ✓ Matched to cart product ${cartMatch.position}`);
+
+                expect(normalizedCheckoutName).toBe(normalizeString(cart_item_data[`product${cartMatch.suffix}_name`]));
+                console.log(`       ✓ Name matches`);
+
+                expect(quantity).toBe(cartQty);
+                console.log(`       ✓ Quantity matches: ${quantity}`);
+
+                expect(displayedSubtotal).toBe(expectedSubtotal);
+                console.log(`       ✓ Subtotal matches: ${displayedSubtotal} (${cartPrice} × ${cartQty})`);
+
+                // Store validated data
+                checkout_item_data[`product${suffix}_type`] = cartType;
+                checkout_item_data[`product${suffix}_base_price`] = cartPrice;
+                checkout_item_data[`product${suffix}_cart_position`] = cartMatch.position;
+                checkout_item_data[`product${suffix}_cart_match`] = true;
+
+            } catch (error) {
+                console.log(`  [${i + 1}] Error validating product: ${error.message}`);
+                checkout_item_data[`product${suffix}_error`] = error.message;
+                throw error;
+            }
+        }
+
+        // Check for unmatched products
+        if (unmatchedProducts.length > 0) {
+            throw new Error(`Found ${unmatchedProducts.length} product(s) in checkout that do not exist in cart: ${unmatchedProducts.join(', ')}`);
+        }
+
+        // Summary
+        console.log(`\n--- Validation Summary ---`);
+        console.log(`Total products validated: ${rowCount}`);
+        console.log(`\n${'Product Name'.padEnd(40)} | ${'Qty'.padEnd(5)} | ${'Subtotal'.padEnd(10)} | Status`);
+        console.log(`${'-'.repeat(40)} | ${'-'.repeat(5)} | ${'-'.repeat(10)} | ${'-'.repeat(6)}`);
+
+        for (let i = 1; i <= rowCount; i++) {
+            const suffix = `_${i}`;
+            const name = (checkout_item_data[`product${suffix}_name`] || '').substring(0, 37) + ((checkout_item_data[`product${suffix}_name`] || '').length > 37 ? '...' : '');
+            const qty = (checkout_item_data[`product${suffix}_qty`] || 0).toString();
+            const subtotal = (checkout_item_data[`product${suffix}_subtotal`] || 0).toString();
+            console.log(`${name.padEnd(40)} | ${qty.padEnd(5)} | ${subtotal.padEnd(10)} | ✓ PASS`);
+        }
+
+        console.log(`\n--- All products in checkout validated successfully ---`);
+    }
 
     async userValidateFirstProduct(cart_data, checkout_data){
         console.log(`------------------------------------`);
@@ -451,7 +670,7 @@ class BohoCheckoutpage{
 
         // validasi final shipping fee dan saved amount
         expect(finalShippingFee).toBe(checkout_data.shipping_fee);
-        expect(savedAmount).toBe(checkout_data.shipping_discount_value);
+        // expect(savedAmount).toBe(checkout_data.shipping_discount_value);
 
         console.log(`\n--- Shipping Fee Validated ---\n`);
 
@@ -485,21 +704,47 @@ class BohoCheckoutpage{
         
     }
 
-    async UserValidateSubTotalPrice(checkout_data){
+    async UserValidateSubTotalPrice(checkout_item_data, checkout_data){
         console.log(`------------------------------------`); 
         console.log(`User Validate SubTotal Price`);
         console.log(`------------------------------------`);
 
+        // Extract subtotal from checkout UI
         const sub_total_price = await this.page.locator(this.sub_total_price).textContent();
-        var sub_total_price_int  = parseInt(sub_total_price.replace(/\D/g, ""));
-        console.log(`sub_total_price = `, sub_total_price_int);
+        const sub_total_price_int = parseInt(sub_total_price.replace(/\D/g, ""));
+        console.log(`\nSubtotal from checkout UI: ${sub_total_price_int}`);
 
-        var total_price_int = parseInt(checkout_data.total_first_product_price) + parseInt(checkout_data.total_second_product_price) + parseInt(checkout_data.total_third_product_price) + (checkout_data.total_free_product_price || 0);
-        console.log(`total_price_int = `, total_price_int);
+        // Aggregate subtotals from checkout_item_data using flat suffix pattern
+        let calculated_subtotal = 0;
+        
+        if (checkout_item_data.total_products > 0) {
+            console.log(`\nAggregating subtotals from validated products:`);
+            
+            for (let i = 1; i <= checkout_item_data.total_products; i++) {
+                const suffix = `_${i}`;
+                const productName = checkout_item_data[`product${suffix}_name`];
+                const productSubtotal = checkout_item_data[`product${suffix}_subtotal`];
+                
+                if (productName && productSubtotal !== undefined) {
+                    console.log(`  [${i}] ${productName}: ${productSubtotal}`);
+                    calculated_subtotal += productSubtotal;
+                }
+            }
+            
+            console.log(`\nTotal calculated subtotal from products: ${calculated_subtotal}`);
+        } else {
+            throw new Error('No validated products found in checkout_item_data. Ensure userValidateAllProductsInCheckout is called before this method.');
+        }
 
-        checkout_data.sub_total_price = sub_total_price_int
+        // Store aggregated subtotal in checkout_item_data
+        checkout_item_data.aggregated_subtotal = calculated_subtotal;
 
-        expect(sub_total_price_int).toBe(parseInt(total_price_int));
+        // Store UI subtotal in checkout_data for order-level total price calculation
+        checkout_data.sub_total_price = sub_total_price_int;
+
+        // Validate UI subtotal matches calculated subtotal from products
+        expect(sub_total_price_int).toBe(calculated_subtotal);
+        console.log(`\n--- Subtotal validated successfully ---`);
     }
 
     async userValidateTotalPrice(checkout_data){

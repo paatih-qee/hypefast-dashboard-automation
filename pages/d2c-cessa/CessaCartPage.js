@@ -24,6 +24,13 @@ class CessaCartPage{
         this.delete_coupon_icon = '[class="woocommerce-remove-coupon"]'
         this.minus_button = '[data-testid="quantity-decrease"]'
         this.confirm_delete_button = '[data-testid="qty-confirm-yes"]'
+
+        this.product_name_link = 'a:not(.delete)'
+        this.editable_quantity_input = '[class="input-text qty text"]'
+        this.static_quantity_text = '[class="product-quantity"]'
+        this.free_info_label = '[class="variation-Discount"]'
+        this.cross_sell_rule_label = '[class="cross-sell-rule-label"], [data-testid="rule-label"]'
+        this.price_crossed_out_parent = 'xpath=ancestor::del'
     }
 
     async userCheckCartIsEmpty() {
@@ -108,6 +115,133 @@ class CessaCartPage{
         expect(cart_data.Product_qtt).toBe(pdp_data.qtt_Value);
         console.log(`Cart data validated with product data`);   
 
+    }
+
+    async userCheckAllProductsInTheirCart(cart_item_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Check All Products In Their Cart`);
+        console.log(`------------------------------------`);
+
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+
+        const productRows = this.page.locator(this.product_container);
+        const rowCount = await productRows.count();
+
+        console.log(`Found ${rowCount} product rows in cart\n`);
+
+        cart_item_data.total_products = rowCount;
+
+        for (let i = 0; i < rowCount; i++) {
+            const row = productRows.nth(i);
+            const suffix = `_${i + 1}`;
+
+            try {
+                // Extract product name
+                const nameElement = await row.locator(this.product_name + ' ' + this.product_name_link).count() > 0
+                    ? row.locator(this.product_name + ' ' + this.product_name_link)
+                    : row.locator(this.product_name);
+                const nameText = await nameElement.textContent();
+                cart_item_data[`product${suffix}_name`] = nameText.split('Hapus')[0].trim();
+
+                // Extract base price (exclude crossed-out prices in del tags)
+                const allPrices = row.locator(this.product_price);
+                const priceCount = await allPrices.count();
+                let priceText = '';
+                if (priceCount === 1) {
+                    priceText = await allPrices.textContent();
+                } else {
+                    // Multiple prices found, select the one not inside <del> tag
+                    for (let j = 0; j < priceCount; j++) {
+                        const currentPrice = allPrices.nth(j);
+                        const parentDel = currentPrice.locator(this.price_crossed_out_parent);
+                        if (await parentDel.count() === 0) {
+                            priceText = await currentPrice.textContent();
+                            break;
+                        }
+                    }
+                }
+                cart_item_data[`product${suffix}_price`] = parseInt(priceText.replace(/\D/g, "")) || 0;
+
+                // Extract quantity and check if editable
+                const qtyInputExists = await row.locator(this.editable_quantity_input).count() > 0;
+                let qtyValue = null;
+                
+                if (qtyInputExists) {
+                    qtyValue = await row.locator(this.editable_quantity_input).inputValue();
+                    cart_item_data[`product${suffix}_has_editable_quantity`] = true;
+                } else {
+                    const qtyTextElement = row.locator(this.static_quantity_text);
+                    if (await qtyTextElement.count() > 0) {
+                        qtyValue = await qtyTextElement.textContent();
+                        cart_item_data[`product${suffix}_has_editable_quantity`] = false;
+                    }
+                }
+                
+                cart_item_data[`product${suffix}_qty`] = parseInt(qtyValue) || 0;
+
+                // Check for free product info
+                const hasFreeInfo = await row.locator(this.free_info_label).count() > 0;
+                cart_item_data[`product${suffix}_has_free_info`] = hasFreeInfo;
+
+                // Check for explicit cross-selling signals
+                const hasCrossSellSignal = await row.locator(this.cross_sell_rule_label).count() > 0;
+                cart_item_data[`product${suffix}_has_cross_sell_signal`] = hasCrossSellSignal;
+
+                // Classify product type based on UI signals
+                if (cart_item_data[`product${suffix}_price`] === 0 || cart_item_data[`product${suffix}_has_free_info`] || !cart_item_data[`product${suffix}_has_editable_quantity`]) {
+                    cart_item_data[`product${suffix}_type`] = 'freebies';
+                    console.log(`  [${i+1}] ${cart_item_data[`product${suffix}_name`]}`);
+                    console.log(`       Type: freebies | Price: 0 | Qty: ${cart_item_data[`product${suffix}_qty`]} (non-editable)`);
+
+                } else if (cart_item_data[`product${suffix}_has_editable_quantity`] && cart_item_data[`product${suffix}_price`] > 0 && cart_item_data[`product${suffix}_has_cross_sell_signal`]) {
+                    cart_item_data[`product${suffix}_type`] = 'cross-selling';
+                    console.log(`  [${i+1}] ${cart_item_data[`product${suffix}_name`]}`);
+                    console.log(`       Type: cross-selling | Price: ${cart_item_data[`product${suffix}_price`]} | Qty: ${cart_item_data[`product${suffix}_qty`]} (editable)`);
+
+                } else if (cart_item_data[`product${suffix}_has_editable_quantity`] && cart_item_data[`product${suffix}_price`] > 0 && !cart_item_data[`product${suffix}_has_cross_sell_signal`]) {
+                    cart_item_data[`product${suffix}_type`] = 'regular';
+                    console.log(`  [${i+1}] ${cart_item_data[`product${suffix}_name`]}`);
+                    console.log(`       Type: regular | Price: ${cart_item_data[`product${suffix}_price`]} | Qty: ${cart_item_data[`product${suffix}_qty`]} (editable)`);
+                    
+                } else {
+                    cart_item_data[`product${suffix}_type`] = 'unknown';
+                    console.log(`  [${i+1}] ${cart_item_data[`product${suffix}_name`]}`);
+                    console.log(`       Type: unknown | Could not classify with available signals`);
+                }
+
+            } catch (error) {
+                console.log(`  [${i+1}] Error discovering item: ${error.message}`);
+                cart_item_data[`product${suffix}_type`] = 'error';
+                cart_item_data[`product${suffix}_error`] = error.message;
+            }
+        }
+
+        console.log(`\n--- Cart Discovery Summary ---`);
+        
+        let typeCount = {
+            regular: 0,
+            crossSelling: 0,
+            freebies: 0,
+            unknown: 0,
+            error: 0
+        };
+
+        for (let i = 0; i < rowCount; i++) {
+            const suffix = `_${i + 1}`;
+            const type = cart_item_data[`product${suffix}_type`];
+            
+            if (type === 'regular') typeCount.regular++;
+            else if (type === 'cross-selling') typeCount.crossSelling++;
+            else if (type === 'freebies') typeCount.freebies++;
+            else if (type === 'unknown') typeCount.unknown++;
+            else if (type === 'error') typeCount.error++;
+        }
+
+        console.log(`Regular      : ${typeCount.regular}`);
+        console.log(`Cross-selling: ${typeCount.crossSelling}`);
+        console.log(`Freebies     : ${typeCount.freebies}`);
+        if (typeCount.unknown > 0) console.log(`Unknown      : ${typeCount.unknown}`);
+        if (typeCount.error > 0) console.log(`Error        : ${typeCount.error}`);
     }
 
     async userCheckFreeProductInCart(promotion){

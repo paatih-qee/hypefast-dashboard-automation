@@ -235,7 +235,7 @@ class CessaMyAccountPage{
         }
     }
 
-    async userValidateCanceledOrder(SucessOrderData, checkout_data) {
+    async userValidateCanceledOrder(SucessOrderData, checkout_item_data) {
         console.log(`------------------------------------`);
         console.log(`User Validate Canceled Order`);
         console.log(`------------------------------------`);
@@ -244,75 +244,99 @@ class CessaMyAccountPage{
             // Validasi Order Number
             const orderNumber = await this.page.locator(this.order_detail_order_number).textContent();
             expect(orderNumber).toContain(SucessOrderData.order_number.toString());
+            console.log(`✓ Order Number: ${orderNumber.trim()}`);
 
             // Validasi Transaction Date
             const transactionDate = await this.page.locator(this.order_detail_transaction_date).textContent();
             expect(transactionDate).toContain(SucessOrderData.transaction_date);
-
-            // Validasi Total Order
-            const totalOrder_text = await this.page.locator(this.total_order_price).nth(6).textContent();
-            const totalOrder = totalOrder_text.replace('Rp', '').replace(/\./g, '').trim();
-            expect(totalOrder).toContain(SucessOrderData.order_total);
+            console.log(`✓ Transaction Date: ${transactionDate.trim()}`);
 
             // Validasi Email Order
             const emailOrder = await this.page.locator(this.order_detail_email_order).textContent();
             expect(emailOrder).toContain(SucessOrderData.email_order);
+            console.log(`✓ Email Order: ${emailOrder.trim()}`);
 
             // Validasi Order Status
             const orderStatus = await this.page.locator(this.order_detail_order_status).textContent();
             expect(orderStatus.trim()).toBe('Dibatalkan');
+            console.log(`✓ Order Status: ${orderStatus.trim()}`);
 
-            // Validasi Produk Pertama
-            const productName = await this.page.locator(this.order_detail_product_name).nth(0).textContent();
-            const variantName = await this.page.locator(this.order_detail_variant_name).nth(0).textContent();
-            const variantName_clean = variantName.replace("Variasi: ", '').trim();
-            const fullProductName = productName + ' - ' + variantName_clean;
-            expect(fullProductName).toContain(checkout_data.product_name);
+            // Validasi Total Order
+            const totalOrder_text = await this.page.locator(this.total_order_price).nth(6).textContent();
+            const totalOrder = totalOrder_text.replace('Rp', '').replace(/\./g, '').trim();
+            expect(parseInt(totalOrder)).toBe(parseInt(SucessOrderData.order_total));
+            console.log(`✓ Total Order: Rp${totalOrder}`);
 
-            // Validasi Quantity Produk Pertama
-            const productQty_text = await this.page.locator(this.order_detail_product_qty).nth(0).textContent();
-            const productQty = productQty_text.replace('×', '').trim();
-            expect(productQty).toContain(checkout_data.qtt_first_product.toString());
+            // ========== DYNAMIC PRODUCT VALIDATION LOOP ==========
+            console.log(`\n--- Validating Products in Canceled Order ---\n`);
 
-            // Validasi Free Product
-            const freeProductName = await this.page.locator(this.order_detail_product_name).nth(1).textContent();
-            expect(freeProductName).toContain(checkout_data.product_Free_name);
+            if (!checkout_item_data.total_products || checkout_item_data.total_products === 0) {
+                throw new Error('No products found in checkout_item_data. Ensure userValidateAllProductsInCheckout is called before this method.');
+            }
 
-            // Validasi Quantity Free Product
-            const freeProductQty_text = await this.page.locator(this.order_detail_product_qty).nth(1).textContent();
-            const freeProductQty = freeProductQty_text.replace('×', '').trim();
-            expect(freeProductQty).toContain(checkout_data.qtt_free_product.toString());
+            const productNames = await this.page.locator(this.order_detail_product_name).all();
+            const productQties = await this.page.locator(this.order_detail_product_qty).all();
 
-            console.log("Data Pesanan Pembanding");
-            console.log("");
-            console.log(`Order Number     : ${SucessOrderData.order_number}`);
-            console.log(`Transaction Date : ${SucessOrderData.transaction_date}`);
-            console.log(`Email Order      : ${SucessOrderData.email_order}`);
-            console.log(`First Product    : ${checkout_data.product_name}`);
-            console.log(`First Product Qty: ${checkout_data.qtt_first_product}`);
-            console.log(`Free Product     : ${checkout_data.product_Free_name}`);
-            console.log(`Free Product Qty : ${checkout_data.qtt_free_product}`);
-            console.log(`Total Order      : ${SucessOrderData.order_total}`);
-            console.log("");
+            console.log(`Found ${productNames.length} product rows in order detail\n`);
 
-            console.log("Data Pesanan yang dibatalkan");
-            console.log("");
-            console.log(`Order Number     : ${orderNumber}`);
-            console.log(`Transaction Date : ${transactionDate}`);
-            console.log(`Email Order      : ${emailOrder}`);
-            console.log(`First Product    : ${fullProductName}`);
-            console.log(`First Product Qty: ${productQty}`);
-            console.log(`Free Product     : ${freeProductName}`);
-            console.log(`Free Product Qty : ${freeProductQty}`);
-            console.log(`Total Order      : ${totalOrder}`);
-            console.log("");
+            // Validate that order detail product count matches checkout product count
+            expect(productNames.length).toBe(checkout_item_data.total_products);
+            console.log(`✓ Product count matches checkout data (${checkout_item_data.total_products} products)\n`);
 
-            console.log(`Order Status     : ${orderStatus}`);
-            console.log("");
+            // Iterate through all products using dynamic suffix pattern
+            for (let i = 1; i <= checkout_item_data.total_products; i++) {
+                const suffix = `_${i}`;
+                const productIndex = i - 1; // Array index is 0-based
 
-            console.log('-------------------------------- Pesanan yang dibatalkan sesuai --------------------------------');
+                console.log(`--- Product ${i} ---`);
+
+                // Get expected data from checkout_item_data
+                const expectedName = checkout_item_data[`product${suffix}_name`];
+                const expectedQty = checkout_item_data[`product${suffix}_qty`];
+                const expectedType = checkout_item_data[`product${suffix}_type`];
+
+                // Get actual data from order detail page
+                const actualProductName = await productNames[productIndex].textContent();
+                const actualProductQty_text = await productQties[productIndex].textContent();
+                const actualProductQty = parseInt(actualProductQty_text.replace(/\D/g, ''));
+
+                // Validate product name
+                expect(expectedName).toContain(actualProductName);
+                console.log(`Name    : ${actualProductName.trim()}`);
+                console.log(`Expected: ${expectedName}`);
+                console.log(`✓ Name matches`);
+
+                // Validate product quantity
+                expect(actualProductQty).toBe(expectedQty);
+                console.log(`Quantity: ${actualProductQty}`);
+                console.log(`Expected: ${expectedQty}`);
+                console.log(`✓ Quantity matches`);
+
+                // Log product type for reference
+                console.log(`Type    : ${expectedType}\n`);
+            }
+
+            // ========== ORDER SUMMARY ==========
+            console.log(`--- Canceled Order Summary ---\n`);
+            console.log(`Order Number      : ${orderNumber.trim()}`);
+            console.log(`Transaction Date  : ${transactionDate.trim()}`);
+            console.log(`Email Order       : ${emailOrder.trim()}`);
+            console.log(`Total Order       : Rp${totalOrder}`);
+            console.log(`Order Status      : ${orderStatus.trim()}`);
+            console.log(`\nTotal Products    : ${checkout_item_data.total_products}`);
+
+            for (let i = 1; i <= checkout_item_data.total_products; i++) {
+                const suffix = `_${i}`;
+                const productName = checkout_item_data[`product${suffix}_name`];
+                const productQty = checkout_item_data[`product${suffix}_qty`];
+                const productType = checkout_item_data[`product${suffix}_type`];
+                console.log(`  [${i}] ${productName} (Qty: ${productQty}) - Type: ${productType}`);
+            }
+
+            console.log(`\n--- All products in canceled order validated successfully ---`);
+
         } catch (error) {
-            console.error('-------------------------------- Pesanan yang dibatalkan tidak sesuai --------------------------------', error);
+            console.error('Error validating canceled order:', error);
             throw error;
         }
     }

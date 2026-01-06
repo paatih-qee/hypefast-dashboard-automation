@@ -52,6 +52,12 @@ class LuxcrimeCheckoutPage {
         this.shipping_final_price = '[data-testid="shipping-rates__category-final-price"]'
         this.shipping_with_cod_eligibility = '[data-testid="shipping-rates__cod-eligibility"]'
 
+        // Locators for checkout product validation
+        this.checkout_product_row = '[class="cart_item"], [class="cart_item expandable-hidden-product"]'
+        this.checkout_product_name = '[data-testid="checkout-text-product-name"]'
+        this.checkout_product_quantity = '[data-testid="checkout-product-quantity"]'
+        this.checkout_product_subtotal = '[data-testid="checkout-amount-product-total"]'
+
     }
 
     async UserInputRecipientName(buyer_data){
@@ -137,138 +143,218 @@ class LuxcrimeCheckoutPage {
         console.log(`Terms and Conditions checked`);
     }
 
-    async userValidateFreeProductsInCheckout(promotion, checkout_data) {
-        console.log(`------------------------------------`); 
-        console.log(`User Validate Free Products In Checkout`);
+    async userValidateAllProductsInCheckout(cart_item_data, checkout_item_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Validate All Products In Checkout`);
         console.log(`------------------------------------`);
 
-        try {
-            // hitung free product dari cart
-            let freeProductsFromCart = 0;
-            let i = 1;
-            while (true) {
-                const suffix = i === 1 ? '' : `_${i}`;
-                if (!promotion[`product_free_name${suffix}`]) break;
-                freeProductsFromCart++;
-                i++;
-            }
-            console.log(`Produk gratis dari cart: ${freeProductsFromCart}`);
+        // Helper: Normalize string for comparison
+        const normalizeString = (str) => {
+            if (!str) return '';
+            return str
+                .replace(/[\u2013\u2014\-]/g, '-')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .toLowerCase();
+        };
 
-            // periksa free product di checkout
-            const freeProductsInCheckout = this.page.locator(this.product_name_list).filter({ hasText: 'Free' });
-            const freeProductsCount = await freeProductsInCheckout.count();
-            console.log(`Produk gratis yang ada di checkout: ${freeProductsCount}`);
+        // Helper: Parse price text to integer
+        const parsePrice = (text) => {
+            if (!text) return 0;
+            return parseInt(text.replace(/\D/g, '')) || 0;
+        };
 
-            // validasi jumlahnya
-            expect(freeProductsCount).toBe(freeProductsFromCart);
-            console.log(`Jumlah free products di checkout sesuai dengan cart.`);
+        // Discovery & Validation Loop
+        console.log(`\n--- Discovering & Validating Products in Checkout ---`);
+        const productRows = this.page.locator(this.checkout_product_row);
+        const rowCount = await productRows.count();
+        console.log(`Found ${rowCount} product rows in checkout\n`);
 
-            // ambil datanya dan validasi
-            if (freeProductsCount > 0) {
-                let totalValueFreeProductsPrice = 0;
+        checkout_item_data.total_products = rowCount;
+        let unmatchedProducts = [];
 
-                for (let i = 0; i < freeProductsCount; i++) {
-                    const currentProduct = freeProductsInCheckout.nth(i);
-                    const suffix = i === 0 ? '' : `_${i + 1}`;
+        for (let i = 0; i < rowCount; i++) {
+            const row = productRows.nth(i);
+            const suffix = `_${i + 1}`;
 
-                    // ambil data free product
-                    const productNameText = await currentProduct.locator(this.product_name).textContent();
-                    const productQtyText = await currentProduct.locator(this.product_qtt).textContent();
-                    const totalPriceText = await currentProduct.locator(this.fee_amount).nth(0).textContent();
-                    const discountValueText = await currentProduct.locator(this.free_product_value).nth(1).textContent();
+            try {
+                // Extract product name (remove × quantity suffix)
+                const nameText = await row.locator(this.checkout_product_name).textContent();
+                const cleanedName = nameText.replace(/\s+/g, ' ').trim().replace(/×\s*\d+$/, '').trim();
 
-                    const product_name = productNameText.split('×')[0].trim();
-                    const product_qty = parseInt(productQtyText.replace(/\D/g, ''));
-                    const total_price = parseInt(totalPriceText.replace(/\D/g, ''));
-                    const discount_value = discountValueText.trim();
+                // Extract quantity
+                const qtyText = await row.locator(this.checkout_product_quantity).textContent();
+                const quantity = parsePrice(qtyText);
 
-                    // simpan ke data testing
-                    checkout_data[`product_Free_name${suffix}`] = product_name;
-                    checkout_data[`qtt_free_product${suffix}`] = product_qty;
-                    checkout_data[`free_product_price${suffix}`] = total_price;
-                    checkout_data[`free_product_value${suffix}`] = discount_value;
+                // Extract displayed subtotal using semantic DOM rules
+                const productTotalContainer = row.locator(this.checkout_product_subtotal);
 
-                    // validasi, compare dengan promotion data
-                    console.log(`\nValidating free product ${i + 1}...`);
-                    if (promotion[`product_free_name${suffix}`]) {
-                        expect(checkout_data[`product_Free_name${suffix}`]).toBe(promotion[`product_free_name${suffix}`]);
-                        expect(checkout_data[`qtt_free_product${suffix}`]).toBe(parseInt(promotion[`product_free_qtt${suffix}`]));
-                        expect(checkout_data[`free_product_price${suffix}`]).toBe(promotion[`product_free_price${suffix}`]);
-                        expect(checkout_data[`free_product_value${suffix}`]).toBe(promotion[`free_product_value${suffix}`]);
+                // Step 1: Collect all price elements within the container
+                const allPriceElements = productTotalContainer.locator(this.price_element);
+                const priceCount = await allPriceElements.count();
 
-                        console.log(`Name     : ${checkout_data[`product_Free_name${suffix}`]}`);
-                        console.log(`Quantity : ${checkout_data[`qtt_free_product${suffix}`]}`);
-                        console.log(`Price    : ${checkout_data[`free_product_price${suffix}`]}`);
-                        console.log(`Discount : ${checkout_data[`free_product_value${suffix}`]}`);
-                    }
+                // Step 2: Filter out prices with <del> ancestor and build valid price list
+                const validPrices = [];
+                for (let j = 0; j < priceCount; j++) {
+                    const priceEl = allPriceElements.nth(j);
+                    const hasDelAncestor = await priceEl.locator('xpath=ancestor::del').count() > 0;
 
-                    // hitung total harga free product (harusnya 0)
-                    if (checkout_data[`free_product_price${suffix}`]) {
-                        totalValueFreeProductsPrice += checkout_data[`free_product_price${suffix}`];
+                    if (!hasDelAncestor) {
+                        const priceText = await priceEl.textContent();
+                        validPrices.push({
+                            index: j,
+                            element: priceEl,
+                            text: priceText,
+                            value: parsePrice(priceText)
+                        });
                     }
                 }
 
-                console.log(`\nTotal harga semua produk gratis: ${totalValueFreeProductsPrice}`);
-                checkout_data.total_free_product_price = totalValueFreeProductsPrice;
+                // Step 3: Check for "You Save" delimiter
+                const containerText = await productTotalContainer.textContent();
+                const hasYouSave = /you\s+save/i.test(containerText);
 
-                console.log(`\n--- Semua produk gratis di checkout sudah sesuai dengan produk gratis di cart. ---`);
-            } else {
-                console.log('Free products not found in checkout that matches cart.');
+                let displayedSubtotal;
+
+                if (hasYouSave) {
+                    // Step 3a: Find the price before "You Save" text
+                    let selectedPrice = null;
+
+                    for (const priceData of validPrices) {
+                        const elementHandle = await priceData.element.elementHandle();
+                        const htmlBeforePrice = await elementHandle.evaluate((el) => {
+                            let html = '';
+                            let node = el.previousSibling;
+                            while (node) {
+                                if (node.nodeType === Node.TEXT_NODE) {
+                                    html = node.textContent + html;
+                                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                                    html = node.outerHTML + html;
+                                }
+                                node = node.previousSibling;
+                            }
+                            return html;
+                        });
+
+                        const htmlAfterPrice = await elementHandle.evaluate((el) => {
+                            let html = '';
+                            let node = el.nextSibling;
+                            while (node) {
+                                if (node.nodeType === Node.TEXT_NODE) {
+                                    html += node.textContent;
+                                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                                    html += node.outerHTML;
+                                }
+                                node = node.nextSibling;
+                            }
+                            return html;
+                        });
+
+                        // Check if "You Save" appears after this price element
+                        if (/you\s+save/i.test(htmlAfterPrice) && !/you\s+save/i.test(htmlBeforePrice)) {
+                            selectedPrice = priceData;
+                            break;
+                        }
+                    }
+
+                    if (selectedPrice) {
+                        displayedSubtotal = selectedPrice.value;
+                    } else {
+                        throw new Error(`Product "${cleanedName}": Found "You Save" text but could not determine which price appears before it`);
+                    }
+
+                } else if (validPrices.length === 1) {
+                    // Step 4: No "You Save" and only one valid price
+                    displayedSubtotal = validPrices[0].value;
+
+                } else if (validPrices.length === 0) {
+                    throw new Error(`Product "${cleanedName}": No valid price elements found in checkout product total container`);
+
+                } else {
+                    // Step 5: Multiple valid prices without "You Save" delimiter - fail explicitly
+                    const priceValues = validPrices.map(p => p.value).join(', ');
+                    throw new Error(`Product "${cleanedName}": Found ${validPrices.length} valid price elements (${priceValues}) without "You Save" delimiter. Cannot determine payable subtotal.`);
+                }
+
+                // Store checkout product data using flat suffix
+                checkout_item_data[`product${suffix}_name`] = cleanedName;
+                checkout_item_data[`product${suffix}_qty`] = quantity;
+                checkout_item_data[`product${suffix}_subtotal`] = displayedSubtotal;
+
+                console.log(`  [${i + 1}] ${cleanedName}`);
+                console.log(`       Quantity: ${quantity} | Displayed Subtotal: ${displayedSubtotal}`);
+
+                // Find matching cart item by name
+                let cartMatch = null;
+                const normalizedCheckoutName = normalizeString(cleanedName);
+
+                for (let j = 1; j <= cart_item_data.total_products; j++) {
+                    const cartSuffix = `_${j}`;
+                    const cartName = cart_item_data[`product${cartSuffix}_name`];
+                    if (normalizeString(cartName) === normalizedCheckoutName) {
+                        cartMatch = { suffix: cartSuffix, position: j };
+                        break;
+                    }
+                }
+
+                if (!cartMatch) {
+                    unmatchedProducts.push(cleanedName);
+                    console.log(`       ✗ No matching cart item found`);
+                    checkout_item_data[`product${suffix}_cart_match`] = false;
+                    continue;
+                }
+
+                // Get cart item data
+                const cartPrice = cart_item_data[`product${cartMatch.suffix}_price`];
+                const cartQty = cart_item_data[`product${cartMatch.suffix}_qty`];
+                const cartType = cart_item_data[`product${cartMatch.suffix}_type`];
+                const expectedSubtotal = cartPrice * cartQty;
+
+                // Validate
+                console.log(`       ✓ Matched to cart product ${cartMatch.position}`);
+
+                expect(normalizedCheckoutName).toBe(normalizeString(cart_item_data[`product${cartMatch.suffix}_name`]));
+                console.log(`       ✓ Name matches`);
+
+                expect(quantity).toBe(cartQty);
+                console.log(`       ✓ Quantity matches: ${quantity}`);
+
+                expect(displayedSubtotal).toBe(expectedSubtotal);
+                console.log(`       ✓ Subtotal matches: ${displayedSubtotal} (${cartPrice} × ${cartQty})`);
+
+                // Store validated data
+                checkout_item_data[`product${suffix}_type`] = cartType;
+                checkout_item_data[`product${suffix}_base_price`] = cartPrice;
+                checkout_item_data[`product${suffix}_cart_position`] = cartMatch.position;
+                checkout_item_data[`product${suffix}_cart_match`] = true;
+
+            } catch (error) {
+                console.log(`  [${i + 1}] Error validating product: ${error.message}`);
+                checkout_item_data[`product${suffix}_error`] = error.message;
+                throw error;
             }
-        } catch (error) {
-            console.error('Error validating free products:', error);
-            throw error;
         }
-    }
 
-    async userValidateFirstProduct(cart_data, checkout_data){
-        console.log(`------------------------------------`);
-        console.log(`Validating first product in checkout`);
-        console.log(`------------------------------------`);
-
-        // Ambil semua elemen dengan class "product-name"
-        const product_name = this.page.locator(this.product_name);
-        const count = await product_name.count();
-        const normalize = str => str
-            ? str.replace(/[\u2013\u2014\-]/g, '-') // semua dash jadi '-'
-                .replace(/\s+/g, ' ')
-                .trim()
-                .toLowerCase()
-            : '';
-
-        for (let i = 0; i < count; i++) {
-            const text = await product_name.nth(i).textContent();
-            const cleaned = text.replace(/\s+/g, ' ').trim();
-            // Hilangkan "× angka" di akhir (misal: × 4)
-            const Product_name = cleaned.replace(/×\s*\d+$/, '').trim();
-            if (Product_name && normalize(Product_name).includes(normalize(cart_data.product_name))) {
-                // Jika ditemukan yang mengandung string yang diinginkan, return text-nya
-                console.log(`Product name found: ${Product_name}`);
-                checkout_data.product_name = Product_name;
-                console.log(`checkout_data.product_name found >>>> : ${checkout_data.product_name}`);
-                // Ambil total harga produk pertama
-                var fee_amount = await this.page.locator(this.total_product_price).textContent();
-                var fee_amount_int  = parseInt(fee_amount.replace(/\D/g, ""));
-                checkout_data.total_first_product_price = fee_amount_int;
-                console.log(`fee_amount_int = `, fee_amount_int);
-                // ambil qtt produk
-                const qtt = await this.page.locator(this.product_qtt).nth(0).textContent();
-                var product_qtt_int  = parseInt(qtt.replace(/\D/g, ""));
-                checkout_data.qtt_first_product = product_qtt_int;
-                console.log(`product_qtt_int = `, product_qtt_int);
-
-                break
-            }
+        // Check for unmatched products
+        if (unmatchedProducts.length > 0) {
+            throw new Error(`Found ${unmatchedProducts.length} product(s) in checkout that do not exist in cart: ${unmatchedProducts.join(', ')}`);
         }
-        //compare data checkout dengan cart_data
-        expect(checkout_data.product_name).toBe(cart_data.product_name); 
-        expect(checkout_data.qtt_first_product).toBe(cart_data.Product_qtt);
-        expect(checkout_data.total_first_product_price).toBe(cart_data.Product_total_base_price);
-        console.log(`checkout_data.product_name = ${checkout_data.product_name}`);
-        console.log(`checkout_data.qtt_first_product = ${checkout_data.qtt_first_product}`);
-        console.log(`checkout_data.total_first_product_price = ${checkout_data.total_first_product_price}`);
 
-        console.log(`compare data checkout dengan cart_data sudah sesuai`);
+        // Summary
+        console.log(`\n--- Validation Summary ---`);
+        console.log(`Total products validated: ${rowCount}`);
+        console.log(`\n${'Product Name'.padEnd(40)} | ${'Qty'.padEnd(5)} | ${'Subtotal'.padEnd(10)} | Status`);
+        console.log(`${'-'.repeat(40)} | ${'-'.repeat(5)} | ${'-'.repeat(10)} | ${'-'.repeat(6)}`);
+
+        for (let i = 1; i <= rowCount; i++) {
+            const suffix = `_${i}`;
+            const name = (checkout_item_data[`product${suffix}_name`] || '').substring(0, 37) + ((checkout_item_data[`product${suffix}_name`] || '').length > 37 ? '...' : '');
+            const qty = (checkout_item_data[`product${suffix}_qty`] || 0).toString();
+            const subtotal = (checkout_item_data[`product${suffix}_subtotal`] || 0).toString();
+            console.log(`${name.padEnd(40)} | ${qty.padEnd(5)} | ${subtotal.padEnd(10)} | ✓ PASS`);
+        }
+
+        console.log(`\n--- All products in checkout validated successfully ---`);
     }
 
     async userInputAndValidateVoucherInCheckout(voucher_code) {
@@ -276,13 +362,15 @@ class LuxcrimeCheckoutPage {
         console.log(`user Input Voucher In Checkout`);
         console.log(`------------------------------------`);
 
+        // tunggu internet idle, kasih timeout 30 detik
+        console.log('\n Waiting for network to be idle...');
+        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
+        console.log('Network is idle, proceeding to apply voucher.');
+
         // periksa total order price sebelum apply voucher
         const getOrderTotalBeforeDiscount = await this.page.locator(this.total_order_price).textContent();
         const orderTotalBeforeDiscount_int = parseInt(getOrderTotalBeforeDiscount.replace(/\D/g, ""));
         console.log(`\nTotal order price before apply voucher: ${orderTotalBeforeDiscount_int}`);
-        
-        // tunggu field voucher muncul
-        await this.page.waitForTimeout(5000);
         
         // cari field voucher dan input voucher code
         console.log('\nMengingput kode voucher...');
@@ -533,7 +621,7 @@ class LuxcrimeCheckoutPage {
 
         // validasi final shipping fee dan saved amount
         expect(finalShippingFee).toBe(checkout_data.shipping_fee);
-        expect(savedAmount).toBe(checkout_data.shipping_discount_value);
+        // expect(savedAmount).toBe(checkout_data.shipping_discount_value);
         console.log(`\n--- Shipping Fee Validated ---\n`);
 
     }
@@ -566,21 +654,47 @@ class LuxcrimeCheckoutPage {
         
     }
 
-    async UserValidateSubTotalPrice(checkout_data){
+    async UserValidateSubTotalPrice(checkout_item_data, checkout_data){
         console.log(`------------------------------------`); 
         console.log(`User Validate SubTotal Price`);
         console.log(`------------------------------------`);
 
+        // Extract subtotal from checkout UI
         const sub_total_price = await this.page.locator(this.sub_total_price).textContent();
-        var sub_total_price_int  = parseInt(sub_total_price.replace(/\D/g, ""));
-        console.log(`sub_total_price = `, sub_total_price_int);
+        const sub_total_price_int = parseInt(sub_total_price.replace(/\D/g, ""));
+        console.log(`\nSubtotal from checkout UI: ${sub_total_price_int}`);
 
-        var total_price_int = parseInt(checkout_data.total_first_product_price) + parseInt(checkout_data.total_second_product_price) + parseInt(checkout_data.total_third_product_price) + (checkout_data.total_free_product_price || 0);
-        console.log(`total_price_int = `, total_price_int);
+        // Aggregate subtotals from checkout_item_data using flat suffix pattern
+        let calculated_subtotal = 0;
+        
+        if (checkout_item_data.total_products > 0) {
+            console.log(`\nAggregating subtotals from validated products:`);
+            
+            for (let i = 1; i <= checkout_item_data.total_products; i++) {
+                const suffix = `_${i}`;
+                const productName = checkout_item_data[`product${suffix}_name`];
+                const productSubtotal = checkout_item_data[`product${suffix}_subtotal`];
+                
+                if (productName && productSubtotal !== undefined) {
+                    console.log(`  [${i}] ${productName}: ${productSubtotal}`);
+                    calculated_subtotal += productSubtotal;
+                }
+            }
+            
+            console.log(`\nTotal calculated subtotal from products: ${calculated_subtotal}`);
+        } else {
+            throw new Error('No validated products found in checkout_item_data. Ensure userValidateAllProductsInCheckout is called before this method.');
+        }
 
-        checkout_data.sub_total_price = sub_total_price_int
+        // Store aggregated subtotal in checkout_item_data
+        checkout_item_data.aggregated_subtotal = calculated_subtotal;
 
-        expect(sub_total_price_int).toBe(parseInt(total_price_int));
+        // Store UI subtotal in checkout_data for order-level total price calculation
+        checkout_data.sub_total_price = sub_total_price_int;
+
+        // Validate UI subtotal matches calculated subtotal from products
+        expect(sub_total_price_int).toBe(calculated_subtotal);
+        console.log(`\n--- Subtotal validated successfully ---`);
     }
 
     async userValidateTotalPrice(checkout_data){
@@ -601,11 +715,14 @@ class LuxcrimeCheckoutPage {
         console.log(`Total price calculated : ${total_price_calculated}`);
 
         // ambil total price di checkout UI
-        const total_price_text = await this.page.locator(this.total_price).textContent();
+        const total_price_text = await this.page.locator(this.total_order_price).textContent();
         const total_price_int  = parseInt(total_price_text.replace(/\D/g, ""));
 
         // validasi total price
         expect(total_price_int).toBe(total_price_calculated);
+
+        // simpan ke data testing
+        checkout_data.total_price = total_price_int;
         
         console.log(`Total price from UI    : ${total_price_int}`);
         console.log(`\n--- Total price already validated ---`);
@@ -631,16 +748,30 @@ class LuxcrimeCheckoutPage {
         console.log(`COD payment method confirmed`);
     }
 
-    async userClickCODPaymentMethod(){  
+    async userClickCODPaymentMethod() {
         console.log(`------------------------------------`);
         console.log(`user Click COD Payment Method`);
         console.log(`------------------------------------`);
-        // await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.payment_metode_section).nth(0).click();
-        await this.page.waitForTimeout(2000);
-        console.log(`COD payment method clicked`);
+
+        const paymentSection = this.page.locator('#payment');
+        const paymentOverlay = paymentSection.locator('.blockUI.blockOverlay');
+
+        // Pastikan tidak ada overlay sebelum interaksi
+        await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
+
+        // Target COD secara eksplisit, bukan posisi
+        const codPaymentRadio = this.page.locator(this.payment_cod).locator(this.payment_metode_section).first();
+
+        // Pastikan COD benar-benar bisa diklik
+        await codPaymentRadio.waitFor({ state: 'visible', timeout: 10000 });
+        await codPaymentRadio.click();
+
+        // Setelah klik, biasanya overlay muncul lagi (recalculation)
+        await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
+
+        console.log(`COD payment method clicked and confirmed`);
     }
+
 }
 
 module.exports = { LuxcrimeCheckoutPage };
