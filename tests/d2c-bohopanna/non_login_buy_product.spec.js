@@ -30,9 +30,9 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cBoho @boh
 
     // cart test data
     const cart_item_data = {total_products: 0, product_1_name: '', product_1_price: 0, product_1_qty: 0, product_1_type: '', product_1_has_editable_quantity: false, product_1_has_free_info: false, product_1_has_cross_sell_signal: false};
-    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:''}
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', has_cross_sell_product_added: false, has_cross_sell_promo: false}
 
-    // checkout test data
+   
     const voucher_code = {code:'bohoweb', discountValue:''}
     const buyer_data = {recipient_name:'jajang sodara', email:'kuntulgandul@gmail.com', phone_number: '8123456789', kode_pos: '17425', address: 'Jalan Raya No. 123', comment:'oke deh'}
     const checkout_data = {sub_total_price : 0, total_price: 0, shipping_fee:'', cod_fee: 0, discount_cod: 0, total_voucher_value: 0, shipping_discount_value: 0}
@@ -58,7 +58,7 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cBoho @boh
     await bohoProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await bohoProductDetailPage.userClickCartIcon();
 
-    await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     await bohoCartPage.userInputAndValidateVoucherCode(voucher_code);
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
@@ -99,7 +99,7 @@ test('NON-LOGIN | PRODUCTION-01 | VISITOR BUY A SINGLE PRODUCT (tags: @d2cBoho @
     
     // cart test data
     const cart_item_data = {total_products: 0, product_1_name: '', product_1_price: 0, product_1_qty: 0, product_1_type: '', product_1_has_editable_quantity: false, product_1_has_free_info: false, product_1_has_cross_sell_signal: false};
-    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:''}
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', has_cross_sell_product_added: false, has_cross_sell_promo: false}
 
     // checkout test data
     const voucher_code = {code:'bohoweb', discountValue:''};
@@ -122,7 +122,7 @@ test('NON-LOGIN | PRODUCTION-01 | VISITOR BUY A SINGLE PRODUCT (tags: @d2cBoho @
     await bohoProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await bohoProductDetailPage.userClickCartIcon();
 
-    await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     // await bohoCartPage.userInputAndValidateVoucherCode(voucher_code);
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();

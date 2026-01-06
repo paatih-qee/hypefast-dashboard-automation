@@ -67,18 +67,44 @@ class CessaCheckoutpage{
         console.log(`user select Shipping Category That Support COD`);
         console.log(`------------------------------------`);
 
-        const shippingCategory = this.page
-            .locator(this.shipping_category)
-            .filter({ has: this.page.locator(this.shipping_with_cod_eligibility) })
-            .first()
-            .locator('input[type="radio"]');
+        await this.page.waitForTimeout(2000); // Wait for shipping options to render
 
-        try {
-            await shippingCategory.check({ timeout: 2000 });
-            console.log(`Kategori COD dipilih!`);
-        } catch {
+        const shippingCategories = this.page.locator(this.shipping_category);
+        const categoryCount = await shippingCategories.count();
+        
+        console.log(`Found ${categoryCount} shipping categories`);
+
+        if (categoryCount === 0) {
+            throw new Error('No shipping categories found on page');
+        }
+
+        let codCategoryFound = false;
+
+        for (let i = 0; i < categoryCount; i++) {
+            const category = shippingCategories.nth(i);
+            const categoryName = await category.locator(this.shipping_name).textContent();
+            console.log(`[${i + 1}] Checking: ${categoryName}`);
+
+            // Check if COD eligibility text is visible in this category
+            const codEligibility = category.locator(this.shipping_with_cod_eligibility);
+            const isCodEligible = await codEligibility.isVisible({ timeout: 2000 }).catch(() => false);
+
+            console.log(`    COD Eligible: ${isCodEligible ? 'Yes' : 'No'}`);
+
+            if (isCodEligible) {
+                const radioButton = category.locator('input[type="radio"]');
+                await radioButton.check({ timeout: 5000 });
+                console.log(`    ✓ Selected!`);
+                codCategoryFound = true;
+                break;
+            }
+        }
+
+        if (!codCategoryFound) {
             throw new Error('Tidak ada kategori shipping yang support COD');
         }
+
+        console.log(`Kategori COD dipilih!`);
     }
 
     async userConfirmCODPaymentMethod(){
@@ -95,11 +121,24 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
         console.log(`user Click COD Payment Method`);
         console.log(`------------------------------------`);
-        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.payment_metode_section).nth(1).click();
-        await this.page.waitForTimeout(2000);
-        console.log(`COD payment method clicked`);
+
+        const paymentSection = this.page.locator('#payment');
+        const paymentOverlay = paymentSection.locator('.blockUI.blockOverlay');
+
+        // Pastikan tidak ada overlay sebelum interaksi
+        await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
+
+        // Target COD secara eksplisit, bukan posisi
+        const codPaymentRadio = this.page.locator(this.payment_cod).locator(this.payment_metode_section).first();
+
+        // Pastikan COD benar-benar bisa diklik
+        await codPaymentRadio.waitFor({ state: 'visible', timeout: 10000 });
+        await codPaymentRadio.click();
+
+        // Setelah klik, biasanya overlay muncul lagi (recalculation)
+        await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
+
+        console.log(`COD payment method clicked and confirmed`);
     }
 
     async userClickBayarSekarangButton(){

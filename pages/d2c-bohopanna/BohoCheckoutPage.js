@@ -260,7 +260,7 @@ class BohoCheckoutpage{
 
                 // Step 3: Check for "You Save" delimiter
                 const containerText = await productTotalContainer.textContent();
-                const hasYouSave = /you\s+save/i.test(containerText);
+                const hasYouSave = /kamu\s+hemat/i.test(containerText);
 
                 let displayedSubtotal;
 
@@ -298,8 +298,8 @@ class BohoCheckoutpage{
                             return html;
                         });
 
-                        // Check if "You Save" appears after this price element
-                        if (/you\s+save/i.test(htmlAfterPrice) && !/you\s+save/i.test(htmlBeforePrice)) {
+                        // Check if "Kamu Hemat" appears after this price element
+                        if (/kamu\s+hemat/i.test(htmlAfterPrice) && !/kamu\s+hemat/i.test(htmlBeforePrice)) {
                             selectedPrice = priceData;
                             break;
                         }

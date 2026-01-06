@@ -284,6 +284,10 @@ class BohoOrderPaymentPage{
         const productCount = await productNames.count();
         console.log(`Found ${productCount} products in popup\n`);
 
+        if (productCount === 0) {
+            throw new Error('No products found in popup payment!');
+        }
+
         popup_payment_item_data.total_products = productCount;
         let unmatchedProducts = [];
 

@@ -47,6 +47,7 @@ class LuxcrimeHomePage{
         console.log(`------------------------------------`);
         await this.page.waitForTimeout(3000);
         await this.page.locator(this.search_icon).nth(0).click();
+        await this.page.locator(this.search_input).waitFor({ state: 'visible', timeout: 10000 });
         console.log(`User click search icon`);
     }
 
@@ -63,11 +64,9 @@ class LuxcrimeHomePage{
         console.log(`------------------------------------`); 
         console.log(`User Input Search`);
         console.log(`------------------------------------`);
-        await this.page.locator(this.search_input).waitFor({ state: 'visible', timeout: 10000 });
-        await this.page.waitForTimeout(2000);
         await this.page.locator(this.search_input).fill(product_data.search);
         await this.page.locator(this.search_input).press('Enter');
-        console.log(`Search text inputted: ${product_data.name}`);
+        console.log(`Search text inputted: ${product_data.search}`);
     }
 
     async userChooseProduct(product_data) {

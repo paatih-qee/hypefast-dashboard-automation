@@ -29,8 +29,8 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cLuxcrime 
     
     // cart test data
     const cart_item_data = {total_products: 0, product_1_name: '', product_1_price: 0, product_1_qty: 0, product_1_type: '', product_1_has_editable_quantity: false, product_1_has_free_info: false, product_1_has_cross_sell_signal: false};
-    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:''}
-    
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', has_cross_sell_promo: false, has_cross_sell_product_added: false}
+
     // checkout test data
     const voucher_code = {code:'promolimapuluh', discountValue:''}
     const buyer_data = {recipient_name: 'Arip Seluncur', email:'aripseluncur@gmail.com', phone_number: '8123456789', kode_pos: '16120', address: 'Kota Ciseeng', comment:'oke deh'}
@@ -57,7 +57,7 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cLuxcrime 
     await luxcrimeProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await luxcrimeProductDetailPage.userClickCartIcon();
 
-    await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
@@ -98,7 +98,7 @@ test('NON-LOGIN | PRODUCTION-01 | VISITOR BUY A SINGLE PRODUCT (tags: @d2cLuxcri
 
     // cart test data
     const cart_item_data = {total_products: 0, product_1_name: '', product_1_price: 0, product_1_qty: 0, product_1_type: '', product_1_has_editable_quantity: false, product_1_has_free_info: false, product_1_has_cross_sell_signal: false};
-    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:''}
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', has_cross_sell_promo: false, has_cross_sell_product_added: false}
 
     // checkout test data
     const voucher_code = {code:'', discountValue:''}
@@ -122,7 +122,7 @@ test('NON-LOGIN | PRODUCTION-01 | VISITOR BUY A SINGLE PRODUCT (tags: @d2cLuxcri
     await luxcrimeProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await luxcrimeProductDetailPage.userClickCartIcon();
 
-    await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
