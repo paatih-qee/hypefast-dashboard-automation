@@ -559,6 +559,16 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
+  - step: &e2e-test-d2c-check-flaky
+      name: 'E2E Test D2C automation yang '
+      caches:
+        - playwright
+        - node
+      script:
+        - npx playwright test --grep @d2c-flaky-test-only --workers=1 --project=desktop --reporter=line,html
+      artifacts:
+        - playwright-report/**
+        - test-results/**
   - step: &jira-issue-check
       name: "Checking Jira issue"
       script:
@@ -690,6 +700,10 @@ pipelines:
     melaka-flaky-test-management:
       - step: *install-dependencies
       - step: *e2e-test-saas-dashboard-check-flaky
+    # untuk runing test d2c yang flaky, jangan lupa add tag @d2c-flaky-test-only di scenario yang mau jalan ---------------------------------------------------------------
+    d2c-flaky-test-management:
+      - step: *install-dependencies
+      - step: *e2e-test-d2c-check-flaky
     # d2c cessa
     for-deployment-e2e-d2c-cessa-smoke-test:
       - variables:
