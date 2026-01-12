@@ -194,3 +194,34 @@ test('User setup approval data and apply minimum transaction in level 2 and leve
     await salesAppsSetupApprovalPage.userValidateApprovalSummaryLevel3(approval_data);
     await salesAppsSetupApprovalPage.userClickSimpanButton();
 });
+
+test('User setup salesperson as approval and check when salesperson chosen as last approver ( tags: @sales-apps-setup-approval-smoketest @case-3-setup-salesperson-approval @flacky-test-only)', async ({page})=>
+{
+    //approver account (should have access for persetujuan pesanan menu)
+    const account = {email:'akbar.jati+5@hypefast.id', password:'Masuk123!'}
+    //sales account
+    const approval_data ={approver_name_1: '(Salesperson) sales satu', approver_name_2: 'approver two automation', approver_name_3: 'approver three automation'}
+    
+    test.slow();
+    await loginPage.goToLoginPage();
+    //login as approver
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToPengaturanMenu();
+    await homePage.goToPersetujuanPesananSubmenu();
+    await salesAppsSetupApprovalPage.userTurnOffPersetujuanPesanan();
+    await salesAppsSetupApprovalPage.userTurnOnPersetujuanPesanan();
+
+    await salesAppsSetupApprovalPage.userClickTambahLevelApproverButton();
+    await salesAppsSetupApprovalPage.userClickTambahLevelApproverButton();
+    await salesAppsSetupApprovalPage.userChooseApproverNameLevel1(approval_data);
+    await salesAppsSetupApprovalPage.userChooseApproverNameLevel2(approval_data);
+    await salesAppsSetupApprovalPage.userChooseApproverNameLevel3(approval_data);
+
+    await salesAppsSetupApprovalPage.userRemovesApproverLevel2(approval_data);
+    await salesAppsSetupApprovalPage.userRemovesApproverLevel2(approval_data);
+    await salesAppsSetupApprovalPage.userValidateErrorMessageSalespersonLastApprover();
+
+    await salesAppsSetupApprovalPage.userClickTambahLevelApproverButton();
+    await salesAppsSetupApprovalPage.userClickTambahLevelApproverButton();
+    await salesAppsSetupApprovalPage.userValidateNoSalespersonInLastApprover();
+});

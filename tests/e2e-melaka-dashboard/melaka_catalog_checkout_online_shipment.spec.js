@@ -228,7 +228,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesValidateSalesNameField(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
@@ -239,7 +239,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -482,18 +482,18 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     // await myOrderPage.resetData(ProductData)
     //await myOrderPage.syncdata(ProductData)
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
   
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     // //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -506,8 +506,8 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     // //choice payment page
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
@@ -649,18 +649,19 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogPromotionBuyerPage.buyerClickCheckoutButton()
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
    
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -672,9 +673,9 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     // //choice payment page
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
@@ -839,7 +840,7 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
 
@@ -849,7 +850,7 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -1054,7 +1055,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
@@ -1063,7 +1064,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -1109,7 +1110,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     
     //await myOrderPage.syncdata(ProductData, priceUpdate)
 
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //Validate new customer data
     await melakaCatalogOrderConfirmationPage.buyerChoosePenerima(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerValidateDataAfterChooseCustomer(CustomerData)
@@ -1217,18 +1218,18 @@ test('Buyer validate potential points info on catalog and loyalty page (tags: @c
     // await myOrderPage.resetData(ProductData)
     //await myOrderPage.syncdata(ProductData)
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
   
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData) 
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData) 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     // //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerChooseShipingCourier(OrderData)
@@ -1238,8 +1239,8 @@ test('Buyer validate potential points info on catalog and loyalty page (tags: @c
     // //choice payment page
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData) 
@@ -1384,14 +1385,14 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
@@ -1595,7 +1596,7 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
 
     await melakaCatalogOrderConfirmationPage.salesTurnOnDropshipperInInformasiPesanan(OrderData)
@@ -1606,7 +1607,7 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
@@ -1632,9 +1633,17 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BInSuccessPage(PaymentMetode)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+
+    //Checking the order in sales apps supplier account
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.salesValidateDropshipperLabelsOnSupplierAccountSalesApp(OrderData); 
+
     await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await myOrderPage.selsSearchOrder(OrderData);
     
+    await myOrderPage.salesValidateDropshipperLabelsOnSupplierAccount(OrderData); 
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);  
     await myOrderPage.selsGoToDetailTransaction()
@@ -1653,19 +1662,21 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url);
     await myOrderPage.salesGetDropshipOrderID(OrderData);
     await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.salesValidateDropshipperLabelsOnDropshipperAccount(); 
     //INI MASIH NGEBUG KARENA DROPSHIPPER BLM DI HANDLE JIKA CUSTOM DISC TOGGLE NYA ON
-    //await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
-    // await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
-    // await myOrderPage.selsGoToDetailTransaction()
-    // await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
-    // await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
-    // await myOrderPage.selsValidateOngkosKirim(OrderData)
-    // await myOrderPage.selsValidateTotalPayment(OrderData)
-    // await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
+    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
+    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
+    await myOrderPage.selsGoToDetailTransaction()
+    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidateOngkosKirim(OrderData)
+    await myOrderPage.selsValidateTotalPayment(OrderData)
+    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
 
     //Checking dropship order in sales apps
     await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
     await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.salesValidateDropshipperLabelsOnDropshipperAccountSalesApp(); 
     await salesAppsPesananPage.validateOrderNoNeedApprovalInList(OrderData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.validateOrderNoNeedApprovalInDetail(OrderData);
@@ -1758,7 +1769,7 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
 
     await melakaCatalogOrderConfirmationPage.salesTurnOnDropshipperInInformasiPesanan(OrderData)
@@ -1769,7 +1780,7 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.salesValidateOngkosKirim(OrderData)
@@ -1955,7 +1966,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
 
@@ -1965,7 +1976,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -2685,7 +2696,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
 
@@ -2695,7 +2706,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -2930,18 +2941,18 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     // await myOrderPage.resetData(ProductData)
     //await myOrderPage.syncdata(ProductData)
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
   
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     // //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -2954,8 +2965,8 @@ test('PCI katalok buy product in catalog using promotion service fee dibayar ole
     // //choice payment page
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucher(OrderData)
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
@@ -3096,17 +3107,17 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
 
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.buyerinputCodePost(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
    
-    //await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -3119,8 +3130,8 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
 
     // //choice payment page
     await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.buyerChoosePaymentMetode(PaymentMetode)
@@ -3286,7 +3297,7 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
 
@@ -3296,7 +3307,7 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -3499,7 +3510,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
 
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
@@ -3508,7 +3519,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
@@ -3655,14 +3666,14 @@ test('Sales person change product price and apply voucher diskon produk - approv
     //await myOrderPage.syncdata(ProductData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(princeConfirmationPopup, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
@@ -3863,7 +3874,7 @@ test('Salesperson create order in dropship catalog production - Dengan Pengirima
     //await myOrderPage.syncdata(ProductData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
 
     await melakaCatalogOrderConfirmationPage.salesTurnOnDropshipperInInformasiPesanan(OrderData)
@@ -3873,7 +3884,7 @@ test('Salesperson create order in dropship catalog production - Dengan Pengirima
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
@@ -3905,10 +3916,17 @@ test('Salesperson create order in dropship catalog production - Dengan Pengirima
     await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BInSuccessPage(PaymentMetode)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+
+    //Checking the order in sales apps supplier account
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.salesValidateDropshipperLabelsOnSupplierAccountSalesApp(OrderData); 
+
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
     
     await myOrderPage.selsSearchOrder(OrderData);
     //await myOrderPage.syncdata(ProductData, priceUpdate)
+    await myOrderPage.salesValidateDropshipperLabelsOnSupplierAccount(OrderData); 
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsGoToDetailTransaction()
@@ -3928,6 +3946,7 @@ test('Salesperson create order in dropship catalog production - Dengan Pengirima
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url);
     await myOrderPage.salesGetDropshipOrderID(OrderData);
     await myOrderPage.selsSearchOrder(OrderData);
+    await myOrderPage.salesValidateDropshipperLabelsOnDropshipperAccount(); 
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsGoToDetailTransaction()
@@ -3939,6 +3958,7 @@ test('Salesperson create order in dropship catalog production - Dengan Pengirima
     //Checking dropship order in sales apps
     await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
     await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.salesValidateDropshipperLabelsOnDropshipperAccountSalesApp(); 
     await salesAppsPesananPage.validateOrderNoNeedApprovalInList(OrderData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.validateOrderNoNeedApprovalInDetail(OrderData);
@@ -4030,7 +4050,7 @@ test('Salesperson create order in dropship catalog production - Diterima Ditempa
     //await myOrderPage.syncdata(ProductData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
 
     await melakaCatalogOrderConfirmationPage.salesTurnOnDropshipperInInformasiPesanan(OrderData)
@@ -4041,7 +4061,7 @@ test('Salesperson create order in dropship catalog production - Diterima Ditempa
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.salesValidateOngkosKirim(OrderData)
@@ -4226,7 +4246,7 @@ test('Buyer buy product in catalog and sels person change product price and appl
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
 
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData,OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
 
@@ -4236,7 +4256,7 @@ test('Buyer buy product in catalog and sels person change product price and appl
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData, OrderData)
+    await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
 
     //shipping page
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)

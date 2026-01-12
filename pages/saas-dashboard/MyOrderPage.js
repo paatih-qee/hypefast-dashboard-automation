@@ -622,6 +622,9 @@ constructor(page) {
 
     this.custom_product_discount = '[data-testid="my-order-detail-popup__text__product-variant-promo-amount"]'
     this.custom_product_discount_label = '[data-testid="my-order-detail-popup__text__product-variant-promo-title"]'
+
+    this.dropship_badge_on_order_list = '[data-testid="my-order__dropship-badge"]'
+    this.dropshipper_label_on_order_list = '[data-testid="my-order__dropship-dropshipper"]'
 }
 
 async selsValidatingListOrderFirstProductInOms(ProductData){
@@ -9088,6 +9091,26 @@ async getCurrentDate(OrderData){
     const dateDDMMYY = `${dd}${mm}${yy}`;
     console.log("Current Date DDMMYY: " + dateDDMMYY);
     OrderData.current_date = dateDDMMYY; // untuk digunakan saat hit endpoint flexo
+}
+
+async salesValidateDropshipperLabelsOnSupplierAccount(OrderData){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesValidateDropshipperLabelsOnSupplierAccount-----");
+    console.log("=========================================");
+
+    expect(this.page.locator(this.dropship_badge_on_order_list)).toHaveText("DROPSHIP");
+    console.log("Dropshipper badge sudah ditampilkan");
+    expect(this.page.locator(this.dropshipper_label_on_order_list)).toHaveText("Dropshipper: " + OrderData.dropshipper_location);
+    console.log("Dropshipper label sudah ditampilkan");
+}
+
+async salesValidateDropshipperLabelsOnDropshipperAccount(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP salesValidateDropshipperLabelsOnDropshipperAccount-----");
+    console.log("=========================================");
+
+    expect(this.page.locator(this.dropship_badge_on_order_list)).toHaveText("DROPSHIP");
+    console.log("Dropshipper badge sudah ditampilkan");
 }
 
 }

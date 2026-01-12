@@ -260,8 +260,8 @@ test('WIP Loyalty (tags: @Loyalty1 @LoyaltySmokeTest)', async({page})=>{
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherAutoApply(OrderData, VoucherData)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData, princeConfirmationPopup)
-    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData, princeConfirmationPopup)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
+    await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)

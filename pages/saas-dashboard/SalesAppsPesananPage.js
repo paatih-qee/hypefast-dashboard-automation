@@ -34,6 +34,7 @@ class salesAppsPesananPage{
         this.approve_confirm_button = '[data-testid="sales-app__approval-modal__button__confirm"]';
         this.cancel_order_button = '[data-testid="sales-app__order-card__button__cancel"]';
         this.cancel_button_on_confirm_modal = '[data-testid="sales-app__approval-modal__button__cancel"]';
+        this.dropshipper_label_on_salesapp_list = '[data-testid="sales-app__order-card__dropship-label"]'
         
         //Order Detail Page
         this.order_detail_modal = '[data-testid="sales-order-detail-modal"]';
@@ -1035,6 +1036,24 @@ class salesAppsPesananPage{
         } else {
             throw new Error("Cancel order confirm popup tidak muncul");
         }
+    }
+
+    async salesValidateDropshipperLabelsOnSupplierAccountSalesApp(OrderData) {
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP salesValidateDropshipperLabelsOnSupplierAccountSalesApp-----");
+        console.log("=========================================");
+
+        expect(this.page.locator(this.dropshipper_label_on_salesapp_list)).toHaveText("Dropshipper: " + OrderData.dropshipper_location);
+        console.log("Dropshipper badge sudah ditampilkan");
+    }
+
+    async salesValidateDropshipperLabelsOnDropshipperAccountSalesApp(){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP salesValidateDropshipperLabelsOnDropshipperAccountSalesApp-----");
+        console.log("=========================================");
+
+        expect(this.page.locator(this.dropshipper_label_on_salesapp_list)).toHaveText("DROPSHIP");
+        console.log("Dropship label sudah ditampilkan");
     }
 }
 module.exports = { salesAppsPesananPage };

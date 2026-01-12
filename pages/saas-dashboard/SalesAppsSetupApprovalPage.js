@@ -8,6 +8,7 @@ class salesAppsSetupApprovalPage{
 
         this.toggle_persetujuan_pesanan_btn = '[data-testid="approval-setup-form__toggle"]';
         this.approval_form = '[data-testid="approval-setup-form"]';
+        this.approval_levels = '[data-testid="dashboard__approval-level-form-index"]';
         this.approval_section_1 = '[data-testid="approval-setup-form__section__level-1"]';
         this.approval_section_2 = '[data-testid="approval-setup-form__section__level-2"]';
         this.approval_section_3 = '[data-testid="approval-setup-form__section__level-3"]';
@@ -25,6 +26,8 @@ class salesAppsSetupApprovalPage{
         this.nilai_transaksi_field = '[data-testid="dashboard__approval-level-form__input__min-amount"]';
         this.popup_confirmation_approval_setup = '[data-testid="approval-setup-form__title"]';
         this.simpan_button_confirmation_popup = '[data-testid="approval-setup-form__button__save"]';
+        this.error_message_salesperson_last_approver = '[data-testid="undefined__error"]';
+        this.approval_list = '[data-testid="dashboard__approval-level-form__options__approver"]';
     }
 
     async userTurnOffPersetujuanPesanan() {
@@ -225,6 +228,30 @@ class salesAppsSetupApprovalPage{
         } else{
             expect(level_summary_text_1).toContain(`Semua pesanan akan membutuhkan persetujuan dari ${approval_data.approver_name_1}, ${approval_data.approver_name_2} dan ${approval_data.approver_name_3} `);
         }
+    }
+
+    async userValidateErrorMessageSalespersonLastApprover(){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateErrorMessageSalespersonLastApprover-----");
+        console.log("=========================================");
+
+        const errorMessage = await this.page.textContent(this.error_message_salesperson_last_approver);
+        console.log(`Error message: ${errorMessage}`);
+        expect(errorMessage).toContain('Approver terakhir tidak boleh Salesperson. Pilih Approver lainnya.');
+    }
+
+    async userValidateNoSalespersonInLastApprover(){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP userValidateNoSalespersonInLastApprover-----");
+        console.log("=========================================");
+
+        await this.page.locator(this.approval_level_form + '>> nth=2').waitFor({ state: 'visible' });
+        await this.page.click(this.approver_name_field + '>> nth=2');
+
+        //Validate Salesperson not in the approver list
+        const approvalItems = this.page.locator(`${this.approval_list} >> li`);
+        await expect(approvalItems.filter({ hasText: /Salesperson/i })).toHaveCount(0);
+        console.log("Salesperson tidak ditemukan di approver list pada level terakhir (as expected)");
     }
 
 }
