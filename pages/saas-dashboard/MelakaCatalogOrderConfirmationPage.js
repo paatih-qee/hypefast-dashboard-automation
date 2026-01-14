@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { calculateDiscountAmount, calculateDiscountPercentage } = require('../../helper/roundingDiscountCalculator');
 const { x64 } = require("crypto-js");
 
 class MelakaCatalogOrderConfirmationPage {
@@ -165,34 +166,47 @@ constructor(page) {
   }
 
   async buyerValidateVoucherCalculation(OrderData){
-  console.log("")
-  console.log("--------------- ada ada di step : buyerValidateVoucherCalculation -----------------")
-  
-  var voucher_amount =  await this.page.textContent(this.voucher_amount);
-  var voucher_amount_int = parseInt(voucher_amount.replace(/\D/g, ""));
-  console.log(" voucher_amount_int : " , voucher_amount_int)
+    console.log("")
+    console.log("--------------- ada ada di step : buyerValidateVoucherCalculation -----------------")
+    
+    var voucher_amount =  await this.page.textContent(this.voucher_amount);
+    var voucher_amount_int = parseInt(voucher_amount.replace(/\D/g, ""));
+    console.log(" voucher_amount_int : " , voucher_amount_int)
 
-  var Subtotal_Harga_Produk =  await this.page.textContent(this.Subtotal_Harga_Produk);
-  var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
-  console.log(" Subtotal_Harga_Produk_int : " , Subtotal_Harga_Produk_int)
+    var Subtotal_Harga_Produk =  await this.page.textContent(this.Subtotal_Harga_Produk);
+    var Subtotal_Harga_Produk_int = parseInt(Subtotal_Harga_Produk.replace(/\D/g, ""));
+    console.log(" Subtotal_Harga_Produk_int : " , Subtotal_Harga_Produk_int)
 
-  const element = await this.page.$(this.promotion_amount)
-  if (element) {
-    var promotion_amount = await this.page.textContent(this.promotion_amount)
-    var promotion_amount_int = parseInt(promotion_amount.replace(/\D/g, ""));
-    console.log("promotion_amount_int = ", promotion_amount_int);
-    var Subtotal_Harga_Produk_int = Subtotal_Harga_Produk_int - promotion_amount_int
-  } else {
-    console.log("Elemen tidak ditemukan.");
-  }
+    const element = await this.page.$(this.promotion_amount)
+    if (element) {
+      var promotion_amount = await this.page.textContent(this.promotion_amount)
+      var promotion_amount_int = parseInt(promotion_amount.replace(/\D/g, ""));
+      console.log("promotion_amount_int = ", promotion_amount_int);
+      var Subtotal_Harga_Produk_int = Subtotal_Harga_Produk_int - promotion_amount_int
+    } else {
+      console.log("Elemen tidak ditemukan.");
+    }
 
-  // harus kasih itungan kalo pake nominal
-  var calculationVoucher = (OrderData.VoucherPercentage/'100')*Subtotal_Harga_Produk_int
-  console.log(" calculationVoucher : " , calculationVoucher)
+    // Validasi voucher berdasarkan tipe (percentage atau nominal)
+    let calculationVoucher;
+    
+    if (OrderData.VoucherPercentage > 0) {
+      // Voucher PERCENTAGE - hitung dengan helper calculateDiscountAmount
+      console.log("Tipe voucher: PERCENTAGE");
+      calculationVoucher = calculateDiscountAmount(Subtotal_Harga_Produk_int, OrderData.VoucherPercentage);
+      console.log(" calculationVoucher (percentage dengan custom rounding): " , calculationVoucher)
+    } else if (OrderData.voucherAmount > 0) {
+      // Voucher NOMINAL - langsung pakai nilai nominal
+      console.log("Tipe voucher: NOMINAL");
+      calculationVoucher = OrderData.voucherAmount;
+      console.log(" calculationVoucher (nominal): " , calculationVoucher)
+    } else {
+      throw new Error("Voucher type tidak terdeteksi. Pastikan OrderData.VoucherPercentage atau OrderData.VoucherNominal terisi.");
+    }
 
-  expect(calculationVoucher).toEqual(voucher_amount_int);
+    expect(calculationVoucher).toEqual(voucher_amount_int);
 
-  OrderData.VoucherCalculation = calculationVoucher
+    OrderData.VoucherCalculation = calculationVoucher
   }
 
   async buyerValidateSubTotalHargaProdukInPayment(OrderData){
@@ -402,8 +416,9 @@ constructor(page) {
     if (OrderData.voucherCodeProductAmountPercentage1 > 0) {
       console.log("Tipe voucher: PERCENTAGE");
 
-      //hitung voucher amount berdasarkan persentase
-      const expectedVoucherAmount = Math.round((OrderData.voucherCodeProductAmountPercentage1 / 100) * basePrice);
+      // Gunakan helper calculateDiscountAmount untuk hitung voucher amount
+      const expectedVoucherAmount = calculateDiscountAmount(basePrice, OrderData.voucherCodeProductAmountPercentage1);
+      
       expect(voucherAmountInt).toEqual(expectedVoucherAmount);
 
       // Simpan ke array
@@ -919,35 +934,39 @@ constructor(page) {
         if (OrderData.voucherCodeProductAmountPercentage1 > 0) {
           console.log("Tipe voucher yang digunakan adalah PERCENTAGE");
 
+          let basePrice;
           if (hasModified) {
             console.log("harga produk ini di ubah oleh sales person");
             if (hasCustom) {
               console.log("ada custom discount juga");
               const customProductDiscount = testIdValues[this.custom_product_discount];
               const custom_product_discount_int = parseInt(customProductDiscount.replace(/\D/g, ""));
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage1 / 100) * priceUpdate.product1 - custom_product_discount_int;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
-            } else{
+              
+              basePrice = priceUpdate.product1 - custom_product_discount_int;
+            } else {
               console.log("tidak ada custom discount");
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage1 / 100) * priceUpdate.product1;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+              basePrice = priceUpdate.product1;
             }
-          } else if (!hasModified) {
+          } else {
             console.log("harga produk ini tidak di ubah oleh sales person");
             if (hasCustom) {
               console.log("ada custom discount");
               const customProductDiscount = testIdValues[this.custom_product_discount];
               const custom_product_discount_int = parseInt(customProductDiscount.replace(/\D/g, ""));
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage1 / 100) * OrderData.harga_sebelum_diubah1 - custom_product_discount_int;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+              
+              basePrice = OrderData.harga_sebelum_diubah1 - custom_product_discount_int;
             } else {
               console.log("tidak ada custom discount juga");
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage1 / 100) * OrderData.harga_sebelum_diubah1;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+              basePrice = OrderData.harga_sebelum_diubah1;
             }
-            expect(voucher_amount_calculation).toEqual(voucher_diskon_produk_amount_int);
-            OrderData.voucherProductAmountAfterPercentage1 = voucher_amount_calculation;
           }
+
+          // Gunakan helper calculateDiscountAmount untuk hitung voucher amount
+          const voucher_amount_calculation = calculateDiscountAmount(basePrice, OrderData.voucherCodeProductAmountPercentage1);
+          
+          console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+          expect(voucher_amount_calculation).toEqual(voucher_diskon_produk_amount_int);
+          OrderData.voucherProductAmountAfterPercentage1 = voucher_amount_calculation;
           
         } else if (OrderData.voucherCodeProductAmountNominal1 > 0) {
           // Jika voucher berupa nominal
@@ -1007,36 +1026,40 @@ constructor(page) {
         if (OrderData.voucherCodeProductAmountPercentage2 > 0) {
           console.log("Tipe voucher yang digunakan adalah PERCENTAGE");
 
+          let basePrice;
           if (hasModified) {
             console.log("harga produk ini di ubah oleh sales person");
             if (hasCustom) {
               console.log("ada custom discount juga");
               const customProductDiscount = testIdValues[this.custom_product_discount];
               const custom_product_discount_int = parseInt(customProductDiscount.replace(/\D/g, ""));
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage2 / 100) * priceUpdate.product2 - custom_product_discount_int;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
-            } else{
+              
+              basePrice = priceUpdate.product2 - custom_product_discount_int;
+            } else {
               console.log("tidak ada custom discount");
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage2 / 100) * priceUpdate.product2;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+              basePrice = priceUpdate.product2;
             }
-          } else if (!hasModified) {
+          } else {
             console.log("harga produk ini tidak di ubah oleh sales person");
             if (hasCustom) {
               console.log("ada custom discount");
               const customProductDiscount = testIdValues[this.custom_product_discount];
               const custom_product_discount_int = parseInt(customProductDiscount.replace(/\D/g, ""));
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage2 / 100) * OrderData.harga_sebelum_diubah2 - custom_product_discount_int;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+              
+              basePrice = OrderData.harga_sebelum_diubah2 - custom_product_discount_int;
             } else {
               console.log("tidak ada custom discount juga");
-              const voucher_amount_calculation = (OrderData.voucherCodeProductAmountPercentage2 / 100) * OrderData.harga_sebelum_diubah2;
-              console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+              basePrice = OrderData.harga_sebelum_diubah2;
             }
-            expect(voucher_amount_calculation).toEqual(voucher_diskon_produk_amount_int);
-            OrderData.voucherProductAmountAfterPercentage2 = voucher_amount_calculation;
           }
 
+          // Gunakan helper calculateDiscountAmount untuk hitung voucher amount
+          const voucher_amount_calculation = calculateDiscountAmount(basePrice, OrderData.voucherCodeProductAmountPercentage2);
+          
+          console.log("voucher product discount amount after calculation:", voucher_amount_calculation);
+          expect(voucher_amount_calculation).toEqual(voucher_diskon_produk_amount_int);
+          OrderData.voucherProductAmountAfterPercentage2 = voucher_amount_calculation;
+          
         } else if (OrderData.voucherCodeProductAmountNominal2 > 0) {
           // Jika voucher berupa nominal
           console.log("Tipe voucher yang digunakan adalah NOMINAL");

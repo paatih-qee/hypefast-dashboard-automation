@@ -1,4 +1,5 @@
 const { expect } = require("@playwright/test");
+const { calculateDiscountAmount, calculateDiscountPercentage } = require('../../helper/roundingDiscountCalculator');
 const { x64 } = require("crypto-js");
 
 class MelakaCatalogPromotionBuyerPage {
@@ -2290,8 +2291,9 @@ async validatePromoAllProductsAppliedOnCatalog(promotion_data) {
         console.log(`Actual Harga Setelah Promo: ${hargaSetelahPromo_int}`);
         expect(hargaSetelahPromo_int).toBe(expectedHargaSetelahPromo);
 
-        // Hitung dan validasi persen promo
-        const calculatedPercent = Math.max(1, Math.ceil((nominalPromo / hargaCoret_int) * 100));
+        // Hitung dan validasi persen promo (using helper)
+        const calculatedPercent = calculateDiscountPercentage(nominalPromo, hargaCoret_int);
+
         console.log(`Promo Percentage: ${calculatedPercent}%`);
         const badgeText = await promoBadge.innerText();
         const badgePercent = parseInt(badgeText.replace(/[^0-9]/g, ""));
@@ -2304,8 +2306,10 @@ async validatePromoAllProductsAppliedOnCatalog(promotion_data) {
         const badgePercent = parseInt(badgeText.replace(/[^0-9]/g, ""));
         expect(badgePercent).toBe(percentPromo);
 
-        // Hitung dan validasi harga setelah promo
-        const expectedHargaSetelahPromo = Math.round(hargaCoret_int * (1 - percentPromo / 100));
+        //Hitung harga setelah promo dengan rounding (using helper)
+        const finalDiscountAmount = calculateDiscountAmount(hargaCoret_int, percentPromo);
+
+        const expectedHargaSetelahPromo = hargaCoret_int - finalDiscountAmount;
         expect(hargaSetelahPromo_int).toBe(expectedHargaSetelahPromo);
 
         console.log(`Produk ke ${i + 1}: persen promo valid ${percentPromo}%`);
@@ -2374,8 +2378,9 @@ async salesApplyCustomOrderDiscountPercentage(OrderData){
     expect(discount_value_int).toEqual(OrderData.order_discount_percentage_value)
     console.log("Custom order discount percentage applied: "+ discount_value_int + "%")
 
-    //Calculate expected discount value
-    const order_discount_amount_after_calculation_percentage = Math.round((total_payment_before_discount_int * OrderData.order_discount_percentage_value) / 100);
+    //Calculate expected discount value with custom rounding (using helper)
+    const order_discount_amount_after_calculation_percentage = calculateDiscountAmount(total_payment_before_discount_int, OrderData.order_discount_percentage_value);
+    
     OrderData.order_discount_amount_after_calculation_percentage = order_discount_amount_after_calculation_percentage //for validation in checkout, OMS, and sales apps
     console.log("Expected discount value: "+ order_discount_amount_after_calculation_percentage)
 
@@ -2478,12 +2483,9 @@ async salesApplyCustomDiscountNominalFirstProduct(OrderData){
         console.log("Expected price after discount:", expectedPriceAfterDiscount);
 
         // ===============================
-        // 5. Validation – promo percentage
+        // 5. Validation – promo percentage (using helper)
         // ===============================
-        const expectedPercentageAfterDiscount = Math.max(
-            1,
-            Math.ceil((nominalDiscount / basePriceBeforeDiscount) * 100)
-        );
+        const expectedPercentageAfterDiscount = calculateDiscountPercentage(nominalDiscount, basePriceBeforeDiscount);
 
         const promoBadgeText = await this.page.textContent(this.product_promo_percentage + " >> nth=0");
         const promoBadgePercentage = parseInt(promoBadgeText.replace(/\D/g, ""));
@@ -2571,12 +2573,9 @@ async salesApplyCustomDiscountNominalSecondProduct(OrderData){
         console.log("Expected price after discount:", expectedPriceAfterDiscount);
 
         // ===============================
-        // 5. Validation – promo percentage
+        // 5. Validation – promo percentage (using helper)
         // ===============================
-        const expectedPercentageAfterDiscount = Math.max(
-            1,
-            Math.ceil((nominalDiscount / basePriceBeforeDiscount) * 100)
-        );
+        const expectedPercentageAfterDiscount = calculateDiscountPercentage(nominalDiscount, basePriceBeforeDiscount);
 
         const promoBadgeText = await this.page.textContent(this.product_promo_percentage + " >> nth=1");
         const promoBadgePercentage = parseInt(promoBadgeText.replace(/\D/g, ""));
@@ -2655,9 +2654,10 @@ async salesApplyCustomDiscountPercentageFirstProduct(OrderData){
         console.log("harga coret after discount:", hargaCoretAfterDiscount);
 
         // ===============================
-        // 4. Validation – price after discount
+        // 4. Validation – price after discount (using helper)
         // ===============================
-        const discountAmount = Math.round((basePriceBeforeDiscount * percentageDiscount) / 100);
+        const discountAmount = calculateDiscountAmount(basePriceBeforeDiscount, percentageDiscount);
+
         console.log("Nilai potongan diskon (rupiah):", discountAmount);
         const expectedPriceAfterDiscount = basePriceBeforeDiscount - discountAmount;
         console.log("Expected price after discount:", expectedPriceAfterDiscount);
@@ -2747,7 +2747,8 @@ async salesApplyCustomDiscountPercentageSecondProduct(OrderData){
         // ===============================
         // 4. Validation – price after discount
         // ===============================
-        const discountAmount = Math.round((basePriceBeforeDiscount * percentageDiscount) / 100);
+        const discountAmount = calculateDiscountAmount(basePriceBeforeDiscount, percentageDiscount);
+        
         console.log("Nilai potongan diskon (rupiah):", discountAmount);
         const expectedPriceAfterDiscount = basePriceBeforeDiscount - discountAmount;
         console.log("Expected price after discount:", expectedPriceAfterDiscount);

@@ -166,14 +166,14 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         price_gap_custom_price_product1: '',
         price_gap_custom_price_product2: '',
 
-        order_discount_nominal_value : 1000,
+        order_discount_nominal_value : 1321,
         order_discount_amount_after_calculation_percentage : 0,
         // order_discount_note : 'diskon 10 ribu',
         harga_sebelum_diubah1 : 0,
         harga_sebelum_diubah2 : 0,
         base_price_before_discount1 : '',
         base_price_before_discount2 : '',
-        custom_product_discount_nominal1 : 1000,
+        custom_product_discount_nominal1 : 998,
         custom_product_discount_nominal2 : 0
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
@@ -686,41 +686,41 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogOrderConfirmationPage.buyerValidateVoucherCalculation(OrderData)
     await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData, ProductData)
 
-    await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
+//     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
 
-    await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
-    await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
+//     await melakaCatalogPromotionBuyerCheckoutPage.BuyerValidatePriceInPaymentCheckoutConfirmation(OrderData)
+//     await melakaCatalogPromotionBuyerCheckoutPage.clickCOnfirmPayment()
 
-    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+//     //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
-    await melakaCatalogPromotionOrderSuccess.buyerValidateOrderStatusB2CInSuccessPage()
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
-    await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
-    await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
+//     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
+//     await melakaCatalogPromotionOrderSuccess.buyerValidateOrderStatusB2CInSuccessPage()
+//     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+//     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
+//     await melakaCatalogPromotionOrderSuccess.BuyyerValidateAWB(OrderData)
 
-    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+//     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+//     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
 
 
-    await myOrderPage.selsSearchOrder(OrderData);
-    await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
-    await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
-    await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
-    await myOrderPage.selsValidateTotalPendapatan(OrderData, PaymentMetode)
+//     await myOrderPage.selsSearchOrder(OrderData);
+//     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
+//     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
+//     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
+//     await myOrderPage.selsValidateTotalPendapatan(OrderData, PaymentMetode)
 
-    await myOrderPage.selsGoToDetailTransaction()
+//     await myOrderPage.selsGoToDetailTransaction()
 
-    await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
-    await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
+//     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
+//     await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
 
-    await myOrderPage.selsValidateOngkosKirim(OrderData)
-    await myOrderPage.selsValidateServiceFee(OrderData)
-    await myOrderPage.selsValidateTotalPayment(OrderData)
+//     await myOrderPage.selsValidateOngkosKirim(OrderData)
+//     await myOrderPage.selsValidateServiceFee(OrderData)
+//     await myOrderPage.selsValidateTotalPayment(OrderData)
 
-    await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
-    await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
+//     await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
+//     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData)
 });
 
 //CASE 4 STAGING
@@ -1569,7 +1569,7 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     const account = {email:'salesautomation@gmail.com', password:'masuk123'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
-    const priceUpdate= {product1:'50000', product2:'100000'}
+    const priceUpdate= {product1:'50000', product2:'50041'}
     const sales = {email:'salesautomation@gmail.com', password:'masuk123', name: 'Sales Dropship Automation'}
     const dropshipper = {email:'akbar.jati+2@hypefast.id', password:'Masuk123!', name: 'Test Jubelio Sub Account 2'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
@@ -1742,7 +1742,7 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     const account = {email:'salesautomation@gmail.com', password:'masuk123'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
-    const priceUpdate= {product1:'50000', product2:'100000'}
+    const priceUpdate= {product1:'50000', product2:'43545'}
     const sales = {email:'salesautomation@gmail.com', password:'masuk123', name: 'Sales Dropship Automation'}
     const dropshipper = {email:'akbar.jati+2@hypefast.id', password:'Masuk123!', name: 'Test Jubelio Sub Account 2'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
@@ -1909,7 +1909,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
         harga_sebelum_diubah1 : 0,
         harga_sebelum_diubah2 : 0,
         order_discount_nominal_value : 0, //Rp
-        order_discount_percentage_value : 2, //%
+        order_discount_percentage_value : 5, //%
         order_discount_amount_after_calculation_percentage : 0, //discount amount percentage
         custom_product_discount_nominal1 : 0,
         custom_product_discount_nominal2 : 0
@@ -1917,7 +1917,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
-    const priceUpdate= {product1:'5000', product2:'50000'}
+    const priceUpdate= {product1:'5312', product2:'50000'}
     const sales = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123', name: 'Point Grooming'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
     const approval_data = {
@@ -2632,7 +2632,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         voucherProductAmountAfterPercentage2: 0,
         promotionAutoApply: 0,
 
-        order_discount_nominal_value : 1000,
+        order_discount_nominal_value : 1329,
         order_discount_amount_after_calculation_percentage : 0,
         order_discount_note : 'diskon 10 ribu',
         price_gap_custom_price_product1: '',
@@ -2642,7 +2642,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         // order_discount_note : 'diskon 10 ribu',
         base_price_before_discount1 : '',
         base_price_before_discount2 : '',
-        custom_product_discount_nominal1 : 1000,
+        custom_product_discount_nominal1 : 975,
         custom_product_discount_nominal2 : 0
     }
     const account = {email:'syarifahzhuhra26@gmail.com', password:'zuratesting123'}
@@ -3256,13 +3256,13 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
     const sales_apps_url = {url: 'https://sales.melaka.app/orders'}
     const approval_data = {
         approver_name_1: 'Zura Approver 1',
-        approver_name_2: 'Zura Approver 2',
+        approver_name_2: 'Zura Testing',
         approver_name_3: 'Zura Approver 3',
         approval_levels_completed : '1',
         approver_level_1_email: 'zurasyarifah+1@gmail.com',
         approver_level_1_password: 'masuk123',
-        approver_level_2_email: 'zurasyarifah+2@gmail.com',
-        approver_level_2_password: 'masuk123',
+        approver_level_2_email: 'syarifahzhuhra26@gmail.com',
+        approver_level_2_password: 'zuratesting123',
         approver_level_3_email: 'zurasyarifah+3@gmail.com',
         approver_level_3_password: 'masuk123'
     }

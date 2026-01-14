@@ -223,7 +223,7 @@ test('Create promosi ongkir and inactivate the promotion on staging (tags: @ship
 //Promotion all products (percentage) - staging
 test('Create Promosi all products menggunakan persentase (tags: @promosiallproduct1 @promosi-perprodak-e2e-dekstop-serial)', async ({page})=> {
     const account = {email: 'super_royal@gmail.com', password: 'Testing123!'};
-    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B automation catalog', percent:'5'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B automation catalog', percent:'1'};
     const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Otomatis'}
     const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
@@ -277,7 +277,7 @@ test('Create Promosi all products menggunakan persentase (tags: @promosiallprodu
 //Promotion all products (fix amount) - staging
 test('Create Promosi all products menggunakan fix amount (tags: @promosiallproduct2 @promosi-perprodak-e2e-dekstop-serial )', async ({page})=> {
     const account = {email: 'super_royal@gmail.com', password: 'Testing123!'};
-    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B automation catalog', nominal:'1000'};
+    const promotion_data = {name: await randomizer.RandomPromotionName(), channel:'B2B automation catalog', nominal:'1195'};
     const promotion_create_data = {promotion_rules: 'Promosi Per Produk',name:'',start_date : '', end_date : '', start_time: ' ', end_time:'', aktivasi_promosi: 'Otomatis'}
     const promotion_menu_url = {url: 'https://dashboard.staging.melaka.io/promotion/store'}
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}

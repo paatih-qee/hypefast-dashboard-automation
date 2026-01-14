@@ -664,7 +664,7 @@ test('Create voucher all products percentage, checking voucher applied when ther
     const account = {email:'super_royal@gmail.com', password:'Testing123!'};
     const voucher_data = {Maksimum_potongan : '10000', location : 'B2B automation catalog' ,voucher_quota : '2', voucher_code : await randomizer.RandomVoucherCode(), name : await randomizer.RandomVoucherName(), description: "voucher untuk automation", start_date : '', end_date : '2029-12-30', minimum_pembelian_value : '10000', tipe_voucher : 'Diskon Produk', product1: 'Nona Rara Batik 1', product2: 'Nona Rara Batik 1', product2: 'Nona Rara Batik Kuning', loyalty : 'false', total_days: ''} ;
     const data_create ={Maksimum_potongan : '10000', status : '', name_voucher : '', description : '', discount_product1 :'', discount_product2 :'', start_date : '', end_date : '', minimum_pembelian : '', voucher_quota : '', voucher_code : ''};
-    const OrderData = {voucherCodeProduct : '', voucherCodeProductAmountPercentage1 : 10};
+    const OrderData = {voucherCodeProduct : '', voucherCodeProductAmountPercentage1 : 3};
     const voucher_menu_url = {url: 'https://dashboard.staging.melaka.io/voucher'}
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8047-b2b-automation-catalog', name:'B2B automation catalog'}
     const price_perproduct = {product1 : ''}
