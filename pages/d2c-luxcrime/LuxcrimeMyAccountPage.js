@@ -116,18 +116,22 @@ class LuxcrimeMyAccountPage{
         console.log(`------------------------------------`);
         console.log(`User Click Login Button`);
         console.log(`------------------------------------`);
-          // Menunggu hingga elemen login_button bisa diklik
+        
+        // Wait for login button visibility
         await this.page.locator(this.login_button).waitFor({ state: 'visible', timeout: 10000 });
         console.log('Login button sudah visible');
         
-        // Pastikan button enabled dan bisa diklik
-        await this.page.locator(this.login_button).waitFor({ state: 'attached', timeout: 5000 });
-    
-        await this.page.waitForTimeout(2000);
+        // Click the login button
         await this.page.locator(this.login_button).click();
-        await this.page.waitForTimeout(2000);
-        await this.page.waitForLoadState('networkidle');
-        console.log(`Login button clicked`);
+        console.log('Login button clicked');
+        
+        // Wait for navigation to my-account/orders/ and post-login content to appear
+        await this.page.waitForURL('**/my-account/orders/**', { timeout: 15000 });
+        console.log('Navigated to My Account page');
+        
+        // Wait for post-login indicator element to be visible (deterministic confirmation)
+        await this.page.locator('div.woocommerce-MyAccount-content').waitFor({ state: 'visible', timeout: 10000 });
+        console.log(`Login button clicked and post-login content confirmed`);
     }
 
     async buyerGoToMyAccountPage() {   
@@ -139,7 +143,7 @@ class LuxcrimeMyAccountPage{
         console.log(`Successfully open My Account page`);
     }
 
-    async userClickLihatOrderanButton(SucessOrderData) {
+    async userClickLihatOrderanButton(success_order_data) {
         console.log(`------------------------------------`);
         console.log(`User Click Lihat Orderan Button`);
         console.log(`------------------------------------`);
@@ -154,7 +158,7 @@ class LuxcrimeMyAccountPage{
             // Cari order number yang sesuai
             for (let i = 0; i < orderElements.length; i++) {
                 const orderText = await orderElements[i].textContent();
-                if (orderText.includes(SucessOrderData.order_number.toString())) {
+                if (orderText.includes(success_order_data.meta.order_number.toString())) {
                     targetOrderIndex = i;
                     console.log(`Order number target ditemukan pada baris: ${i+1}`);
                     break;
@@ -162,7 +166,7 @@ class LuxcrimeMyAccountPage{
             }
 
             if (targetOrderIndex === -1) {
-                throw new Error(`Order number ${SucessOrderData.order_number} tidak ditemukan!`);
+                throw new Error(`Order number ${success_order_data.meta.order_number} tidak ditemukan!`);
             }
             
             // Ambil elemen nomor pesanan yang ditemukan berdasarkan index-nya
@@ -170,17 +174,17 @@ class LuxcrimeMyAccountPage{
             const foundOrderText = await foundOrderElement.textContent();
 
             // Lakukan validasi untuk membandingkan nilainya
-            await expect(foundOrderElement).toHaveText(new RegExp(SucessOrderData.order_number.toString()));
+            await expect(foundOrderElement).toHaveText(new RegExp(success_order_data.meta.order_number.toString()));
 
             console.log(`Order number target: ${foundOrderText.trim().replace('#', '')}`);
-            console.log(`Order number transaksi: ${SucessOrderData.order_number}`);
+            console.log(`Order number transaksi: ${success_order_data.meta.order_number}`);
             console.log(`Valid: Order number target dan order number transaksi cocok!`);
             
             // Click tombol Lihat Orderan yang sesuai dengan order number yang ditemukan
             const lihatOrderanButtons = await this.page.locator(this.lihat_orderan_button).all();
             await lihatOrderanButtons[targetOrderIndex].click();
             
-            console.log(`Button lihat order untuk order #${SucessOrderData.order_number} berhasil diklik`);
+            console.log(`Button lihat order untuk order #${success_order_data.meta.order_number} berhasil diklik`);
 
         } catch (error) {
             console.error('Gagal mengklik Lihat Orderan:', error);
@@ -228,25 +232,34 @@ class LuxcrimeMyAccountPage{
         }
     }
 
-    async userValidateCanceledOrder(SucessOrderData, checkout_item_data) {
+    async userValidateCanceledOrder(success_order_data, checkout_item_data) {
         console.log(`------------------------------------`);
         console.log(`User Validate Canceled Order`);
         console.log(`------------------------------------`);
 
+        // Normalize date "December 13, 2025" → ISO string
+        const normalizeDateToISO = (dateText) => {
+            const date = new Date(dateText);
+            if (isNaN(date)) {
+                throw new Error(`Invalid date format from UI: ${dateText}`);
+            }
+            return date.toISOString();
+        };
+
         try {
             // Validasi Order Number
             const orderNumber = await this.page.locator(this.order_detail_order_number).textContent();
-            expect(orderNumber).toContain(SucessOrderData.order_number.toString());
+            expect(orderNumber).toContain(success_order_data.meta.order_number.toString());
             console.log(`✓ Order Number: ${orderNumber.trim()}`);
 
             // Validasi Transaction Date
             const transactionDate = await this.page.locator(this.order_detail_transaction_date).textContent();
-            expect(transactionDate).toContain(SucessOrderData.transaction_date);
+            expect(normalizeDateToISO(transactionDate)).toContain(success_order_data.meta.order_date);
             console.log(`✓ Transaction Date: ${transactionDate.trim()}`);
 
             // Validasi Email Order
             const emailOrder = await this.page.locator(this.order_detail_email_order).textContent();
-            expect(emailOrder).toContain(SucessOrderData.email_order);
+            expect(emailOrder).toContain(success_order_data.customer.email);
             console.log(`✓ Email Order: ${emailOrder.trim()}`);
 
             // Validasi Order Status
@@ -255,9 +268,9 @@ class LuxcrimeMyAccountPage{
             console.log(`✓ Order Status: ${orderStatus.trim()}`);
 
             // Validasi Total Order
-            const totalOrder_text = await this.page.locator(this.total_order_price).nth(6).textContent();
+            const totalOrder_text = await this.page.locator(this.total_order_price).nth(5).textContent();
             const totalOrder = totalOrder_text.replace('Rp', '').replace(/\./g, '').trim();
-            expect(parseInt(totalOrder)).toBe(parseInt(SucessOrderData.order_total));
+            expect(parseInt(totalOrder)).toBe(parseInt(success_order_data.totals.total));
             console.log(`✓ Total Order: Rp${totalOrder}`);
 
             // ========== DYNAMIC PRODUCT VALIDATION LOOP ==========

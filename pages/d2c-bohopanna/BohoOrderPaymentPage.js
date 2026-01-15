@@ -286,6 +286,8 @@ class BohoOrderPaymentPage{
 
         if (productCount === 0) {
             throw new Error('No products found in popup payment!');
+            // console.log('No products found in popup payment, skipping validation.');
+            // return;
         }
 
         popup_payment_item_data.total_products = productCount;

@@ -256,6 +256,29 @@ class LuxcrimeOrderPaymentPage{
         await popupFrame.waitForTimeout(3000);
     }
 
+    async userClickProcessPaymentButton(){
+        console.log(`------------------------------------`);
+        console.log(`user Click Process Payment Button`);
+        console.log(`------------------------------------`); 
+
+        const frames = this.page.frames();
+        let popupFrame = null;
+        for (const frame of frames) {
+            const exists = await frame.locator(this.popup_container).count();
+            if (exists > 0) {
+                popupFrame = frame;
+                break;
+            }
+        }
+        if (!popupFrame) {
+            throw new Error('Popup frame tidak ditemukan!');
+        }   
+
+        await popupFrame.locator(this.Process_payment_button).click();
+        await this.page.waitForTimeout(3000);
+        console.log(`Process payment button clicked`);
+    }
+
     async userClickPaymentSimulationButton() {
         console.log(`------------------------------------`);
         console.log(`User Click Payment Simulation Button`);
