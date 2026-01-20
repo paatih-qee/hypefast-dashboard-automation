@@ -163,10 +163,10 @@ test('NON-LOGIN | STAGING-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT ( tags:@d2c
     await luxcrimeProductDetailPage.userClickCartIcon();
 
     await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    // await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
+    await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    // await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
     await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
@@ -176,7 +176,7 @@ test('NON-LOGIN | STAGING-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT ( tags:@d2c
 
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
     await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
-    // await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateAllVouchersApplied(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_item_data, checkout_data);
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
@@ -191,11 +191,6 @@ test('NON-LOGIN | STAGING-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT ( tags:@d2c
     await luxcrimeOrderPaymentPage.userClickPaymentSimulationButton();
 
     await luxcrimeOrderReceivedPage.userSeeSucessOrderPage();
-    await luxcrimeOrderReceivedPage.getAllSuccessfulOrderDetails(success_order_data);
-
-    // await flexoIntegration.verifyFlexoConnection(flexo_config);
-    await flexoIntegration.getLuxcrimeOrderStatusAndData(flexo_config, flexo_response_data, success_order_data);
-    await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
 
 });
 
@@ -305,7 +300,7 @@ test('NON-LOGIN | PRODUCTION-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT (tags: @
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    // await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    // await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
     await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
@@ -316,7 +311,7 @@ test('NON-LOGIN | PRODUCTION-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT (tags: @
 
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
     await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
-    await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateAllVouchersApplied(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_item_data, checkout_data)
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);

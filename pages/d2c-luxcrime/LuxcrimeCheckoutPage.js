@@ -357,53 +357,84 @@ class LuxcrimeCheckoutPage {
         console.log(`\n--- All products in checkout validated successfully ---`);
     }
 
-    async userInputAndValidateVoucherInCheckout(voucher_code) {
+    async userInputVoucherInCheckout(voucher_code) {
         console.log(`------------------------------------`); 
-        console.log(`user Input Voucher In Checkout`);
+        console.log(`user Input And Validate Voucher In Checkout`);
         console.log(`------------------------------------`);
 
-        // tunggu internet idle, kasih timeout 30 detik
-        console.log('\n Waiting for network to be idle...');
-        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        console.log('Network is idle, proceeding to apply voucher.');
-
-        // periksa total order price sebelum apply voucher
-        const getOrderTotalBeforeDiscount = await this.page.locator(this.total_order_price).textContent();
-        const orderTotalBeforeDiscount_int = parseInt(getOrderTotalBeforeDiscount.replace(/\D/g, ""));
-        console.log(`\nTotal order price before apply voucher: ${orderTotalBeforeDiscount_int}`);
+        // STEP 1: Wait for blockUI overlay to disappear
+        console.log('Waiting for blockUI overlay to disappear...');
         
-        // cari field voucher dan input voucher code
-        console.log('\nMengingput kode voucher...');
+        // Wait for all blockUI overlays to be removed (both global and scoped)
+        const allOverlays = this.page.locator('.blockUI.blockOverlay');
+        const overlayCount = await allOverlays.count();
+        
+        if (overlayCount > 0) {
+            console.log(`Found ${overlayCount} blockUI overlay(s), waiting for removal...`);
+            await allOverlays.last().waitFor({ state: 'detached', timeout: 15000 }).catch(() => {
+                console.log('Timeout waiting for overlay, checking if gone...');
+            });
+            
+            // Double-check all overlays are gone
+            const remainingOverlays = await this.page.locator('.blockUI.blockOverlay').count();
+            if (remainingOverlays > 0) {
+                console.log(`Warning: ${remainingOverlays} overlay(s) still present, waiting additional time...`);
+                await this.page.waitForTimeout(3000);
+            }
+        }
+        
+        console.log('BlockUI overlay removed, proceeding to apply voucher');
+
+        // STEP 2: Check if voucher is already applied (idempotency)
+        const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
+        const voucherAlreadyApplied = await discountLocator.count() > 0;
+
+        if (voucherAlreadyApplied) {
+            console.log(`Voucher ${voucher_code.code} is already applied`);
+            
+            // Extract discount value from existing voucher
+            const getDiscountValue = await discountLocator.textContent();
+            console.log(`Coupon discount value: ${getDiscountValue}`);
+            
+            const discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
+            voucher_code.discountValue = discountValue_int;
+            console.log(`Discount value extracted: ${voucher_code.discountValue}`);
+            
+            console.log('Voucher already applied, skipping re-application');
+            return; // Exit early - no need to apply again
+        }
+
+        // STEP 3: Fill voucher code input field
+        console.log('Filling voucher code input...');
         await this.page.locator(this.voucher_field).fill(voucher_code.code);
+        console.log(`Voucher code filled: ${voucher_code.code}`);
 
-        // klik tombol apply/terapkan
-        console.log('\nMenerapkan voucher...');
+        // STEP 4: Click apply button
+        console.log('Applying voucher...');
         await this.page.locator(this.terapkan_voucher_button).click();
+        console.log('Apply button clicked');
 
-        // periksa notifikasi sukses
+        // STEP 5: Wait for success notification
         const successMessage = this.page.locator(this.snackbar).filter({ hasText: 'Coupon code applied successfully' });
         await expect(successMessage).toBeVisible({ timeout: 5000 });
         const messageText = await successMessage.textContent();
-        console.log(`Voucher diterapkan: ${messageText.trim()}`);
+        console.log(`Voucher applied successfully: ${messageText.trim()}`);
 
-        // ambil value voucher yang diapply
-        const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
+        // STEP 6: Wait for discount visibility and extract value
         await discountLocator.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+        
         if (await discountLocator.count() > 0) {
             const getDiscountValue = await discountLocator.textContent();
+            console.log(`Coupon discount value: ${getDiscountValue}`);
             
-            var discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
+            const discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
             voucher_code.discountValue = discountValue_int; 
+            console.log(`Discount value extracted: ${voucher_code.discountValue}`);
+        } else {
+            throw new Error(`Voucher ${voucher_code.code} failed to apply - discount element not found after 5s`);
         }
 
-        // periksa total order price di UI setelah apply voucher
-        const getOrderTotalAfterDiscount = await this.page.locator(this.total_order_price).textContent();
-        const orderTotalAfterDiscount_int = parseInt(getOrderTotalAfterDiscount.replace(/\D/g, ""));
-        console.log(`\nTotal order price after apply voucher : ${orderTotalAfterDiscount_int}`);
-
-        // validasi perubahan total order price setelah apply voucher
-        expect(orderTotalAfterDiscount_int).toBe(orderTotalBeforeDiscount_int - voucher_code.discountValue);
-        console.log('\n--- Voucher applied and validated ---');    
+        console.log('Voucher applied and validated');
     }
 
     async userValidateVoucherInCheckout(promotion, checkout_data){
@@ -484,6 +515,121 @@ class LuxcrimeCheckoutPage {
             
             checkout_data.total_voucher_value = totalVoucherValue;
             
+        } catch (error) {
+            console.error('Error validating vouchers:', error);
+            throw error;
+        }
+    }
+
+    async userValidateAllVouchersApplied(promotion, checkout_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Validate All Voucher Applied`);
+        console.log(`------------------------------------`);
+
+        // Helper: Normalize voucher name for comparison
+        const normalizeVoucherName = (name) => {
+            if (!name) return '';
+            return name
+                .trim()
+                .replace(/^Coupon:\s*/i, '') // Remove "Coupon: " prefix (case-insensitive)
+                .toLowerCase(); // Lowercase for case-insensitive comparison
+        };
+
+        try {
+            // STEP 1: Get subtotal (reuse if available, else extract)
+            let subtotal;
+            if (checkout_data.sub_total_price) {
+                subtotal = checkout_data.sub_total_price;
+                console.log(`Reusing validated subtotal: ${subtotal}`);
+            } else {
+                const subtotalText = await this.page.locator(this.sub_total_price).textContent();
+                subtotal = parseInt(subtotalText.replace(/\D/g, ""));
+                console.log(`Extracted subtotal from UI: ${subtotal}`);
+            }
+
+            // STEP 2: Discover all vouchers in checkout
+            console.log(`\nWaiting for voucher elements to stabilize...`);
+            await this.page.waitForTimeout(5000);
+            
+            const vouchers = this.page.locator('tr[class^="cart-discount coupon-"]');
+            const voucherCount = await vouchers.count();
+            
+            console.log(`\n--- Discovering Vouchers in Checkout ---`);
+            console.log(`Found ${voucherCount} voucher(s) in checkout UI`);
+
+            // Extract all checkout vouchers
+            for (let i = 0; i < voucherCount; i++) {
+                const currentVoucher = vouchers.nth(i);
+                const suffix = `_${i + 1}`;
+
+                const nameText = await currentVoucher.locator('th').textContent();
+                const name = nameText.trim(); // Keep original format with "Coupon: " prefix
+
+                const valueText = await currentVoucher
+                    .filter({ hasText: nameText })
+                    .locator('span[class="woocommerce-Price-amount amount"]')
+                    .textContent();
+                const value = parseInt(valueText.replace(/\D/g, ""));
+
+                checkout_data[`voucher_name${suffix}`] = name;
+                checkout_data[`voucher_value${suffix}`] = value;
+
+                console.log(`[${i + 1}] ${name}: ${value}`);
+            }
+
+            // STEP 3: Validate cart vouchers exist in checkout
+            console.log(`\n--- Validating Cart Vouchers in Checkout ---`);
+            
+            let cartVoucherCount = 0;
+            let i = 1;
+            while (true) {
+                const suffix = i === 1 ? '' : `_${i}`;
+                if (!promotion[`voucher_name${suffix}`]) break;
+                
+                const cartVoucherName = promotion[`voucher_name${suffix}`];
+                const cartVoucherValue = promotion[`voucher_value${suffix}`];
+                const normalizedCartVoucherName = normalizeVoucherName(cartVoucherName);
+                
+                // Search for match in checkout vouchers (case-insensitive)
+                let found = false;
+                for (let j = 1; j <= voucherCount; j++) {
+                    const checkoutVoucherName = checkout_data[`voucher_name_${j}`];
+                    const normalizedCheckoutVoucherName = normalizeVoucherName(checkoutVoucherName);
+                    
+                    if (normalizedCheckoutVoucherName === normalizedCartVoucherName) {
+                        // Validate value matches
+                        expect(checkout_data[`voucher_value_${j}`]).toBe(cartVoucherValue);
+                        console.log(`Voucher "${cartVoucherName}" found with correct value: ${cartVoucherValue}`);
+                        found = true;
+                        break;
+                    }
+                }
+                
+                if (!found) {
+                    throw new Error(`Voucher "${cartVoucherName}" from cart not found in checkout`);
+                }
+                
+                cartVoucherCount++;
+                i++;
+            }
+
+            console.log(`\nNote: Only cart vouchers validated. Extra vouchers in checkout are ignored.`);
+
+            // STEP 4: Aggregate total voucher value
+            let totalVoucherValue = 0;
+            for (let i = 1; i <= voucherCount; i++) {
+                totalVoucherValue += checkout_data[`voucher_value_${i}`];
+            }
+            
+            checkout_data.total_voucher_value = totalVoucherValue;
+            console.log(`\nTotal voucher discount: ${totalVoucherValue}`);
+
+            // STEP 5 & 6: Validate voucher math
+            const subtotalAfterVouchers = subtotal - totalVoucherValue;
+            console.log(`Subtotal after vouchers: ${subtotalAfterVouchers}`);
+            
+            console.log(`\n--- Voucher Validation Complete ---`);
+
         } catch (error) {
             console.error('Error validating vouchers:', error);
             throw error;

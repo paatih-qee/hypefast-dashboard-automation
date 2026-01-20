@@ -121,13 +121,12 @@ class LuxcrimeMyAccountPage{
         await this.page.locator(this.login_button).waitFor({ state: 'visible', timeout: 10000 });
         console.log('Login button sudah visible');
         
-        // Click the login button
-        await this.page.locator(this.login_button).click();
+        // Click the login button with navigation wait
+        await Promise.all([
+            this.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }),
+            this.page.locator(this.login_button).click({ timeout: 15000 })
+        ]);
         console.log('Login button clicked');
-        
-        // Wait for navigation to my-account/orders/ and post-login content to appear
-        await this.page.waitForURL('**/my-account/orders/**', { timeout: 15000 });
-        console.log('Navigated to My Account page');
         
         // Wait for post-login indicator element to be visible (deterministic confirmation)
         await this.page.locator('div.woocommerce-MyAccount-content').waitFor({ state: 'visible', timeout: 10000 });

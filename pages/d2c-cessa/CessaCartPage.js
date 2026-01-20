@@ -33,6 +33,203 @@ class CessaCartPage{
         this.price_crossed_out_parent = 'xpath=ancestor::del'
     }
 
+    async userCheckCartState(cart_item_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Check Cart State`);
+        console.log(`------------------------------------`);
+
+        // Wait for the page to fully load and become stable before inspecting DOM
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+
+        // Locate all product rows in the cart using the product container selector
+        const productRowLocator = this.page.locator(this.product_container);
+        const productCount = await productRowLocator.count();
+
+        // Set cart state based on DOM observation only
+        // This is a snapshot - used as an initial hint for subsequent actions
+        if (productCount > 0) {
+            cart_item_data.has_products = true;
+            cart_item_data.initial_product_count = productCount;
+            console.log(`Cart contains ${productCount} product(s)`);
+        } else {
+            cart_item_data.has_products = false;
+            console.log(`Cart has no products`);
+        }
+    }
+
+    async userClearProductsInTheirCart(cart_item_data) {
+        const log = (msg) => console.log('[CART CLEANUP] ' + msg);
+
+        log('Starting cart cleanup \n');
+
+        // STEP 1 — Preconditions
+        if (!cart_item_data.has_products) {
+            log('Cart already empty - skipping cleanup');
+            return;
+        }
+
+        const currentUrl = this.page.url();
+        if (!currentUrl.includes('/cart/')) {
+            throw new Error(`Not on cart page. Current URL: ${currentUrl}`);
+        }
+
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+
+        let iteration = 0;
+        const maxIterations = 50;
+
+        while (iteration < maxIterations) {
+            iteration++;
+
+            // STEP 2 — Product existence validation
+            const productRows = this.page.locator(this.product_container);
+            const productCount = await productRows.count();
+
+            if (productCount === 0) {
+                log('Cart is empty - cleanup successful');
+                cart_item_data.has_products = false;
+                break;
+            }
+
+            log(`Iteration ${iteration}: ${productCount} product(s) in cart`);
+
+            // STEP 3 — Product selection
+            let editableProductIndex = -1;
+            let editableProductFound = false;
+
+            for (let i = 0; i < productCount; i++) {
+                const row = productRows.nth(i);
+                const qtyInput = row.locator(this.qtt);
+                const isEditable = await qtyInput.count() > 0;
+
+                if (isEditable) {
+                    editableProductIndex = i;
+                    editableProductFound = true;
+                    break;
+                }
+            }
+
+            if (!editableProductFound) {
+                throw new Error(`[STEP 3] INVALID CART STATE: All ${productCount} products are FIXED (non-editable). This should be impossible.`);
+            }
+
+            // STEP 4 — Product removal via quantity input
+            const targetRow = productRows.nth(editableProductIndex);
+            const qtyInput = targetRow.locator(this.qtt);
+            const currentQtyValue = await qtyInput.inputValue();
+            const currentQty = parseInt(currentQtyValue) || 0;
+
+            if (currentQty <= 0) {
+                throw new Error(`[STEP 4] Product has invalid quantity: ${currentQty}`);
+            }
+
+            log(`Iteration ${iteration}: removing editable product (qty=${currentQty})`);
+
+            // Set quantity to 0 using real user input events
+            await qtyInput.focus();
+            await this.page.keyboard.press('Control+A');
+            await this.page.keyboard.press('Backspace');
+            await qtyInput.type('0');
+            await this.page.keyboard.press('Enter');
+
+            // Wait briefly for confirmation modal to appear
+            await this.page.waitForTimeout(500);
+
+            // STEP 4 — Confirmation modal validation
+            const confirmButton = this.page.locator(this.confirm_delete_button);
+            const confirmButtonVisible = await confirmButton.count() > 0 && await confirmButton.isVisible().catch(() => false);
+
+            if (!confirmButtonVisible) {
+                throw new Error(`[STEP 4] MODAL ERROR: Confirmation modal did NOT appear after setting quantity to 0 and pressing Enter. This should be impossible.`);
+            }
+
+            // STEP 5 — Confirm deletion
+            const productCountBeforeConfirm = await this.page.locator(this.product_container).count();
+
+            await confirmButton.click({ timeout: 8000, noWaitAfter: true });
+
+            // allow potential navigation to settle
+            await this.page.waitForNavigation({ waitUntil: 'domcontentloaded' }).catch(() => {});
+            await this.page.waitForLoadState('domcontentloaded');
+
+            // STEP 6 — Post-confirmation synchronization
+            const productCountAfterClick = await this.page.locator(this.product_container).count();
+            
+            if (productCountAfterClick < productCountBeforeConfirm) {
+                log(`Iteration ${iteration}: product removed (${productCountBeforeConfirm} → ${productCountAfterClick}) \n`);
+            } else {
+                log(`Iteration ${iteration}: waiting for cart recalculation (networkidle)`);
+                
+                let networkIdleSuccess = false;
+                try {
+                    await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+                    networkIdleSuccess = true;
+                    
+                    await this.page.waitForTimeout(500);
+                    await this.page.waitForLoadState('domcontentloaded', { timeout: 5000 });
+                } catch (error) {
+                    log(`Iteration ${iteration}: network idle timeout - checking DOM state`);
+                }
+
+                if (!networkIdleSuccess) {
+                    const productCountAfterWait = await this.page.locator(this.product_container).count();
+
+                    if (productCountAfterWait < productCountBeforeConfirm) {
+                        log(`Iteration ${iteration}: product removed after timeout (${productCountBeforeConfirm} → ${productCountAfterWait})`);
+                    } else {
+                        log(`Iteration ${iteration}: cart unchanged - refreshing page`);
+                        await this.page.reload({ waitUntil: 'networkidle', timeout: 20000 });
+
+                        // STEP 7 — Refresh validation
+                        const productRowsAfterRefresh = this.page.locator(this.product_container);
+                        const productCountAfterRefresh = await productRowsAfterRefresh.count();
+
+                        log(`Iteration ${iteration}: product count after refresh: ${productCountAfterRefresh}`);
+
+                        if (productCountAfterRefresh === 0) {
+                            log('Cart is empty after refresh - cleanup successful');
+                            cart_item_data.has_products = false;
+                            break;
+                        }
+
+                        // Check if only fixed products remain after refresh
+                        let hasEditableAfterRefresh = false;
+                        for (let i = 0; i < productCountAfterRefresh; i++) {
+                            const row = productRowsAfterRefresh.nth(i);
+                            const qty = row.locator(this.qtt);
+                            if (await qty.count() > 0) {
+                                hasEditableAfterRefresh = true;
+                                break;
+                            }
+                        }
+
+                        if (!hasEditableAfterRefresh) {
+                            throw new Error(`[STEP 7] INVALID STATE AFTER REFRESH: All ${productCountAfterRefresh} products are FIXED. This should be impossible.`);
+                        }
+
+                        log(`Iteration ${iteration}: continuing cleanup with editable products \n`);
+                    }
+                }
+            }
+
+            // STEP 8 — Loop continuation check
+            if (iteration >= maxIterations) {
+                throw new Error(`[STEP 8] Reached maximum iterations (${maxIterations}) - cleanup FAILED`);
+            }
+        }
+
+        // Final validation
+        const finalProductRows = this.page.locator(this.product_container);
+        const finalProductCount = await finalProductRows.count();
+
+        if (finalProductCount > 0) {
+            throw new Error(`Cleanup FAILED: Cart still contains ${finalProductCount} product(s)`);
+        }
+
+        cart_item_data.has_products = false;
+        log('Cleanup completed successfully - cart is empty');
+    }
+
     async userCheckCartIsEmpty() {
         console.log(`------------------------------------`);
         console.log(`User Check Cart Is Empty`);
@@ -594,37 +791,54 @@ class CessaCartPage{
         }
     }
 
-    async userInputAndValidateVoucherCode(voucher_code) {
+    async userAppliedVoucherCode(voucher_code) {
         console.log(`------------------------------------`); 
-        console.log(`user Input And Validate Voucher Code`);
+        console.log(`user Applied Voucher Code`);
         console.log(`------------------------------------`);
 
+        // STEP 1: Check if voucher is already applied
+        const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
+        const voucherAlreadyApplied = await discountLocator.count() > 0;
+
+        if (voucherAlreadyApplied) {
+            console.log(`Voucher ${voucher_code.code} is already applied`);
+            
+            // Extract discount value from existing voucher
+            const getDiscountValue = await discountLocator.textContent();
+            console.log(`Coupon discount value  : ${getDiscountValue}`);
+            
+            const discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
+            voucher_code.discountValue = discountValue_int;
+            console.log(`Discount value extracted : ${voucher_code.discountValue}`);
+            
+            return; // Exit early - no need to apply again
+        }
+
+        // STEP 2: Fill voucher code input field
         await this.page.locator(this.voucher_field).fill(voucher_code.code);
-        console.log(`Voucher code filled: ${voucher_code}`);
+        console.log(`Voucher code filled: ${voucher_code.code}`);
+
+        // STEP 3: Click apply button
         await this.page.locator(this.terapkan_voucher_button).click();
         console.log(`Voucher code applied`);
 
+        // STEP 4: Wait for backend processing
         await this.page.waitForTimeout(3000);
 
-    //    await this.page.locator(this.snackbar).nth(2).waitFor({ state: 'visible', timeout: 30000 });
-    //    const snackbarText = await this.page.locator(this.snackbar).nth(1).textContent();
-    //    console.log(`Snackbar message: ${snackbarText}`);
-    //    if (!snackbarText.includes('Kode kupon berhasil diterapkan.')) {
-    //        throw new Error(`Snackbar message does not confirm voucher code application: ${snackbarText}`);
-    //    }
-    //    console.log(`Voucher code applied successfully`); 
-
-        const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
+        // STEP 5: Wait for discount visibility with explicit check
         await discountLocator.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+
+        // STEP 6: Extract & validate discount value
         if (await discountLocator.count() > 0) {
             const getDiscountValue = await discountLocator.textContent();
             console.log(`Coupon discount value  : ${getDiscountValue}`);
             
-            var discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
+            const discountValue_int = parseInt(getDiscountValue.replace(/\D/g, ""));
             voucher_code.discountValue = discountValue_int; 
-            console.log(`Discount value extracted : ${voucher_code.discountValue}`)
+            console.log(`Discount value extracted : ${voucher_code.discountValue}`);
+        } else {
+            throw new Error(`Voucher ${voucher_code.code} failed to apply - discount element not found after 5s`);
         }
-
     }
 
     async userClickCheckoutButton(){

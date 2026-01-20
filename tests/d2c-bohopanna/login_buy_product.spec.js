@@ -61,7 +61,9 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @bohoLogin @d2cBoho
     await bohoMyAccountPage.userClickLoginButton();
 
     await bohoProductDetailPage.userClickCartIcon();
-    await bohoCartPage.userCheckCartIsEmpty();
+
+    await bohoCartPage.userCheckCartState(cart_item_data);
+    await bohoCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await bohoHomePage.userClickSearchIcon();
     await bohoHomePage.userInputSearch(product_data);
@@ -78,7 +80,7 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @bohoLogin @d2cBoho
     await bohoCartPage.userCheckCrossSellingPromoAvailability(promotion);
     await bohoCartPage.userAddCrossSellingPromoProduct(promotion);
     await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    await bohoCartPage.userInputAndValidateVoucherCode(voucher_code);
+    await bohoCartPage.userAppliedVoucherCode(voucher_code);
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
 
@@ -151,7 +153,9 @@ test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @b
         await bohoMyAccountPage.userClickLoginButton();
 
         await bohoProductDetailPage.userClickCartIcon();
-        await bohoCartPage.userCheckCartIsEmpty();
+
+        await bohoCartPage.userCheckCartState(cart_item_data);
+        await bohoCartPage.userClearProductsInTheirCart(cart_item_data);
 
         await bohoHomePage.userClickSearchIcon();
         await bohoHomePage.userInputSearch(product_data);
@@ -166,7 +170,7 @@ test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @b
         await bohoProductDetailPage.userClickCartIcon();
     
         await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-        await bohoCartPage.userInputAndValidateVoucherCode(voucher_code);
+        await bohoCartPage.userAppliedVoucherCode(voucher_code);
         await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
         await bohoCartPage.userClickCheckoutButton();
 
@@ -236,7 +240,9 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER  ( ta
         await bohoMyAccountPage.userClickLoginButton();
 
         await bohoProductDetailPage.userClickCartIcon();
-        await bohoCartPage.userCheckCartIsEmpty();
+
+        await bohoCartPage.userCheckCartState(cart_item_data);
+        await bohoCartPage.userClearProductsInTheirCart(cart_item_data);
     
         await bohoHomePage.userClickSearchIcon();
         await bohoHomePage.userInputSearch(product_data);
@@ -251,7 +257,7 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER  ( ta
         await bohoProductDetailPage.userClickCartIcon();
     
         await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-        await bohoCartPage.userInputAndValidateVoucherCode(voucher_code);
+        await bohoCartPage.userAppliedVoucherCode(voucher_code);
         await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
         await bohoCartPage.userClickCheckoutButton();
 
@@ -326,7 +332,9 @@ test('LOGIN | PRODUCTION-01 | USER BUY A SINGLE PRODUCT ( tags: @d2cBoho @bohoPr
     await bohoMyAccountPage.userClickLoginButton();
 
     await bohoProductDetailPage.userClickCartIcon();
-    await bohoCartPage.userCheckCartIsEmpty();
+
+    await bohoCartPage.userCheckCartState(cart_item_data);
+    await bohoCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await bohoHomePage.userClickSearchIcon();
     await bohoHomePage.userInputSearch(product_data);
@@ -341,7 +349,7 @@ test('LOGIN | PRODUCTION-01 | USER BUY A SINGLE PRODUCT ( tags: @d2cBoho @bohoPr
     await bohoProductDetailPage.userClickCartIcon();
 
     await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    // await bohoCartPage.userInputAndValidateVoucherCode(voucher_code);
+    // await bohoCartPage.userAppliedVoucherCode(voucher_code);
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
 

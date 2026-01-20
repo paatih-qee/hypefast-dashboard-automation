@@ -56,7 +56,10 @@ class LuxcrimeHomePage{
         console.log(`User Click User Icon`);
         console.log(`------------------------------------`);
         await this.page.locator(this.user_icon).first().waitFor({ state: 'visible', timeout: 60000 });
-        await this.page.locator(this.user_icon).nth(0).click();
+        await Promise.all([
+            this.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }),
+            this.page.locator(this.user_icon).nth(0).click({ timeout: 15000 })
+        ]);
         console.log(`User icon clicked`);
     }
 

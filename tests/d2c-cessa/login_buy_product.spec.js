@@ -63,7 +63,9 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @cessaLogin @d2cCes
     await cessaMyAccountPage.userClickLoginButton();
 
     await cessaProductDetailPage.userClickCartIcon();
-    await cessaCartPage.userCheckCartIsEmpty();
+    
+    await cessaCartPage.userCheckCartState(cart_item_data);
+    await cessaCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await cessaHomePage.userClickSearchIcon();
     await cessaHomePage.userInputSearch(product_data);
@@ -78,7 +80,7 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @cessaLogin @d2cCes
     // await cessaCartPage.userCheckCrossSellingPromoAvailability(promotion);
     // await cessaCartPage.userAddCrossSellingPromoProduct(promotion);
     await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
+    await cessaCartPage.userAppliedVoucherCode(voucher_code);
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 
@@ -154,7 +156,9 @@ test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @c
         await cessaMyAccountPage.userClickLoginButton();
 
         await cessaProductDetailPage.userClickCartIcon();
-        await cessaCartPage.userCheckCartIsEmpty();
+
+        await cessaCartPage.userCheckCartState(cart_item_data);
+        await cessaCartPage.userClearProductsInTheirCart(cart_item_data);
 
         await cessaHomePage.userClickSearchIcon();
         await cessaHomePage.userInputSearch(product_data);
@@ -166,7 +170,7 @@ test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @c
         await cessaProductDetailPage.userClickCartIcon();
     
         await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
-        await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
+        await cessaCartPage.userAppliedVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
 
@@ -236,7 +240,9 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( tag
         await cessaMyAccountPage.userClickLoginButton();
 
         await cessaProductDetailPage.userClickCartIcon();
-        await cessaCartPage.userCheckCartIsEmpty();
+
+        await cessaCartPage.userCheckCartState(cart_item_data);
+        await cessaCartPage.userClearProductsInTheirCart(cart_item_data);
     
         await cessaHomePage.userClickSearchIcon();
         await cessaHomePage.userInputSearch(product_data);
@@ -249,7 +255,7 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( tag
         await cessaProductDetailPage.userClickCartIcon();
     
         await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
-        await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
+        await cessaCartPage.userAppliedVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
     
@@ -328,7 +334,9 @@ test('LOGIN | PRODUCTION-01 | USER BUY A SINGLE PRODUCT ( tags: @d2cCessa @cessa
     await cessaHomePage.userCloseBannerImageOnHomepage();
 
     await cessaProductDetailPage.userClickCartIcon();
-    await cessaCartPage.userCheckCartIsEmpty();
+
+    await cessaCartPage.userCheckCartState(cart_item_data);
+    await cessaCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await cessaHomePage.userClickSearchIcon();
     await cessaHomePage.userInputSearch(product_data);
@@ -341,7 +349,7 @@ test('LOGIN | PRODUCTION-01 | USER BUY A SINGLE PRODUCT ( tags: @d2cCessa @cessa
     await cessaProductDetailPage.userClickCartIcon();
 
     await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
-    // await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
+    // await cessaCartPage.userAppliedVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 

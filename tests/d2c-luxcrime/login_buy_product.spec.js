@@ -166,7 +166,9 @@ test('LOGIN | STAGING-01 | BUYER BUY A SINGLE PRODUCT ( tags: @luxcrimeLogin @d2
     await luxcrimeMyAccountPage.userClickLoginButton();
 
     await luxcrimeProductDetailPage.userClickCartIcon();
-    await luxcrimeCartPage.userCheckCartIsEmpty();
+
+    await luxcrimeCartPage.userCheckCartState(cart_item_data);
+    await luxcrimeCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await luxcrimeHomePage.userClickSearchIcon();
     await luxcrimeHomePage.userInputSearch(product_data);
@@ -182,10 +184,10 @@ test('LOGIN | STAGING-01 | BUYER BUY A SINGLE PRODUCT ( tags: @luxcrimeLogin @d2
     await luxcrimeCartPage.userCheckCrossSellingPromoAvailability(promotion);
     await luxcrimeCartPage.userAddCrossSellingPromoProduct(promotion);
     await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    // await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
+    await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    // await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
     await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
@@ -195,7 +197,7 @@ test('LOGIN | STAGING-01 | BUYER BUY A SINGLE PRODUCT ( tags: @luxcrimeLogin @d2
     
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
     await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
-    // await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateAllVouchersApplied(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_item_data, checkout_data);
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
@@ -211,7 +213,7 @@ test('LOGIN | STAGING-01 | BUYER BUY A SINGLE PRODUCT ( tags: @luxcrimeLogin @d2
     await luxcrimeOrderReceivedPage.userSeeSucessOrderPage();
     await luxcrimeOrderReceivedPage.getAllSuccessfulOrderDetails(success_order_data);
 
-    // await flexoIntegration.verifyFlexoConnection(flexo_config);
+    await flexoIntegration.verifyFlexoConnection(flexo_config);
     await flexoIntegration.getLuxcrimeOrderStatusAndData(flexo_config, flexo_response_data, success_order_data);
     await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
     
@@ -341,7 +343,9 @@ test('LOGIN | STAGING-02 | BUYER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @
     await luxcrimeMyAccountPage.userClickLoginButton();
 
     await luxcrimeProductDetailPage.userClickCartIcon();
-    await luxcrimeCartPage.userCheckCartIsEmpty();
+
+    await luxcrimeCartPage.userCheckCartState(cart_item_data);
+    await luxcrimeCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await luxcrimeHomePage.userClickSearchIcon();
     await luxcrimeHomePage.userInputSearch(product_data);
@@ -358,7 +362,7 @@ test('LOGIN | STAGING-02 | BUYER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
     await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
@@ -371,7 +375,7 @@ test('LOGIN | STAGING-02 | BUYER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @
 
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
     await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
-    await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateAllVouchersApplied(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.userCheckandValidateCODPayment(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_item_data, checkout_data);
@@ -527,7 +531,9 @@ test('LOGIN | STAGING-03 | BUYER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( ta
     await luxcrimeMyAccountPage.userClickLoginButton();
 
     await luxcrimeProductDetailPage.userClickCartIcon();
-    await luxcrimeCartPage.userCheckCartIsEmpty();
+
+    await luxcrimeCartPage.userCheckCartState(cart_item_data);
+    await luxcrimeCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await luxcrimeHomePage.userClickSearchIcon();
     await luxcrimeHomePage.userInputSearch(product_data);
@@ -544,7 +550,7 @@ test('LOGIN | STAGING-03 | BUYER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( ta
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
     await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
@@ -554,7 +560,7 @@ test('LOGIN | STAGING-03 | BUYER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( ta
 
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
     await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
-    await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateAllVouchersApplied(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_item_data, checkout_data);
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
@@ -579,6 +585,9 @@ test('LOGIN | STAGING-03 | BUYER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( ta
     await luxcrimeMyAccountPage.userClickBatalkanOrderButton();
     await luxcrimeMyAccountPage.userClickKonfirmasiBatalkanOrderButton();
     await luxcrimeMyAccountPage.userValidateCanceledOrder(success_order_data, checkout_item_data);
+
+    // provide wait time for flexo to process the cancellation
+    await page.waitForTimeout(10000);
     
     await flexoIntegration.getLuxcrimeOrderStatusAndData(flexo_config, flexo_response_data, success_order_data);
     await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
@@ -689,7 +698,9 @@ test('LOGIN | PRODUCTION-01 | BUYER BUY A SINGLE PRODUCT ( tags: @d2cLuxcrime @l
     await luxcrimeMyAccountPage.userClickLoginButton();
 
     await luxcrimeProductDetailPage.userClickCartIcon();
-    await luxcrimeCartPage.userCheckCartIsEmpty();
+
+    await luxcrimeCartPage.userCheckCartState(cart_item_data);
+    await luxcrimeCartPage.userClearProductsInTheirCart(cart_item_data);
 
     await luxcrimeHomePage.userClickSearchIcon();
     await luxcrimeHomePage.userInputSearch(product_data);
@@ -706,7 +717,7 @@ test('LOGIN | PRODUCTION-01 | BUYER BUY A SINGLE PRODUCT ( tags: @d2cLuxcrime @l
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    // await luxcrimeCheckoutPage.userInputAndValidateVoucherInCheckout(voucher_code);
+    // await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
     await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
     await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
     await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
@@ -716,64 +727,10 @@ test('LOGIN | PRODUCTION-01 | BUYER BUY A SINGLE PRODUCT ( tags: @d2cLuxcrime @l
 
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
     await luxcrimeCheckoutPage.userCheckSelectedShippingCategory(checkout_data);
-    await luxcrimeCheckoutPage.userValidateVoucherInCheckout(promotion, checkout_data);
+    await luxcrimeCheckoutPage.userValidateAllVouchersApplied(promotion, checkout_data);
     await luxcrimeCheckoutPage.userValidateShippingFee(checkout_data);
     await luxcrimeCheckoutPage.UserValidateSubTotalPrice(checkout_item_data, checkout_data);
     await luxcrimeCheckoutPage.userValidateTotalPrice(checkout_data);
 
-
-});
-
-test('Discovery successful order data @testAPI', async ({page})=>
-{
-    // homepage test data
-    const d2c_luxcrime_url = 'https://stg-luxcrime-staging.kinsta.cloud/'
-
-    // login test data
-    const user_data = {username:'adillahfatih', password:'Masuk123!'}
-
-    // successful order data 
-    const success_order_data = {
-        meta: {},
-        order_item: {},
-        delivery: {},
-        customer: {},
-        totals: {},
-    }
-
-    const flexo_config = {
-        host: process.env.FLEXO_HOST_STG,
-        username: process.env.FLEXO_USERNAME_STG,
-        password: process.env.FLEXO_PASSWORD_STG,
-        shop_code: 'LUXCRIME',
-        connector_sales_id: 'TESTING-WOO-LUXCRIME-',
-        sku_id: 'LXC-0000434-2'
-    };
-
-    const flexo_response_data = {
-        orderMeta: {},
-        orderItem: {},
-        delivery: {},
-        customer: {},
-        payment: {},
-        totals: {}
-    };
-
-    // await luxcrimeHomePage.goToLuxcrimePage(d2c_luxcrime_url);
-    // await luxcrimeHomePage.userCloseBannerImageOnHomepage();
-
-    // await luxcrimeHomePage.userClickUserIcon();
-
-    // await luxcrimeMyAccountPage.userInputUserName(user_data);
-    // await luxcrimeMyAccountPage.userInputPassword(user_data);
-    // await luxcrimeMyAccountPage.userClickLoginButton();
-
-    // await page.goto('https://stg-luxcrime-staging.kinsta.cloud/checkout/order-received/8625/?key=wc_order_042zl9V7m4Kkw');
-
-    // await luxcrimeOrderReceivedPage.getAllSuccessfulOrderDetails(success_order_data);
-
-    await flexoIntegration.verifyFlexoConnection(flexo_config);
-    // await flexoIntegration.getLuxcrimeOrderStatusAndData(flexo_config, flexo_response_data, success_order_data);
-    // await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
 
 });
