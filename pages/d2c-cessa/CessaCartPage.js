@@ -117,7 +117,7 @@ class CessaCartPage{
 
     }
 
-    async userCheckAllProductsInTheirCart(cart_item_data) {
+    async userCheckAllProductsInTheirCart(cart_item_data, promotion) {
         console.log(`------------------------------------`);
         console.log(`user Check All Products In Their Cart`);
         console.log(`------------------------------------`);
@@ -242,6 +242,16 @@ class CessaCartPage{
         console.log(`Freebies     : ${typeCount.freebies}`);
         if (typeCount.unknown > 0) console.log(`Unknown      : ${typeCount.unknown}`);
         if (typeCount.error > 0) console.log(`Error        : ${typeCount.error}`);
+
+        // Validate cross-selling product if expected
+        if (promotion.has_cross_sell_product_added === true) {
+            if (typeCount.crossSelling === 0) {
+                console.log(`ERROR: Cross-selling product was added but NOT detected in cart`);
+                throw new Error('Cross-selling product validation failed: Product was added but not found in cart');
+            } else {
+                console.log(`Cross-selling product successfully validated: ${typeCount.crossSelling} product(s) found`);
+            }
+        }
     }
 
     async userCheckFreeProductInCart(promotion){
@@ -383,6 +393,203 @@ class CessaCartPage{
 
         } catch (error) {
             console.error('Error checking coupons:', error);
+            throw error;
+        }
+    }
+
+    async userCheckCrossSellingPromoAvailability(promotion) {
+        console.log(`------------------------------------`);
+        console.log(`user Check Cross Selling Promo Availability`);
+        console.log(`------------------------------------`);
+
+        try {
+            // Check if cross-selling promo section exists
+            const crossSellSection = this.page.locator(this.cross_sell_section);
+            const sectionExists = await crossSellSection.count() > 0;
+
+            if (!sectionExists) {
+                promotion.has_cross_sell_promo = false;
+                console.log(`\nCross-selling promo section not found`);
+                console.log(`Cart is NOT eligible for cross-selling promo`);
+                console.log(`Reason: Cross-selling promo section does not exist`);
+                return;
+            }
+
+            console.log(`\nCross-selling promo section found`);
+
+            // Check if ineligible message exists within the section
+            const ineligibleMessage = crossSellSection.locator(this.cross_sell_ineligible_message);
+            const messageExists = await ineligibleMessage.count() > 0;
+
+            if (messageExists) {
+                promotion.has_cross_sell_promo = false;
+                console.log(`Cross-selling ineligibility message detected`);
+                console.log(`Cart is NOT eligible for cross-selling promo`);
+                console.log(`Reason: Cart does not meet cross-selling promo requirements`);
+            } else {
+                promotion.has_cross_sell_promo = true;
+                console.log(`No ineligibility message found`);
+                console.log(`Cart IS eligible for cross-selling promo`);
+            }
+
+        } catch (error) {
+            console.error('Error checking cross-selling promo availability:', error);
+            promotion.has_cross_sell_promo = false;
+            throw error;
+        }
+    }
+
+    async userAddCrossSellingPromoProduct(promotion) {
+        console.log(`------------------------------------`);
+        console.log(`user Add Cross Selling Promo Product`);
+        console.log(`------------------------------------`);
+
+        // Check eligibility first
+        if (!promotion.has_cross_sell_promo) {
+            console.log(`\nCross-selling promo is not eligible`);
+            console.log(`Skipping cross-selling product addition`);
+            return;
+        }
+
+        try {
+            console.log(`\nCross-selling promo is eligible, proceeding to add product`);
+
+            // Locate cross-selling section
+            const crossSellSection = this.page.locator(this.cross_sell_section).last();
+            await crossSellSection.waitFor({ state: 'visible', timeout: 10000 });
+
+            // Get all cross-selling products
+            const products = crossSellSection.locator(this.cross_sell_product_item);
+            const productCount = await products.count();
+
+            if (productCount === 0) {
+                console.log(`No cross-selling products available`);
+                return;
+            }
+
+            console.log(`Found ${productCount} cross-selling product(s)`);
+            console.log(`Selecting the FIRST product`);
+
+            // Select the first product
+            const selectedProduct = products.first();
+
+            // Detect product type by checking button type
+            const simpleButton = selectedProduct.locator(this.cross_sell_simple_add_to_cart_button);
+            const variableButton = selectedProduct.locator(this.cross_sell_variable_choose_variant_button);
+
+            const isSimple = await simpleButton.count() > 0;
+            const isVariable = await variableButton.count() > 0;
+
+            if (isSimple) {
+                console.log(`\nProduct type: Simple`);
+                console.log(`Clicking ADD TO CART button`);
+
+                await simpleButton.click();
+                // await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+                await this.page.waitForTimeout(5000);
+                await this.page.reload();
+
+                console.log(`Simple product added to cart`);
+
+                promotion.has_cross_sell_product_added = true;
+
+            } else if (isVariable) {
+                console.log(`\nProduct type: Variable`);
+                console.log(`Clicking CHOOSE VARIANT button`);
+
+                await variableButton.click();
+                await this.page.waitForTimeout(2000);
+
+                // Wait for quick view popup to appear
+                const popup = this.page.locator(this.quick_view_popup_container);
+                await popup.waitFor({ state: 'visible', timeout: 10000 });
+                console.log(`Quick view popup opened`);
+
+                // Locate variations table
+                const variationsTable = popup.locator(this.quick_view_variations_table);
+                const tbody = variationsTable.locator('tbody');
+                const variantRows = tbody.locator(this.quick_view_variant_row);
+                const variantCount = await variantRows.count();
+
+                console.log(`\nFound ${variantCount} variant type(s) to select`);
+
+                // Select variants
+                for (let i = 0; i < variantCount; i++) {
+                    const row = variantRows.nth(i);
+
+                    // Get variant type name
+                    const variantLabel = row.locator(this.quick_view_variant_label);
+                    const variantName = await variantLabel.textContent();
+                    console.log(`\n--- Variant ${i + 1}: ${variantName.trim()} ---`);
+
+                    // Get swatch wrapper
+                    const swatchWrapper = row.locator(this.quick_view_variant_swatch_wrapper);
+                    const swatches = swatchWrapper.locator(this.quick_view_variant_swatch_item);
+                    const swatchCount = await swatches.count();
+
+                    console.log(`Available options: ${swatchCount}`);
+
+                    // Find and select first in-stock option
+                    let selected = false;
+                    for (let j = 0; j < swatchCount; j++) {
+                        const swatch = swatches.nth(j);
+
+                        // Check if out of stock by checking if attribute value is "(Unavailable)"
+                        const outOfStockAttr = await swatch.getAttribute('data-wvstooltip-out-of-stock');
+                        const isOutOfStock = outOfStockAttr === '(Unavailable)';
+
+                        if (!isOutOfStock) {
+                            const swatchValue = await swatch.getAttribute('data-value') || await swatch.textContent();
+                            console.log(`Selecting option: ${swatchValue.trim()}`);
+
+                            await swatch.click();
+                            await this.page.waitForTimeout(1000);
+
+                            selected = true;
+                            break;
+                        } else {
+                            const swatchValue = await swatch.getAttribute('data-value') || await swatch.textContent();
+                            console.log(`Skipping out-of-stock option: ${swatchValue.trim()}`);
+                        }
+                    }
+
+                    if (!selected) {
+                        console.log(`Warning: No in-stock option found for ${variantName.trim()}`);
+                    }
+                }
+
+                // Click add to cart button in popup
+                console.log(`\nAll variants selected, adding to cart`);
+                const addToCartButton = popup.locator(this.quick_view_add_to_cart_button);
+                await addToCartButton.click();
+                await popup.waitFor({ state: 'hidden', timeout: 15000 });
+                // await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+                await this.page.waitForTimeout(5000);
+                await this.page.reload();
+
+                promotion.has_cross_sell_product_added = true;
+
+                console.log(`Variable product added to cart`);
+
+            } else {
+                console.log(`\nWarning: Could not determine product type (neither simple nor variable)`);
+                return;
+            }
+
+            // Validate success by checking for cross-sell rule label
+            console.log(`\nValidating cross-selling product addition...`);
+            await this.page.waitForLoadState('networkidle', { timeout: 10000 });
+            const successLabel = this.page.locator(this.cross_sell_rule_label);
+            const labelExists = await successLabel.count() > 0;
+
+            if (labelExists) {
+                console.log(`Cross-selling product successfully added and labeled in cart`);
+            } else {
+                console.log(`Warning: Cross-sell rule label not found, but product may still be added`);
+            }
+
+        } catch (error) {
+            console.error('Error adding cross-selling promo product:', error);
             throw error;
         }
     }

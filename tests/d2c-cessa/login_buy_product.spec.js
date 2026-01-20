@@ -36,7 +36,7 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @cessaLogin @d2cCes
     
     // cart test data
     const cart_item_data = {total_products: 0, product_1_name: '', product_1_price: 0, product_1_qty: 0, product_1_type: '', product_1_has_editable_quantity: false, product_1_has_free_info: false, product_1_has_cross_sell_signal: false};
-    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:''}
+    const promotion = {diskon_ongkir : '', diskon_ongkir_value:'', voucher_name:'', voucher_value:'', has_cross_sell_product_added: false, has_cross_sell_promo: false}
 
     // checkout test data
     const voucher_code = {code:'internaltest', discountValue:''}
@@ -75,7 +75,9 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @cessaLogin @d2cCes
     await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await cessaProductDetailPage.userClickCartIcon();
 
-    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    // await cessaCartPage.userCheckCrossSellingPromoAvailability(promotion);
+    // await cessaCartPage.userAddCrossSellingPromoProduct(promotion);
+    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     await cessaCartPage.userInputAndValidateVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
