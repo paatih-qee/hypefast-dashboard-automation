@@ -13,6 +13,10 @@ let saaSDashboard, env, landingPage, homePage, loginPage, salespersonPage, accou
 
 test.describe.configure({ mode: 'parallel' });
 
+test.use({
+    permissions: ['clipboard-read', 'clipboard-write']
+});
+
 test.beforeEach(async({page}, testInfo)=>
 {
     console.log(`Running ${testInfo.title}`);
@@ -132,7 +136,7 @@ test('Validate add salesperson with existing data ( tags: @melaka-salesperson @n
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.validateInputSalespersonDataIsExist();
 });
 
@@ -271,7 +275,7 @@ test('Validate add salesperson with valid data ( tags: @melaka-salesperson @nigh
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.CloseSuccessAddSalespersonPopup();
     await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
 });
@@ -304,7 +308,7 @@ test('add salesperson with valid data on tim sales page then subaccount accept t
     await homePage.goToSalespersonMenu();
     // add salesperson
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.CloseSuccessAddSalespersonPopup();
     await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
     await salespersonPage.validateCantActiveToggleSalesperson(salesperson.name);
@@ -464,7 +468,7 @@ test('Parent account add new salesperson when sub account already reach the limi
     await editProfilePage.validateSubaccountAlsoDeleted(salesperson);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.CloseSuccessAddSalespersonPopup();
     await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
     await homePage.clickEditProfileMenu();
@@ -485,7 +489,7 @@ test('Parent account delete inactive status salesperson via Tim sales page then 
     await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.DirectToSubaccountPageButton();
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
@@ -533,7 +537,7 @@ test('Parent account delete inactive status salesperson via subaccount page ( ta
     await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.CloseSuccessAddSalespersonPopup();
     // Sub account page -> delete
     await homePage.clickEditProfileMenu();
@@ -547,7 +551,7 @@ test('Parent account delete inactive status salesperson via subaccount page ( ta
     await homePage.goToSalespersonMenu();
     await salespersonPage.validateDataInSalesperson(salesperson);
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.CloseSuccessAddSalespersonPopup();
     await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
     await homePage.clickEditProfileMenu();
@@ -575,7 +579,7 @@ test('[DEFECT SANS-573] Parent account delete salesperson via tim sales page whe
     await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.CloseSuccessAddSalespersonPopup();
     await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
     await homePage.clickKeluarMenu();
@@ -631,7 +635,7 @@ test('Parent account delete salesperson via subaccount page when salespersons su
     await loginPage.loginWithCertainAccountToSaaSDashboard(ParentAccount.email, ParentAccount.password);
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.DirectToSubaccountPageButton();
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
@@ -686,7 +690,7 @@ test('Salespersons subaccount delete theirself via tim sales page when has acces
     await homePage.goToSalespersonMenu();
     await salespersonPage.clickAddSalespersonButton();
     console.log(salesperson.name);
-    await salespersonPage.validateAddSalespersonWithValidData(salesperson);
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
     await salespersonPage.DirectToSubaccountPageButton();
     await editProfilePage.validateDisclaimerPopUp();
     await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson);
@@ -725,3 +729,94 @@ test('Salespersons subaccount delete theirself via tim sales page when has acces
     await salespersonPage.clickConfirmDelete(salesperson);
     await salespersonPage.validateDeleteTheirSelf();
 })
+
+test('HQ add new salesperson and validate the salesperson is not displayed in branch account ( tags: @hq-creates-tim-sales )', async ({page})=>
+{
+    const account = {email:'cessanatural2@gmail.com', password:'masuk123'}
+    const organization_data = {organization_name: 'Cessa', branch_name: 'Cessa Pusat'}
+    const headquarter_data = {email:'headquartercessa@gmail.com', password:'masuk123'}
+    const salesperson = {
+        name: await randomizer.RandomName(), 
+        phone: await randomizer.RandomPhoneNumber(), 
+        email: await randomizer.RandomEmail()
+    }
+    
+    test.slow()
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    await homePage.goToTimSalesMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
+    await salespersonPage.validateLocationOnTimSalesPage(organization_data, salesperson);
+    // Checking sales data matched in subaccount page
+    await loginPage.goToSubAccountTabProfilePage(); 
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson)
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    await homePage.clickKeluarMenu();
+
+    //login as a branch to validate salesperson from HQ is not displayed
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await salespersonPage.validateHqSalesNotDisplayed(salesperson);
+
+    //login as an HQ to delete salesperson
+    await homePage.clickKeluarMenu();
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    await homePage.goToTimSalesMenu();
+    await salespersonPage.deleteSalesperson(salesperson);
+    await salespersonPage.validateDeletePopUp(salesperson);
+    await salespersonPage.clickConfirmDelete(salesperson);
+    await salespersonPage.validateDeleteSalespersonSuccess(salesperson);
+});
+
+test('Branch add new salesperson and validate the salesperson is also displayed in HQ account ( tags: @branch-creates-tim-sales )', async ({page})=>
+{
+    const account = {email:'cessanatural2@gmail.com', password:'masuk123'}
+    const organization_data = {organization_name: 'Cessa', branch_name: 'Cessa 1'}
+    const headquarter_data = {email:'headquartercessa@gmail.com', password:'masuk123'}
+    const salesperson = {
+        name: await randomizer.RandomName(), 
+        phone: await randomizer.RandomPhoneNumber(), 
+        email: await randomizer.RandomEmail(), 
+    }
+    
+    test.slow()
+    // Go to login page
+    await loginPage.goToLoginPage();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.clickAddSalespersonButton();
+    await salespersonPage.addNewSalespersonWithValidData(salesperson);
+    await salespersonPage.validateFirstAddSalespersonSuccess(salesperson);
+   // Checking sales data matched in subaccount page
+    await loginPage.goToSubAccountTabProfilePage(); 
+    await editProfilePage.validateDisclaimerPopUp();
+    await editProfilePage.validateSubaccountSameWithSalespersonData(salesperson)
+    await editProfilePage.validateStatusSubaccount(salesperson, salesperson.status = 'Menunggu Konfirmasi')
+    await homePage.clickKeluarMenu();
+
+    //login as an HQ to validate salesperson from branch is displayed
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    await salespersonPage.validateBranchSalesIsDisplayed(salesperson);
+    await salespersonPage.validateHqPermissionOnBranchSalesData();
+    await salespersonPage.validateLocationOnTimSalesPage(organization_data, salesperson);
+    await salespersonPage.headquarterFilterSalesByBranch(organization_data);
+    await salespersonPage.verifyLocationHasBeenFilteredOnTimSalesPage (organization_data);
+
+    //login as branch to delete salesperson
+    await homePage.clickKeluarMenu();
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToSalespersonMenu();
+    await salespersonPage.deleteSalesperson(salesperson);
+    await salespersonPage.validateDeletePopUp(salesperson);
+    await salespersonPage.clickConfirmDelete(salesperson);
+    await salespersonPage.validateDeleteSalespersonSuccess(salesperson);
+
+    //login as an HQ to validate salesperson is deleted
+    await homePage.clickKeluarMenu();
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    await salespersonPage.validateHqSalesNotDisplayed(salesperson);
+});
+

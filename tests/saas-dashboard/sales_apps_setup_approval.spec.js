@@ -160,7 +160,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await salesAppsSetupApprovalPage.userTurnOffPersetujuanPesanan();
 });
 
-test('User setup approval data and apply minimum transaction in level 2 and level 3 ( tags: @sales-apps-setup-approval-smoketest @case-2-setup-approval @flacky-test-only)', async ({page})=>
+test('User setup approval data for branch and HQ and apply minimum transaction in level 2 and level 3 ( tags: @sales-apps-setup-approval-smoketest @case-2-setup-approval @flacky-test-only)', async ({page})=>
 {
     //approver account (should have access for persetujuan pesanan menu)
     const account = {email:'akbar.jati+5@hypefast.id', password:'Masuk123!'}
@@ -168,7 +168,7 @@ test('User setup approval data and apply minimum transaction in level 2 and leve
     const sales = {email:'salessatu@gmail.com', password:'masuk123', name: 'sales satu'}
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8029-b2b-automation-sales-apps', name:'B2B Automation Sales Apps'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
-    const approval_data ={approver_name_1: 'approver one automation', approver_name_2: 'approver two automation', approver_name_3: 'approver three automation', nilai_transaksi_level2: '100000', nilai_transaksi_level3: '200000'}
+    const approval_data ={approver_name_1: 'approver one automation', approver_name_2: '(Pusat) HQ HDN Subacc 1', approver_name_3: '(Pusat) (Salesperson) HQ HDN Sales 2', nilai_transaksi_level2: '100000', nilai_transaksi_level3: '200000'}
     
     test.slow();
     await loginPage.goToLoginPage();

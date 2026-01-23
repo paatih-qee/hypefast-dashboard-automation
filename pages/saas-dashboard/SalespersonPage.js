@@ -60,7 +60,9 @@ constructor(page){
     // delete confirmation pop up
     this.delete_confirmation_title = `[data-testid="__title"]`
     this.delete_confirmation_button = `[data-testid="store-salesperson__button__cancel__remove-salesperson"]`
-
+    
+    this.filter_location_button = '[data-testid="sales-branch-filter__button__branch-filter"]';
+    this.tim_sales_branch_name_label = '[data-testid="store-salesperson__branch-name-label"]';
 }
 
 async validateSalespersonPageTitle(){
@@ -201,6 +203,9 @@ async cancelToExportSalespersonPerformanceReport(){
 }
 
 async clickAddSalespersonButton(){
+    console.log("Click Add Salesperson Button");
+
+    await this.page.waitForSelector(this.salesperson_list_add_button); 
     await this.page.click(this.salesperson_list_add_button, {timeout: 10000});
     await this.page.waitForSelector(this.popup_form_salesperson_title);
     await expect(this.page.locator(this.popup_form_salesperson_title)).toHaveText('Data Sales')
@@ -211,7 +216,9 @@ async clickAddSalespersonButton(){
     await expect(this.page.locator(this.popup_form_salesperson_email_field)).toBeVisible();
 }
 
-async validateAddSalespersonWithValidData(salesperson){
+async addNewSalespersonWithValidData(salesperson){
+    console.log("Add New Salesperson With Valid Data");
+
     await this.page.fill(this.popup_form_salesperson_name_field, salesperson.name);
     await this.page.fill(this.popup_form_salesperson_phone_field, salesperson.phone);
     await this.page.fill(this.popup_form_salesperson_email_field, salesperson.email);
@@ -372,21 +379,51 @@ async deleteSalesperson(salesperson){
 }
 
 async validateFirstAddSalespersonSuccess(salesperson){
+    console.log("=========================================");
+    console.log("Validate Add Salesperson Success");
+    console.log("=========================================");
+
     await this.page.waitForSelector(this.success_add_snackbar);
     await expect(this.page.locator(this.success_add_snackbar)).toHaveText(`Tambah Sales ${salesperson.name} berhasil!`)
+    console.log(`Success snackbar displayed: "Tambah Sales ${salesperson.name} berhasil!"`);
 
     let sales_name = await this.getSalesNameInList();
+    console.log(`Found ${sales_name.length} salesperson in the list`);
+    
+    let salesperson_found = false;
+
     for (let i = 0; i < sales_name.length; i++)  {
         if (sales_name[i] === salesperson.name) {
             let index = i;
+            salesperson_found = true;
+
+            console.log(`Found salesperson "${salesperson.name}" at index ${index}`);
+
             await expect(this.page.locator(this.salesperson_list_name).nth(index)).toHaveText(salesperson.name);
-            await expect(this.page.locator(this.salesperson_list_phone).nth(index)).toHaveText(`0${salesperson.phone}`);
+            console.log(`Salesperson name validated: "${salesperson.name}"`);
+
+            await expect(this.page.locator(this.salesperson_list_phone).nth(index)).toHaveText(`${salesperson.phone}`);
+            console.log(`Salesperson phone validated: "${salesperson.phone}"`);
+
             await expect(this.page.locator(this.salesperson_list_total_order).nth(index)).toHaveText('0');
+            console.log(`Salesperson total order validated: "0"`);
+
             await expect(this.page.locator(this.salesperson_list_total_sales).nth(index)).toHaveText('Rp0');
+            console.log(`Salesperson total sales validated: "Rp0"`);
+
             await expect(this.page.locator(this.salesperson_list_status).nth(index)).toHaveText('Non Aktif');
+            console.log(`Salesperson status validated: "Non Aktif"`);
+
             await expect(this.page.locator(this.salesperson_list_toggle_button).nth(index)).toHaveAttribute('aria-checked','false');
-            await this.page.waitForTimeout(5000);
+            console.log(`Salesperson toggle button validated: "false"`);
+
+            await this.page.waitForTimeout(2000);
+            return;
         }
+    }
+
+    if (!salesperson_found) {
+        throw new Error(`Salesperson "${salesperson.name}" not found in the list after successful creation`);
     }
 }
 
@@ -476,6 +513,195 @@ async clickConfirmDelete(){
 
 async clickCancelDelete(){
     await this.page.click(this.delete_confirmation_button + ">> nth=0")
+}
+
+async headquarterFilterSalesByBranch(organization_data){
+    await this.page.waitForTimeout(1000);
+    
+    // Click on location filter button
+    await this.page.waitForSelector(this.filter_location_button, { state: 'visible' });
+    await this.page.click(this.filter_location_button);
+    await this.page.waitForTimeout(1000);
+    console.log("User click Location Filter button");
+
+    // Select a location from the dropdown
+    const location_filter_option = `xpath=//p/span[text()="${organization_data.branch_name}"]`;
+            
+    // Wait and click the matching option
+    await this.page.waitForTimeout(500);
+    const location_option = this.page.locator(location_filter_option);
+    
+    if (await location_option.isVisible()) {
+        await location_option.click();
+        console.log("User select location: " + organization_data.branch_name);
+    } else {
+        throw new Error("Location '" + organization_data.branch_name + "' not found in filter options");
+    }
+}
+
+async verifyLocationHasBeenFilteredOnTimSalesPage(organization_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP verifyLocationHasBeenFilteredOnTimSalesPage-----");
+        console.log("=========================================");
+        // Verify that the location filter is applied
+
+        await this.page.waitForTimeout(1500);
+        const selected_location = await this.page.textContent(this.filter_location_button);
+        console.log("Verified location filter applied: " + selected_location);
+        expect(selected_location).toContain(organization_data.branch_name);
+
+        await this.page.waitForTimeout(1000);
+
+        // Get all branch name labels from displayed catalogs
+        const branch_labels = await this.page.$$(this.tim_sales_branch_name_label);
+        
+        console.log(`Verifying ${branch_labels.length} catalog(s) have correct branch name`);
+        
+        let all_catalogs_valid = true;
+        let invalid_branches = [];
+        
+        const expected_branch_name = organization_data.branch_name.trim();
+        for (const branch_label of branch_labels) {
+            const branch_name_text = await branch_label.textContent();
+            const actual_branch_name = branch_name_text.trim();
+            
+            if (actual_branch_name !== expected_branch_name) {
+                all_catalogs_valid = false;
+                invalid_branches.push(actual_branch_name);
+                console.log(`ERROR: Found catalog with wrong branch name: "${actual_branch_name}"`);
+            } else {
+                console.log(`✓ Catalog with correct branch name: "${actual_branch_name}"`);
+            }
+        }
+        
+        if (!all_catalogs_valid) {
+            throw new Error(
+                `Filter validation failed! Expected all catalogs to have branch "${expected_branch_name}", ` +
+                `but found ${invalid_branches.length} catalog(s) with wrong branch: [${invalid_branches.join(', ')}]`
+            );
+        }
+        
+        console.log(`All ${branch_labels.length} catalog(s) belong to branch: "${expected_branch_name}"`);
+    }
+
+async validateLocationOnTimSalesPage(organization_data, salesperson){
+    console.log("Validate location on tim sales page")
+    await this.page.waitForTimeout(1000);
+    
+    // Get all salesperson names in the list
+    const sales_names = await this.getSalesNameInList();
+    
+    let salesperson_found = false;
+    
+    // Find the matching salesperson by name
+    for (let i = 0; i < sales_names.length; i++) {
+        if (sales_names[i] === salesperson.name) {
+            const index = i;
+            salesperson_found = true;
+            
+            console.log(`Found salesperson: ${salesperson.name} at index ${index}`);
+            
+            // Validate branch name for this specific salesperson
+            const branch_name_text = await this.page.locator(this.tim_sales_branch_name_label).nth(index).textContent();
+            
+            if (branch_name_text === organization_data.branch_name) {
+                console.log(`Salesperson "${salesperson.name}" has correct branch name: "${branch_name_text}"`);
+            } else {
+                throw new Error(
+                    `Branch name validation failed for salesperson "${salesperson.name}"! ` +
+                    `Expected: "${organization_data.branch_name}", but got: "${branch_name_text}"`
+                );
+            }
+            break;
+        }
+    }
+ 
+    console.log(`Salesperson "${salesperson.name}" belongs to branch "${organization_data.branch_name}"`);
+}
+
+async validateHqSalesNotDisplayed(salesperson){
+    console.log("Validate HQ sales not displayed on branch tim sales page")
+    await this.page.waitForTimeout(1000);
+    
+    // Get all salesperson names in the list
+    const sales_names = await this.getSalesNameInList();
+    
+    // Check that the HQ salesperson is not in the list
+    if (!sales_names.includes(salesperson.name)) {
+        console.log(`HQ Salesperson "${salesperson.name}" is correctly not displayed in the sales apps.`);
+    } else {
+        throw new Error(`HQ Salesperson "${salesperson.name}" should not be displayed in the sales apps!`);
+    }   
+}
+
+async validateBranchSalesIsDisplayed(salesperson){
+    console.log("Validate branch sales displayed on branch tim sales page")
+    await this.page.waitForTimeout(1000);
+    
+    // Get all salesperson names in the list
+    const sales_names = await this.getSalesNameInList();
+    
+    // Check that the branch salesperson is in the list
+    if (sales_names.includes(salesperson.name)) {
+        console.log(`Branch Salesperson "${salesperson.name}" is correctly displayed in the sales apps.`);
+    } else {
+        throw new Error(`Branch Salesperson "${salesperson.name}" should be displayed in the sales apps!`);
+    }   
+}
+
+async validateHqPermissionOnBranchSalesData(){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP validateHqPermissionOnBranchSalesData-----");
+    console.log("=========================================");
+    
+    await this.page.waitForTimeout(1000);
+    
+    // Get all branch labels
+    const branch_labels = await this.page.$$(this.tim_sales_branch_name_label);
+    
+    console.log(`Checking ${branch_labels.length} salesperson(s) for HQ permission validation`);
+
+    if (branch_labels.length === 0) {
+        throw new Error("No salesperson found in the list. Expected at least 1 salesperson to validate HQ permissions.");
+    }
+    
+    // Loop through each salesperson
+    for (let i = 0; i < branch_labels.length; i++) {
+        const branch_name_text = await branch_labels[i].textContent();
+        const trimmed_branch_name = branch_name_text.trim();
+        
+        const delete_button = this.page.locator(this.salesperson_list_delete_button).nth(i);
+        const is_delete_button_visible = await delete_button.isVisible();
+        
+        // Check if branch name contains "Pusat"
+        if (trimmed_branch_name.includes("Pusat")) {
+            console.log(`Checking salesperson at index ${i} with branch: "${trimmed_branch_name}"`);
+            
+            // Validate that delete button is visible for "Pusat" salesperson
+            if (!is_delete_button_visible) {
+                throw new Error(
+                    `Delete button should be visible for salesperson with branch "${trimmed_branch_name}" (contains "Pusat"), ` +
+                    `but it is NOT visible at index ${i}`
+                );
+            }
+            
+            console.log(`✓ Delete button is correctly visible for salesperson with branch: "${trimmed_branch_name}"`);
+        } else {
+            console.log(`Checking salesperson at index ${i} with branch: "${trimmed_branch_name}"`);
+            
+            // Validate that delete button is NOT visible for non-"Pusat" salesperson
+            if (is_delete_button_visible) {
+                throw new Error(
+                    `Delete button should NOT be visible for salesperson with branch "${trimmed_branch_name}" (does not contain "Pusat"), ` +
+                    `but it is visible at index ${i}`
+                );
+            }
+            
+            console.log(`✓ Delete button is correctly hidden for salesperson with branch: "${trimmed_branch_name}"`);
+        }
+    }
+    
+    console.log("HQ permission validation completed successfully");
 }
 
 }

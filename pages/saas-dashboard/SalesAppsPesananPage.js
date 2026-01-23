@@ -99,7 +99,7 @@ class salesAppsPesananPage{
         expect(order_id).toEqual(OrderData.Order_id);
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
         console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual('Disetujui');
+        expect(order_status).toEqual('Disetujui: -');
 
         await expect(this.page.locator(this.approve_button + '>> nth=0')).not.toBeVisible();
         await expect(this.page.locator(this.reject_button + '>> nth=0')).not.toBeVisible();
@@ -204,6 +204,16 @@ class salesAppsPesananPage{
         const customer_name = await this.page.textContent(this.customer_name_in_list);
         console.log("Customer Name in list: " + customer_name);
         expect(customer_name).toEqual(CustomerData.name);
+
+        //check salesperson name if there is CustomerData.sels_name
+        const salesperson_name = await this.page.textContent(this.salesperson_name_in_list);
+        if (CustomerData.sels_name !== '') {
+            console.log("Dibuat oleh sales: " + CustomerData.sels_name);
+            expect(salesperson_name).toEqual(`Dibuat oleh: ${CustomerData.sels_name}`);
+        } else {
+            console.log("Tidak ada data salesperson yang terisi");
+            expect(salesperson_name).toHaveText('Dibuat oleh: -');
+        }
 
         const order_id = await this.page.textContent(this.order_id_in_list);
         console.log("Order ID in list: " + order_id);
@@ -1054,6 +1064,15 @@ class salesAppsPesananPage{
 
         expect(this.page.locator(this.dropshipper_label_on_salesapp_list)).toHaveText("DROPSHIP");
         console.log("Dropship label sudah ditampilkan");
+    }
+
+    async headquarterValidateBranchLabelOnSalesApp(organization_data){
+        console.log("=========================================");
+        console.log("------ANDA BERADA DI STEP headquarterValidateBranchLabelOnSalesApp-----");
+        console.log("=========================================");
+
+        expect(this.page.locator(this.branch_label_on_salesapp_list)).toHaveText(organization_data.branch_name);
+        console.log("Branch label sudah ditampilkan");
     }
 }
 module.exports = { salesAppsPesananPage };

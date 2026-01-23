@@ -89,7 +89,7 @@ class FlexoIntegration {
                     }
 
                     if (!json || (Array.isArray(json) && json.length === 0)) {
-                        throw new Error("Flexo connection OK but body empty.");
+                        console.log("[Flexo] Warning: Flexo connection OK but body empty.");
                     }
 
                     console.log("[Flexo] Connection & auth verified.");

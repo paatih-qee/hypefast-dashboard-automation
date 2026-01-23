@@ -1329,7 +1329,7 @@ test('Sales person change product price and apply voucher diskon produk nominal 
         price_gap_custom_price_product2: '',
         harga_sebelum_diubah1 : 0,
         harga_sebelum_diubah2 : 0,
-        custom_product_discount_percentage1 : 5, //misal 5%
+        custom_product_discount_percentage1 : 3, //misal 5%
         custom_product_discount_percentage2 : 0,
         product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
         product_discount_amount_after_calculation_percentage_2 : 0, //diisi dengan hasil perhitungan
@@ -1387,6 +1387,7 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.userChooseSalesName(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
@@ -3107,6 +3108,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
 
+    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
     await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
@@ -3129,7 +3131,7 @@ test('JUBELIO Buyer buy product in catalog using promotion + Voucher service fee
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
 
     // //choice payment page
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.buyervalidatingFirstProduct(ProductData)
     await melakaCatalogOrderConfirmationPage.buyervalidatingScondProduct(ProductData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
@@ -3589,8 +3591,8 @@ test('Sales person change product price and apply voucher diskon produk - approv
         varian_product_name1 : 'Kopi Enak', 
         product_sku1:'', 
         quantity1:'1', 
-        product_name2:'New Air Jordan', 
-        varian_product_name2 : 'New Air Jordan', 
+        product_name2:'Air Jordan 1 Low', 
+        varian_product_name2 : 'Air Jordan 1 Low', 
         product_sku2:'', 
         quantity2:'1',
         nominal_discount1:'',
@@ -3663,7 +3665,7 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     
-    //await myOrderPage.syncdata(ProductData)
+    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)

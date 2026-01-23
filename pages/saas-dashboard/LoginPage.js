@@ -347,5 +347,35 @@ async loginViaCatalogBuyerPage(email, password, url){
     await expect(this.page).toHaveURL(url);
 }
 
+async loginAsHeadquarterUser(email, password) {
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP loginAsHeadquarterUser-----");
+    console.log("=========================================");
+
+    await this.page.waitForSelector(this.email_text_field, { state: 'visible', timeout: 10000 });
+
+    await this.page.fill(this.email_text_field, email);
+    await this.page.fill(this.kata_sandi_text_field, password);
+    await this.page.click(this.login_button);
+}
+
+async goToProfileDashboardPage() {
+    // log browser version
+    const browserVersion = this.page.context().browser().version();
+    console.log(`Browser Version: ${browserVersion}`);
+    // go to profile dashboard
+    await this.page.goto('https://dashboard.staging.melaka.io/account/profile', {waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.waitForTimeout(2000);
+}
+
+async goToSubAccountTabProfilePage() {
+    // log browser version
+    const browserVersion = this.page.context().browser().version();
+    console.log(`Browser Version: ${browserVersion}`);
+    // go to profile dashboard
+    await this.page.goto('https://dashboard.staging.melaka.io/account/profile?tab=subaccount', {waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.waitForTimeout(2000);
+}
+
 }
 module.exports = {LoginPage};

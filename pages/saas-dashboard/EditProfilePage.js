@@ -454,6 +454,8 @@ class EditProfilePage {
     const emailSelector = `${this.email_akun_text}`;
     await expect(this.page.locator(nameSelector).nth(index)).toHaveText(`${salesperson.name}`);
     await expect(this.page.locator(emailSelector).nth(index)).toHaveText(`${salesperson.email}`);
+
+    console.log("Validated subaccount data matches salesperson data");
 }
 
 async validateSubaccountAlsoDeleted(salesperson){

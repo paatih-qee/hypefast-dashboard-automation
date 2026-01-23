@@ -118,6 +118,8 @@ constructor(page) {
     this.custom_order_discount = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson-order-discount__amount"]'
     this.custom_order_discount_label = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson-order-discount__label"]'
     this.custom_product_discount = '[data-testid="catalog-melaka-promotion_buyer_checkout__salesperson-product-discount__value"]'
+  
+    this.sales_name_dropdown_list = '[data-testid="catalog-melaka-promotion__list__salesperson-name"]'
   }
 
   async calculatetotalDiscount(VoucherData, OrderData, PaymentMetode){
@@ -553,7 +555,7 @@ constructor(page) {
   }
 
 
-  async  selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate){
+  async selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate){
     console.log("")
     console.log(" --------------- ada ada di step : selsValidatFirstproductinCheckout -----------------")
     await this.page.waitForTimeout(6000); 
@@ -1866,6 +1868,48 @@ async salesValidateSalesNameField(CustomerData) {
       throw new Error(`Sales name tidak sesuai! Ditemukan "${sales_name_value}", seharusnya "${CustomerData.sels_name}"`);
     }
     console.log("Sales name field sudah sesuai dengan akun sales yang login.");
+  }
+
+async userChooseSalesName(CustomerData) {
+    console.log("")
+    console.log("----------- anda ada di step : userChooseSalesName ------------")
+    console.log("")
+
+    // Click on sales name field to open dropdown
+    await this.page.click(this.sales_name_field);
+    await this.page.waitForTimeout(500);
+    
+    // Get all dropdown options
+    const dropdown_options = await this.page.$$(this.sales_name_dropdown_list);
+    
+    let sales_found = false;
+    
+    for (const option of dropdown_options) {
+        const option_text = await option.textContent();
+        
+        if (option_text === CustomerData.sels_name) {
+            await option.click();
+            sales_found = true;
+            console.log("Selected sales name from dropdown: " + CustomerData.sels_name);
+            break;
+        }
+    }
+    
+    if (!sales_found) {
+        throw new Error(`Sales name "${CustomerData.sels_name}" not found in dropdown options`);
+    }
+    
+    await this.page.waitForTimeout(1000);
+    
+    // Validate that the field shows correct sales name
+    const sales_name_value = await this.page.inputValue(this.sales_name_field);
+    console.log("Sales name (after selection):", sales_name_value);
+
+    if (sales_name_value !== CustomerData.sels_name) {
+        throw new Error(`Sales name tidak sesuai setelah pemilihan! Ditemukan "${sales_name_value}", seharusnya "${CustomerData.sels_name}"`);
+    }
+    
+    console.log("Sales name field sudah sesuai setelah pemilihan.");
   }
 }
 

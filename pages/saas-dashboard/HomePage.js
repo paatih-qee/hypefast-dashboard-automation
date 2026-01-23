@@ -255,6 +255,9 @@ class HomePage {
     // pengaturan menu
     this.pengaturan_menu = '[data-testid="home__menu__settings"]';
     this.persetujuan_pesanan_submenu = '[data-testid="home__submenu__settings-approvals"]';
+
+    this.organization_name_label = '[data-testid="organization-label__text__organization-name"]';
+    this.branch_name_label = '[data-testid="organization-label__text__branch-name"]';
   }
 
   async userGoToProductSubMenu(){
@@ -2054,6 +2057,25 @@ class HomePage {
         await this.page.waitForTimeout(1000); 
     
         console.log(`----------- Successfully open Melaka Catalog Menu URL-------------`);
+  }
+
+  async verifyOrganizationNameOnHeader(organization_data){
+    await expect(this.page.locator(this.organization_name_label)).toBeVisible();
+    await expect(this.page.locator(this.organization_name_label)).toHaveText(organization_data.organization_name)
+  }
+
+  async verifyBranchNameOnHeader(organization_data){
+    await expect(this.page.locator(this.branch_name_label)).toBeVisible();
+    await expect(this.page.locator(this.branch_name_label)).toHaveText(organization_data.branch_name);
+  }
+
+  async goToTimSalesMenu() {
+    // Go to tim sales Menu
+    await this.page.waitForTimeout(2000);
+    await this.page.waitForSelector(this.salesperson_submenu);
+    await this.page.click(this.salesperson_submenu);
+    await expect(this.page).toHaveURL(/.\/salesperson/);
+    console.log('Open the Tim Sales Menu');
   }
 }
 

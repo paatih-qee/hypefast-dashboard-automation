@@ -1406,6 +1406,7 @@ async openCatalogPromotionBuyer(catalog_url) {
     console.log('Catalog url = '+catalog_url)
     await this.page.goto(catalog_url, {timeout:60000});
     console.log(`Successfully open URL`);
+    await this.page.waitForTimeout(2000);
 }
 
 async validateDefaultCatalogBuyerPage(store_name, catalog_name, total_sku) {

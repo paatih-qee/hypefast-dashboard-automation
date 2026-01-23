@@ -6,7 +6,7 @@ const randomizer = require('../../helper/randomizer_user_saas');
 const { MyBalancePage } = require('../../pages/saas-dashboard/MyBalancePage');
 
 let apiContext2, login2, catalog, myBalancePage
-let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, salesAppsLoginPage, salesAppsCatalogPage, env;
+let saaSDashboard, loginPage, homePage,melakaCatalogPromotionPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, salesAppsLoginPage, salesAppsCatalogPage, editProfilePage, env;
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -37,6 +37,7 @@ test.beforeEach(async({page}, testInfo)=>
     melakaCatalogOrderConfirmationPage = saaSDashboard.getMelakaCatalogOrderConfirmationPage();
     salesAppsLoginPage = saaSDashboard.getSalesAppsLoginPage();
     salesAppsCatalogPage = saaSDashboard.getSalesAppsCatalogPage();
+    editProfilePage = saaSDashboard.getEditProfilePage();
 
     env = process.env.ENV;
 });
@@ -210,4 +211,63 @@ test('Validate Create catalog when seller has no bank account ( tags: @kat1 @e2e
     await melakaCatalogPromotionCreatePage.validateBankTransferIsUnavailable();
     await melakaCatalogPromotionCreatePage.clickHubungkanAkunBankSekarang();
     await myBalancePage.validateNoBankAccount();
+});
+
+test('Branch creates catalog and validate the catalog displayed in HQ sales apps ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e @branch-creates-catalog )', async ({page})=>
+{
+    const account = {email:'cessanatural2@gmail.com', password:'masuk123'}
+    const organization_data = {organization_name: 'Cessa 1', branch_name: 'Cessa 1 Cessa 2'}
+    const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
+    const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', catalog_type: 'B2B'}
+    const product = {product_name:'Cessa 4in1 Face & Body Lotion', product_parent:'mounting', collection:'CVT Part' }
+    const headquarter_data = {email:'headquartercessa@gmail.com', password:'masuk123'}
+
+    // Go to login page
+    await loginPage.goToLoginPage();
+    // Login using verified email
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    // access to melaka catalog promotion menu
+    await homePage.goToMelakaCatalogMenu()
+    // Click add catalog button from melaka catalog promotion page
+    await melakaCatalogPromotionPage.clickAddCatalogButton();
+    // Create catalog without discount
+    await melakaCatalogPromotionCreatePage.chooseCatalogType(catalog_data);
+    await melakaCatalogPromotionCreatePage.inputCatalogName(await catalog_data.catalog_name);
+    // Select shipment method
+    await melakaCatalogPromotionCreatePage.selectShipmentOption('Custom');
+    await melakaCatalogPromotionCreatePage.selectManualShipmentOptions(['Manual Shipment','No Shipment']);
+    // Select payment method
+    await melakaCatalogPromotionCreatePage.selectManualPayment();
+    await melakaCatalogPromotionCreatePage.selectManualPaymentOptions(['Tunai','Pembayaran Tempo']);
+
+    await melakaCatalogPromotionCreatePage.chooseStockAvailableTogleOn();
+    await melakaCatalogPromotionCreatePage.chooseStockNotZeroTogleOn();
+    await melakaCatalogPromotionCreatePage.chooseViewSkuTogleOn();
+
+    await melakaCatalogPromotionCreatePage.clickChooseProductSkuButton();
+    await melakaCatalogPromotionCreatePage.chooseProductNonVarianinPopupAddProduct(product);
+    await melakaCatalogPromotionCreatePage.clickSaveButtonFromMasterSkuPopup();
+
+    await melakaCatalogPromotionCreatePage.clickSaveCatalogButton();
+    await melakaCatalogPromotionCreatePage.verifyCatalogTypeLabelOnCard(catalog_data);
+    await homePage.clickKeluarMenu();
+    
+    // make sure b2b catalog displayed in sales apps
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    await salesAppsCatalogPage.userClickCatalogTab();
+    await salesAppsCatalogPage.verifyCatalogDisplayedInSalesApps(catalog_data);
+    await salesAppsCatalogPage.verifyBranchNameOnCatalogTab(catalog_data);
+    await salesAppsCatalogPage.userFiltersLocationOnSalesApps(organization_data);
+    await salesAppsCatalogPage.verifyLocationHasBeenFilteredOnCatalogTab(organization_data);
+
+    //go to profile page to logout
+    await loginPage.goToProfileDashboardPage();
+    await editProfilePage.clickLogoutButton();
+    //login back as branch user
+    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
+    await homePage.goToMelakaCatalogMenu()
+    //delete catalog
+    await homePage.goToKatalogURL();
+    await melakaCatalogPromotionCreatePage.deleteCatalog(catalog_data);
 });
