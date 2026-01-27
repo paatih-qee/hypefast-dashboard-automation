@@ -57,7 +57,7 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cCessa @ce
     await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await cessaProductDetailPage.userClickCartIcon();
 
-    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     await cessaCartPage.userAppliedVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
@@ -119,7 +119,7 @@ test('NON-LOGIN | PRODUCTION-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cCessa 
     await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await cessaProductDetailPage.userClickCartIcon();
 
-    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     // await cessaCartPage.userAppliedVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();

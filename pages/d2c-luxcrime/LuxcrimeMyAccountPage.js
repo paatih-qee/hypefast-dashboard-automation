@@ -13,7 +13,7 @@ class LuxcrimeMyAccountPage{
         this.penukaran_order_button = '[class="woocommerce-button button exchange"]';
         this.konfirmasi_batalkan_order_button = '[id="wc-cancel-order-confirm-btn"]';
         this.order_status = '[class="order-status"]';
-        this.total_order_price = '[class="woocommerce-Price-amount amount"]';
+        this.total_order_price = '[class="woocommerce-table woocommerce-table--order-details shop_table order_details"] tr:nth-last-child(3) span.woocommerce-Price-amount.amount';
         this.snackbar = '[class="content-wrapper"]';
 
         // order detail
@@ -264,10 +264,11 @@ class LuxcrimeMyAccountPage{
             // Validasi Order Status
             const orderStatus = await this.page.locator(this.order_detail_order_status).textContent();
             expect(orderStatus.trim()).toBe('Cancelled');
+            success_order_data.meta.order_status = 'cancelled'; // update status order di test data
             console.log(`✓ Order Status: ${orderStatus.trim()}`);
 
             // Validasi Total Order
-            const totalOrder_text = await this.page.locator(this.total_order_price).nth(5).textContent();
+            const totalOrder_text = await this.page.locator(this.total_order_price).textContent();
             const totalOrder = totalOrder_text.replace('Rp', '').replace(/\./g, '').trim();
             expect(parseInt(totalOrder)).toBe(parseInt(success_order_data.totals.total));
             console.log(`✓ Total Order: Rp${totalOrder}`);

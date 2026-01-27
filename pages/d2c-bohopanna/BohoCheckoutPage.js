@@ -88,15 +88,28 @@ class BohoCheckoutpage{
         }
     }
     
-    async userClickCODPaymentMethod(){  
+    async userClickCODPaymentMethod() {
         console.log(`------------------------------------`);
         console.log(`user Click COD Payment Method`);
         console.log(`------------------------------------`);
-        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        await this.page.waitForTimeout(2000); 
-        await this.page.locator(this.payment_metode_section).nth(1).click();
-        await this.page.waitForTimeout(2000);
-        console.log(`COD payment method clicked`);
+
+        const paymentSection = this.page.locator('#payment');
+        const paymentOverlay = paymentSection.locator('.blockUI.blockOverlay');
+
+        // Pastikan tidak ada overlay sebelum interaksi
+        await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
+
+        // Target COD secara eksplisit, bukan posisi
+        const codPaymentRadio = this.page.locator(this.payment_cod).locator(this.payment_metode_section).first();
+
+        // Pastikan COD benar-benar bisa diklik
+        await codPaymentRadio.waitFor({ state: 'visible', timeout: 10000 });
+        await codPaymentRadio.click();
+
+        // Setelah klik, biasanya overlay muncul lagi (recalculation)
+        await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
+
+        console.log(`COD payment method clicked and confirmed`);
     }
 
     async userClickBayarSekarangButton(){

@@ -579,6 +579,7 @@ class LuxcrimeCheckoutPage {
 
             // STEP 3: Validate cart vouchers exist in checkout
             console.log(`\n--- Validating Cart Vouchers in Checkout ---`);
+            console.log(`Note: Shipping/ongkir vouchers are excluded (displayed in shipping row, not voucher rows)`);
             
             let cartVoucherCount = 0;
             let i = 1;
@@ -589,6 +590,16 @@ class LuxcrimeCheckoutPage {
                 const cartVoucherName = promotion[`voucher_name${suffix}`];
                 const cartVoucherValue = promotion[`voucher_value${suffix}`];
                 const normalizedCartVoucherName = normalizeVoucherName(cartVoucherName);
+
+                // Shipping voucher pattern for filtering
+                const SHIPPING_VOUCHER_PATTERN = /ongkir|shipping|gratis ongkir/i;
+                
+                // Skip shipping/ongkir vouchers (they appear in shipping row, not standard voucher rows)
+                if (SHIPPING_VOUCHER_PATTERN.test(normalizedCartVoucherName)) {
+                    console.log(`Skipping shipping voucher: "${cartVoucherName}"`);
+                    i++;
+                    continue;
+                }
                 
                 // Search for match in checkout vouchers (case-insensitive)
                 let found = false;
@@ -599,7 +610,7 @@ class LuxcrimeCheckoutPage {
                     if (normalizedCheckoutVoucherName === normalizedCartVoucherName) {
                         // Validate value matches
                         expect(checkout_data[`voucher_value_${j}`]).toBe(cartVoucherValue);
-                        console.log(`Voucher "${cartVoucherName}" found with correct value: ${cartVoucherValue}`);
+                        console.log(`✓ Voucher "${cartVoucherName}" found with correct value: ${cartVoucherValue}`);
                         found = true;
                         break;
                     }

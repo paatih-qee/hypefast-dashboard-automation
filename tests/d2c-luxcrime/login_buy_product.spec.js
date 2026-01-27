@@ -585,9 +585,6 @@ test('LOGIN | STAGING-03 | BUYER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( ta
     await luxcrimeMyAccountPage.userClickBatalkanOrderButton();
     await luxcrimeMyAccountPage.userClickKonfirmasiBatalkanOrderButton();
     await luxcrimeMyAccountPage.userValidateCanceledOrder(success_order_data, checkout_item_data);
-
-    // provide wait time for flexo to process the cancellation
-    await page.waitForTimeout(10000);
     
     await flexoIntegration.getLuxcrimeOrderStatusAndData(flexo_config, flexo_response_data, success_order_data);
     await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
@@ -607,7 +604,7 @@ test('LOGIN | PRODUCTION-01 | BUYER BUY A SINGLE PRODUCT ( tags: @d2cLuxcrime @l
 
     // ====== login related data ======
     const user_data = {
-        username:'muhamad.fatih@freelance.hypefast.id',
+        username:'muhamad.fatih@intern.hypefast.id',
         password:'Masuk123!'
     }
 

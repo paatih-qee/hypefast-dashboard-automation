@@ -115,7 +115,7 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @cessaLogin @d2cCes
 
 });
 
-test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @cessaLogin @d2cCessa @cessaLogin3 @cessacod )', async ({page})=>
+test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @cessaLogin @d2cCessa @cessaLogin2 @cessacod )', async ({page})=>
     {
         // homepage test data
         const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
@@ -169,7 +169,7 @@ test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @c
         await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
         await cessaProductDetailPage.userClickCartIcon();
     
-        await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+        await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
         await cessaCartPage.userAppliedVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
@@ -200,7 +200,7 @@ test('LOGIN | STAGING-02 | USER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @c
 
     });
 
-test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( tags: @cessaLogin @d2cCessa @cessaLogin2 @cessaCancel1 )', async ({page})=>
+test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( tags: @cessaLogin @d2cCessa @cessaLogin3 @cessaCancel1 )', async ({page})=>
     {
         // homepage test data
         const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
@@ -254,7 +254,7 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( tag
         await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
         await cessaProductDetailPage.userClickCartIcon();
     
-        await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+        await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
         await cessaCartPage.userAppliedVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
@@ -348,7 +348,7 @@ test('LOGIN | PRODUCTION-01 | USER BUY A SINGLE PRODUCT ( tags: @d2cCessa @cessa
     await cessaProductDetailPage.userClickTambahKeKeranjang(product_data, promotion);
     await cessaProductDetailPage.userClickCartIcon();
 
-    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data);
+    await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
     // await cessaCartPage.userAppliedVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();

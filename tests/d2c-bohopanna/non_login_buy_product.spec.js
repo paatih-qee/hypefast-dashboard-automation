@@ -80,7 +80,7 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cBoho @boh
     await bohoCheckoutpage.userClickTNC();
     await bohoCheckoutpage.userClickBayarSekarangButton();
 
-    // await bohoOrderPaymentPage.userValidateAllProductsInPopupPayment(cart_item_data, popup_payment_item_data);
+    await bohoOrderPaymentPage.userValidateAllProductsInPopupPayment(cart_item_data, popup_payment_item_data);
     await bohoOrderPaymentPage.userClickProcessPaymentButton();
     await bohoOrderPaymentPage.userChoosePaymentMetode(payment_metode);
     await bohoOrderPaymentPage.userChooceBankPayment(payment_metode);
