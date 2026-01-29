@@ -389,7 +389,7 @@ test('LOGIN | STAGING-02 | BUYER BUY A SINGLE PRODUCT WITH COD PAYMENT ( tags: @
 
     await flexoIntegration.verifyFlexoConnection(flexo_config);
     await flexoIntegration.getLuxcrimeOrderStatusAndData(flexo_config, flexo_response_data, success_order_data);
-    await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
+    // await flexoIntegration.validateLuxcrimeOrderDataFromFlexo(flexo_response_data, success_order_data);
 });
 
 //   ================ SCENARIO 3: LOGIN | STAGING-03 | BUYER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ================

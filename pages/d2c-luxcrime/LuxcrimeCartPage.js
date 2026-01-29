@@ -697,5 +697,208 @@ class LuxcrimeCartPage{
         console.log(`Checkout button clicked`);
     }
 
+    async userCheckProductsInCartAfterLogin(checkout_item_data_after_login, cart_item_data_after_login) {
+        console.log(`------------------------------------`);
+        console.log(`user Check Products in Cart After Login`);
+        console.log(`------------------------------------`);
+
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+
+        const productRows = this.page.locator(this.product_container);
+        const rowCount = await productRows.count();
+
+        cart_item_data_after_login.total_products = rowCount;
+
+        console.log(`\n--- Cart State After Login ---`);
+        console.log(`Products in cart: ${rowCount}`);
+        console.log(`Expected (from checkout): ${checkout_item_data_after_login.total_products}`);
+        console.log(``);
+
+        // Extract all cart products
+        const products = [];
+        for (let i = 0; i < rowCount; i++) {
+            const row = productRows.nth(i);
+            const suffix = `_${i + 1}`;
+
+            // Extract product name
+            const nameElement = await row.locator(this.product_name + ' ' + this.product_name_link).count() > 0
+                ? row.locator(this.product_name + ' ' + this.product_name_link)
+                : row.locator(this.product_name);
+            const nameText = await nameElement.textContent();
+            const cleanedName = nameText.split('Delete')[0].trim();
+
+            // Extract base price
+            const allPrices = row.locator(this.product_price);
+            const priceCount = await allPrices.count();
+            let priceText = '';
+            if (priceCount === 1) {
+                priceText = await allPrices.textContent();
+            } else {
+                for (let j = 0; j < priceCount; j++) {
+                    const currentPrice = allPrices.nth(j);
+                    const parentDel = currentPrice.locator(this.price_crossed_out_parent);
+                    if (await parentDel.count() === 0) {
+                        priceText = await currentPrice.textContent();
+                        break;
+                    }
+                }
+            }
+            const price = parseInt(priceText.replace(/\D/g, "")) || 0;
+
+            // Extract quantity
+            const qtyInputExists = await row.locator(this.editable_quantity_input).count() > 0;
+            let qtyValue = null;
+            if (qtyInputExists) {
+                qtyValue = await row.locator(this.editable_quantity_input).inputValue();
+            } else {
+                const qtyTextElement = row.locator(this.static_quantity_text);
+                if (await qtyTextElement.count() > 0) {
+                    qtyValue = await qtyTextElement.textContent();
+                }
+            }
+            const qty = parseInt(qtyValue) || 0;
+
+            // Store in cart_item_data_after_login
+            cart_item_data_after_login[`product${suffix}_name`] = cleanedName;
+            cart_item_data_after_login[`product${suffix}_price`] = price;
+            cart_item_data_after_login[`product${suffix}_qty`] = qty;
+
+            // Collect for table display
+            products.push({ index: i + 1, name: cleanedName, qty, price });
+        }
+
+        // Display products in table format
+        console.log(`${'#'.padEnd(3)} | ${'Product Name'.padEnd(50)} | ${'Qty'.padEnd(4)} | ${'Price'.padEnd(12)}`);
+        console.log(`${'-'.repeat(3)} | ${'-'.repeat(50)} | ${'-'.repeat(4)} | ${'-'.repeat(12)}`);
+        products.forEach(p => {
+            const truncatedName = p.name.length > 50 ? p.name.substring(0, 47) + '...' : p.name;
+            console.log(`${String(p.index).padEnd(3)} | ${truncatedName.padEnd(50)} | ${String(p.qty).padEnd(4)} | Rp ${p.price.toLocaleString('id-ID')}`);
+        });
+
+        // Inherit mismatch flag from checkout validation
+        cart_item_data_after_login.has_mismatch = checkout_item_data_after_login.has_mismatch;
+
+        console.log(`\n--- Cart Validation Result ---`);
+        if (cart_item_data_after_login.has_mismatch) {
+            console.warn(`⚠️  MISMATCH DETECTED - Cart merge occurred during login`);
+            console.warn(`⚠️  Reconciliation required to remove unexpected products`);
+        } else {
+            console.log(`✅ CART CONSISTENT - No reconciliation needed`);
+        }
+        console.log(``);
+    }
+
+    async userRemoveUnexpectedProducts(cart_item_data, cart_item_data_after_login) {
+        console.log(`------------------------------------`);
+        console.log(`user Remove Unexpected Products`);
+        console.log(`------------------------------------`);
+
+        // Build whitelist from original guest cart
+        const expectedProducts = [];
+        for (let i = 1; i <= cart_item_data.total_products; i++) {
+            const suffix = `_${i}`;
+            const productName = cart_item_data[`product${suffix}_name`];
+            if (productName) {
+                expectedProducts.push(productName.trim().toLowerCase());
+            }
+        }
+
+        console.log(`\n--- Guest Cart Whitelist (${expectedProducts.length} products) ---`);
+        expectedProducts.forEach((name, i) => {
+            console.log(`  ${i + 1}. ${name}`);
+        });
+
+        // Fetch all current cart items
+        const productRows = this.page.locator(this.product_container);
+        const rowCount = await productRows.count();
+
+        console.log(`\n--- Reconciliation Process ---`);
+        console.log(`Current cart: ${rowCount} products`);
+        console.log(`Processing from bottom to top...\n`);
+
+        let removedCount = 0;
+        let keptCount = 0;
+
+        for (let i = rowCount - 1; i >= 0; i--) {
+            // Re-fetch product rows on each iteration to avoid stale element references
+            const currentRows = this.page.locator(this.product_container);
+            const currentCount = await currentRows.count();
+            
+            if (i >= currentCount) {
+                continue;
+            }
+
+            const row = currentRows.nth(i);
+
+            // Extract product name
+            const nameElement = await row.locator(this.product_name + ' ' + this.product_name_link).count() > 0
+                ? row.locator(this.product_name + ' ' + this.product_name_link)
+                : row.locator(this.product_name);
+            const nameText = await nameElement.textContent();
+            const productName = nameText.split('Delete')[0].trim();
+            const normalizedName = productName.trim().toLowerCase();
+
+            // Check if product is in whitelist
+            const isExpected = expectedProducts.includes(normalizedName);
+            const displayName = productName.length > 60 ? productName.substring(0, 57) + '...' : productName;
+
+            if (!isExpected) {
+                console.warn(`\n❌ REMOVING: ${displayName}`);
+                console.log(`   Reason: Not in guest cart`);
+
+                // Check if product has editable quantity field
+                const qtyInput = row.locator(this.qtt);
+                const hasEditableQty = await qtyInput.count() > 0;
+
+                if (!hasEditableQty) {
+                    console.warn(`   ⚠️ Product has non-editable quantity (freebie/promo) - SKIPPING`);
+                    console.log(`   Note: Non-editable products cannot be removed automatically`);
+                    keptCount++;
+                    continue;
+                }
+
+                // Use quantity-to-zero approach (same as userClearProductsInTheirCart)
+                await qtyInput.focus();
+                await this.page.keyboard.press('Control+A');
+                await this.page.keyboard.press('Backspace');
+                await qtyInput.type('0');
+                await this.page.keyboard.press('Enter');
+                await this.page.waitForTimeout(500);
+
+                const confirmButton = this.page.locator(this.confirm_delete_button);
+                await confirmButton.waitFor({ state: 'visible', timeout: 5000 });
+                
+                // Capture product count before deletion
+                const countBeforeDelete = currentCount;
+                
+                await confirmButton.click({ timeout: 8000, noWaitAfter: true });
+
+                await this.page.waitForNavigation({ waitUntil: 'domcontentloaded' }).catch(() => {});
+                await this.page.waitForLoadState('domcontentloaded');
+                await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+
+                // VALIDATION: Verify product was actually removed
+                const currentRowsAfterDelete = this.page.locator(this.product_container);
+                const countAfterDelete = await currentRowsAfterDelete.count();
+
+                if (countAfterDelete >= countBeforeDelete) {
+                    console.warn(`   ❌ FAILED: Product count unchanged (${countBeforeDelete} → ${countAfterDelete})`);
+                    console.warn(`   Product "${displayName}" may still exist in cart`);
+                    throw new Error(`Product deletion failed: ${displayName}`);
+                } else {
+                    console.log(`   ✅ Successfully removed (${countBeforeDelete} → ${countAfterDelete})`);
+                    removedCount++;
+                }
+            } else {
+                console.log(`✅ KEEPING: ${displayName}`);
+                keptCount++;
+            }
+        }
+
+        console.log(`\n--- Reconciliation Summary ---`);
+        console.log(`Products removed: ${removedCount}`);
+        console.log(`Products kept: ${keptCount}`);
+        console.log(`Cart reconciliation complete\n`);
+    }
 }
 module.exports = {LuxcrimeCartPage};

@@ -58,6 +58,23 @@ class LuxcrimeCheckoutPage {
         this.checkout_product_quantity = '[data-testid="checkout-product-quantity"]'
         this.checkout_product_subtotal = '[data-testid="checkout-amount-product-total"]'
 
+        // Login flow locators
+        this.signInButton = this.page.locator('[data-testid="checkout-entry-login-button"]')
+        this.loginModal = this.page.locator('[class="woocommerce-form woocommerce-form-login login"]')
+        this.loginEmailInput = this.page.locator('[id="username"]')
+        this.loginPasswordInput = this.page.locator('[id="password"]')
+        this.loginSubmitButton = this.page.locator('[class="woocommerce-button button woocommerce-form-login__submit"]')
+
+        // Guest registration locators
+        this.passwordField = this.page.locator('[data-testid="checkout-account-required-section-password-input"]')
+        this.passwordStrength = this.page.locator('#password_strength')
+        this.checkoutPlaceOrderButton = this.page.locator('[data-testid="checkout-button-place-order"]')
+        
+        // OTP modal locators
+        this.otpModal = this.page.locator('.mo_customer_validation-modal-content')
+        this.otpInputField = this.page.locator('.mo_customer_validation-textbox.mo-new-ui-validation-textbox')
+        this.otpSubmitButton = this.page.locator('#miniorange_otp_token_submit')
+
     }
 
     async UserInputRecipientName(buyer_data){
@@ -601,6 +618,13 @@ class LuxcrimeCheckoutPage {
                     continue;
                 }
                 
+                // Skip shipping vouchers (only displayed in cart, not in checkout)
+                if (normalizedCartVoucherName.includes('ongkir') || normalizedCartVoucherName.includes('shipping')) {
+                    console.log(`Skipping shipping voucher: "${cartVoucherName}" (not displayed in checkout)`);
+                    i++;
+                    continue;
+                }
+                
                 // Search for match in checkout vouchers (case-insensitive)
                 let found = false;
                 for (let j = 1; j <= voucherCount; j++) {
@@ -927,6 +951,274 @@ class LuxcrimeCheckoutPage {
         await paymentOverlay.waitFor({ state: 'detached', timeout: 15000 });
 
         console.log(`COD payment method clicked and confirmed`);
+    }
+
+    async userClickSignInButtonOnCheckout() {
+        console.log(`------------------------------------`);
+        console.log(`user Click Sign In Button on Checkout`);
+        console.log(`------------------------------------`);
+
+        await expect(this.signInButton).toBeVisible({ timeout: 5000 });
+        await this.signInButton.click();
+        console.log('Sign-in modal triggered');
+    }
+
+    async userFillLoginFormOnCheckout(user_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Fill Login Form on Checkout`);
+        console.log(`------------------------------------`);
+
+        // Wait for login modal to appear
+        await expect(this.loginModal).toBeVisible({ timeout: 5000 });
+        console.log('Login modal appeared');
+
+        // Fill email
+        await this.loginEmailInput.fill(user_data.email);
+        console.log('Email filled:', user_data.email);
+
+        // Fill password
+        await this.loginPasswordInput.fill(user_data.password);
+        console.log('Password filled');
+    }
+
+    async userSubmitLoginOnCheckout() {
+        console.log(`------------------------------------`);
+        console.log(`user Submit Login on Checkout`);
+        console.log(`------------------------------------`);
+
+        // Click login button without waiting for navigation
+        await this.loginSubmitButton.click({ timeout: 15000, noWaitAfter: true });
+        console.log('Login button clicked');
+
+        // Wait for navigation to complete (page reload after login)
+        await this.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
+        console.log('Page reload complete');
+
+        // Wait for network to stabilize
+        await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {
+            console.log('Network idle timeout - proceeding with validation');
+        });
+        
+        console.log('Login processing complete');
+    }
+
+    async userValidatePostLoginCheckoutState() {
+        console.log(`------------------------------------`);
+        console.log(`user Validate Post Login Checkout State`);
+        console.log(`------------------------------------`);
+
+        // Get current URL after login
+        const currentUrl = this.page.url();
+        console.log('Current URL after login:', currentUrl);
+
+        // Validate URL still contains '/checkout'
+        expect(currentUrl).toContain('/checkout');
+        console.log('✓ URL validation passed - still on checkout page');
+
+        // Validate sign-in button is NOT in DOM (removed after login)
+        const signInButtonCount = await this.signInButton.count();
+        expect(signInButtonCount).toBe(0);
+        console.log('✓ Sign-in button removed from DOM - user authenticated');
+
+        console.log('✓ User successfully logged in and remained on checkout page');
+    }
+
+    async userCheckProductsInCheckoutAfterLogin(cart_item_data, checkout_item_data_after_login) {
+        console.log(`------------------------------------`);
+        console.log(`user Check Products in Checkout After Login`);
+        console.log(`------------------------------------`);
+
+        // Helper: Parse price text to integer
+        const parsePrice = (text) => {
+            if (!text) return 0;
+            return parseInt(text.replace(/\D/g, '')) || 0;
+        };
+
+        // STEP 1: Get product counts
+        const productRows = this.page.locator(this.checkout_product_row);
+        const checkoutProductCount = await productRows.count();
+        const guestProductCount = cart_item_data.total_products;
+
+        checkout_item_data_after_login.total_products = checkoutProductCount;
+
+        console.log(`\n--- Cart Merge Detection ---`);
+        console.log(`Guest cart products: ${guestProductCount}`);
+        console.log(`Checkout products after login: ${checkoutProductCount}`);
+
+        // STEP 2: Quick count check
+        if (guestProductCount !== checkoutProductCount) {
+            console.warn(`⚠ Product count mismatch - cart merge detected`);
+            checkout_item_data_after_login.has_mismatch = true;
+            return;
+        }
+
+        // STEP 3: Sum all quantities
+        let totalGuestQty = 0;
+        let totalCheckoutQty = 0;
+
+        console.log(`\n--- Quantity Comparison ---`);
+
+        // Sum guest quantities
+        for (let i = 1; i <= guestProductCount; i++) {
+            const suffix = `_${i}`;
+            const guestQty = cart_item_data[`product${suffix}_qty`] || 0;
+            totalGuestQty += guestQty;
+        }
+
+        // Sum checkout quantities
+        for (let i = 0; i < checkoutProductCount; i++) {
+            const row = productRows.nth(i);
+            const qtyText = await row.locator(this.checkout_product_quantity).textContent();
+            const checkoutQty = parsePrice(qtyText);
+            totalCheckoutQty += checkoutQty;
+        }
+
+        console.log(`Total guest quantity: ${totalGuestQty}`);
+        console.log(`Total checkout quantity: ${totalCheckoutQty}`);
+
+        // STEP 4: Compare total quantities
+        if (totalGuestQty !== totalCheckoutQty) {
+            console.warn(`⚠ Quantity mismatch - cart merge detected`);
+            checkout_item_data_after_login.has_mismatch = true;
+            return;
+        }
+
+        // STEP 5: No mismatch detected
+        console.log(`\n✓ No cart merge detected`);
+        console.log(`  - Product count: ${checkoutProductCount} = ${guestProductCount}`);
+        console.log(`  - Total quantity: ${totalCheckoutQty} = ${totalGuestQty}`);
+        checkout_item_data_after_login.has_mismatch = false;
+    }
+
+    async userNavigateToCart() {
+        console.log(`------------------------------------`);
+        console.log(`user Navigate to Cart`);
+        console.log(`------------------------------------`);
+        
+        // Extract base URL from current checkout URL
+        const currentUrl = this.page.url();
+        const baseUrl = currentUrl.split('/checkout')[0];
+        await this.page.goto(baseUrl + '/cart', { waitUntil: 'domcontentloaded' });
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+        console.log('Navigated to cart page');
+    }
+
+    async userValidatePasswordFieldAvailable() {
+        console.log(`------------------------------------`);
+        console.log(`user Validate Password Field Available`);
+        console.log(`------------------------------------`);
+        
+        // Wait for password field to appear after TnC click
+        await this.passwordField.waitFor({ state: 'visible', timeout: 5000 });
+        await expect(this.passwordField).toBeEnabled();
+        
+        console.log('✓ Password field is visible and enabled');
+    }
+
+    async userValidateCheckoutButtonDisabled() {
+        console.log(`------------------------------------`);
+        console.log(`user Validate Checkout Button Disabled`);
+        console.log(`------------------------------------`);
+        
+        // Capture current URL before clicking
+        const urlBeforeClick = this.page.url();
+        
+        // Try clicking the button (should do nothing if disabled via JS validation)
+        await this.checkoutPlaceOrderButton.click({ timeout: 3000 }).catch(() => {
+            // Click might be prevented by validation
+        });
+        
+        // Wait briefly to see if any navigation occurs
+        await this.page.waitForTimeout(2000);
+        
+        // Check if URL changed or OTP modal appeared (both indicate button was enabled)
+        const urlAfterClick = this.page.url();
+        const otpModalVisible = await this.otpModal.isVisible().catch(() => false);
+        
+        if (urlAfterClick !== urlBeforeClick || otpModalVisible) {
+            throw new Error('Checkout button should be disabled when password field is empty (URL changed or OTP modal appeared)');
+        }
+        
+        console.log('✓ Checkout button is disabled (password required - no action on click)');
+    }
+
+    async userFillPasswordField(user_data) {
+        console.log(`------------------------------------`);
+        console.log(`user Fill Password Field`);
+        console.log(`------------------------------------`);
+        
+        await this.passwordField.fill(user_data.password);
+        console.log(`Password filled: ${user_data.password}`);
+        
+        // Wait for strength indicator to update
+        await this.page.waitForTimeout(1500);
+    }
+
+    async userValidatePasswordStrength() {
+        console.log(`------------------------------------`);
+        console.log(`user Validate Password Strength`);
+        console.log(`------------------------------------`);
+        
+        await expect(this.passwordStrength).toBeVisible();
+        
+        const strengthText = await this.passwordStrength.textContent();
+        const normalizedStrength = strengthText.trim();
+        
+        console.log(`Password strength: ${normalizedStrength}`);
+        
+        // Accept "Medium" or "Strong"
+        if (normalizedStrength !== 'Medium' && normalizedStrength !== 'Strong') {
+            throw new Error(`Password strength insufficient: ${normalizedStrength}. Expected "Medium" or "Strong".`);
+        }
+        
+        console.log(`✓ Password strength acceptable: ${normalizedStrength}`);
+    }
+
+    async userSubmitCheckoutAsNewAccount() {
+        console.log(`------------------------------------`);
+        console.log(`user Submit Checkout as New Account`);
+        console.log(`------------------------------------`);
+        
+        await this.checkoutPlaceOrderButton.click();
+        console.log('Checkout button clicked - creating new account');
+    }
+
+    async userValidateOTPModalAppears() {
+        console.log(`------------------------------------`);
+        console.log(`user Validate OTP Modal Appears`);
+        console.log(`------------------------------------`);
+        
+        // Wait for OTP modal container (might take 5-10s for backend validation)
+        await this.otpModal.waitFor({ state: 'visible', timeout: 15000 });
+        console.log('✓ OTP modal container appeared');
+        
+        // Validate OTP input field is visible
+        await expect(this.otpInputField).toBeVisible();
+        console.log('✓ OTP input field is visible');
+        
+        // Validate OTP submit button is visible
+        await expect(this.otpSubmitButton).toBeVisible();
+        console.log('✓ OTP submit button is visible');
+        
+        console.log('✓ Registration flow successful - OTP validation required');
+    }
+
+    async userValidateRegistrationSuccessful() {
+        console.log(`------------------------------------`);
+        console.log(`user Validate Registration Successful`);
+        console.log(`------------------------------------`);
+        
+        // Wait for navigation to order-pay page (backend processing may take 5-15s)
+        await this.page.waitForURL(/\/checkout\/order-pay\/\d+\/\?key=wc_order_/, { timeout: 20000 });
+        
+        const currentUrl = this.page.url();
+        console.log(`✓ Navigated to order payment page: ${currentUrl}`);
+        
+        // Validate page has loaded
+        await this.page.waitForLoadState('domcontentloaded');
+        await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+        
+        console.log('✓ Registration successful - redirected to payment page');
     }
 
 }
