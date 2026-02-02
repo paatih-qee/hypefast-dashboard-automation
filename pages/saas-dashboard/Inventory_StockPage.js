@@ -308,10 +308,6 @@ async validateLastMonthSold(last_month_sold) {
     await expect(this.page.locator(this.stock_terakhir_terjual_value).nth(0)).toHaveText(last_month_sold.last_sold);
 }
 
-async validateMasterStock(master_stock) {
-    await expect(this.page.locator(this.stock_stok_master_value).nth(0)).toHaveText(master_stock.stock);
-}
-
 async getShopNameList() {
     let shop_names = [];
     await this.page.locator(this.stock_shop_name_title).first().waitFor();
@@ -348,126 +344,6 @@ async validateShopNameAndStock() {
     for (let a = 0; a < shop_names.length; a++)  {
         await expect(this.page.locator(this.stock_shop_name_title).nth(a)).toHaveText(await shop_names[a]);
         await expect(this.page.locator(this.stock_shop_stock_title).nth(a)).toHaveText(await shop_stocks[a]);
-    }
-}
-
-async validateStokMarketplaceOffline(...offlines) {
-    for (let offline of offlines) {
-        await this.page.waitForTimeout(1000);
-
-        // Validate offline icon
-        let offline_icon_count = await this.page.locator(this.stock_shop_offline_icon, {timeout:5000}).count();
-        for (let a = 0; a < offline_icon_count; a++) {
-            await expect(this.page.locator(this.stock_shop_offline_icon).nth(a)).toBeVisible({timeout:5000});
-        }
-
-        // Validate offline name
-        let offline_title_count = await this.page.locator(this.stock_shop_offline_title, {timeout:5000}).count();
-        for (let a = 0; a < offline_title_count; a++) {
-            await expect(this.page.locator(this.stock_shop_offline_title).nth(a)).toHaveText(offlines[a], {timeout:5000});
-        }
-
-        // Validate offline stock
-        let offline_stock_count = await this.page.locator(this.stock_shop_offline_stock, {timeout:5000}).count();
-        for (let a = 0; a < offline_stock_count; a++) {
-            await expect(this.page.locator(this.stock_shop_offline_stock).nth(a)).toBeVisible({timeout:5000});
-        }
-    }
-}
-
-async validateStokMarketplaceTokopedia(...tokopedias) {
-    for (let tokopedia of tokopedias) {
-        await this.page.waitForTimeout(1000);
-
-        // Validate tokopedia icon
-        let tokopedia_icon_count = await this.page.locator(this.stock_shop_tokopedia_icon, {timeout:5000}).count();
-        for (let a = 0; a < tokopedia_icon_count; a++) {
-            await expect(this.page.locator(this.stock_shop_tokopedia_icon).nth(a)).toBeVisible({timeout:5000});
-        }
-
-        // Validate tokopedia name
-        let tokopedia_title_count = await this.page.locator(this.stock_shop_tokopedia_title, {timeout:5000}).count();
-        for (let a = 0; a < tokopedia_title_count; a++) {
-            await expect(this.page.locator(this.stock_shop_tokopedia_title).nth(a)).toHaveText(tokopedias[a], {timeout:5000});
-        }
-
-        // Validate tokopedia stock
-        let tokopedia_stock_count = await this.page.locator(this.stock_shop_tokopedia_stock, {timeout:5000}).count();
-        for (let a = 0; a < tokopedia_stock_count; a++) {
-            await expect(this.page.locator(this.stock_shop_tokopedia_stock).nth(a)).toBeVisible({timeout:5000});
-        }
-    }
-}
-
-async validateStokMarketplaceShopee(...shopees) {
-    for (let shopee of shopees) {
-        await this.page.waitForTimeout(1000);
-
-        // Validate shopee icon
-        let shopee_icon_count = await this.page.locator(this.stock_shop_shopee_icon, {timeout:5000}).count();
-        for (let a = 0; a < shopee_icon_count; a++) {
-            await expect(this.page.locator(this.stock_shop_shopee_icon).nth(a)).toBeVisible({timeout:5000});
-        }
-
-        // Validate shopee name
-        let shopee_title_count = await this.page.locator(this.stock_shop_shopee_title, {timeout:5000}).count();
-        for (let a = 0; a < shopee_title_count; a++) {
-            await expect(this.page.locator(this.stock_shop_shopee_title).nth(a)).toHaveText(shopees[a], {timeout:5000});
-        }
-
-        // Validate shopee stock
-        let shopee_stock_count = await this.page.locator(this.stock_shop_shopee_stock, {timeout:5000}).count();
-        for (let a = 0; a < shopee_stock_count; a++) {
-            await expect(this.page.locator(this.stock_shop_shopee_stock).nth(a)).toBeVisible({timeout:5000});
-        }
-    }
-}
-
-async validateStokMarketplaceTiktok(...tiktoks) {
-    for (let tiktok of tiktoks) {
-        await this.page.waitForTimeout(1000);
-
-        // Validate tiktok icon
-        let tiktok_icon_count = await this.page.locator(this.stock_shop_tiktok_icon, {timeout:5000}).count();
-        for (let a = 0; a < tiktok_icon_count; a++) {
-            await expect(this.page.locator(this.stock_shop_tiktok_icon).nth(a)).toBeVisible({timeout:5000});
-        }
-
-        // Validate tiktok name
-        let tiktok_title_count = await this.page.locator(this.stock_shop_tiktok_title, {timeout:5000}).count();
-        for (let a = 0; a < tiktok_title_count; a++) {
-            await expect(this.page.locator(this.stock_shop_tiktok_title).nth(a)).toHaveText(tiktoks[a], {timeout:5000});
-        }
-
-        // Validate tiktok stock
-        let tiktok_stock_count = await this.page.locator(this.stock_shop_tiktok_stock, {timeout:5000}).count();
-        for (let a = 0; a < tiktok_stock_count; a++) {
-            await expect(this.page.locator(this.stock_shop_tiktok_stock).nth(a)).toBeVisible({timeout:5000});
-        }
-    }
-}
-
-async validateStokMarketplaceMelakaMarket(...melaka_markets) {
-    for (let melaka_market of melaka_markets) {
-        await this.page.waitForTimeout(1000);
-
-        // Validate melaka market icon
-        let melaka_market_icon_count = await this.page.locator(this.stock_shop_melaka_market_icon, {timeout:5000}).count();
-        for (let a = 0; a < melaka_market_icon_count; a++) {
-            await expect(this.page.locator(this.stock_shop_melaka_market_icon).nth(a)).toBeVisible({timeout:5000});
-        }
-
-        // Validate melaka market name
-        let melaka_market_title_count = await this.page.locator(this.stock_shop_melaka_market_title, {timeout:5000}).count();
-        for (let a = 0; a < melaka_market_title_count; a++) {
-            await expect(this.page.locator(this.stock_shop_melaka_market_title).nth(a)).toHaveText(melaka_markets[a], {timeout:5000});
-        }
-
-        // Validate melaka market stock
-        let melaka_market_stock_count = await this.page.locator(this.stock_shop_melaka_market_stock, {timeout:5000}).count();
-        for (let a = 0; a < melaka_market_stock_count; a++) {
-            await expect(this.page.locator(this.stock_shop_melaka_market_stock).nth(a)).toBeVisible({timeout:5000});
-        }
     }
 }
 
@@ -537,16 +413,6 @@ async getStockTiktokList(){
         tiktok_stocks.push(await this.page.locator(this.stock_shop_tiktok_stock).nth(a).textContent());
     }
     return tiktok_stocks;
-}
-
-async getStockTokopediaList(){
-    let tokopedia_stocks = [];
-    await this.page.locator(this.stock_shop_tokopedia_stock).first().waitFor();
-    let stock_numbers = await this.page.locator(this.stock_shop_tokopedia_stock).count();
-    for (let a = 0; a < stock_numbers; a++)  {
-        tokopedia_stocks.push(await this.page.locator(this.stock_shop_tokopedia_stock).nth(a).textContent());
-    }
-    return tokopedia_stocks;
 }
 
 async getStockShopeeList(){

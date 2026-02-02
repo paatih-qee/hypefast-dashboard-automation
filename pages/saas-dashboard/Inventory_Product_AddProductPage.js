@@ -242,7 +242,7 @@ async validateDescription(add_product){
     await expect(this.page.locator(this.product_description_title)).toHaveText('Deskripsi Produk *');
     // input name less than 5 character
     await this.page.fill(this.product_description_value,"test");
-    await expect(this.page.locator(this.product_description_error)).toHaveText('Harap isi dengan min. 20 dan maks. 3000 karakter.');
+    await expect(this.page.locator(this.product_description_error)).toHaveText('Harap isi dengan min. 20 dan maks. 10000 karakter.');
     await this.page.fill(this.product_description_value, await add_product.description);
     await expect(this.page.locator(this.product_description_error)).not.toBeVisible();
     // delete name
@@ -588,10 +588,6 @@ async validateAddProductWrongInput(add_product){
     // await this.validateProductMinPurchase(add_product);
     // await this.validateVariantInitialState(); not implemented yet
     // await this.validateProductWeight(add_product);
-    await this.validatePreOrderInitialState();
-    // validate pre order yes
-    await this.selectPreOrderYes();
-    await this.validatePreOrderTime(add_product);
 }
 
 async validateAddVariantWrongInput(product,variant){
@@ -627,11 +623,6 @@ async validateAddProductMelakaInput(add_product,variant){
     await expect(this.page.locator(this.save_button)).toBeEnabled();
 }
 
-async accessPopUpAddShopChannel(){
-    await this.page.click(this.add_shop_channel);
-    await expect(this.page.locator(this.popup_add_shop_title)).toHaveText('Tambah Produk ke Marketplace Tujuan');
-}
-
 async validateFormNotComplete(){
     //await expect(this.page.locator(this.popup_add_shop_invalid_title)).toHaveText('Borang Melaka Harus Lengkap');
     await expect(this.page.locator(this.popup_add_shop_invalid_title)).toHaveText('Form Produk Melaka harus lengkap!');
@@ -639,144 +630,6 @@ async validateFormNotComplete(){
     await expect(this.page.locator(this.popup_add_shop_invalid_content)).toHaveText('Kamu tidak dapat menambahkan toko sebelum form produk didalam Melaka lengkap.');
     await expect(this.page.locator(this.popup_add_shop_submit_button)).toBeDisabled();
     await expect(this.page.locator(this.popup_add_shop_back_button)).toBeEnabled();
-}
-
-async validatePopUpAddShopChannel(shopee, tokopedia, tiktok){
-    await expect(this.page.locator(this.popup_add_shop_shopee_shop)).toHaveText(await shopee);
-    await expect(this.page.locator(this.popup_add_shop_tokopedia_shop)).toHaveText(await tokopedia);
-    // tiktok is waiting until usability tiktok is release
-    // await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toHaveText(await tiktok);
-}
-
-async validateSelectShopChannel(marketplace){
-    switch (marketplace){
-        case ('shopee'):
-            await this.page.waitForSelector(this.popup_add_shop_shopee_shop);
-            await this.page.click(this.popup_add_shop_shopee_shop);
-            await expect(this.page.locator(this.popup_add_shop_shopee_check)).toHaveAttribute('aria-checked', 'true');
-            await this.page.click(this.popup_add_shop_submit_button);
-            break;
-        case ('tokopedia'):
-            await this.page.waitForSelector(this.popup_add_shop_tokopedia_shop);
-            await this.page.click(this.popup_add_shop_tokopedia_shop);
-            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).toBeChecked();
-            await this.page.click(this.popup_add_shop_submit_button);
-            break;
-        case ('tiktok'):
-            await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
-            // await expect(this.page.locator(this.popup_add_shop_tiktok_shop)).toBeDisabled();
-            //it disabled until tiktok usability is relaased
-            await this.page.click(this.popup_add_shop_tiktok_shop);
-            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toHaveAttribute('aria-checked', 'true');
-            await this.page.click(this.popup_add_shop_submit_button);
-            await expect(this.page.locator(this.popup_add_shop_submit_button)).toBeDisabled();
-            break;
-        case ('melaka'):
-            await this.page.waitForSelector(this.popup_add_shop_melakamarket_shop);
-            await this.page.click(this.popup_add_shop_melakamarket_shop);
-            await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).toBeChecked();
-            await this.page.click(this.popup_add_shop_submit_button);
-            break;
-        default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
-    }
-}
-
-async revalidateShopSelection(marketplace, shop){
-    //await
-    switch (marketplace){
-        case ('shopee'):
-            await this.page.waitForSelector(this.shopee_shop_channel_tab+shop+'-name"]');
-            await expect(this.page.locator(this.shopee_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
-            await this.page.click(this.add_shop_channel);
-            await expect(this.page.locator(this.popup_add_shop_shopee_check)).toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        case ('tokopedia'):
-            await this.page.waitForSelector(this.tokopedia_shop_channel_tab+shop+'-name"]');
-            await expect(this.page.locator(this.tokopedia_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
-            await this.page.click(this.add_shop_channel);
-            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        case ('tiktok'):
-            await this.page.waitForSelector(this.tiktok_shop_channel_tab+shop+'-name"]');
-            await expect(this.page.locator(this.tiktok_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
-            await this.page.click(this.add_shop_channel);
-            await expect(this.page.locator(this.popup_add_shop_tiktok_check)).toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        case ('melaka'):
-            await this.page.waitForSelector(this.melakamarket_shop_channel_tab+shop+'-name"]');
-            await expect(this.page.locator(this.melakamarket_shop_channel_tab+shop+'-name"]')).toHaveText(shop);
-            await this.page.click(this.add_shop_channel);
-            await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
-    }
-}
-
-async accessShopChannelTab(tabs, shop){
-    await this.page.waitForTimeout(2000);
-    switch (tabs){
-        case ('shopee'):
-            await this.page.click(this.shopee_shop_channel_tab+shop+'-name"]');
-            break;
-        case ('tokopedia'):
-            await this.page.click(this.tokopedia_shop_channel_tab+shop+'-name"]');
-            await this.page.waitForTimeout(1000);
-            await this.page.click(this.tokopedia_shop_channel_tab+shop+'-name"]');
-            break;
-        case ('tiktok'):
-            await this.page.click(this.tiktok_shop_channel_tab+shop+'-name"]');
-            break;
-        case ('melaka'):
-            await this.page.click(this.melakamarket_shop_channel_tab+shop+'-name"]');
-            break;
-        case ('master'):
-            await this.page.click(this.offline_shop_channel_tab+shop);
-            break;
-        default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
-    }
-}
-
-async validateInitialChannelForm(tabs,add_product){
-    await expect(this.page.locator(this.product_name_value)).toHaveText(await add_product.name);
-    await expect(this.page.locator(this.product_description_value)).toHaveText(await add_product.description);
-    await expect(this.page.locator(this.product_price_value)).toHaveValue(await add_product.price);
-    await expect(this.page.locator(this.product_stock_value)).toHaveValue(await add_product.stock);
-    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue(await add_product.min_purchase);
-    await expect(this.page.locator(this.product_weight_value)).toHaveValue(await add_product.weight);
-    await expect(this.page.locator(this.product_sku_value)).toHaveValue(await add_product.product_sku);
-    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
-    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
-    switch (tabs){
-        case ('shopee'):
-            await expect(this.page.locator(this.product_category_field)).toBeVisible();
-            await expect(this.page.getByText('Pilih Semua')).toBeVisible();
-            await expect(this.page.getByText('Hemat')).toBeVisible();
-            await expect(this.page.getByText('Same Day')).toBeVisible();
-            await expect(this.page.getByText('Next Day')).toBeVisible();
-            await expect(this.page.getByText('Kargo')).toBeVisible();
-            await expect(this.page.getByText('Reguler (Cashless)')).toBeVisible();
-            break;
-        case ('tokopedia'):
-            await expect(this.page.locator(this.product_category_field)).toBeVisible();
-            await expect(this.page.getByLabel('Standar')).toBeVisible();
-            await expect(this.page.getByLabel('Custom')).toBeVisible();
-            break;
-        case ('tiktok'):
-            await expect(this.page.locator(this.product_category_field)).not.toBeVisible();
-            break;
-        case ('melaka'):
-            await expect(this.page.locator(this.product_category_field)).not.toBeVisible();
-            break;
-        default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
-    }
 }
 
 async validateVariantT1InitialChannelForm(add_product,variant){
@@ -806,83 +659,6 @@ async getProductValue(add_product){
     add_product.weight = await this.page.inputValue(this.product_weight_value);
 }
 
-async validateTokopediaCategorySelection(){
-    await this.page.click(this.product_category_field);
-    await expect(this.page.locator(this.tokopedia_category_title)).toHaveText("Pilih Kategori Produk");
-    await expect(this.page.locator(this.tokopedia_category_selected_title)).toHaveText("Kategori belum dipilih");
-}
-
-async deleteShopChannelTab(tabs){
-    await this.page.click(this.delete_tab_icon);
-    // validate remove popup
-    await this.accessPopUpAddShopChannel();
-    await this.revalidateShopChannelTabIsDeleted(tabs);
-}
-
-async revalidateShopChannelTabIsDeleted(tabs){
-    switch (tabs){
-        case ('shopee'):
-            await this.page.waitForSelector(this.popup_add_shop_shopee_shop);
-            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        case ('tokopedia'):
-            await this.page.waitForSelector(this.popup_add_shop_tokopedia_shop);
-            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        case ('tiktok'):
-            await this.page.waitForSelector(this.popup_add_shop_tiktok_shop);
-            await expect(this.page.locator(this.popup_add_shop_tokopedia_check)).not.toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        case ('melaka'):
-            await this.page.waitForSelector(this.popup_add_shop_melakamarket_shop);
-            await expect(this.page.locator(this.popup_add_shop_melakamarket_check)).not.toBeChecked();
-            await this.page.click(this.popup_add_shop_back_button);
-            break;
-        default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
-    }
-}
-
-async validateEditShopTabForm(add_product){
-    await this.getProductValue(add_product);
-    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
-    await this.page.fill(this.product_description_value,await add_product.description + " was edited");
-    await this.page.fill(this.product_min_purchase_value, '5');
-    await this.page.fill(this.product_weight_value, '300');
-    await this.page.fill(this.add_product_volume_width, '5');
-    await this.page.fill(this.add_product_volume_length, '5');
-    await this.page.fill(this.add_product_volume_height, '5');
-    try {
-        await expect(this.page.locator(this.edit_save)).toBeEnabled({timeout:5000});
-        await this.page.click(this.edit_save);
-        console.log("save button enable");
-    } catch (error) {
-        await this.page.click(this.offline_shop_channel_tab);
-        await this.page.click(this.edit_save);
-        console.log("save button disabled");
-    }
-    //await this.page.click(this.edit_save);
-    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
-}
-
-async validateReEditShopTabForm(add_product){
-    await expect(this.page.locator(this.product_description_value)).toHaveValue(await add_product.description + " was edited");
-    await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue("5");
-    await expect(this.page.locator(this.product_weight_value)).toHaveValue("300");
-    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
-    await this.page.fill(this.product_description_value,await add_product.description);
-    await this.page.fill(this.product_min_purchase_value,await add_product.min_purchase);
-    await this.page.fill(this.product_weight_value,await add_product.weight);
-    await this.page.fill(this.add_product_volume_width, '5');
-    await this.page.fill(this.add_product_volume_length, '5');
-    await this.page.fill(this.add_product_volume_height, '5');
-    await this.page.click(this.edit_save);
-    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
-}
-
 async validateAfterReEditShopTabForm(add_product){
     await expect(this.page.locator(this.product_name_value)).toHaveText(await add_product.name);
     await expect(this.page.locator(this.product_description_value)).toHaveText(await add_product.description);
@@ -891,46 +667,6 @@ async validateAfterReEditShopTabForm(add_product){
     await expect(this.page.locator(this.product_min_purchase_value)).toHaveValue(await add_product.min_purchase);
     await expect(this.page.locator(this.product_weight_value)).toHaveValue(await add_product.weight);
     await expect(this.page.locator(this.product_sku_value)).toHaveValue(await add_product.product_sku);
-}
-
-async validateEditMMShopTabForm(add_product){
-    await this.getProductValue(add_product);
-    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
-    await this.page.fill(this.product_description_value,await add_product.description + " was edited");
-    await this.page.fill(this.product_weight_value, '300');
-    try {
-        await expect(this.page.locator(this.edit_save)).toBeEnabled({timeout:5000});
-        await this.page.click(this.edit_save);
-        console.log("save button enable");
-    } catch (error) {
-        await this.page.click(this.offline_shop_channel_tab);
-        await this.page.click(this.edit_save);
-        console.log("save button disabled");
-    }
-    //await this.page.click(this.edit_save);
-    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
-}
-
-async validateReEditMMShopTabForm(add_product){
-    await expect(this.page.locator(this.product_description_value)).toHaveValue(await add_product.description + " was edited");
-    await expect(this.page.locator(this.product_weight_value)).toHaveValue("300");
-    await expect(this.page.locator(this.product_sku_value)).toBeDisabled();
-    await this.page.fill(this.product_description_value,await add_product.description);
-    await this.page.fill(this.product_min_purchase_value,await add_product.min_purchase);
-    await this.page.fill(this.product_weight_value,await add_product.weight);
-    await this.page.click(this.edit_save);
-    await expect(this.page.locator(this.success_edit_snackbar)).toBeVisible({timeout:10000});
-}
-
-async variantTier1Setup(){
-    await this.page.fill(this.variant_1_attribute_field,'tier 1');
-    await this.page.click(this.variant_1_option_add);
-    await expect(this.page.locator(this.variant_1_option).nth(0)).toBeVisible({timeout:10000});
-    await expect(this.page.locator(this.variant_1_option).nth(1)).toBeVisible({timeout:10000});
-    await this.page.fill(this.variant_1_option+">> nth =0", 't1opt1');
-    await this.page.fill(this.variant_1_option+">> nth =1", 't1opt2');
-    await expect(this.page.locator(this.variant_tier1_name).nth(0)).toHaveText("t1opt1");
-    await expect(this.page.locator(this.variant_tier1_name).nth(1)).toHaveText("t1opt2");
 }
 
 async variantBulkUpdate(variant){
@@ -960,102 +696,22 @@ async validateVariantPriceAndStockT1(variant){
     await this.page.click(this.variant_list_create_sku+">>nth=1");
 }
 
-async validateVariantTier1(variant){
-    await this.validateVariantToggleActive();
-    await this.variantTier1Setup();
-    await this.variantBulkUpdate(variant);
-    await this.validateVariantPriceAndStockT1(variant);
-}
-
-async detachShopChannelTab(product){
-    await this.page.click(this.delete_tab_icon);
-    // validate remove popup
-    await expect(this.page.locator(this.popup_delete_header)).toBeVisible({timeout:10000});
-    await expect(this.page.locator(this.popup_delete_header)).toHaveText('Bagaimana kamu ingin menghapus produk ini?');
-    await expect(this.page.locator(this.popup_delete_product_name)).toHaveText(await product.name);
-    await expect(this.page.locator(this.popup_delete_product_sku)).toHaveText('KODE SKU: '+await product.product_sku);
-    await expect(this.page.locator(this.popup_delete_button_detach)).toBeEnabled();
-}
-
 async validateDetachSuccess(){
     await this.page.click(this.popup_delete_button_detach);
     await expect(this.page.locator(this.success_detach_snackbar)).toBeVisible({timeout:10000});
 }
 
-async deleteCreatedShopChannelTab(tabs, product){
-    await this.page.click(this.delete_tab_icon);
-    // validate remove popup
-    await expect(this.page.locator(this.popup_delete_header)).toBeVisible({timeout:10000});
-    await expect(this.page.locator(this.popup_delete_header)).toHaveText('Bagaimana kamu ingin menghapus produk ini?');
-    await expect(this.page.locator(this.popup_delete_product_name)).toHaveText(await product.name);
-    await expect(this.page.locator(this.popup_delete_product_sku)).toHaveText('KODE SKU: '+await product.product_sku);
-    //await this.page.waitForTimeout(1000);
-    switch (tabs){
-        case ('shopee'):
-            await this.page.click(this.popup_delete_button_delete);
-            const [newPage1] = await Promise.all([
-                this.page.waitForEvent('popup'),
-            ]);
-            await newPage1.waitForLoadState();
-            await this.page.waitForTimeout(2000);
-            await expect(newPage1.locator('[placeholder="No. Handphone/Username/Email"]')).toBeVisible();
-            await expect(newPage1.locator('[placeholder="Password"]')).toBeVisible();
-            //await newPage1.close();
-            await this.page.click(this.popup_delete_close_icon);
-            break;
-        case ('tokopedia'):
-            await this.page.click(this.popup_delete_button_delete);
-            const [newPage] = await Promise.all([
-                this.page.waitForEvent('popup'),
-            ]);
-            await newPage.waitForLoadState();
-            const url=await newPage.url();//get the url of the current page
-            expect(url).toContain("manage-product");
-            expect(url).toContain("seller.tokopedia");
-            // await expect(newPage).toHaveURL(/.*\/manage-product/);
-            // await expect(newPage).toHaveURL('https://seller.tokopedia.com/manage-product');
-            await newPage.close();
-            await this.page.click(this.popup_delete_close_icon);
-            break;
-        case ('tiktok'):
-            // await
-            break;
-        case ('melaka'):
-            await this.page.waitForSelector(this.popup_delete_button_delete);
-            const [page2] = await Promise.all([
-                this.page.waitForEvent('popup'),
-                this.page.click(this.popup_delete_button_delete)
-            ]);
-            await expect(page2).toHaveURL('https://api.whatsapp.com/send/?phone=6287777760336&text=Hi+Admin+Melaka%2C+Saya+dari+brand+Roughneck+ingin+menghapus+produk+auto+boneka+bear+220923005+dengan+SKU+BON-Z-29664&type=phone_number&app_absent=0');
-            await page2.close();
-            break;
-        default:
-            throw Error('Please input : shopee, tokopedia, tiktok, or melaka');
-    }
-}
-
 async validateHintAddProduct(){
-    await expect(this.page.locator(this.add_product_master_hint)).toBeVisible({timeout:10000});
-    await expect(this.page.locator(this.add_product_master_hint)).toHaveText('Perhatian!Semua perubahan yang Kamu lakukan di Melaka akan berdampak pada channel Marketplace lainnya.');
     await expect(this.page.getByText('Pilih foto terbaik untuk produkmu, wajib memilih')).toBeVisible({timeout:5000});
     await expect(this.page.getByText('minimal 1 foto, dan maksimal 9 foto.')).toBeVisible({timeout:5000});
     await this.page.click(this.product_name_value);
     await expect(this.page.getByText('Buat nama produk yang menarik dengan minimal 5 karakter, maksimal 255 karakter.')).toBeVisible({timeout:5000});
     await this.page.click(this.product_description_value);
-    await expect(this.page.getByText('Jelaskan produkmu. Maksimal 3000 karakter.')).toBeVisible({timeout:5000});
+    await expect(this.page.getByText('Jelaskan produkmu. Maksimal 10000 karakter.')).toBeVisible({timeout:5000});
     await this.page.click(this.product_price_value);
     await expect(this.page.getByText('Berapa harga jual produkmu?')).toBeVisible({timeout:5000});
-    await expect(this.page.getByText('Berlaku juga untuk harga jual Reseller di Melaka Market')).toBeVisible({timeout:5000});
-    await this.page.click(this.product_min_purchase_value);
-    await expect(this.page.getByText('Jumlah minimal pembelian.')).toBeVisible({timeout:5000});
-    await expect(this.page.getByText('Tidak berlaku untuk Melaka Market')).toBeVisible({timeout:5000});
     await this.page.click(this.product_weight_value);
     await expect(this.page.getByText('Tentukan berat produk dalam g (gram). Hal ini akan mempengaruhi pengiriman.')).toBeVisible({timeout:5000});
-}
-
-async validateHintShopForm(marketplace){
-    await expect(this.page.locator(this.add_product_shop_hint)).toBeVisible({timeout:10000});
-    await expect(this.page.locator(this.add_product_shop_hint)).toHaveText(await marketplace);
 }
 
 async validateProductLink(product_link){

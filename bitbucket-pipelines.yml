@@ -368,17 +368,6 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-#*e2e-conn
-  - step: &e2e-conn
-      name: 'e2e-conn market place connection buat toped, shopee, tiktok'
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-conn --project=desktop --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
 # @serial_e2e_reporting_tools_staging_dekstop
   - step: &serial_e2e_reporting_tools_staging_dekstop
       name: 'serial e2e reporting tools staging dekstop'
@@ -784,7 +773,6 @@ pipelines:
         - step: *my_balance_dekstop_staging_paralel
         - step: *e2e_reporting_tools_staging_dekstop_paralel
         - step: *serial_e2e_reporting_tools_staging_dekstop
-        - step: *e2e-conn
         - step: *e2e-customer-analysis
         - step: *dekstop-e2e-pos-draft-smoke-parallel
         - step: *virtual_bundling_dekstop_smoke
