@@ -231,11 +231,6 @@ class MainDashboardRevampPage{
         await expect(this.page).toHaveURL(this.url + '/accounting', {timeout: 15000});
     }
 
-    async validateTotalPelangganRedirection(){
-        await this.page.waitForLoadState('domcontentloaded', {timeout: 15000});
-        await expect(this.page).toHaveURL(this.url + '/customer-analysis', {timeout: 15000});
-    }
-
     async getPerluDiprosesValue(){
         await expect(this.page.locator(this.perlu_diproses_value)).toBeVisible();
         let perluDiproses = await this.page.textContent(this.perlu_diproses_value);

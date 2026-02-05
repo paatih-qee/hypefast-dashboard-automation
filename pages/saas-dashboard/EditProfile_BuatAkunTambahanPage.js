@@ -76,8 +76,6 @@ class EditProfileBuatAkunTambahanPage {
         // analisis bisnis
         this.analisis_bisnis_checkbox = '[data-testid="buat-akun-tambahan__checkbox__analisis bisnis-access"]';
         this.analisis_bisnis_expand_icon = '[data-testid="buat-akun-tambahan__button__accesses-menu-toggle-analisis bisnis"]';
-        this.analisis_pelanggan_text = '[data-testid="buat-akun-tambahan__text__analisis-pelanggan"]';
-        this.analisis_pelanggan_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__customer_analysis:all-access"]';
         this.pantau_harga_text = '[data-testid="buat-akun-tambahan__text__pantau-harga"]';
         this.pantau_harga_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__price_monitoring:all-access"]';
         this.pantau_toko_akses_penuh_checkbox = '[data-testid="buat-akun-tambahan__checkbox__shop_monitoring:all-access"]';

@@ -225,17 +225,6 @@ steps:
       artifacts:
         - playwright-report/**
         - test-results/**
-#*e2e-customer-analysis
-  - step: &e2e-customer-analysis
-      name: 'e2e-customer-analysis'
-      caches:
-        - playwright
-        - node
-      script:
-        - npx playwright test --grep @e2e-customer-analysis-dekstop-parallel --project=desktop --retries=1 --reporter=line,html
-      artifacts:
-        - playwright-report/**
-        - test-results/**
 #e2e-d2c-luxcrime-smoke-test-login
   - step: &e2e-d2c-luxcrime-smoke-test-login
       name: 'E2E D2C Luxcrime Smoke Test Login'
@@ -773,7 +762,6 @@ pipelines:
         - step: *my_balance_dekstop_staging_paralel
         - step: *e2e_reporting_tools_staging_dekstop_paralel
         - step: *serial_e2e_reporting_tools_staging_dekstop
-        - step: *e2e-customer-analysis
         - step: *dekstop-e2e-pos-draft-smoke-parallel
         - step: *virtual_bundling_dekstop_smoke
         - step: *voucher_e2e_dekstop

@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 
-let saasDashboard, mainDashboardRevampPage, myOrderPage, accountingJournalPage, customerAnalysisDemographyPage, loginPage, inventoryStockPage, env
+let saasDashboard, mainDashboardRevampPage, myOrderPage, accountingJournalPage, loginPage, inventoryStockPage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -18,7 +18,6 @@ test.beforeEach(async({page}, testInfo) =>
     mainDashboardRevampPage = saasDashboard.getMainDashboardRevampPage();
     myOrderPage = saasDashboard.getMyOrderPage();
     accountingJournalPage = saasDashboard.getAccountingJournalPage();
-    customerAnalysisDemographyPage = saasDashboard.getCustomerAnalysis_DemographyPage();
     loginPage = saasDashboard.getLoginPage();
     inventoryStockPage = saasDashboard.getInventoryStockPage();
 

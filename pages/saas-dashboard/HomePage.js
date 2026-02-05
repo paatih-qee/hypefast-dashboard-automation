@@ -26,8 +26,6 @@ class HomePage {
     this.landing_page_menu = '[data-testid="home__menu__chat-with-buyer"]:visible';
     this.infografis_pembeli_menu = '[data-testid="home__menu__demographics"]:visible';
     // --- revamp --- //
-    this.customer_analysis_menu = '[data-testid="home__menu__analysis"]:visible';
-    this.customer_analysis_submenu = '[data-testid="home__submenu__analysis"]:visible';
     // -------------- //
     this.daftar_webinar_menu = '[data-testid="home__menu__events"]:visible';
     this.pusat_bantuan_menu = '[data-testid="home__menu__help-center"]:visible';
@@ -65,7 +63,7 @@ class HomePage {
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
     this.ke_landingpage_from_akunku_menu = '[data-testid="home__dropdown-menu__landing-page"]';
     // -- Laporan page filter -- //
-    this.laporan_title = '[data-testid="main-dashboard__text__title"]';
+    this.laporan_title = '[data-testid="report-list__title"]';
     this.laporan_subtitle = '[data-testid="main-dashboard__text__subtitle"]';
     // -- Onboarding Mission -- //
     this.welcome_title = '[data-testid="mission__text__welcome"]';
@@ -1028,23 +1026,6 @@ class HomePage {
     await expect(page1).toHaveURL(/.*\/academy.melaka.app/);
   }
 
-  async clickCustomerAnalysisMenu() {
-    // Check mobile view
-    await this.checkMobileView();
-    let flag = process.env[this.env + '_NEW_SIDE_MENU'];
-    if (flag === 'TRUE') {
-      if (!(await this.page.locator(this.customer_analysis_submenu).isVisible())) {
-        // Go to analisis pelanggan
-        await this.page.click(this.customer_analysis_menu);
-      }
-      await this.page.click(this.customer_analysis_submenu);
-    } else {
-      // Go to analisis pelanggan
-      await this.page.locator(this.customer_analysis_menu).click();
-    }
-    await this.page.waitForTimeout(2000);
-  }
-
   async clickDaftarWebinarMenu() {
     // Check mobile view
     await this.checkMobileView();
@@ -1688,14 +1669,10 @@ class HomePage {
   }
 
   async goToListReportMenu() {
-    // Check mobile view
-    await this.checkMobileView();
-    // Go to salesperson Menu
-    await this.page.waitForSelector(this.customer_analysis_menu);
-    await this.page.click(this.customer_analysis_menu);
-    await this.page.waitForSelector(this.report_list_submenu);
-    await this.page.click(this.report_list_submenu);
-    //await this.page.click(this.customer_analysis_menu);
+    //go to by url
+    const listReportUrl = this.url + '/reports/list';
+    await this.page.goto(listReportUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    await this.page.waitForSelector(this.laporan_title, { timeout: 2000 });    
   }
 
   async goToDownloadHistoryMenu() {
@@ -1941,11 +1918,6 @@ class HomePage {
 
   async goToLaporanTokoURL() {
     const pageUrl = this.url + '/reports/list';
-    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
-  }
-
-  async goToAnalisisPelangganURL() {
-    const pageUrl = this.url + '/customer-analysis';
     await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
   }
 

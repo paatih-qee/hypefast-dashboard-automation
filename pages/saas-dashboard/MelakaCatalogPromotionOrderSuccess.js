@@ -505,16 +505,6 @@ async salesValidateOrderStatusB2BInSuccessPage(PaymentMetode){
     console.log('status pembayaran : ' + status_pembayaran);
 }
 
-async buyerValidateOrderStatusB2CInSuccessPage(){
-    console.log("")
-    console.log(" --------------- ada ada di step : buyerValidateOrderStatusB2CInSuccessPage -----------------")
-    //Untuk B2C dengan pembayaran tunai, bank transfer, dan bayar tempo - sudah paid
-
-    const status_pembayaran = await this.page.textContent(this.status_pembayaran);
-    expect(status_pembayaran).toEqual('Sudah Dibayar');
-    console.log('status pembayaran : ' + status_pembayaran);
-}
-
 async BuyerValidateOrderInSuccessPage(OrderData, ProductData, CustomerData){
     await this.page.waitForSelector(this.order_id,{timeout:30000});
     var order_id = await this.page.textContent(this.order_id);

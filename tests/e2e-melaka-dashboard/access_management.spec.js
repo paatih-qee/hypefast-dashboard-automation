@@ -66,8 +66,6 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @e2e
     await homePage.clickCashierMenuAndCloseTokoSayaMenu();
     // Go to Laporan Toko
     await homePage.goToListReportMenu();
-    // Go to Analisis Pelanggan
-    await homePage.clickCustomerAnalysisMenu();
     // Go to Pantau Harga
     //await homePage.goToPriceMonitoringMenu();
     // Go to Katalog
@@ -111,8 +109,6 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKasirURL();
     await noAccessInfoPage.validateNoAccessInfoPagePOS();
-    await homePage.goToAnalisisPelangganURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
     //await homePage.goToPantauHargaURL();
     //await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKatalogURL();
@@ -134,8 +130,6 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     await homePage.validateMarketingRoleAccessMenu();
     // Go to Laporan Toko menu
     await homePage.goToListReportMenu();
-    // Go to Analisis Pelanggan
-    await homePage.clickCustomerAnalysisMenu();
     // Go to Pantau Harga
     //await homePage.goToPriceMonitoringMenu();
     // Go to Katalog
@@ -183,8 +177,6 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @e
     await noAccessInfoPage.validateNoAccessInfoPagePOS();
     await homePage.goToOrderURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToAnalisisPelangganURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
     //await homePage.goToPantauHargaURL();
     //await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToKatalogURL();
@@ -218,8 +210,6 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @f
     await homePage.goToStockURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToLaporanTokoURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToAnalisisPelangganURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     //await homePage.goToPantauHargaURL();
     //await noAccessInfoPage.validateNoAccessInfoPage();

@@ -25,7 +25,7 @@ test.beforeEach(async({page}, testInfo)=>
     downloadHistoryPage = saaSDashboard.getReportDownloadHistoryPage();
 });
 
-test('Validate default daftar laporan page ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel @nightly-melaka-report-tool-parallel )', async ({page})=>
+test('Validate default daftar laporan page ( tags: @melaka-report-tool @smoke-melaka-report-tool-parallel @nightly-melaka-report-tool-parallel @checkkk)', async ({page})=>
 {
     /* Test Cases Link :
         - testcase/melaka/reporting tool/validate default daftar laporan page.txt
@@ -98,55 +98,6 @@ test('[This test no longer valid due to this epic PORT-177] Validate unverified 
     await homePage.goToListReportMenu();
     await homePage.seeUnverifiedPopupNotification();
     await homePage.resendLinkVerificationFromUnverifiedPopupNotification();
-});
-
-test('Validate successfully download profit and loss report ( tags: @e2e_reporting_tools_staging_dekstop_paralel @melaka-report-tool @smoke-melaka-report-tool-parallel )', async ({page})=>
-{
-    /* Test Cases Link :
-        - testcase/melaka/reporting tool/user download "laporan laba rugi" when data is available.txt
-    */
-
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const period = '2023-07';
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToListReportMenu();
-    await reportListPage.clickDownloadPNLReportButton();
-    // accounting journal part
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
-    await journalPage.validateHighlight('profit_and_loss');
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    await journalPage.clickDetailsSummary();
-    // click export pdf
-    await journalPage.clickExportDetailsSummariesToPDF();
-    await journalPage.validateExportToPDFSuccess();
-});
-
-test('Validate successfully download accounting journal report ( tags: @e2e_reporting_tools_staging_dekstop_paralel @melaka-report-tool @smoke-melaka-report-tool-parallel )', async ({page})=>
-{
-    /* Test Cases Link :
-        - testcase/melaka/reporting tool/user download "jurnal akuntansi" when data is available.txt
-    */
-
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const period = '2023-07';
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToListReportMenu();
-    await reportListPage.clickDownloadJournalReportButton();
-    // accounting journal part
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
-    await journalPage.validateHighlight('journal');
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    await journalPage.clickExportToExcel();
 });
 
 test('Validate successfully download stock report as csv ( tags: @e2e_reporting_tools_staging_dekstop_paralel @melaka-report-tool @smoke-melaka-report-tool-parallel )', async ({page})=>
@@ -698,62 +649,6 @@ test('Validate successfully download multiple report at same period as csv ( tag
 });
 
 // Single Job Nightly
-
-test('E2E - Validate successfully download profit and loss report ( tags: @melaka-report-tool @nightly-melaka-report-tool-single)', async ({page})=>
-{
-    /* Test Cases Link :
-        - testcase/melaka/reporting tool/user download "laporan laba rugi" when data is available.txt
-    */
-
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const period = '2023-07';
-    const data = {category:'Keuangan', report_name:'Laporan Laba Rugi', period:'1 Jul 2023 - 31 Jul 2023'}
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToListReportMenu();
-    await reportListPage.clickDownloadPNLReportButton();
-    // accounting journal part
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
-    await journalPage.validateHighlight('profit_and_loss');
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    await journalPage.clickDetailsSummary();
-    // click export pdf
-    await journalPage.clickExportDetailsSummariesToPDF();
-    await journalPage.validateExportToPDFSuccess();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
-});
-
-test('E2E - Validate successfully download accounting journal report ( tags: @melaka-report-tool @nightly-melaka-report-tool-single )', async ({page})=>
-{
-    /* Test Cases Link :
-        - testcase/melaka/reporting tool/user download "jurnal akuntansi" when data is available.txt
-    */
-
-    const account = {email:process.env[env+'_SAAS_DUMMY_USERNAME'], password:process.env[env+'_SAAS_DUMMY_PASSWORD']}
-    const period = '2023-07';
-    const data = {category:'Keuangan', report_name:'Jurnal Akuntansi', period:'1 Jul 2023 - 31 Jul 2023'}
-
-    await loginPage.goToLoginPage();
-    await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
-    await homePage.goToListReportMenu();
-    await reportListPage.clickDownloadJournalReportButton();
-    // accounting journal part
-    await journalPage.confirmDisclaimerIfExist();
-    await journalPage.accJournalCheckFinancingBannerAndClose();
-    await journalPage.validateHighlight('journal');
-    await journalPage.validatePeriodValue();
-    await journalPage.filterPeriodByMonth(period)
-    await journalPage.validatePeriodValue(period);
-    await journalPage.clickExportToExcel();
-    await homePage.goToListReportMenu();
-    await reportListPage.clickLihatRiwayatDownloadButton();
-    await downloadHistoryPage.validateLatestDownloadHistory(data);
-});
 
 test('E2E - Validate successfully download stock report as csv ( tags: @melaka-report-tool @nightly-melaka-report-tool-single )', async ({page})=>
 {
