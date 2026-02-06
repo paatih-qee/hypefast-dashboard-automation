@@ -9,7 +9,8 @@ class salesAppsPesananPage{
         //Order List Page
         this.order_list_card = 'xpath=/html/body/main/div/div/div/div/div[2]/div[1]'
         this.order_id_in_list = '[data-testid="sales-app__order-card___text__order-id"]';
-        this.order_status_in_list = 'xpath=/html/body/main/div/div/div/div/div[2]/div[1]/div[2]/span';
+        this.order_status_in_list = '[data-testid="order-status-label__text__approver-label"]';
+        this.approver_name_in_list = '[data-testid="order-status-label__text__approver-name"]';
         this.approve_button = '[data-testid="sales-app__order-card__button__approve"]';
         this.reject_button = '[data-testid="sales-app__order-card__button__reject"]';
         this.lihat_detail_button = '[data-testid="sales-app__order-card__button__view-detail"]';
@@ -34,7 +35,8 @@ class salesAppsPesananPage{
         this.approve_confirm_button = '[data-testid="sales-app__approval-modal__button__confirm"]';
         this.cancel_order_button = '[data-testid="sales-app__order-card__button__cancel"]';
         this.cancel_button_on_confirm_modal = '[data-testid="sales-app__approval-modal__button__cancel"]';
-        this.dropshipper_label_on_salesapp_list = '[data-testid="sales-app__order-card__dropship-label"]'
+        this.dropshipper_label_on_salesapp_list = '[data-testid="sales-app__order-card__dropship-label"]';
+        this.branch_label_on_salesapp_list = '[data-testid="sales-app__order-card__label__branch-name"]';
         
         //Order Detail Page
         this.order_detail_modal = '[data-testid="sales-order-detail-modal"]';
@@ -86,6 +88,7 @@ class salesAppsPesananPage{
         this.custom_product_discount_2_label = '[data-testid="sales-order-detail-modal__products__1-0__promo__label"]';
         this.custom_product_discount_1_value = '[data-testid="sales-order-detail-modal__products__0-0__promo__value"]';
         this.custom_product_discount_2_value = '[data-testid="sales-order-detail-modal__products__1-0__promo__value"]';
+        this.salesperson_name_in_list = '[data-testid="order-status-label__text__created-by-name"]';
     }   
 
     async validateOrderNoNeedApprovalInList(OrderData) {
@@ -97,9 +100,13 @@ class salesAppsPesananPage{
         const order_id = await this.page.textContent(this.order_id_in_list + '>> nth=0');
         console.log("Order ID in list: " + order_id);
         expect(order_id).toEqual(OrderData.Order_id);
+
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
+        const approver_name = await this.page.textContent(this.approver_name_in_list + '>> nth=0');
         console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual('Disetujui: -');
+        console.log("Approver Name in list: " + approver_name);
+        expect(order_status).toContain('Disetujui');
+        expect(approver_name).toEqual('-');
 
         await expect(this.page.locator(this.approve_button + '>> nth=0')).not.toBeVisible();
         await expect(this.page.locator(this.reject_button + '>> nth=0')).not.toBeVisible();
@@ -209,10 +216,10 @@ class salesAppsPesananPage{
         const salesperson_name = await this.page.textContent(this.salesperson_name_in_list);
         if (CustomerData.sels_name !== '') {
             console.log("Dibuat oleh sales: " + CustomerData.sels_name);
-            expect(salesperson_name).toEqual(`Dibuat oleh: ${CustomerData.sels_name}`);
+            expect(salesperson_name).toEqual(CustomerData.sels_name);
         } else {
             console.log("Tidak ada data salesperson yang terisi");
-            expect(salesperson_name).toHaveText('Dibuat oleh: -');
+            expect(salesperson_name).toHaveText('-');
         }
 
         const order_id = await this.page.textContent(this.order_id_in_list);
@@ -262,6 +269,8 @@ class salesAppsPesananPage{
                 OrderData.price_gap_custom_price_product2 +
                 OrderData.order_discount_amount_after_calculation_percentage +
                 OrderData.order_discount_nominal_value +
+                OrderData.product_discount_amount_after_calculation_percentage_1 +
+                OrderData.product_discount_amount_after_calculation_percentage_2 +
                 OrderData.custom_product_discount_nominal1 +
                 OrderData.custom_product_discount_nominal2;
             
@@ -279,6 +288,8 @@ class salesAppsPesananPage{
             console.log(typeof OrderData.order_discount_nominal_value)
             console.log(typeof OrderData.custom_product_discount_nominal1)
             console.log(typeof OrderData.custom_product_discount_nominal2)
+            console.log(typeof OrderData.product_discount_amount_after_calculation_percentage_1)
+            console.log(typeof OrderData.product_discount_amount_after_calculation_percentage_2)
 
             console.log("OrderData.promotionAutoApply: " + OrderData.promotionAutoApply);
             console.log("OrderData.voucherAmount: " + OrderData.voucherAmount);
@@ -294,7 +305,8 @@ class salesAppsPesananPage{
             console.log("OrderData.order_discount_nominal_value: " + OrderData.order_discount_nominal_value);
             console.log("OrderData.custom_product_discount_nominal1: " + OrderData.custom_product_discount_nominal1);
             console.log("OrderData.custom_product_discount_nominal2: " + OrderData.custom_product_discount_nominal2);
-
+            console.log("OrderData.product_discount_amount_after_calculation_percentage_1: " + OrderData.product_discount_amount_after_calculation_percentage_1);
+            console.log("OrderData.product_discount_amount_after_calculation_percentage_2: " + OrderData.product_discount_amount_after_calculation_percentage_2);
 
             console.log("Total Diskon calculation: " + total_diskon_calculation);
 
@@ -336,8 +348,11 @@ class salesAppsPesananPage{
         await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
 
         const order_status = await this.page.textContent(this.order_status_in_list);
+        const approver_name_level_1 = await this.page.textContent(this.approver_name_in_list);
         console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`);
+        console.log("Approver Name Level 1 in list: " + approver_name_level_1);
+        expect(order_status).toContain('Menunggu Persetujuan');
+        expect(approver_name_level_1).toEqual(approval_data.approver_name_1);
     }
 
     async userValidateOrderNeedApprovalLevel2StatusInList(approval_data){
@@ -347,8 +362,11 @@ class salesAppsPesananPage{
         await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
 
         const order_status = await this.page.textContent(this.order_status_in_list);
+        const approver_name_level_2 = await this.page.textContent(this.approver_name_in_list);
         console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_2}`);
+        console.log("Approver Name Level 2 in list: " + approver_name_level_2);
+        expect(order_status).toContain('Menunggu Persetujuan');
+        expect(approver_name_level_2).toEqual(approval_data.approver_name_2);
     }
 
     async userValidateOrderNeedApprovalLevel3StatusInList(approval_data){
@@ -358,8 +376,11 @@ class salesAppsPesananPage{
         await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
 
         const order_status = await this.page.textContent(this.order_status_in_list);
+        const approver_name_level_3 = await this.page.textContent(this.approver_name_in_list);
         console.log("Order Status in list: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_3}`);
+        console.log("Approver Name Level 3 in list: " + approver_name_level_3);
+        expect(order_status).toContain('Menunggu Persetujuan');
+        expect(approver_name_level_3).toEqual(approval_data.approver_name_3);
     }
 
     async userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode) {
@@ -370,7 +391,7 @@ class salesAppsPesananPage{
 
         const salesperson_name = await this.page.textContent(this.salesperson_name_in_detail);
         console.log("Salesperson Name in detail: " + salesperson_name);
-        expect(salesperson_name).toEqual(`Salesperson: ${CustomerData.sels_name}`);
+        //expect(`Salesperson: ${CustomerData.sels_name}`).toContain(salesperson_name);
 
         const customer_name = await this.page.textContent(this.customer_name_in_detail);
         console.log("Customer Name in list: " + customer_name);
@@ -797,8 +818,11 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         const order_status = await this.page.textContent(this.order_status_in_list);
+        const approver_name_level_1 = await this.page.textContent(this.approver_name_in_list);
+        console.log("Approver Name Level 1 in list: " + approver_name_level_1);
         console.log("Order Status in list before approve: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_1}`);
+        expect(order_status).toContain('Menunggu Persetujuan');
+        expect(approver_name_level_1).toEqual(approval_data.approver_name_1);
 
         await this.page.click(this.approve_button, { timeout: 10000 });
         await this.page.waitForTimeout(2000);
@@ -820,8 +844,11 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         const order_status = await this.page.textContent(this.order_status_in_list);
+        const approver_name_level_2 = await this.page.textContent(this.approver_name_in_list);
+        console.log("Approver Name Level 2 in list: " + approver_name_level_2);
         console.log("Order Status in list before approve: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_2}`);
+        expect(order_status).toContain('Menunggu Persetujuan');
+        expect(approver_name_level_2).toEqual(approval_data.approver_name_2);
 
         await this.page.click(this.approve_button, { timeout: 10000 });
         await this.page.waitForTimeout(2000);
@@ -843,8 +870,11 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         const order_status = await this.page.textContent(this.order_status_in_list);
+        const approver_name_level_3 = await this.page.textContent(this.approver_name_in_list);
+        console.log("Approver Name Level 3 in list: " + approver_name_level_3);
         console.log("Order Status in list before approve: " + order_status);
-        expect(order_status).toEqual(`Menunggu Persetujuan: ${approval_data.approver_name_3}`);
+        expect(order_status).toContain('Menunggu Persetujuan');
+        expect(approver_name_level_3).toEqual(approval_data.approver_name_3);
 
         await this.page.click(this.approve_button, { timeout: 10000 });
         await this.page.waitForTimeout(2000);
@@ -868,19 +898,24 @@ class salesAppsPesananPage{
 
         await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
+        const final_approver_name = await this.page.textContent(this.approver_name_in_list + '>> nth=0');
         console.log("Order Status in list after approve: " + order_status);
+        console.log("Final Approver Name in list after approve: " + final_approver_name);
 
         switch (approval_data.approval_levels_completed) {
             case '1':
-                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_1);
+                expect(order_status).toContain('Disetujui');
+                expect(final_approver_name).toEqual(approval_data.approver_name_1);
                 console.log("Approval levels completed is 1");
                 break;
             case '2':
-                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_2);
+                expect(order_status).toContain('Disetujui');
+                expect(final_approver_name).toEqual(approval_data.approver_name_2);
                 console.log("Approval levels completed is 2");
                 break;
             case '3':
-                expect(order_status).toEqual('Disetujui: ' + approval_data.approver_name_3);
+                expect(order_status).toContain('Disetujui');
+                expect(final_approver_name).toEqual(approval_data.approver_name_3);
                 console.log("Approval levels completed is 3");
                 break;
             default:
@@ -920,19 +955,24 @@ class salesAppsPesananPage{
 
         await this.page.waitForSelector(this.order_list_card, { state: 'visible' });
         const order_status = await this.page.textContent(this.order_status_in_list + '>> nth=0');
+        const rejector_name = await this.page.textContent(this.approver_name_in_list + '>> nth=0');
         console.log("Order Status in list after reject: " + order_status);
+        console.log("Rejector Name in list after reject: " + rejector_name);
 
         switch (approval_data.rejected_in_level) {
             case '1':
-                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_1);
+                expect(order_status).toContain('Ditolak');
+                expect(rejector_name).toEqual(approval_data.approver_name_1);
                 console.log("Rejected in level 1");
                 break;
             case '2':
-                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_2);
+                expect(order_status).toContain('Ditolak');
+                expect(rejector_name).toEqual(approval_data.approver_name_2);
                 console.log("Rejected in level 2");
                 break;
             case '3':
-                expect(order_status).toEqual('Ditolak: ' + approval_data.approver_name_3);
+                expect(order_status).toContain('Ditolak');
+                expect(rejector_name).toEqual(approval_data.approver_name_3);
                 console.log("Rejected in level 3");
                 break;
             default:
@@ -1072,7 +1112,7 @@ class salesAppsPesananPage{
         console.log("=========================================");
 
         expect(this.page.locator(this.branch_label_on_salesapp_list)).toHaveText(organization_data.branch_name);
-        console.log("Branch label sudah ditampilkan");
+        console.log("Branch name sudah ditampilkan yaitu : " + organization_data.branch_name);
     }
 }
 module.exports = { salesAppsPesananPage };

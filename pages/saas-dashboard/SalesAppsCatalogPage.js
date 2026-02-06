@@ -13,6 +13,7 @@ class salesAppsCatalogPage{
         this.order_tab_branch_name_label = '[data-testid="sales-app__order-card__label__branch-name"]';
         this.catalog_name_card_list = '[data-testid="sales-app__catalog-card"]';
         this.filter_location_button = '[data-testid="sales-branch-filter__button__branch-filter"]';
+        this.catalog_branch_name_label = '[data-testid="sales-app__catalog-card__label__branch-name"]';
     }
 
     async verifyCatalogDisplayedInSalesApps(catalog_data) {
@@ -146,6 +147,7 @@ class salesAppsCatalogPage{
         await this.page.waitForSelector(this.filter_location_button, { state: 'visible' });
 
         // Verify that the location filter is applied
+        await this.page.waitForTimeout(1500);
         const selected_location = await this.page.textContent(this.filter_location_button);
         console.log("Verified location filter applied: " + selected_location);
         expect(selected_location).toContain(organization_data.branch_name);

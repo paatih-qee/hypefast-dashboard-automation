@@ -146,7 +146,7 @@ test('Validate Create catalog when seller has no bank account ( tags: @kat1 @e2e
 test('Branch creates catalog and validate the catalog displayed in HQ sales apps ( tags: @e2e-catalog-promotion-create-dekstop-staging-serial @melaka-catalog-ds-nigtly @melaka-smoke-test-parallel-new-mcp-e2e @branch-creates-catalog )', async ({page})=>
 {
     const account = {email:'cessanatural2@gmail.com', password:'masuk123'}
-    const organization_data = {organization_name: 'Cessa 1', branch_name: 'Cessa 1 Cessa 2'}
+    const organization_data = {organization_name: 'Cessa', branch_name: 'Cessa 1'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
     const catalog_data = {catalog_name: await randomizer.RandomCatalogName(), total_sku:'4', catalog_type: 'B2B'}
     const product = {product_name:'Cessa 4in1 Face & Body Lotion', product_parent:'mounting', collection:'CVT Part' }

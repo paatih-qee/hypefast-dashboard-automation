@@ -33,6 +33,7 @@ constructor(page) {
    // this.account_icon = '[data-testid="home__menu__my-account"]'
     this.account_icon = 'xpath=/html/body/div/div/div[1]/div/div[3]/span/button'
     this.logout_button = '[data-testid="home__dropdown-menu__keluar"]'
+    this.profile_page_title_text = '[data-testid="edit-profile__text__header"]';
 }
 
 async ClearData(){
@@ -357,6 +358,8 @@ async loginAsHeadquarterUser(email, password) {
     await this.page.fill(this.email_text_field, email);
     await this.page.fill(this.kata_sandi_text_field, password);
     await this.page.click(this.login_button);
+
+    await this.page.waitForTimeout(2000);
 }
 
 async goToProfileDashboardPage() {
@@ -364,8 +367,10 @@ async goToProfileDashboardPage() {
     const browserVersion = this.page.context().browser().version();
     console.log(`Browser Version: ${browserVersion}`);
     // go to profile dashboard
-    await this.page.goto('https://dashboard.staging.melaka.io/account/profile', {waitUntil:"domcontentloaded", timeout:15000});
-    await this.page.waitForTimeout(2000);
+    const pageUrl = this.url + '/account/profile';
+    await this.page.goto(pageUrl, {waitUntil:"domcontentloaded", timeout:15000});
+    await this.page.waitForSelector(this.profile_page_title_text, { state: 'visible', timeout: 2000 });
+    console.log("User is on Profile Page");
 }
 
 async goToSubAccountTabProfilePage() {

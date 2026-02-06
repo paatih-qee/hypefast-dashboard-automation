@@ -1003,17 +1003,59 @@ async validateProductSKUEmpty(){
 }
 
 async deleteCatalog(catalog_data){
+    console.log("=========================================");
+    console.log("------ANDA BERADA DI STEP deleteCatalog-----");
+    console.log("=========================================");
+    
     await this.page.waitForTimeout(1000);
-    const catalogLocator = this.page.locator(this.catalog_name_on_card).first();
-    await expect(catalogLocator).toHaveText(catalog_data.catalog_name);
     
-    await this.page.waitForSelector(this.see_more_button_catalog_card, {timeout: 1000})
-    await this.page.locator(this.see_more_button_catalog_card).first().click();
+    // Find specific catalog by name
+    const catalog_cards = await this.page.$$(this.catalog_name_on_card);
+    let catalog_index = -1;
+    
+    for (let i = 0; i < catalog_cards.length; i++) {
+        const catalog_name = await catalog_cards[i].textContent();
+        if (catalog_name.trim() === catalog_data.catalog_name) {
+            catalog_index = i;
+            console.log(`Found catalog "${catalog_data.catalog_name}" at index ${catalog_index}`);
+            break;
+        }
+    }
+    
+    if (catalog_index === -1) {
+        throw new Error(`Catalog "${catalog_data.catalog_name}" not found in the list`);
+    }
+    
+    // Click see more button for specific catalog
+    await this.page.waitForSelector(this.see_more_button_catalog_card, { state: 'visible', timeout: 5000 });
+    await this.page.locator(this.see_more_button_catalog_card).nth(catalog_index).click();
+    console.log("Clicked See More button");
+    
+    // Click delete button
+    await this.page.waitForSelector(this.delete_button_catalog_card, { state: 'visible', timeout: 3000 });
     await this.page.click(this.delete_button_catalog_card);
-    await this.page.waitForTimeout(3000);
+    console.log("Clicked Delete button");
     
-    await expect(catalogLocator).not.toHaveText(catalog_data.catalog_name);
-    console.log("Catalog successfully deleted!")
+    // Wait for deletion to complete and verify catalog removed
+    await this.page.waitForTimeout(2000);
+    
+    // Verify catalog is deleted by checking it's no longer in the list
+    const updated_catalog_cards = await this.page.$$(this.catalog_name_on_card);
+    let catalog_still_exists = false;
+    
+    for (const card of updated_catalog_cards) {
+        const catalog_name = await card.textContent();
+        if (catalog_name.trim() === catalog_data.catalog_name) {
+            catalog_still_exists = true;
+            break;
+        }
+    }
+    
+    if (catalog_still_exists) {
+        throw new Error(`Failed to delete catalog "${catalog_data.catalog_name}" - still exists in the list`);
+    }
+    
+    console.log(`✓ Catalog "${catalog_data.catalog_name}" successfully deleted`);
 }
 
 async clickSeeMoreButtonCatalogCard(catalog_url) {

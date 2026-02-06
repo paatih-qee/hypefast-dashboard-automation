@@ -61,8 +61,8 @@ constructor(page){
     this.delete_confirmation_title = `[data-testid="__title"]`
     this.delete_confirmation_button = `[data-testid="store-salesperson__button__cancel__remove-salesperson"]`
     
-    this.filter_location_button = '[data-testid="sales-branch-filter__button__branch-filter"]';
-    this.tim_sales_branch_name_label = '[data-testid="store-salesperson__branch-name-label"]';
+    this.filter_location_button = '[data-testid="dashboard-branch-filter__button__branch-filter"]';
+    this.tim_sales_branch_name_label = '[data-testid="store-salesperson__cell__branch"]';
 }
 
 async validateSalespersonPageTitle(){
@@ -386,6 +386,8 @@ async validateFirstAddSalespersonSuccess(salesperson){
     await this.page.waitForSelector(this.success_add_snackbar);
     await expect(this.page.locator(this.success_add_snackbar)).toHaveText(`Tambah Sales ${salesperson.name} berhasil!`)
     console.log(`Success snackbar displayed: "Tambah Sales ${salesperson.name} berhasil!"`);
+
+    await this.page.waitForTimeout(1000);
 
     let sales_name = await this.getSalesNameInList();
     console.log(`Found ${sales_name.length} salesperson in the list`);

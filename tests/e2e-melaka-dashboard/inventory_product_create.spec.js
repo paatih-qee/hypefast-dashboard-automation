@@ -36,14 +36,15 @@ test.beforeEach(async({page}, testInfo)=>
     detailEventPage = saaSDashboard.getDetailEventPage();
 });
 
-test('Verified user validate add product form - wrong input (tags: @e2e_inventory_product_create_dekstop_staging_smoke_paralel @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud)', async ({page})=>
+test('Verified user validate add product form - wrong input (tags: @e2e_inventory_product_create_dekstop_staging_smoke_paralel @test-done @nightly-product-paralel @smoke-test-product-paralel @inventory-product @product-crud-check-1)', async ({page})=>
 {
     const add_product = {name:'', description:'valid description for product', price:'500', stock:'10', weight:'200', product_sku:'', min_purchase:'1'}
 
     // saas-224
+
     // login using verified user (no connection to any marketplace)
     await loginPage.goToLoginPage();
-    await loginPage.loginWithPromotionAccount();
+    await loginPage.loginWithVerifiedAccountToSaaSDashboard();
     // access to daftar produk page
     await homePage.goToInventoryManagementMenu();
     await homePage.goToProductListSubmenu();

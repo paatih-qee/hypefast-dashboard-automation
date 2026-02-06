@@ -205,8 +205,10 @@ class EditProfilePage {
   }
 
   async clickLogoutButton() {
+    await this.page.waitForSelector(this.keluar_button, { state: 'visible', timeout: 2000 });
     await this.page.click(this.keluar_button);
-    await this.page.waitForTimeout(3000);
+    console.log("User clicked logout button");
+    await this.page.waitForTimeout(1500);
   }
 
   async clickSendLinkVerificationNotificationBar() {

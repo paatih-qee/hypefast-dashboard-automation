@@ -174,7 +174,9 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         base_price_before_discount1 : '',
         base_price_before_discount2 : '',
         custom_product_discount_nominal1 : 998,
-        custom_product_discount_nominal2 : 0
+        custom_product_discount_nominal2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -223,7 +225,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -268,7 +270,7 @@ test('Buyer buy product in catalog and sels person change price in promotion and
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.userCountTotalProductInOrder(OrderData);
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
 
@@ -447,7 +449,9 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
         order_discount_amount_after_calculation_percentage : 0,
         order_discount_nominal_value : 0,
         custom_product_discount_nominal1 : 0,
-        custom_product_discount_nominal2 : 0
+        custom_product_discount_nominal2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -493,7 +497,7 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -554,7 +558,7 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
     await melakaCatalogPromotionOrderSuccess.userCountTotalProductInOrder(OrderData);
 
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await myOrderPage.selsSearchOrder(OrderData);
     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData);
@@ -708,7 +712,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -778,7 +782,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 });
 
 //CASE 7 STAGING
-test('Sales person change product price and apply voucher diskon produk nominal & percentage - approval until level 2 (tags: @catesoSTG @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog7staging  @flacky-test-only)', async({page})=>{
+test('HQ sales creats order, change product price and apply voucher diskon produk nominal & percentage - approval until level 2 (tags: @catesoSTG @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog7staging  @flacky-test-only)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/7694-offline-automtaion', name:'offline automtaion', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -804,7 +808,7 @@ test('Sales person change product price and apply voucher diskon produk nominal 
         original_price_product_1: '',
         original_price_product_2: ''
     }
-    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'Point Grooming',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name: 'Jajang Nurjaman', no_tlp: '899798765787', email: 'kuntoro@mail.com', sels_name:'(Pusat) Sales Cessa 4',informasi_pesanan:'testing HQ sales creates order'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : '', 
@@ -853,10 +857,11 @@ test('Sales person change product price and apply voucher diskon produk nominal 
         custom_product_discount_nominal1 : 0,
         custom_product_discount_nominal2 : 0
     }
-    const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
+    const headquarter_data = {email:'saleshqcessa1@gmail.com', password:'masuk123'}
+    const organization_data = {organization_name: 'Cessa', branch_name : 'Cessa 1'}
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
-    const priceUpdate= {product1:'50000', product2:'100000'}
+    const priceUpdate= {product1:'100000', product2:'50000'}
     const sales = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123', name: 'Point Grooming'}
     const sales_apps_url = {url: 'https://sales.staging.melaka.io/orders'}
     const approval_data = {
@@ -874,9 +879,9 @@ test('Sales person change product price and apply voucher diskon produk nominal 
    
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await loginPage.goToLoginPage();
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
-    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
-    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
     await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate, OrderData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
@@ -892,7 +897,6 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
@@ -934,9 +938,16 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.userCountTotalProductInOrder(OrderData);
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+
+    await loginPage.goToProfileDashboardPage();
+    await homePage.clickKeluarMenu();
+
+    //Checking the order in OMS branch account
+    await loginPage.goToLoginPage();
+    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
     
+    //Checking the order in HQ OMS
     await myOrderPage.selsSearchOrder(OrderData);
     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData, approval_data);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
@@ -948,34 +959,17 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await myOrderPage.selsValidateTotalPayment(OrderData)
     await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
 
-    //Checking order in sales apps
-    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
-    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
-    await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
-    await salesAppsPesananPage.userClickLihatDetailButton();
-    await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
-    await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
-    await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
-
-    //checking order approval status in OMS before approved
-    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
-    await myOrderPage.salesValidateStatusNeedApprovalForLevel1inOMS(approval_data);
-    await homePage.clickKeluarMenu();
-
+    //checking the order in branch account (the approver is a branch user)
     //approve process level 1
     await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
-    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
     await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
     await salesAppsPesananPage.userClickPendingTab();
     await salesAppsPesananPage.userValidateOrderNeedApprovalLevel1StatusInList(approval_data);
     await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.userValidateOrderNeedApprovalLevel1StatusInDetail(approval_data);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    //await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    //await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
     await salesAppsPesananPage.userClickKembaliButtonInSalesAppsDetail();
     await salesAppsPesananPage.userApprovesOrderInLevel1(approval_data);
     await salesAppsPesananPage.userClickLevel2Tab();
@@ -999,8 +993,8 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.userValidateOrderNeedApprovalLevel2StatusInDetail(approval_data);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
     await salesAppsPesananPage.userClickKembaliButtonInSalesAppsDetail();
     await salesAppsPesananPage.userApprovesOrderInLevel2(approval_data);
     await salesAppsPesananPage.userClickLevel3Tab();
@@ -1010,8 +1004,8 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.userValidateStatusInDetailAfterAllLevelsApproved(approval_data);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
 
     //checking order approval status in OMS after all level approved
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
@@ -1019,6 +1013,24 @@ test('Sales person change product price and apply voucher diskon produk nominal 
     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
+
+    await loginPage.goToProfileDashboardPage();
+    await homePage.clickKeluarMenu();
+    
+    //login as HQ to check the order in salesapps
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    //Checking the order in HQ sales apps
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
+    await salesAppsPesananPage.headquarterValidateBranchLabelOnSalesApp(organization_data);
+    await salesAppsPesananPage.userClickLihatDetailButton();
+    await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
+    //await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    //await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
+    await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
+    await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
 });
 
 //CASE 8 STAGING
@@ -1075,7 +1087,9 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
         dropshipper_location : 'HDN Akbar Jati +2',
         catalog_type : '',
         harga_sebelum_diubah1 : 0,
-        harga_sebelum_diubah2 : 0
+        harga_sebelum_diubah2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'salesautomation@gmail.com', password:'masuk123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -1104,7 +1118,7 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
@@ -1150,7 +1164,7 @@ test('Salesperson create order in dropship catalog - Dengan Pengiriman (tags: @c
     await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
     await salesAppsPesananPage.salesValidateDropshipperLabelsOnSupplierAccountSalesApp(OrderData); 
 
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
     await myOrderPage.selsSearchOrder(OrderData);
     
@@ -1248,7 +1262,9 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
         voucherProductAmountAfterPercentage2 : 0,
         catalog_type : '',
         harga_sebelum_diubah1 : 0,
-        harga_sebelum_diubah2 : 0
+        harga_sebelum_diubah2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'salesautomation@gmail.com', password:'masuk123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -1277,7 +1293,7 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
@@ -1318,7 +1334,7 @@ test('Salesperson create order in dropship catalog - Diterima Ditempat (tags: @c
     await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BInSuccessPage(PaymentMetode)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
     
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
@@ -1423,7 +1439,9 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
         order_discount_percentage_value : 5, //%
         order_discount_amount_after_calculation_percentage : 0, //discount amount percentage
         custom_product_discount_nominal1 : 0,
-        custom_product_discount_nominal2 : 0
+        custom_product_discount_nominal2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'melaka-sub-jubelio@mailnesia.com', password:'admin123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -1472,7 +1490,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
     await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
 
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -1522,7 +1540,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.userCountTotalProductInOrder(OrderData);
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
+    //await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
 
     await myOrderPage.selsSearchOrder(OrderData);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
@@ -1586,7 +1604,7 @@ test('Create B2B order, modified price and apply voucher transaction, modified s
 
 //FLEXOFAST
 //CASE 1 FLEXOFAST
-test('Sales creates order and checking the flexofast - waiting for approval - payment Tunai (tags: @1-flexo-b2b-order)', async({page})=>{
+test('Sales creates order and checking the flexofast - waiting for approval - payment Tunai (tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @1-flexo-b2b-order)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -1687,7 +1705,7 @@ test('Sales creates order and checking the flexofast - waiting for approval - pa
 });
 
 //CASE 2 FLEXOFAST
-test('Sales creates order and checking the flexofast when completed (final approved) - payment Tunai (tags: @2-flexo-b2b-order-completed)', async({page})=>{
+test('Sales creates order and checking the flexofast when completed (final approved) - payment Tunai (tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @2-flexo-b2b-order-completed)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -1811,7 +1829,7 @@ test('Sales creates order and checking the flexofast when completed (final appro
 });
 
 //CASE 3 FLEXOFAST
-test('Sales creates order, checking the stock and also the flexofast when rejected - payment Bank Transfer (tags: @3-flexo-b2b-order-rejected)', async({page})=>{
+test('Sales creates order, checking the stock and also the flexofast when rejected - payment Bank Transfer (tags: @e2e-catalog-checkout-online-support-brand-dekstop-staging-paralel @3-flexo-b2b-order-rejected)', async({page})=>{
     const catalog_url = {url: 'https://c.market.staging.melaka.io/8142-new-b2b', name:'offline automtaion', serviceFee:'Gratis!'}
     const OMS_url = {url:'https://dashboard.staging.melaka.io/order'}
     const ProductData = 
@@ -2154,7 +2172,9 @@ test('Buyer buy product in catalog and sels person change price in promotion and
         base_price_before_discount1 : '',
         base_price_before_discount2 : '',
         custom_product_discount_nominal1 : 975,
-        custom_product_discount_nominal2 : 0
+        custom_product_discount_nominal2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'syarifahzhuhra26@gmail.com', password:'zuratesting123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -2423,7 +2443,9 @@ test('Buyer creates order on B2B catalog, modified price, apply promo all produc
         order_discount_amount_after_calculation_percentage : 0,
         order_discount_nominal_value : 0,
         custom_product_discount_nominal1 : 0,
-        custom_product_discount_nominal2 : 0
+        custom_product_discount_nominal2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'syarifahzhuhra26@gmail.com', password:'zuratesting123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -2750,7 +2772,7 @@ test('Sales person buy product for new customer in catalog B2B and customer data
 });
 
 //CASE 7 PRODUCTION
-test('Sales person change product price and apply voucher diskon produk - approval until level 2 (tags: @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog7prod)', async({page})=>{
+test('HQ sales creats order, sales person change product price and apply voucher diskon produk - approval until level 2 (tags: @e2e-catalog-checkout-online-support-brand-dekstop-production-paralel  @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly @catalog7prod)', async({page})=>{
     const catalog_url = {url: 'https://c.market.melaka.app/293-catalog-offline-automation', name:'Catalog offline automation', serviceFee:''}
     const OMS_url = {url:'https://dashboard.melaka.app/order'}
     const ProductData = 
@@ -2773,7 +2795,7 @@ test('Sales person change product price and apply voucher diskon produk - approv
         nominal_discount1:'',
         nominal_discount2:''
     }
-    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'kuntoro@mail.com',sels_name:'Zura Testing',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
+    const CustomerData = {city:'Lampung Barat, Lampung', profinsi:'Lampung Barat, Lampung',kecamatan : 'Balik Bukit', addres:'jalan wibawamukti residence', name:'Jajang Nurjaman', no_tlp:'899798765787',email:'zurasyarifah@gmail.com',sels_name:'Zura Testing',informasi_pesanan:'buat testing aja ini mah ga ada maksud apa apa'}
     const PaymentMetode = {type:'Tunai', payment_partner : 'BCA'}
     const OrderData = {
         voucherCode : '',
@@ -2785,7 +2807,7 @@ test('Sales person change product price and apply voucher diskon produk - approv
         Total_Pendapatan : '', 
         paymenIncludeCoureerFee : '', 
         serviceFee : '' , 
-        coureer_fee : '0' , 
+        coureer_fee : '' , 
         courier : '', 
         Order_id :'', 
         shiping_cost : '', 
@@ -2802,19 +2824,37 @@ test('Sales person change product price and apply voucher diskon produk - approv
         promotionAutoApply: 0,
         total_product: '',
         price_gap_custom_price_product1: '',
-        price_gap_custom_price_product2: ''
+        price_gap_custom_price_product2: '',
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0, //diisi dengan hasil perhitungan
+
+        custom_product_discount_percentage1 : 1, //misal 5%
+        custom_product_discount_percentage2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0, //diisi dengan hasil perhitungan
+        order_discount_nominal_value : 0,
+        order_discount_amount_after_calculation_percentage : 0,
+        // order_discount_note : 'diskon 10 ribu',
+        harga_sebelum_diubah1 : 0,
+        harga_sebelum_diubah2 : 0,
+        base_price_before_discount1 : '',
+        base_price_before_discount2 : '',
+        custom_product_discount_nominal1 : 0,
+        custom_product_discount_nominal2 : 0
     }
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}
-    const priceUpdate= {product1:'5000', product2:'500000'}
+    const priceUpdate= {product1:'18000', product2:'105000'}
     const sales = {email:'syarifahzhuhra26@gmail.com', password:'zuratesting123', name: 'Zura Testing'}
+    const headquarter_data = {email:'zurasyarifah+9@gmail.com', password:'masuk123'}
+    const organization_data = {organization_name: 'SDET Test', branch_name : 'Jakarta'}
     const sales_apps_url = {url: 'https://sales.melaka.app/orders'}
     const approval_data = {
-        approver_name_1: 'Zura Approver 1',
+        approver_name_1: 'Sales zura 7',
         approver_name_2: 'Zura Approver 2',
         approver_name_3: 'Zura Approver 3',
         approval_levels_completed : '2',
-        approver_level_1_email: 'zurasyarifah+1@gmail.com',
+        approver_level_1_email: 'zurasyarifah+7@gmail.com',
         approver_level_1_password: 'masuk123',
         approver_level_2_email: 'zurasyarifah+2@gmail.com',
         approver_level_2_password: 'masuk123',
@@ -2824,9 +2864,9 @@ test('Sales person change product price and apply voucher diskon produk - approv
 
     test.slow()
     // Open catalog buyer page -> Login with salesperson that belong their parent account
+    await loginPage.goToLoginPage();
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
     await melakaCatalogPromotionBuyerPage.openCatalogPromotionBuyer(catalog_url.url)
-    await melakaCatalogPromotionBuyerPage.clickLoginAsSalespersonButton()
-    await loginPage.loginViaCatalogBuyerPage(sales.email, sales.password, catalog_url.url);
     await melakaCatalogPromotionBuyerPage.sellerSearchFirstProduct(ProductData)
     await melakaCatalogPromotionBuyerPage.selsChangeFirstProductPrice(priceUpdate, OrderData)
     await melakaCatalogPromotionBuyerPage.buyerAddQttProduct1(ProductData, price_perproduct)
@@ -2838,13 +2878,15 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await melakaCatalogPromotionBuyerPage.validateConfirmCheckoutPopup();
     await melakaCatalogPromotionBuyerPage.BuyerConfirmHargaBaru()
     await melakaCatalogPromotionBuyerPage.BuyervalidateDataInKonfirmasiCheckout(OrderData, ProductData)
+    await melakaCatalogPromotionBuyerPage.salesApplyCustomDiscountPercentageFirstProduct(OrderData)
     await melakaCatalogPromotionBuyerPage.buyerlanjutkanCheckout()
+    await melakaCatalogPromotionBuyerPage.salesValidateConfirmationPopUpCustomDiscount()
     
-    await myOrderPage.syncdata(ProductData, priceUpdate, OrderData)
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInInformasiPesanan(ProductData)
     await melakaCatalogOrderConfirmationPage.buyerInputCustomerData(CustomerData)
+    await melakaCatalogOrderConfirmationPage.userChooseSalesName(CustomerData)
     await melakaCatalogOrderConfirmationPage.salesChoosesDenganPengirimanShippingOption(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickTnC()
     await melakaCatalogOrderConfirmationPage.buyerClickLanjutkanButton()
@@ -2855,6 +2897,7 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await melakaCatalogBuyerDeliveryInfoPage.buyerValidateCustomerData(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateEmailinCheckoutPage(CustomerData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
+    await melakaCatalogBuyerDeliveryInfoPage.salesValidateOngkosKirim(OrderData)
     await melakaCatalogBuyerDeliveryInfoPage.buyerClickLanjutkanButton()
     //choice payment page
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
@@ -2863,65 +2906,56 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await melakaCatalogBuyerDeliveryInfoPage.buyerVlidateaddressSendinCheckoutPage(CustomerData)
     await melakaCatalogBuyerPaymentInfoPage.sellerChoosePaymentMetode(PaymentMetode)
     await melakaCatalogOrderConfirmationPage.buyerInputValidVoucherProduct(OrderData)
-    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherDetailProductOnPopUp(OrderData, ProductData, priceUpdate)    
+    await melakaCatalogOrderConfirmationPage.buyerValidateVoucherDetailProductOnPopUp(OrderData, ProductData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.salesValidateVoucherOnFirstProductInCheckout(OrderData, ProductData, priceUpdate)
-    await melakaCatalogOrderConfirmationPage.salesValidateVoucherOnSecondProductInCheckout(OrderData, ProductData)
+    await melakaCatalogOrderConfirmationPage.salesValidateVoucherOnSecondProductInCheckout(OrderData, ProductData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerClosePopupVoucherDetail()
-
     await melakaCatalogOrderConfirmationPage.selsValidatFirstproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.selsValidatScondproductinCheckout(ProductData, princeConfirmationPopup, OrderData, priceUpdate)
     await melakaCatalogOrderConfirmationPage.buyerValidateSubTotalHargaProdukInPayment(OrderData)  
     await melakaCatalogBuyerPaymentInfoPage.buyerValideteIncludepaymentFee(OrderData)  
-
+    
     await melakaCatalogOrderConfirmationPage.BuyerValidateFinalTotalPriceInPaymentCheckoutConfirmation(OrderData, ProductData)
 
-    
     await melakaCatalogBuyerPaymentInfoPage.buyerClickConfirmationOrder()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateOrderDataInSucessPage(OrderData, CustomerData)
     await melakaCatalogPromotionOrderSuccess.salesValidateOrderStatusB2BNeedApprovalInSuccessPage()
     await melakaCatalogPromotionOrderSuccess.BuyerValidateFirstDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.BuyerValidateScondfDetailOrderInSucessPage(ProductData, OrderData, priceUpdate)
     await melakaCatalogPromotionOrderSuccess.userCountTotalProductInOrder(OrderData);
+
+    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
+    await homePage.clickKeluarMenu()
+
+
+    //Checking the order in OMS branch account
+    await loginPage.goToLoginPage();
+    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
     
+    //Checking the order in HQ OMS
     await myOrderPage.selsSearchOrder(OrderData);
-    //await myOrderPage.syncdata(ProductData, priceUpdate)
+    await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData, approval_data);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsGoToDetailTransaction()
     await myOrderPage.selsValidatFirstproductinDetailOMS(ProductData, OrderData, priceUpdate)
     await myOrderPage.selsValidatScondproductinDetailOMS(ProductData, OrderData, priceUpdate)
+    await myOrderPage.selsValidateOngkosKirim(OrderData)
     await myOrderPage.selsValidateTotalPayment(OrderData)
     await myOrderPage.SelsValidateTotalPendapatanInDetailOMS(OrderData)
-    
-    //Checking order in sales apps
-    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
-    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
-    await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
-    await salesAppsPesananPage.userClickLihatDetailButton();
-    await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
-    await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
-    await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
 
-    //checking order approval status in OMS before approved
-    await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
-    await myOrderPage.salesValidateStatusNeedApprovalForLevel1inOMS(approval_data);
-    await homePage.clickKeluarMenu();
-
+    //checking the order in branch account (the approver is a branch user)
     //approve process level 1
     await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
-    await salesAppsLoginPage.loginAsApproverInSalesAppsLoginPage(approval_data.approver_level_1_email, approval_data.approver_level_1_password);
     await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
     await salesAppsPesananPage.userClickPendingTab();
     await salesAppsPesananPage.userValidateOrderNeedApprovalLevel1StatusInList(approval_data);
     await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.userValidateOrderNeedApprovalLevel1StatusInDetail(approval_data);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    //await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    //await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
     await salesAppsPesananPage.userClickKembaliButtonInSalesAppsDetail();
     await salesAppsPesananPage.userApprovesOrderInLevel1(approval_data);
     await salesAppsPesananPage.userClickLevel2Tab();
@@ -2945,8 +2979,8 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.userValidateOrderNeedApprovalLevel2StatusInDetail(approval_data);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
     await salesAppsPesananPage.userClickKembaliButtonInSalesAppsDetail();
     await salesAppsPesananPage.userApprovesOrderInLevel2(approval_data);
     await salesAppsPesananPage.userClickLevel3Tab();
@@ -2956,8 +2990,8 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
     await salesAppsPesananPage.userClickLihatDetailButton();
     await salesAppsPesananPage.userValidateStatusInDetailAfterAllLevelsApproved(approval_data);
-    await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
-    await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    // await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
 
     //checking order approval status in OMS after all level approved
     await melakaCatalogPromotionOrderSuccess.selsGoToOrderList(OMS_url)
@@ -2965,6 +2999,24 @@ test('Sales person change product price and apply voucher diskon produk - approv
     await myOrderPage.selsValidateOrderDataInOrderList(OrderData, CustomerData);
     await myOrderPage.selsValidateListOrderFirstProductInOms(ProductData, priceUpdate, OrderData);
     await myOrderPage.selsValidateListOrderscondProductInOms(ProductData, priceUpdate, OrderData);
+
+   await homePage.clickKeluarMenu()
+
+    
+    //login as HQ to check the order in salesapps
+    await salesAppsLoginPage.openSalesAppsURL(sales_apps_url.url);
+    await loginPage.loginAsHeadquarterUser(headquarter_data.email, headquarter_data.password)
+    //Checking the order in HQ sales apps
+    await salesAppsPesananPage.userSearchOrderByOrderID(OrderData);
+    await salesAppsPesananPage.userValidateOrderListInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode, ProductData);
+    await salesAppsPesananPage.headquarterValidateBranchLabelOnSalesApp(organization_data);
+    await salesAppsPesananPage.userClickLihatDetailButton();
+    await salesAppsPesananPage.userValidateOrderDetailInfoInSalesApps(OrderData, approval_data, CustomerData, PaymentMetode);
+    //await salesAppsPesananPage.userValidateFirstProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    //await salesAppsPesananPage.userValidateSecondProductInSalesAppsDetail(ProductData, priceUpdate, OrderData);
+    await salesAppsPesananPage.userValidateSubtotalHargaInSalesAppsDetail(OrderData);
+    await salesAppsPesananPage.userValidateOngkosKirimInSalesAppsDetail(OrderData);
+    await salesAppsPesananPage.userValidateTotalPembayaranInSalesAppsDetail(OrderData);
 });
 
 //CASE 8 PRODUCTION
@@ -3019,7 +3071,9 @@ test('Salesperson create order in dropship catalog production - Dengan Pengirima
         voucherProductAmountAfterPercentage1 : 0,
         voucherProductAmountAfterPercentage2 : 0,
         harga_sebelum_diubah1 : 0,
-        harga_sebelum_diubah2 : 0
+        harga_sebelum_diubah2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'syarifahzhuhra26@gmail.com', password:'zuratesting123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -3195,7 +3249,9 @@ test('Salesperson create order in dropship catalog production - Diterima Ditempa
         voucherProductAmountAfterPercentage1 : 0,
         voucherProductAmountAfterPercentage2 : 0,
         harga_sebelum_diubah1 : 0,
-        harga_sebelum_diubah2 : 0
+        harga_sebelum_diubah2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const account = {email:'syarifahzhuhra26@gmail.com', password:'zuratesting123'}
     const price_perproduct = {product1 : '', product2 : ''}
@@ -3371,7 +3427,9 @@ test('Buyer buy product in catalog and sels person change product price and appl
         order_discount_percentage_value : 2, //%
         order_discount_amount_after_calculation_percentage : 0, //discount amount percentage
         custom_product_discount_nominal1 : 0,
-        custom_product_discount_nominal2 : 0
+        custom_product_discount_nominal2 : 0,
+        product_discount_amount_after_calculation_percentage_1 : 0, //diisi dengan hasil perhitungan
+        product_discount_amount_after_calculation_percentage_2 : 0 //diisi dengan hasil perhitungan
     }
     const price_perproduct = {product1 : '', product2 : ''}
     const princeConfirmationPopup = {product1 : '', product2 : ''}

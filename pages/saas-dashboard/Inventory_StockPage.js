@@ -719,6 +719,7 @@ async userFillKepadaField(stock_movement_data){
 }
 
 async userFillCatatanField(stock_movement_data){
+    await this.page.waitForSelector(this.catatan_field, { state: 'visible', timeout: 5000 });
     await this.page.fill(this.catatan_field, stock_movement_data.catatan, {timeout:50000});
 }
 

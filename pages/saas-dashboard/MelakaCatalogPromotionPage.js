@@ -120,6 +120,7 @@ async clickAddCatalogButton() {
         await this.page.click(this.promotion_melaka_catalog_add_catalog_button);
         // Dismiss tnc popup
         await this.validatePopupDisclaimerAndDismissThePopup();
+        await this.page.waitForTimeout(1000);
     } catch (error) {
         console.log('No tnc popup')
     }

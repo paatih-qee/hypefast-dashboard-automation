@@ -63,6 +63,7 @@ class salesAppsSetupApprovalPage{
             await this.page.waitForTimeout(3000);
             await toggle_persetujuan_pesanan.click();
             console.log('Toggle Persetujuan Pesanan is now ON');
+            await this.page.waitForTimeout(1000);
         } else {
             console.log('Toggle Persetujuan Pesanan is already ON');
         } 
@@ -222,11 +223,25 @@ class salesAppsSetupApprovalPage{
             const nilaiFormatted_level_3 = approval_data.nilai_transaksi_level3.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             console.log("Nilai transaksi level 3 formatted: " + nilaiFormatted_level_3);
 
-            expect(level_summary_text_1).toContain(`Semua pesanan dengan nominal kurang dari Rp${nilaiFormatted_level_2} akan membutuhkan persetujuan dari ${approval_data.approver_name_1}`);
-            expect(level_summary_text_2).toContain(`Pesanan dengan nilai transaksi lebih dari Rp${nilaiFormatted_level_2} hingga Rp${nilaiFormatted_level_3} membutuhkan persetujuan ${approval_data.approver_name_1} dan ${approval_data.approver_name_2}`);
-            expect(level_summary_text_3).toContain(`Pesanan dengan nilai transaksi lebih dari Rp${nilaiFormatted_level_3} membutuhkan persetujuan ${approval_data.approver_name_1}, ${approval_data.approver_name_2} dan ${approval_data.approver_name_3} `);
+            // Validate level 1 summary
+            expect(level_summary_text_1).toContain(`Semua pesanan dengan nominal kurang dari Rp${nilaiFormatted_level_2}`);
+            expect(level_summary_text_1).toContain(`akan membutuhkan persetujuan dari`);
+            expect(level_summary_text_1).toContain(approval_data.approver_name_1);
+            
+            // Validate level 2 summary
+            expect(level_summary_text_2).toContain(`Pesanan dengan nilai transaksi lebih dari Rp${nilaiFormatted_level_2} hingga Rp${nilaiFormatted_level_3}`);
+            expect(level_summary_text_2).toContain(`membutuhkan persetujuan`);
+            expect(level_summary_text_2).toContain(approval_data.approver_name_1);
+            expect(level_summary_text_2).toContain(approval_data.approver_name_2);
+            
+            // Validate level 3 summary
+            expect(level_summary_text_3).toContain(`Pesanan dengan nilai transaksi lebih dari Rp${nilaiFormatted_level_3}`);
+            expect(level_summary_text_3).toContain(`membutuhkan persetujuan`);
+            expect(level_summary_text_3).toContain(approval_data.approver_name_1);
+            expect(level_summary_text_3).toContain(approval_data.approver_name_2);
+            expect(level_summary_text_3).toContain(approval_data.approver_name_3);
         } else{
-            expect(level_summary_text_1).toContain(`Semua pesanan akan membutuhkan persetujuan dari ${approval_data.approver_name_1}, ${approval_data.approver_name_2} dan ${approval_data.approver_name_3} `);
+            expect(level_summary_text_1).toContain(`Semua pesanan akan membutuhkan persetujuan dari ${approval_data.approver_name_1}, ${approval_data.approver_name_2} dan ${approval_data.approver_name_3}`);
         }
     }
 
