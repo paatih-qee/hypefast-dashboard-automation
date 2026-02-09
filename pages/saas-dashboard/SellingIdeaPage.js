@@ -1,5 +1,4 @@
 const { expect } = require("@playwright/test");
-const {LandingPage} = require('./LandingPage');
 const topics = require("../../helper/topicListIndex");
 
 class SellingIdeaPage {
@@ -8,7 +7,6 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
-    this.header = new LandingPage(this.page);
     // page title
     this.selling_idea_image = '[data-testid="selling-ideas__img__title"]:visible';
     this.selling_idea_page_title = '[data-testid="selling-ideas__text__title"]:visible';

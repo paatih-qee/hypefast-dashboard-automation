@@ -1,5 +1,4 @@
 const { expect } = require("@playwright/test");
-const {LandingPage} = require('./LandingPage');
 const dateFormater = require('./../../helper/dateFormater');
 
 class EventsListPage {
@@ -8,7 +7,6 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DISCOVER_URL'];
-    this.header = new LandingPage(this.page);
     // page title and tab
     this.event_list_page_title = '[data-testid="event-list__text__title"]';
     this.new_event_tab = '[data-testid="event-list__tab__new-event"]';

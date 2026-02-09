@@ -1,5 +1,4 @@
 const { expect } = require("@playwright/test");
-const {LandingPage} = require('./LandingPage');
 const dateFormater = require('./../../helper/dateFormater');
 
 class EventsDetailsPage {
@@ -8,7 +7,6 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
-    this.header = new LandingPage(this.page);
     // link back to webinar
     this.link_back_to_webinar = 'text="Kembali ke Daftar Webinar"';
     this.detail_event_page_title = '[data-testid="details-event__text__page-title"]';

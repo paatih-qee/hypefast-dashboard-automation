@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, landingPage, homePage, loginPage, voucherPage, voucher_CreatePage, voucher_DetailPage, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, loyalty_Login, loyalty_MainPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionPage,  env
+let saaSDashboard, homePage, loginPage, voucherPage, voucher_CreatePage, voucher_DetailPage, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, loyalty_Login, loyalty_MainPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionPage,  env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -17,7 +17,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
-    landingPage = saaSDashboard.getLandingPage();
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     voucherPage = saaSDashboard.getVoucherPage();

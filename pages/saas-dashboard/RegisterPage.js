@@ -1,5 +1,4 @@
 const { expect } = require("@playwright/test");
-const {LandingPage} = require('./LandingPage');
 
 class RegisterPage {
 
@@ -7,7 +6,6 @@ constructor(page) {
     this.page = page;
     this.env = process.env.ENV;
     this.url = process.env[this.env+'_SAAS_DASHBOARD_URL'];
-    this.header = new LandingPage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
     this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';

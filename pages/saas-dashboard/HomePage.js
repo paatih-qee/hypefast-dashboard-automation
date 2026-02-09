@@ -56,8 +56,9 @@ class HomePage {
     this.melaka_catalog_submenu = '[data-testid="home__menu__store-catalog"]:visible';
     this.promosi_melaka_submenu = '[data-id="home__menu__promotion-melaka"]';
     this.loyalty_poin_submenu = '[data-id="home__menu__promotion-loyalty-point"]';
+    this.customer_analysis_menu = 'xpath=//button[@data-id="home__menu__analysis"]';
     // -- akunku menu -- //
-    this.akunku_menu = '[data-testid="home__menu__my-account"]:visible';
+    this.akunku_menu = '[data-testid="home__menu__my-account"][type="button"]';
     this.edit_profile_from_akunku_menu = '[data-testid="home__dropdown-menu__edit-profile"]';
     this.koneksi_toko_online_from_akunku_menu = '[data-testid="home__dropdown-menu__marketplace-connection"]';
     this.keluar_from_akunku_menu = '[data-testid="home__dropdown-menu__keluar"]';
@@ -86,6 +87,7 @@ class HomePage {
     this.mission_catalog_button = '[data-testid="mission__button__catalog"]';
     this.mission_catalog_title = '[data-testid="mission__catalog__title"]';
     this.mission_catalog_desc = '[data-testid="mission__catalog__desc"]';
+    this.order_title = '[data-testid="promotion__text__promotion-list-header"]';
     // filter
     this.filter_button_mobile = '[data-testid="main-dashboard__button__filter"]';
     this.toko_online_dropdown = '[data-testid="main-dashboard__dropdown__marketplace"]>button>span';
@@ -281,13 +283,6 @@ class HomePage {
     await this.page.waitForTimeout(1000);
   }
 
-  async clickKoneksiTokoOnlineMenu() {
-    // Click koneksi toko online menu
-    await this.checkMobileView();
-    await this.page.waitForSelector(this.koneksi_toko_online_menu);
-    await this.page.click(this.koneksi_toko_online_menu);
-  }
-
   async goToMelakaCatalogPromotionMenu() {
     let flag = process.env[this.env + '_NEW_SIDE_MENU'];
     if (flag === 'TRUE') {
@@ -307,33 +302,27 @@ class HomePage {
     
         console.log(`----------- Successfully open Voucher Menu URL-------------`);
     }
-    
-  async clickGoToLandingPage() {
-    // Click akunku menu
-    await this.page.click(this.akunku_menu);
-    // Click go to landingpage
-    await this.page.click(this.ke_landingpage_from_akunku_menu);
-  }
 
   async clickKeluarMenu() {
-    // Click akunku menu
-    var counter = parseInt(process.env['LOGOUT_LOOP']);
+    console.log("------------------------------------");
+    console.log("user Click Keluar Menu");
+    console.log("------------------------------------");
+    
+    // Check and close overlays first
+    await this.checkNotificationReminder();
+    await this.checkFinancingBannerAndClose();
+    
+    await this.page.waitForSelector(this.akunku_menu, { state: 'visible', timeout: 10000 });
+    
+    // Click to open dropdown and wait for dropdown menu to appear
     await this.page.click(this.akunku_menu);
-    await this.page.waitForTimeout(1000);
+    await expect(this.page.locator(this.keluar_from_akunku_menu)).toBeVisible({ timeout: 3000 });
+    
     await this.page.click(this.keluar_from_akunku_menu);
-    await this.page.waitForTimeout(1000);
-    for (let x = 0; x < counter; x++) {
-      try {
-        const not_visible_myaccount = await this.page.locator(this.akunku_menu).isVisible();
-        if (x % 2 && not_visible_myaccount) {
-          await this.page.click(this.keluar_from_akunku_menu);
-          await this.page.waitForTimeout(1000);
-        }
-      } catch (error) {
-        console.log('Already Logout');
-        break;
-      }
-    }
+    
+    // Wait for redirect to login page
+    await this.page.waitForURL(/.*\/login/, { timeout: 10000 });
+    console.log('Successfully logged out');
   }
 
   async verifySuccessLogin() {
@@ -439,370 +428,6 @@ class HomePage {
     await expect(this.page.locator(this.last_update_datetime)).toBeVisible();
   }
 
-  async goToHomepage() {
-    // Check mobile view
-    await this.checkMobileView();
-    // Go to promosi saya
-    await this.page.click(this.home_menu);
-  }
-
-  async verifyDefaultIkhtisarMainDashboard() {
-    // Assert title ikhtisar section
-    await expect(this.page.locator(this.ikhtisar_section_title)).toHaveText('Ikhtisar', { timeout: 5000 });
-    // Assert subtitle ikhtisar section
-    await expect(this.page.locator(this.ikhtisar_section_subtitle)).toHaveText('Kamu dapat memilih maks. 6 metrik untuk ditampilkan dalam ikhtisar.');
-    // Assert first section default
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_icon + '>> nth=0')).toBeVisible();
-    // Assert description tooltip first metrics
-    await this.page.click(this.metric_card_ikhtisar_tooltip_icon + '>> nth=0');
-    await this.page.waitForTimeout(1000);
-    // await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=0")).toHaveText('Total diskon atau cashback dari seluruh pesanan.');
-    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content)).toHaveText('Total diskon atau cashback dari seluruh pesanan.');
-    // Assert action ubah metrics visible first metrics
-    await this.page.click(this.metric_card_ikhtisar_action_button + '>> nth=0');
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
-    // Assert second section default
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_icon + '>> nth=1')).toBeVisible();
-    // Assert description tooltip second metrics
-    await this.page.click(this.metric_card_ikhtisar_tooltip_icon + '>> nth=1');
-    await this.page.waitForTimeout(1000);
-    // await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content+">> nth=1")).toHaveText('Total pesanan yang menggunakan promosi, diluar biaya pengiriman.');
-    await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content)).toHaveText('Total pesanan yang menggunakan promosi, diluar biaya pengiriman.');
-    // Assert action ubah metrics visible second metrics
-    await this.page.click(this.metric_card_ikhtisar_action_button + '>> nth=1');
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
-    // Assert third section default
-    await expect(this.page.locator(this.atur_metrik_iktisar_button)).toBeVisible();
-  }
-
-  async verifyDefaultGrafikMainDashboard() {
-    // Assert title ikhtisar section
-    await expect(this.page.locator(this.grafik_section_title)).toHaveText('Grafik Laporan');
-    // Assert subtitle ikhtisar section
-    await expect(this.page.locator(this.grafik_section_subtitle)).toHaveText('Kamu dapat memilih maks. 2 metrik untuk ditampilkan dan dibandingkan di grafik berikut.');
-    // Assert first grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>>nth=0')).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)'); #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert second grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>>nth=1')).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (Rp)'); #https://hypefast-it.atlassian.net/browse/SAAS-1772
-  }
-
-  async verifyIkhtisarAndGrafikMainDashboardWithoutConnectMarketplace() {
-    // Assert Ikhtisar metrics default value
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText('-');
-    // Assert second section default
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText('-');
-    // Assert first grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert second grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert grafik value
-    // await expect(this.page.locator(this.grafik_no_data_title)).toHaveText('Belum Terkoneksi Dengan Marketplace'); #https://hypefast-it.atlassian.net/browse/SAAS-1506
-    // await expect(this.page.locator(this.grafik_no_data_subtitle)).toHaveText('Silakan lakukan koneksi ke toko marketplace kamu di koneksi toko.'); #https://hypefast-it.atlassian.net/browse/SAAS-1506
-  }
-
-  async verifyIkhtisarAndGrafikMainDashboardWithConnectMarketplaceNoOrderDataTrx() {
-    // Assert Ikhtisar metrics default value
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText('-');
-    // Assert second section default
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-    await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText('-');
-    // Assert first grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-    // await expect(this.page.locator(this.left_y_axis_title)).toHaveText('Pengeluaran Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert second grafik metrics section default
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-    // await expect(this.page.locator(this.right_y_axis_title)).toHaveText('Penghasilan Dari Promosi (Rp)');  #https://hypefast-it.atlassian.net/browse/SAAS-1772
-    // Assert grafik value
-    await expect(this.page.locator(this.grafik_no_data_title)).toHaveText('Tidak ada data');
-    await expect(this.page.locator(this.grafik_no_data_subtitle)).toHaveText('Buat dan jalankan promosi baru untuk menampilkan data.');
-  }
-
-  async validateIkhtisarHavePromotionOrder(...metrics) {
-    for (let i = 0; i < metrics.length; i++) {
-      switch (metrics[i].toLowerCase()) {
-        case 'pengeluaran promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_COST']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).not.toHaveText('-');
-          break;
-        case 'penghasilan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_INCOME']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=2')).toHaveText('Jumlah Pembeli Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_BUYER']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=3')).toHaveText('Jumlah Pesanan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_ORDER']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=4')).toHaveText('Jumlah Pesanan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_ORDER']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=5')).toHaveText('Jumlah Pembeli Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_BUYER']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).not.toHaveText('-');
-          break;
-        case 'penghasilan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=6')).toHaveText('Penghasilan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_INCOME']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).not.toHaveText('-');
-          break;
-        default:
-          throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
-      }
-    }
-  }
-
-  async validateIkhtisarHavePromotionOrderFromTokopedia(...metrics) {
-    for (let i = 0; i < metrics.length; i++) {
-      switch (metrics[i].toLowerCase()) {
-        case 'pengeluaran promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_COST_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).not.toHaveText('-');
-          break;
-        case 'penghasilan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_INCOME_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=2')).toHaveText('Jumlah Pembeli Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_BUYER_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=3')).toHaveText('Jumlah Pesanan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_ORDER_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=4')).toHaveText('Jumlah Pesanan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_ORDER_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=5')).toHaveText('Jumlah Pembeli Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_BUYER_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).not.toHaveText('-');
-          break;
-        case 'penghasilan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=6')).toHaveText('Penghasilan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_INCOME_TOKOPEDIA']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).not.toHaveText('-');
-          break;
-        default:
-          throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
-      }
-    }
-  }
-
-  async validateIkhtisarHavePromotionOrderFromTiktok(...metrics) {
-    for (let i = 0; i < metrics.length; i++) {
-      switch (metrics[i].toLowerCase()) {
-        case 'pengeluaran promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_COST_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).not.toHaveText('-');
-          break;
-        case 'penghasilan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_INCOME_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=2')).toHaveText('Jumlah Pembeli Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_BUYER_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=3')).toHaveText('Jumlah Pesanan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_ORDER_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=4')).toHaveText('Jumlah Pesanan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_ORDER_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=5')).toHaveText('Jumlah Pembeli Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_BUYER_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).not.toHaveText('-');
-          break;
-        case 'penghasilan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=6')).toHaveText('Penghasilan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_INCOME_TIKTOK']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).not.toHaveText('-');
-          break;
-        default:
-          throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
-      }
-    }
-  }
-
-  async validateIkhtisarHavePromotionOrderFromTiktokExpired(...metrics) {
-    for (let i = 0; i < metrics.length; i++) {
-      switch (metrics[i].toLowerCase()) {
-        case 'pengeluaran promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_COST_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).not.toHaveText('-');
-          break;
-        case 'penghasilan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_INCOME_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=2')).toHaveText('Jumlah Pembeli Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_BUYER_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=3')).toHaveText('Jumlah Pesanan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_PROMOTION_ORDER_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).not.toHaveText('-');
-          break;
-        case 'jumlah pesanan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=4')).toHaveText('Jumlah Pesanan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_ORDER_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).not.toHaveText('-');
-          break;
-        case 'jumlah pembeli total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=5')).toHaveText('Jumlah Pembeli Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_BUYER_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).not.toHaveText('-');
-          break;
-        case 'penghasilan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=6')).toHaveText('Penghasilan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).toHaveText(process.env[this.env + '_MAIN_DASHBOARD_TOTAL_INCOME_TIKTOK_EXPIRED']);
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).not.toHaveText('-');
-          break;
-        default:
-          throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
-      }
-    }
-  }
-
-  async validateIkhtisarNoPromotionOrderOrUnconnected(...metrics) {
-    for (let i = 0; i < metrics.length; i++) {
-      switch (metrics[i].toLowerCase()) {
-        case 'pengeluaran promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=0')).toHaveText('Pengeluaran Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=0')).toHaveText('-');
-          break;
-        case 'penghasilan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText('Penghasilan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=1')).toHaveText('-');
-          break;
-        case 'jumlah pembeli dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=2')).toHaveText('Jumlah Pembeli Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=2')).toHaveText('-');
-          break;
-        case 'jumlah pesanan dari promosi':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=3')).toHaveText('Jumlah Pesanan Dari Promosi');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=3')).toHaveText('-');
-          break;
-        case 'jumlah pesanan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=4')).toHaveText('Jumlah Pesanan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=4')).toHaveText('-');
-          break;
-        case 'jumlah pembeli total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=5')).toHaveText('Jumlah Pembeli Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=5')).toHaveText('-');
-          break;
-        case 'penghasilan total':
-          await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=6')).toHaveText('Penghasilan Total');
-          await expect(this.page.locator(this.metric_card_ikhtisar_value + '>> nth=6')).toHaveText('-');
-          break;
-        default:
-          throw Error('Use Pengeluaran Promosi, Penghasilan Dari Promosi, Jumlah Pembeli Dari Promosi, Jumlah Pesanan Dari Promosi, Jumlah Pesanan Total, Jumlah Pembeli Total or Penghasilan Total');
-      }
-    }
-  }
-
-  async inputStartEndDateHaveOrder() {
-    await this.page.fill(this.waktu_mulai_datepicker, process.env[this.env + '_MAIN_DASHBOARD_START_DATE']);
-    await this.page.fill(this.waktu_berakhir_datepicker, process.env[this.env + '_MAIN_DASHBOARD_END_DATE']);
-    await this.clickTerapkanButton();
-  }
-
-  async inputStartEndDateHaveOrderNotEnv(startDate, endDate) {
-    await this.page.fill(this.waktu_mulai_datepicker, startDate);
-    await this.page.fill(this.waktu_berakhir_datepicker, endDate);
-    await this.clickTerapkanButton();
-  }
-
-  async filterBasedOnOnlineShop(online_shop) {
-    await this.checkFilterOnMobile();
-    await this.page.click(this.toko_online_dropdown);
-    switch (online_shop.toLowerCase()) {
-      case 'semua':
-        await this.page.click(this.toko_online_semua_dropdown_list);
-        break;
-      case 'shopee':
-        await this.page.click(this.toko_online_tokopedia_dropdown_list);
-        await this.page.click(this.toko_online_tiktok_dropdown_list);
-        break;
-      case 'tokopedia':
-        await this.page.click(this.toko_online_shopee_dropdown_list);
-        await this.page.click(this.toko_online_tiktok_dropdown_list);
-        break;
-      case 'tiktok':
-        await this.page.click(this.toko_online_tokopedia_dropdown_list);
-        await this.page.click(this.toko_online_shopee_dropdown_list);
-        break;
-      default:
-        throw Error('Use Semua, Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
-    }
-  }
-
-  async verifyFilterBasedOnOnlineShop(online_shop) {
-    await this.page.click(this.toko_online_dropdown);
-    switch (online_shop.toLowerCase()) {
-      case 'semua':
-        await expect(this.page.locator(this.toko_online_semua_dropdown_list)).toBeTruthy();
-        await expect(this.page.locator(this.toko_online_semua_dropdown_selected)).toHaveText('Semua');
-        break;
-      case 'shopee':
-        await expect(this.toko_online_shopee_dropdown_list).toBeTruthy();
-        await expect(this.page.locator(this.toko_online_shopee_dropdown_selected)).toHaveText('Shopee');
-        break;
-      case 'tokopedia':
-        await expect(this.toko_online_tokopedia_dropdown_list).toBeTruthy();
-        await expect(this.page.locator(this.toko_online_tokopedia_dropdown_selected)).toHaveText('Tokopedia');
-        break;
-      case 'tiktok':
-        await expect(this.toko_online_tiktok_dropdown_list).toBeTruthy();
-        await expect(this.page.locator(this.toko_online_tiktok_dropdown_selected)).toHaveText('TikTok Shop');
-        break;
-      default:
-        throw Error('Use Shopee, Tokopedia or Tiktok for Main Dashboard Toko Online filter');
-    }
-  }
-
   async filterBasedOnPromotionType(promotion_type) {
     await this.checkFilterOnMobile();
     await this.page.click(this.tipe_promosi_dropdown);
@@ -881,74 +506,6 @@ class HomePage {
     await this.page.click(this.hapus_filter_button);
   }
 
-  async filterBasedOnDatePeriodAndVerifyPeriodDate(start, end) {
-    // Set date period
-    await this.page.fill(this.waktu_mulai_datepicker, await this.setDate(start, '00:00'));
-    await this.page.fill(this.waktu_berakhir_datepicker, await this.setDate(end, '23:59'));
-    await this.clickTerapkanButton();
-    // Verify date period
-    const get_start_time_value = await this.page.inputValue(this.waktu_mulai_datepicker);
-    const get_end_time_value = await this.page.inputValue(this.waktu_berakhir_datepicker);
-    expect(get_start_time_value).toBe(await this.setDate(start, '00:00'));
-    expect(get_end_time_value).toBe(await this.setDate(end, '23:59'));
-  }
-
-  async addIkhtisarMetrics(...metrics) {
-    await this.page.click(this.atur_metrik_iktisar_button);
-    for (let i = 0; i < metrics.length; i++) {
-      if (await this.page.locator(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`).isVisible()) {
-        await this.page.click(this.popup_change_metric_card_select_title + `[contains(text(),"${metrics[i]}")]`);
-      }
-    }
-    await this.page.click(this.popup_setting_metric_card_tambahkan_metric_button);
-
-    // Verify success add metrics snackbar appeared
-    await expect(this.page.locator(this.snackbar_success_add_metric)).toBeVisible();
-  }
-
-  async metric() {
-    let metric_list = [];
-    let total_metric_list = await this.page.locator(this.metric_card_ikhtisar_title).count();
-    // get product name in list
-    for (let i = 0; i < total_metric_list; i++) {
-      metric_list.push(await this.page.locator(this.metric_card_ikhtisar_title).nth(i).textContent());
-    }
-    return metric_list;
-  }
-
-  async verifyTooltipDescription(...metrics) {
-    // Assert title and subtitle ikhtisar section
-    await expect(this.page.locator(this.ikhtisar_section_title)).toHaveText('Ikhtisar');
-    await expect(this.page.locator(this.ikhtisar_section_subtitle)).toHaveText('Kamu dapat memilih maks. 6 metrik untuk ditampilkan dalam ikhtisar.');
-    // verify marketplace lists
-    for (let i = 0; i < metrics.length; i++) {
-      await expect(this.page.locator(this.metric_card_ikhtisar_title).nth(i)).toHaveText(await metrics[i].name);
-      await this.page.click(this.metric_card_ikhtisar_tooltip_icon + `>> nth=${i}`);
-      await this.page.waitForTimeout(1000);
-      await expect(this.page.locator(this.metric_card_ikhtisar_tooltip_content)).toHaveText(await metrics[i].description);
-    }
-  }
-
-  async verifyDeleteButtonNotShowingWhenMetricsTotalIsTwo() {
-    // Verify total default metrics
-    await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();
-    const get_total_ikhtisar_metrics = await this.page.locator(this.metric_card_ikhtisar_title).count();
-    expect(get_total_ikhtisar_metrics).toEqual(2);
-    // Verify Delete button not showing
-    for (let i = 0; i < get_total_ikhtisar_metrics; i++) {
-      await this.page.click(this.metric_card_ikhtisar_action_button + `>> nth=${i}`);
-      await this.page.waitForTimeout(1000);
-      await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
-      await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
-    }
-  }
-
-  async verifyTotalMaximumMetricCard() {
-    // Verify total maximum metrics
-    await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();
-    expect(await this.page.locator(this.metric_card_ikhtisar_title).count()).toEqual(6);
-  }
-
   async verifyDeleteButtonShowing() {
     // Verify total default metrics
     const get_total_ikhtisar_metrics = await this.page.locator(this.metric_card_ikhtisar_title).count();
@@ -962,77 +519,10 @@ class HomePage {
     }
   }
 
-  async deleteMetrics() {
-    // Verify total default metrics
-    await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();
-    expect(await this.page.locator(this.metric_card_ikhtisar_title).count()).toEqual(6);
-    // Delete metrics
-    for (let i = 0; i < 4; i++) {
-      await this.page.click(this.metric_card_ikhtisar_action_button);
-      await this.page.click(this.metric_card_ikhtisar_action_hapus_metrik);
-      // Assert snackbar success deleted
-      await expect(this.page.locator(this.snackbar_success_delete_metric + `>> nth=${i}`)).toBeVisible();
-    }
-    // Verify total metrics after delete metrics is 2
-    await this.page.locator(this.metric_card_ikhtisar_title).first().waitFor();
-    expect(await this.page.locator(this.metric_card_ikhtisar_title).count()).toEqual(2);
-    // Assert delete button should be not showing
-    await this.page.click(this.metric_card_ikhtisar_action_button + '>> nth=1');
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_ubah_metrik)).toBeVisible();
-    await expect(this.page.locator(this.metric_card_ikhtisar_action_hapus_metrik)).not.toBeVisible();
-  }
-
-  async EditIhtisarMetric() {
-    await this.page.click(this.metric_card_ikhtisar_action_button + '>> nth=1');
-    await this.page.click(this.metric_card_ikhtisar_action_ubah_metrik);
-    // choose and get the data unselected first metrics on popup
-    const get_first_metrics_data_title = await this.page.textContent(this.popup_change_metric_card_unset_title + '>> nth=1');
-    console.log(get_first_metrics_data_title);
-    await this.page.click(this.popup_change_metric_card_unset_title + '>> nth=1');
-    // Click choose and update button
-    await this.page.click(this.popup_setting_metric_card_ubah_metric_button);
-    // Assert snackbar success update metrics
-    await expect(this.page.locator(this.snackbar_success_update_metric)).toBeVisible();
-    // Verify first ikhtisar card already updated
-    await expect(this.page.locator(this.metric_card_ikhtisar_title + '>> nth=1')).toHaveText(get_first_metrics_data_title);
-  }
-
-  async searchInvalidMetricNameOnGrafikLaporanSection() {
-    await this.page.click(this.grafik_metric_dropdown + '>> nth=0');
-    await this.page.fill(this.grafik_cari_metrik_field, 'asasasasasa');
-    await expect(this.page.locator(this.grafik_metric_cari_field_error)).toBeVisible();
-  }
-
-  async editMetricsAndVerifyTheTitleMetrics() {
-    // Change metrics 1
-    await this.page.click(this.grafik_metric_dropdown + '>> nth=0');
-    const grafik_metric_name_left = await this.page.textContent(this.grafik_metric_dropdown_list_name + '>> nth=3');
-    await this.page.click(this.grafik_metric_dropdown_list_name + '>> nth=3');
-    // Verify metrics and title metrics 1
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>> nth=0')).toHaveText(grafik_metric_name_left);
-    await expect(this.page.locator(this.left_y_axis_title)).toHaveText(grafik_metric_name_left);
-    // Change metrics 2
-    await this.page.click(this.grafik_metric_dropdown + '>> nth=1');
-    const grafik_metric_name_right = await this.page.textContent(this.grafik_metric_dropdown_list_name + '>> nth=4');
-    await this.page.click(this.grafik_metric_dropdown_list_name + '>> nth=4');
-    // Verify metrics and title metrics 1
-    await expect(this.page.locator(this.grafik_metric_dropdown + '>> nth=1')).toHaveText(grafik_metric_name_right);
-    await expect(this.page.locator(this.right_y_axis_title)).toHaveText(grafik_metric_name_right);
-  }
-
   async verifyLearnPromotionLink() {
     await expect(this.page.locator(this.ingin_tahu_lebih_banyak_promosi_notification_bar_text)).toBeVisible();
     const [page1] = await Promise.all([this.page.waitForEvent('popup'), this.page.click(this.ingin_tahu_lebih_banyak_promosi_klik_disini_link)]);
     await expect(page1).toHaveURL(/.*\/academy.melaka.app/);
-  }
-
-  async clickDaftarWebinarMenu() {
-    // Check mobile view
-    await this.checkMobileView();
-    // Go to promosi saya
-    await this.page.waitForTimeout(2000);
-    await this.page.click(this.daftar_webinar_menu);
-    return await this.page.context().waitForEvent('page');
   }
 
   async clickPusatBantuanMenu() {
@@ -1194,18 +684,6 @@ class HomePage {
     await expect(this.page.locator(this.popup_unverified_notification_resend_link_button)).toBeEnabled();
   }
 
-  async backToBerandaFromUnverifiedPopupNotification() {
-    // Back to beranda
-    const mobileview = await this.page.locator(this.popup_unverified_notification_kembali_button).isVisible();
-    if (mobileview) {
-      await this.page.locator(this.popup_unverified_notification_kembali_button).click();
-      await expect(this.page).toHaveURL(process.env[this.env + '_SAAS_DASHBOARD_URL'] + '/');
-    } else {
-      await this.page.locator(this.home_menu).click();
-      await expect(this.page).toHaveURL(process.env[this.env + '_SAAS_DASHBOARD_URL'] + '/');
-    }
-  }
-
   async resendLinkVerificationFromUnverifiedPopupNotification() {
     const title = 'Link Sudah Terkirim';
     const content = 'Cek email-mu dan lakukan verifikasi akun melalui email yang telah dikirimkan oleh Melaka.';
@@ -1223,12 +701,6 @@ class HomePage {
       await this.page.locator(this.popup_verified_link_sent_kembali_button).click();
       await expect(this.page).toHaveURL(process.env[this.env + '_SAAS_DASHBOARD_URL'] + '/');
     }
-  }
-
-  async HomePageCheck() {
-    await expect(this.page.locator(this.home_menu)).toBeVisible();
-    await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
-    await expect(this.page.locator(this.manajemen_inventory_menu)).toBeVisible();
   }
 
   async hitDirectMyOrderUrl() {
@@ -1745,7 +1217,6 @@ class HomePage {
   }
 
   async validateManagerRoleAccessMenu() {
-    await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
     await this.page.click(this.my_store_menu, { timeout: 10000 });
@@ -1759,7 +1230,6 @@ class HomePage {
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
-    await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
@@ -1769,7 +1239,6 @@ class HomePage {
   }
 
   async validateSalesRoleAccessMenu() {
-    await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
     await this.page.click(this.my_store_menu, { timeout: 10000 });
@@ -1782,7 +1251,6 @@ class HomePage {
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
-    await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
@@ -1793,7 +1261,6 @@ class HomePage {
   }
 
   async validateWarehouseRoleAccessMenu() {
-    await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).not.toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).not.toBeVisible();
     await expect(this.page.locator(this.kasir_submenu)).not.toBeVisible();
@@ -1803,8 +1270,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_product_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
-    await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
-    //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
@@ -1829,7 +1294,6 @@ class HomePage {
     await expect(this.page.locator(this.customer_analysis_menu)).toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
-    await expect(this.page.locator(this.customer_analysis_submenu)).toBeVisible();
    //await expect(this.page.locator(this.price_monitoring_submenu)).toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).toBeVisible();
     await this.page.click(this.promosi_saya_menu, { timeout: 10000 });
@@ -1842,7 +1306,6 @@ class HomePage {
   }
 
   async validateFinanceRoleAccessMenu() {
-    await expect(this.page.locator(this.home_menu)).toBeVisible();
     await expect(this.page.locator(this.my_balance_menu)).toBeVisible();
     await expect(this.page.locator(this.my_store_menu)).toBeVisible();
     await expect(this.page.locator(this.kasir_submenu)).not.toBeVisible();
@@ -1850,7 +1313,6 @@ class HomePage {
     await expect(this.page.locator(this.my_order_menu)).not.toBeVisible();
     await this.page.click(this.customer_analysis_menu, { timeout: 10000 });
     await expect(this.page.locator(this.report_list_submenu)).toBeVisible();
-    await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
@@ -1872,7 +1334,6 @@ class HomePage {
     await expect(this.page.locator(this.manajemen_inventory_stock_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.customer_analysis_menu)).not.toBeVisible();
     await expect(this.page.locator(this.report_list_submenu)).not.toBeVisible();
-    await expect(this.page.locator(this.customer_analysis_submenu)).not.toBeVisible();
     //await expect(this.page.locator(this.price_monitoring_submenu)).not.toBeVisible();
     await expect(this.page.locator(this.promosi_saya_menu)).not.toBeVisible();
     //await expect(this.page.locator(this.promotion_whatsapp_submenu)).not.toBeVisible();
@@ -1881,9 +1342,11 @@ class HomePage {
     //await this.page.click(this.my_store_menu, { timeout: 10000 });
   }
 
-  async goToBerandaURL() {
+  async goToDefaultPage() {
     const pageUrl = this.url + '/';
     await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+    await expect(this.page).toHaveURL(/.\/order/);
+    await this.page.waitForSelector(this.order_title, { timeout: 10000 });
   }
 
   async goToSaldoSayaURL() {
@@ -1929,38 +1392,6 @@ class HomePage {
   async goToBroadcastViaWhatsappURL() {
     const pageUrl = this.url + '/promotion/broadcast-campaign';
     await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
-  }
-
-  async goToKoneksiTokoOnlineURL() {
-    const pageUrl = this.url + '/marketplace-connections';
-    await this.page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
-  }
-
-  async clickKelolaChatMenu() {
-    // Check mobile view
-    await this.checkMobileView();
-    // Go to promosi saya
-    await this.page.waitForTimeout(2000);
-    await this.page.click(this.kelola_chat_menu);
-    return await this.page.context().waitForEvent('page');
-  }
-
-  async validateInappChatNoChatConnection() {
-    await this.page.click(this.inapp_chat_notif);
-    await expect(this.page.locator(this.inapp_chat_header)).toHaveText('Notifikasi Chat');
-    // validate no chat connection
-    await expect(this.page.locator(this.inapp_chat_no_chat_connection)).toBeVisible();
-    await expect(this.page.locator(this.inapp_chat_no_chat_connection)).toHaveText('Kamu belum memiliki koneksi chat. Untuk mendapatkan notifikasi chat koneksikan chat toko online Kamu.');
-    await this.page.click(this.inapp_chat_notif);
-  }
-
-  async validateInappChatNoNotif() {
-    await this.page.click(this.inapp_chat_notif);
-    await expect(this.page.locator(this.inapp_chat_header)).toHaveText('Notifikasi Chat');
-    // validate no chat connection
-    await expect(this.page.locator(this.inapp_chat_no_new_chat)).toBeVisible();
-    await expect(this.page.locator(this.inapp_chat_no_new_chat)).toHaveText('Tidak ada notifikasi');
-    await this.page.click(this.inapp_chat_notif);
   }
 
   async validatePiutangAccessMenu(){

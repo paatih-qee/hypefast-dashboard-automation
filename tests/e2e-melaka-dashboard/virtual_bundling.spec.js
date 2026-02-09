@@ -2,7 +2,7 @@ const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 
-let saaSDashboard, landingPage, homePage, loginPage,virtualBundlingPage,virtualBundling_CreatePage, virtualBundling_EditPage, pointOfSalesProductListpage, env
+let saaSDashboard, homePage, loginPage,virtualBundlingPage,virtualBundling_CreatePage, virtualBundling_EditPage, pointOfSalesProductListpage, env
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -13,7 +13,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
-    landingPage = saaSDashboard.getLandingPage();
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     virtualBundlingPage = saaSDashboard.getVirtualBundlingPage();

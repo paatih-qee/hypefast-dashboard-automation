@@ -1,7 +1,7 @@
 const {test, request, expect} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 let env = process.env.ENV;
-let saasDashboard, landingPage, editProfilePage, registerPage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+let saasDashboard, editProfilePage, registerPage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
     homePage, productListPage, managementInventoryProductListPage, managementInventoryStockMapping, managementInventoryChannelAndStockAllocationPage,
     inventoryStockPage, inventoryStockMappingPage;
 
@@ -19,7 +19,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
     editProfilePage = saasDashboard.getEditProfilePage();
     registerPage = saasDashboard.getRegisterPage();
     loginPage = saasDashboard.getLoginPage();

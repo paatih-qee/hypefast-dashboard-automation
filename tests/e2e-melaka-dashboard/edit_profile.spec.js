@@ -1,7 +1,7 @@
 const {test} = require('@playwright/test');
 const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas')
-let saasDashboard, landingPage,registerPage, editProfilePage,loginPage, editProfileChangeEmailPage,editProfileChangePasswordPage, homePage, mailtrapPage, buatAkunTambahanPage, activityLogPage, accountActivationPage, businessInfoPage
+let saasDashboard,registerPage, editProfilePage,loginPage, editProfileChangeEmailPage,editProfileChangePasswordPage, homePage, mailtrapPage, buatAkunTambahanPage, activityLogPage, accountActivationPage, businessInfoPage
 var env = process.env.ENV;
 
 // test data
@@ -21,7 +21,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
     editProfilePage = saasDashboard.getEditProfilePage();
     loginPage = saasDashboard.getLoginPage();
     editProfileChangeEmailPage = saasDashboard.getChangeEmailPage();

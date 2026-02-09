@@ -4,7 +4,7 @@ const {SaasAPIBase} = require('../../utils/api/SaasAPIBase');
 const {ChannelActiveCourierAPI} = require('../../utils/api/api-inventory/channel_active-courier');
 const {StockMetricsAPI} = require("../../utils/api/api-inventory/stock_metrics");
 let env = process.env.ENV;
-let saasDashboard, landingPage, editProfilePage, registerPage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+let saasDashboard, editProfilePage, registerPage, loginPage, editProfileChangeEmailPage, editProfileChangePasswordPage,
     homePage, productListPage, managementInventoryProductListPage, managementInventoryStockMapping, managementInventoryChannelAndStockAllocationPage,
     inventoryStockPage, apiContext, login, cookies, response, stockMetrics;
 
@@ -22,7 +22,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saasDashboard = new SaaSDashboard(page);
-    landingPage = saasDashboard.getLandingPage();
     editProfilePage = saasDashboard.getEditProfilePage();
     registerPage = saasDashboard.getRegisterPage();
     loginPage = saasDashboard.getLoginPage();

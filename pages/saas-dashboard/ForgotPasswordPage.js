@@ -1,5 +1,4 @@
 const { expect } = require("@playwright/test");
-const {LandingPage} = require('./LandingPage');
 
 class ForgotPasswordPage {
 
@@ -7,7 +6,6 @@ constructor(page) {
     this.page = page;
     // locator
     this.env = process.env.ENV;
-    this.header = new LandingPage(this.page);
     // headers
     this.home_menu = '[data-testid="landing__menu__home"]:visible';
     this.edukasi_menu = '[data-testid="landing__menu__education"]:visible';

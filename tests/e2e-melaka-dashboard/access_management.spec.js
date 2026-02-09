@@ -81,9 +81,6 @@ test('Sub Account - User login as Sales Role, validate the accesses ( tags: @e2e
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
     // await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToKoneksiTokoOnlineURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
-
 });
 
 test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
@@ -115,8 +112,6 @@ test('Sub Account - User login as Warehouse Role, validate the accesses ( tags: 
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
     // await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToKoneksiTokoOnlineURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
 test('Sub Account - User login as Marketing Role, validate the accesses ( tags: @acces1 )', async({page}) => {
@@ -138,7 +133,7 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     // await homePage.goToMyPromotionMenu();
     // await homePage.goToPromotionWhatsappMenu();
     // Hit URL for not have access
-    await homePage.goToBerandaURL();
+    await homePage.goToDefaultPage();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToSaldoSayaURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
@@ -149,8 +144,6 @@ test('Sub Account - User login as Marketing Role, validate the accesses ( tags: 
     await homePage.goToProductURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToStockURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToKoneksiTokoOnlineURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
@@ -183,8 +176,6 @@ test('Sub Account - User login as Finance Role, validate the accesses ( tags: @e
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
     // await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToKoneksiTokoOnlineURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
 test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @fail12 @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
@@ -217,8 +208,6 @@ test('Sub Account - User login as Cashier Role, validate the accesses ( tags: @f
     await noAccessInfoPage.validateNoAccessInfoPage();
     // await homePage.goToBroadcastViaWhatsappURL();
     // await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToKoneksiTokoOnlineURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
 });
 
 test('Parent account revoke accesses (Main Features), validate sub account accesses is updated ( tags: @e2e-multiple-account @access-management @sub-account-flow-and-access-management @nightly-sub-account-flow-and-access-management @smoke-test-sub-account-flow-and-access-management )', async({page}) => {
@@ -265,8 +254,6 @@ test('Parent account revoke accesses (Main Features), validate sub account acces
     await noAccessInfoPage.validateNoAccessInfoPage();
     await homePage.goToStockURL();
     await noAccessInfoPage.validateNoAccessInfoPage();
-    await homePage.goToKoneksiTokoOnlineURL();
-    await noAccessInfoPage.validateNoAccessInfoPage();
 
     // Hit API to change access data
     const response2 = await subAccountAPI.editSubAccountAccessToAllAccess(cookies, sub_account.user_id);
@@ -312,10 +299,6 @@ test('Sub account with view only accesses, validate all button in empty state pa
     // Go to Stok Inventori menu
     await homePage.goToStockSubmenu();
     await stockListPage.validateEmptyStateAllButtonsAreDisabled();
-    // Go to Koneksi Toko Online
-    await homePage.clickKoneksiTokoOnlineMenu();
-    // Components are not read as disabled
-    await koneksiTokoOnline.validateEmptyStateAllButtonsAreDisabled();
 });
 
 test('Parent account revoke accesses (Piutang and Tim Sales), validate sub account accesses is updated ( tags: @e2e-multiple-account @testsekali @catalog-support-r2-passed @melaka-catalog-brand-smoke-test-parallel @melaka-catalog-brand-multi-nigtly )', async({page}) => {

@@ -1,4 +1,3 @@
-const { LandingPage } = require('./LandingPage');
 const { RegisterPage } = require('./RegisterPage');
 const { LoginPage } = require('./LoginPage');
 const { EditProfilePage } = require('./EditProfilePage');
@@ -131,7 +130,6 @@ class SaaSDashboard {
     this.virtualBundling_CreatePage = new VirtualBundling_CreatePage(this.page);
     this.virtualBundlingPage = new VirtualBundlingPage(this.page);
     this.pointOfSalesDraftOrderListpage = new PointOfSalesDraftOrderListpage(this.page);
-    this.landingPage = new LandingPage(this.page);
     this.registerPage = new RegisterPage(this.page);
     this.loginPage = new LoginPage(this.page);
     this.editProfilePage = new EditProfilePage(this.page);

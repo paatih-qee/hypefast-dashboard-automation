@@ -142,7 +142,7 @@ test('User validates B2B order when approval setup is toggle off and then setup 
     await salesAppsPesananPage.validateOrderNoNeedApprovalInDetail(OrderData);
 
     //Setup approver
-    await homePage.goToBerandaURL();
+    await homePage.goToDefaultPage();
     await homePage.goToPengaturanMenu();
     await homePage.goToPersetujuanPesananSubmenu();
     await salesAppsSetupApprovalPage.userTurnOnPersetujuanPesanan();

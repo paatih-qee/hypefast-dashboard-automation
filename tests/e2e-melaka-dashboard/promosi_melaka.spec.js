@@ -3,7 +3,7 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { ProductListPage } = require('../../pages/saas-dashboard/ProductListPage');
 
-let pointOfSalesProductListpage, managementInventoryAddMelakaProductPage, productListPage, saaSDashboard, landingPage, homePage, loginPage, env, promosiMelaka_CreatePage, promosiMelaka_Page, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, melakaCatalogBuyerDeliveryInfoPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionPage
+let pointOfSalesProductListpage, managementInventoryAddMelakaProductPage, productListPage, saaSDashboard, homePage, loginPage, env, promosiMelaka_CreatePage, promosiMelaka_Page, melakaCatalogPromotionBuyerPage, melakaCatalogOrderConfirmationPage, melakaCatalogBuyerDeliveryInfoPage, melakaCatalogPromotionCreatePage, melakaCatalogPromotionPage
 
 test.describe.configure({ mode: 'parallel' });
 
@@ -19,7 +19,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
-    landingPage = saaSDashboard.getLandingPage();
     loginPage = saaSDashboard.getLoginPage();
     homePage = saaSDashboard.getHomePage();
     promosiMelaka_CreatePage = saaSDashboard.getPromosiMelaka_CreatePage();
@@ -516,7 +515,6 @@ test('Create a new promotion minimum order value with fixed amount discount sing
     const product = {product1:'NRB Hijau'}
     const promotion_menu_url = {url: 'https://dashboard.melaka.app/promotion/store'}
     
-    //await landingPage.goToHomePage()
     await loginPage.goToLoginPage();
     await loginPage.loginWithCertainAccountToSaaSDashboard(account.email, account.password);
     //Create promosi ongkir

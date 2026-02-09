@@ -3,7 +3,7 @@ const {SaaSDashboard} = require('../../pages/saas-dashboard/SaaSDashboard');
 const randomizer = require('../../helper/randomizer_user_saas');
 const { InventoryProductPage } = require('../../pages/saas-dashboard/Inventory_ProductPage');
 let env = process.env.ENV;
-let saaSDashboard, landingPage, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, editProfileChangePasswordPage,
+let saaSDashboard, homePage, loginPage, editProfilePage, editProfileChangeEmailPage, editProfileChangePasswordPage,
 productListPage, managementInventoryProductListPage, managementInventoryStockInPage, managementInventoryStockOutPage, managementInventoryStockMovementPage,
 detailEventPage, inventoryProductPage, inventoryProductAddProductPage
 
@@ -20,7 +20,6 @@ test.beforeEach(async({page}, testInfo)=>
     console.log(`Running ${testInfo.title}`);
     console.log(`Worker : ${testInfo.parallelIndex}`);
     saaSDashboard = new SaaSDashboard(page);
-    landingPage = saaSDashboard.getLandingPage();
     editProfilePage = saaSDashboard.getEditProfilePage();
     loginPage = saaSDashboard.getLoginPage();
     editProfileChangeEmailPage = saaSDashboard.getChangeEmailPage();
