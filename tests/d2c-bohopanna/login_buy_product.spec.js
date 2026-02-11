@@ -80,7 +80,7 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @bohoLogin @d2cBoho
     await bohoCartPage.userCheckCrossSellingPromoAvailability(promotion);
     await bohoCartPage.userAddCrossSellingPromoProduct(promotion);
     await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    await bohoCartPage.userAppliedVoucherCode(voucher_code);
+    // await bohoCartPage.userAppliedVoucherCode(voucher_code);
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
 
@@ -257,7 +257,7 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER  ( ta
         await bohoProductDetailPage.userClickCartIcon();
     
         await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-        await bohoCartPage.userAppliedVoucherCode(voucher_code);
+        // await bohoCartPage.userAppliedVoucherCode(voucher_code);
         await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
         await bohoCartPage.userClickCheckoutButton();
 

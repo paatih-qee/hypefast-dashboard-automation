@@ -18,14 +18,13 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('GUEST-TO-LOGIN | STAGING-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONCILIATION ( tags: @d2cLuxcrime @luxcrimeGuestLogin @luxcrimeGuestLogin1)', async ({page})=>
-{
+test('GUEST-TO-LOGIN | STAGING-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONCILIATION ( tags: @d2cLuxcrime @luxcrimeNonLogin @luxcrimeGuestLogin @luxcrimeGuestLogin1)', async ({page})=> {
     // ===== homepage related data =====
     const d2c_luxcrime_url = 'https://stg-luxcrime-staging.kinsta.cloud/';
     
     // ===== login related data =====
     const user_data = {
-        email: 'sdetautomation1',
+        email: 'sdetautomation',
         password: 'Masuk123!'
     };
     
@@ -153,17 +152,6 @@ test('GUEST-TO-LOGIN | STAGING-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONC
     await luxcrimeCartPage.userCheckAppliedVoucherInCart(promotion);
     await luxcrimeCartPage.userClickCheckoutButton();
 
-    // ----- GUEST FLOW: FILL CHECKOUT FORM -----
-    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
-    await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
-    await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
-    await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
-    await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
-    await luxcrimeCheckoutPage.UserInputComment(buyer_data);
-
-    // ----- GUEST FLOW: APPLY VOUCHER -----
-    await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
-
     console.log('\n========================================');
     console.log('LOGIN FLOW (FROM CHECKOUT)');
     console.log('========================================\n');
@@ -190,12 +178,27 @@ test('GUEST-TO-LOGIN | STAGING-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONC
         await luxcrimeCheckoutPage.userNavigateToCart();
         await luxcrimeCartPage.userCheckProductsInCartAfterLogin(checkout_item_data_after_login, cart_item_data_after_login);
         await luxcrimeCartPage.userRemoveUnexpectedProducts(cart_item_data, cart_item_data_after_login);
+        
+        // ---- CHECKOUT: FINAL VALIDATE PRODUCTS & PRICING -----
+        await luxcrimeCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
+        
         await luxcrimeCartPage.userClickCheckoutButton();
     }
 
     console.log('\n========================================');
     console.log('FINAL CHECKOUT VALIDATION');
     console.log('========================================\n');
+
+    // ----- FILL CHECKOUT FORM -----
+    await luxcrimeCheckoutPage.UserInputWilayahAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputEmail(buyer_data);
+    await luxcrimeCheckoutPage.UserInputPhone(buyer_data);
+    await luxcrimeCheckoutPage.UserInputRecipientName(buyer_data);
+    await luxcrimeCheckoutPage.UserInputAddress(buyer_data);
+    await luxcrimeCheckoutPage.UserInputComment(buyer_data);
+
+    // ----- CHECKOUT: APPLY VOUCHER -----
+    await luxcrimeCheckoutPage.userInputVoucherInCheckout(voucher_code);
 
     // ----- CHECKOUT: VALIDATE FINAL STATE -----
     await luxcrimeCheckoutPage.userValidateAllProductsInCheckout(cart_item_data, checkout_item_data);
@@ -211,8 +214,7 @@ test('GUEST-TO-LOGIN | STAGING-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONC
     console.log('========================================\n');
 });
 
-test('GUEST-REGISTER | STAGING-02 | GUEST CREATES ACCOUNT FROM CHECKOUT ( tags: @d2cLuxcrime @luxcrimeGuestRegister @luxcrimeGuestRegister1)', async ({page})=>
-{
+test('GUEST-REGISTER | STAGING-02 | GUEST CREATES ACCOUNT FROM CHECKOUT ( tags: @d2cLuxcrime @luxcrimeGuestRegister @luxcrimeGuestRegister1)', async ({page})=> {
     test.slow();
     
     // ===== homepage related data =====
@@ -382,8 +384,7 @@ test('GUEST-REGISTER | STAGING-02 | GUEST CREATES ACCOUNT FROM CHECKOUT ( tags: 
     console.log('========================================\n');
 });
 
-test('GUEST-TO-LOGIN | PRODUCTION-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONCILIATION ( tags: @d2cLuxcrime @luxcrimeGuestLogin @luxcrimeGuestLoginProd)', async ({page})=>
-{
+test('GUEST-TO-LOGIN | PRODUCTION-01 | GUEST LOGS IN FROM CHECKOUT WITH CART RECONCILIATION ( tags: @d2cLuxcrime @luxcrimeGuestLogin @luxcrimeGuestLoginProd)', async ({page})=> {
     // ===== homepage related data =====
     const d2c_luxcrime_url = 'https://luxcrime.com/';
     
@@ -575,8 +576,7 @@ test('GUEST-TO-LOGIN | PRODUCTION-01 | GUEST LOGS IN FROM CHECKOUT WITH CART REC
     console.log('========================================\n');
 });
 
-test('GUEST-REGISTER | PRODUCTION-02 | GUEST CREATES ACCOUNT FROM CHECKOUT ( tags: @d2cLuxcrime @luxcrimeGuestRegister @luxcrimeGuestRegisterProd)', async ({page})=>
-{
+test('GUEST-REGISTER | PRODUCTION-02 | GUEST CREATES ACCOUNT FROM CHECKOUT ( tags: @d2cLuxcrime @luxcrimeGuestRegister @luxcrimeGuestRegisterProd)', async ({page})=> {
     test.slow();
     
     // ===== homepage related data =====

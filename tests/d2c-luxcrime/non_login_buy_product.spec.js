@@ -22,7 +22,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('NON-LOGIN | STAGING-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT ( tags:@d2cLuxcrime @luxcrime1 @luxcrimeNonLogin @luxcrimeNonLogin1)', async ({page})=>
+test('NON-LOGIN | STAGING-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT ( tags:@d2cLuxcrime @luxcrime1 @luxcrimeNonLogin @luxcrimeNonLogin1 @d2c-flaky-test-only)', async ({page})=>
 {
     // ===== homepage related data =====
     const d2c_luxcrime_url = 'https://stg-luxcrime-staging.kinsta.cloud/'
@@ -194,7 +194,7 @@ test('NON-LOGIN | STAGING-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT ( tags:@d2c
 
 });
 
-test('NON-LOGIN | PRODUCTION-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT (tags: @d2cLuxcrime @luxcrimeProdNonLogin @luxcrimeProdNonLogin1)', async ({page})=>{
+test('NON-LOGIN | PRODUCTION-01 | BUYER AS A GUEST BUY A SINGLE PRODUCT (tags: @d2cLuxcrime @luxcrimeProdNonLogin @luxcrimeProdNonLogin1 @d2c-flaky-test-only)', async ({page})=>{
 
     // ====== homepage related data ======
     const d2c_luxcrime_url = 'https://luxcrime.com/'

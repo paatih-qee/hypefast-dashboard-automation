@@ -75,6 +75,40 @@ class LuxcrimeCheckoutPage {
         this.otpInputField = this.page.locator('.mo_customer_validation-textbox.mo-new-ui-validation-textbox')
         this.otpSubmitButton = this.page.locator('#miniorange_otp_token_submit')
 
+        // Loading overlay
+        this.blockUI_overlay = '.blockUI.blockOverlay'
+    }
+
+    /**
+     * Detect and wait for ALL blockUI overlays to disappear
+     * Handles both global and scoped overlays (WooCommerce may render multiple)
+     */
+    async waitForBlockUIOverlayToDisappear(timeout = 60000) {
+        console.log('Checking for blockUI overlays...');
+        const blockOverlay = this.page.locator(this.blockUI_overlay);
+        
+        // Check if overlay exists
+        const overlayCount = await blockOverlay.count();
+        
+        if (overlayCount > 0) {
+            console.log(`BlockUI overlay detected (${overlayCount}), waiting for all to disappear...`);
+            
+            // Wait for the last overlay to be removed (ensures all are gone)
+            await blockOverlay.last().waitFor({ state: 'detached', timeout }).catch(() => {
+                console.log('Timeout waiting for overlays, verifying status...');
+            });
+            
+            // Double-check all overlays are gone
+            const remainingOverlays = await this.page.locator(this.blockUI_overlay).count();
+            if (remainingOverlays > 0) {
+                console.log(`Warning: ${remainingOverlays} overlay(s) still present, waiting additional time...`);
+                await this.page.waitForTimeout(15000);
+            } else {
+                console.log('All blockUI overlays disappeared');
+            }
+        } else {
+            console.log('No blockUI overlay found');
+        }
     }
 
     async UserInputRecipientName(buyer_data){
@@ -380,27 +414,7 @@ class LuxcrimeCheckoutPage {
         console.log(`------------------------------------`);
 
         // STEP 1: Wait for blockUI overlay to disappear
-        console.log('Waiting for blockUI overlay to disappear...');
-        
-        // Wait for all blockUI overlays to be removed (both global and scoped)
-        const allOverlays = this.page.locator('.blockUI.blockOverlay');
-        const overlayCount = await allOverlays.count();
-        
-        if (overlayCount > 0) {
-            console.log(`Found ${overlayCount} blockUI overlay(s), waiting for removal...`);
-            await allOverlays.last().waitFor({ state: 'detached', timeout: 15000 }).catch(() => {
-                console.log('Timeout waiting for overlay, checking if gone...');
-            });
-            
-            // Double-check all overlays are gone
-            const remainingOverlays = await this.page.locator('.blockUI.blockOverlay').count();
-            if (remainingOverlays > 0) {
-                console.log(`Warning: ${remainingOverlays} overlay(s) still present, waiting additional time...`);
-                await this.page.waitForTimeout(3000);
-            }
-        }
-        
-        console.log('BlockUI overlay removed, proceeding to apply voucher');
+        await this.waitForBlockUIOverlayToDisappear();
 
         // STEP 2: Check if voucher is already applied (idempotency)
         const discountLocator = this.page.locator(this.voucher_value + voucher_code.code);
@@ -428,17 +442,26 @@ class LuxcrimeCheckoutPage {
 
         // STEP 4: Click apply button
         console.log('Applying voucher...');
-        await this.page.locator(this.terapkan_voucher_button).click();
+        // Wait for any loading overlay to disappear
+        const blockOverlay = this.page.locator('.blockUI.blockOverlay');
+        await blockOverlay.waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+        await this.page.waitForTimeout(500);
+        await this.page.locator(this.terapkan_voucher_button).click({ timeout: 10000 });
         console.log('Apply button clicked');
 
-        // STEP 5: Wait for success notification
+        // STEP 5: Wait for blockUI overlay to disappear after applying voucher
+        console.log('Waiting for voucher processing...');
+        await blockOverlay.waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
+        await this.page.waitForTimeout(1000);
+        
+        // Wait for success notification
         const successMessage = this.page.locator(this.snackbar).filter({ hasText: 'Coupon code applied successfully' });
-        await expect(successMessage).toBeVisible({ timeout: 5000 });
+        await expect(successMessage).toBeVisible({ timeout: 10000 });
         const messageText = await successMessage.textContent();
         console.log(`Voucher applied successfully: ${messageText.trim()}`);
 
         // STEP 6: Wait for discount visibility and extract value
-        await discountLocator.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+        await discountLocator.waitFor({ state: 'visible', timeout: 60000 }).catch(() => {});
         
         if (await discountLocator.count() > 0) {
             const getDiscountValue = await discountLocator.textContent();
@@ -448,7 +471,7 @@ class LuxcrimeCheckoutPage {
             voucher_code.discountValue = discountValue_int; 
             console.log(`Discount value extracted: ${voucher_code.discountValue}`);
         } else {
-            throw new Error(`Voucher ${voucher_code.code} failed to apply - discount element not found after 5s`);
+            throw new Error(`Voucher ${voucher_code.code} failed to apply - discount element not found after 60s`);
         }
 
         console.log('Voucher applied and validated');
@@ -742,8 +765,14 @@ class LuxcrimeCheckoutPage {
         console.log(`User Validate Shipping Fee`);
         console.log(`------------------------------------`);
 
+        await this.waitForBlockUIOverlayToDisappear();
+
         // elemen baris ongkir di tabel ringkasan order
         const shippingFeeRow = this.page.locator(this.shipping_fee_row_in_order_summary);
+        
+        // Wait for shipping fee row to be visible
+        await shippingFeeRow.waitFor({ state: 'visible', timeout: 15000 });
+        await this.page.waitForTimeout(1000);
 
         // helper untuk parsing harga
         const parsePrice = (text) => {
@@ -763,6 +792,7 @@ class LuxcrimeCheckoutPage {
                 finalShippingFee = 0;
             } else {
                 const shippingFeeElements = shippingFeeRow.locator(this.price_element); // elemen harga shipping fee
+                await shippingFeeElements.first().waitFor({ state: 'visible', timeout: 10000 });
                 const feeCount = await shippingFeeElements.count();
                 if (feeCount === 0) {
                     throw new Error(`Tidak menemukan elemen harga shipping.`);
@@ -915,7 +945,17 @@ class LuxcrimeCheckoutPage {
         console.log(`user Click Bayar Sekarang Button`);
         console.log(`------------------------------------`);
 
-        await this.page.locator(this.bayar_sekarang_Button).click();
+        console.log('Preparing to click Bayar Sekarang button...');
+        await this.waitForBlockUIOverlayToDisappear();
+        
+        // Ensure button is ready and click
+        await this.page.locator(this.bayar_sekarang_Button).waitFor({ state: 'visible', timeout: 10000 });
+        await this.page.locator(this.bayar_sekarang_Button).click({ timeout: 10000 });
+        console.log('Bayar Sekarang button clicked');
+        
+        // Wait for page transition/navigation to payment page
+        await this.page.waitForURL(/\/checkout\/order-pay\//, { timeout: 60000 });
+        console.log('Payment page loaded');
     }
 
 
@@ -986,6 +1026,9 @@ class LuxcrimeCheckoutPage {
         console.log(`user Submit Login on Checkout`);
         console.log(`------------------------------------`);
 
+        console.log('Preparing to submit login...');
+        await this.waitForBlockUIOverlayToDisappear();
+
         // Click login button without waiting for navigation
         await this.loginSubmitButton.click({ timeout: 15000, noWaitAfter: true });
         console.log('Login button clicked');
@@ -1006,6 +1049,10 @@ class LuxcrimeCheckoutPage {
         console.log(`------------------------------------`);
         console.log(`user Validate Post Login Checkout State`);
         console.log(`------------------------------------`);
+
+        // Wait for page to stabilize after login
+        await this.page.waitForLoadState('domcontentloaded', { timeout: 15000 });
+        await this.page.waitForTimeout(1000);
 
         // Get current URL after login
         const currentUrl = this.page.url();
@@ -1098,8 +1145,10 @@ class LuxcrimeCheckoutPage {
         // Extract base URL from current checkout URL
         const currentUrl = this.page.url();
         const baseUrl = currentUrl.split('/checkout')[0];
-        await this.page.goto(baseUrl + '/cart', { waitUntil: 'domcontentloaded' });
-        await this.page.waitForLoadState('networkidle', { timeout: 20000 });
+        await this.page.goto(baseUrl + '/cart', { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await this.page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {
+            console.log('Network idle timeout - proceeding anyway');
+        });
         console.log('Navigated to cart page');
     }
 

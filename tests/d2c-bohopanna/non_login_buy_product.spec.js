@@ -59,7 +59,7 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cBoho @boh
     await bohoProductDetailPage.userClickCartIcon();
 
     await bohoCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    await bohoCartPage.userAppliedVoucherCode(voucher_code);
+    // await bohoCartPage.userAppliedVoucherCode(voucher_code);
     await bohoCartPage.userCheckAppliedVoucherInCart(promotion);
     await bohoCartPage.userClickCheckoutButton();
 

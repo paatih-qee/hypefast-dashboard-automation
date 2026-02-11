@@ -121,10 +121,10 @@ class LuxcrimeMyAccountPage{
         await this.page.locator(this.login_button).waitFor({ state: 'visible', timeout: 10000 });
         console.log('Login button sudah visible');
         
-        // Click the login button with navigation wait
+        // Click the login button with navigation wait (increased timeout for CI)
         await Promise.all([
-            this.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 15000 }),
-            this.page.locator(this.login_button).click({ timeout: 15000 })
+            this.page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 60000 }),
+            this.page.locator(this.login_button).click({ timeout: 60000 })
         ]);
         console.log('Login button clicked');
         

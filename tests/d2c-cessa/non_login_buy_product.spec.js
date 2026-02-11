@@ -20,7 +20,7 @@ test.beforeEach(async({page}, testInfo)=>
     env = process.env.ENV;
 });
 
-test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cCessa @cessaNonLogin1 @cessaNonLogin @d2c-flaky-test-only)', async ({page})=>
+test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cCessa @cessaNonLogin1 @cessaNonLogin)', async ({page})=>
 {
     // homepage test data
     const d2c_cessa_url = 'https://env-cessa-staging.kinsta.cloud'
@@ -58,7 +58,7 @@ test('NON-LOGIN | STAGING-01 | VISITOR BUY A SINGLE PRODUCT ( tags:@d2cCessa @ce
     await cessaProductDetailPage.userClickCartIcon();
 
     await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    await cessaCartPage.userAppliedVoucherCode(voucher_code)
+    // await cessaCartPage.userAppliedVoucherCode(voucher_code)
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 

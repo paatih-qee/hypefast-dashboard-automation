@@ -60,6 +60,37 @@ class CessaCheckoutpage{
         this.checkout_product_quantity = '[data-testid="checkout-product-quantity"]'
         this.checkout_product_subtotal = '[data-testid="checkout-amount-product-total"]'
 
+        // Loading overlay
+        this.blockUI_overlay = '.blockUI.blockOverlay'
+
+    }
+
+    async waitForBlockUIOverlayToDisappear(timeout = 60000) {
+        console.log('Checking for blockUI overlays...');
+        const blockOverlay = this.page.locator(this.blockUI_overlay);
+        
+        // Check if overlay exists
+        const overlayCount = await blockOverlay.count();
+        
+        if (overlayCount > 0) {
+            console.log(`BlockUI overlay detected (${overlayCount}), waiting for all to disappear...`);
+            
+            // Wait for the last overlay to be removed (ensures all are gone)
+            await blockOverlay.last().waitFor({ state: 'detached', timeout }).catch(() => {
+                console.log('Timeout waiting for overlays, verifying status...');
+            });
+            
+            // Double-check all overlays are gone
+            const remainingOverlays = await this.page.locator(this.blockUI_overlay).count();
+            if (remainingOverlays > 0) {
+                console.log(`Warning: ${remainingOverlays} overlay(s) still present, waiting additional time...`);
+                await this.page.waitForTimeout(15000);
+            } else {
+                console.log('All blockUI overlays disappeared');
+            }
+        } else {
+            console.log('No blockUI overlay found');
+        }
     }
 
     async userSelectShippingCategoryThatSupportCOD() {
@@ -594,6 +625,9 @@ class CessaCheckoutpage{
         await this.page.waitForTimeout(5000);
 
         try {
+
+            console.log(`Memeriksa kategori pengiriman yang dipilih...`);
+            await this.page.waitForTimeout(15000); // tunggu sebentar biar yakin shipping options udah load
             // periksa shipping category yang automatic selected
             const shippingCatgeory = this.page.locator(this.shipping_category);
             const selectedShipping = await shippingCatgeory.filter({ has: this.page.getByRole('radio', { checked: true }) }).first();
@@ -655,6 +689,9 @@ class CessaCheckoutpage{
         console.log(`------------------------------------`);
         console.log(`User Validate Shipping Fee`);
         console.log(`------------------------------------`);
+        
+        console.log(`Menunggu overlay loading hilang...`);
+        await this.waitForBlockUIOverlayToDisappear();
 
         // elemen baris ongkir di tabel ringkasan order
         const shippingFeeRow = this.page.locator(this.shipping_fee_row_in_order_summary);

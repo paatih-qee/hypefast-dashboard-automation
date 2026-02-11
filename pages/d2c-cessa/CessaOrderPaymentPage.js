@@ -217,8 +217,8 @@ class CessaOrderPaymentPage{
         console.log(`user Validate All Products In Popup Payment`);
         console.log(`------------------------------------`);
         
-        await this.page.waitForTimeout(3000); 
-        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(15000); 
+        // await this.page.waitForLoadState('networkidle');
         await this.page.setViewportSize({ width: 1020, height: 820 });
 
         // Locate popup iframe

@@ -536,7 +536,9 @@ class BohoCartPage{
                     const value = parseInt(getVoucherValue.replace(/\D/g, ""));
 
                     // cek apakah voucher diskon ongkir
-                    const isOngkir = name.toLowerCase().includes('ongkir');
+                    // handle various naming patterns: "ongkir", "pulaujawa", etc.
+                    const ongkirPatterns = ['ongkir', 'pulaujawa11'];
+                    const isOngkir = ongkirPatterns.some(pattern => name.toLowerCase().includes(pattern));
 
                     console.log(`\n--- Voucher ${i + 1} ---`);
 

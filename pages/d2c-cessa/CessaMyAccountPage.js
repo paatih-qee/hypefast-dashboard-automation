@@ -140,9 +140,9 @@ class CessaMyAccountPage{
         await this.page.locator(this.login_button).waitFor({ state: 'attached', timeout: 5000 });
     
         await this.page.waitForTimeout(2000);
-        await this.page.locator(this.login_button).click();
+        await this.page.locator(this.login_button).click({ timeout: 30000 });
         await this.page.waitForTimeout(2000);
-        await this.page.waitForLoadState('networkidle');
+        // await this.page.waitForLoadState('networkidle');
         console.log(`Login button clicked`);
     }
 

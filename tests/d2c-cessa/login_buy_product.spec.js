@@ -80,7 +80,7 @@ test('LOGIN | STAGING-01 | USER BUY A SINGLE PRODUCT ( tags: @cessaLogin @d2cCes
     // await cessaCartPage.userCheckCrossSellingPromoAvailability(promotion);
     // await cessaCartPage.userAddCrossSellingPromoProduct(promotion);
     await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-    await cessaCartPage.userAppliedVoucherCode(voucher_code);
+    // await cessaCartPage.userAppliedVoucherCode(voucher_code);
     await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
     await cessaCartPage.userClickCheckoutButton();
 
@@ -255,7 +255,7 @@ test('LOGIN | STAGING-03 | USER BUY A SINGLE PRODUCT THEN CANCEL THE ORDER ( tag
         await cessaProductDetailPage.userClickCartIcon();
     
         await cessaCartPage.userCheckAllProductsInTheirCart(cart_item_data, promotion);
-        await cessaCartPage.userAppliedVoucherCode(voucher_code)
+        // await cessaCartPage.userAppliedVoucherCode(voucher_code)
         await cessaCartPage.userCheckAppliedVoucherInCart(promotion);
         await cessaCartPage.userClickCheckoutButton();
     

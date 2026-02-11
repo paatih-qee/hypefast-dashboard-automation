@@ -848,7 +848,7 @@ class CessaCartPage{
 
         const checkoutBtn = this.page.locator(this.checkout_button);
 
-        await checkoutBtn.click({ force: true, timeout: 8000 });
+        await checkoutBtn.click({ force: true, timeout: 30000 });
         await this.page.waitForURL(/checkout/, { timeout: 15000 });
         
         console.log(`Checkout button clicked`);

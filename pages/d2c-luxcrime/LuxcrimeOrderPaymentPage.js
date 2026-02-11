@@ -28,25 +28,39 @@ class LuxcrimeOrderPaymentPage{
         console.log(`user Validate All Products In Popup Payment`);
         console.log(`------------------------------------`);
         
-        await this.page.waitForTimeout(3000); 
-        await this.page.waitForLoadState('networkidle');
+        await this.page.waitForTimeout(2000); 
         await this.page.setViewportSize({ width: 1020, height: 820 });
 
-        // Locate popup iframe
+        // Locate popup iframe with retry logic
         console.log(`\n--- Locating Popup Iframe ---`);
-        const frames = this.page.frames();
         let popupFrame = null;
-        for (const frame of frames) {
-            const exists = await frame.locator(this.popup_container).count();
-            if (exists > 0) {
-                popupFrame = frame;
+        const maxRetries = 15; // 15 attempts x 1000ms = 15 seconds max wait
+        
+        for (let attempt = 1; attempt <= maxRetries; attempt++) {
+            console.log(`Attempt ${attempt}/${maxRetries} to locate popup iframe...`);
+            const frames = this.page.frames();
+            
+            for (const frame of frames) {
+                const exists = await frame.locator(this.popup_container).count();
+                if (exists > 0) {
+                    popupFrame = frame;
+                    break;
+                }
+            }
+            
+            if (popupFrame) {
+                console.log(`Popup frame located successfully on attempt ${attempt}`);
                 break;
             }
+            
+            if (attempt < maxRetries) {
+                await this.page.waitForTimeout(1000);
+            }
         }
+        
         if (!popupFrame) {
-            throw new Error('Popup frame tidak ditemukan!');
+            throw new Error('Popup frame tidak ditemukan setelah 15 detik!');
         }
-        console.log('Popup frame located successfully');
 
         // Ensure all products are visible
         console.log(`\n--- Ensuring All Products Visible ---`);
@@ -300,28 +314,10 @@ class LuxcrimeOrderPaymentPage{
         await popupFrame.locator(this.confirm_payment).click();
         console.log(`Payment simulation button clicked`);
 
-        await this.page.waitForTimeout(3000); 
-
-        const skipElements = await popupFrame.locator(this.skip_load).count();
-        console.log('Skip load elements found:', skipElements);
-        
-        if (skipElements > 0) {
-            await this.page.waitForTimeout(2000); 
-            //await popupFrame.locator(this.skip_load).click();
-            await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-            console.log('Skip load button clicked');
-        } else {
-            console.log('Skip load button not found');
-        }
-
-        await this.page.waitForTimeout(5000); 
-        try {
-            await this.page.waitForURL('**/checkout/order-received/**', { timeout: 30000 });
-            console.log('Successfully redirected to order received page');
-        } catch (error) {
-            console.log('Current URL after payment simulation:', await this.page.url());
-            console.log('Redirect timeout, but continuing...');
-        }
+        // Wait for redirect to order received page (popup closes automatically)
+        console.log('Waiting for redirect to order received page...');
+        await this.page.waitForURL('**/checkout/order-received/**', { timeout: 60000 });
+        console.log('Successfully redirected to order received page');
         
         console.log('Payment simulation completed');    
 

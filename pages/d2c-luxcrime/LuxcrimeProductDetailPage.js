@@ -92,9 +92,12 @@ class LuxcrimeProductDetailPage{
             timeout: 15000
         });
         
-        await this.page.waitForLoadState('networkidle', { timeout: 30000 });
-        await this.page.waitForTimeout(500);
+        // Handle potential navigation and wait for snackbar
+        await this.page.waitForLoadState('domcontentloaded', { timeout: 15000 });
+        await this.page.waitForTimeout(1000);
         const elements = this.page.locator(this.snackbar);
+        await elements.first().waitFor({ state: 'visible', timeout: 15000 });
+        await this.page.waitForTimeout(500);
         const count = await elements.count();
         let sucessAddProductNotif = false;
         for (let i = 0; i < count; i++) {

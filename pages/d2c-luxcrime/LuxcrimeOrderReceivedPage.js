@@ -49,30 +49,23 @@ class LuxcrimeOrderReceivedPage {
     }
 
     async userSeeSucessOrderPage() {
-    console.log(`------------------------------------`);
-    console.log(`User See Sucess Order Page`);
-    console.log(`------------------------------------`);
-    //await this.page.waitForTimeout(25000);
-    await this.page.waitForLoadState('networkidle', { timeout: 45000 });
-    await this.page.waitForURL('**/checkout/order-received/**', { timeout: 60000 });
-
-    await this.page.waitForTimeout(5000);
-        // Tunggu halaman selesai loading
-        try {
-            await this.page.waitForLoadState('networkidle', { timeout: 45000 });
-            console.log('Network idle reached');
-        } catch (error) {
-            console.log('Network idle timeout, continuing anyway...');
-            await this.page.waitForLoadState('load');
-        }
-
-    await this.page.locator(this.success_notification_snacbar).waitFor({ state: 'visible', timeout: 30000 });
-    console.log('Success notification snackbar sudah muncul');
-    
-    // Ambil text dari notification untuk validasi
-    const successMessage = await this.page.locator(this.success_notification_snacbar).textContent();
-    console.log(`Success message: ${successMessage}`);
-    expect(successMessage).toContain('Thank you for shopping at Luxcrime. We will immediately process your order.');
+        console.log(`------------------------------------`);
+        console.log(`User See Sucess Order Page`);
+        console.log(`------------------------------------`);
+        
+        // Wait for navigation to order received page
+        await this.page.waitForURL('**/checkout/order-received/**', { timeout: 60000 });
+        await this.page.waitForLoadState('domcontentloaded', { timeout: 30000 });
+        await this.page.waitForTimeout(2000);
+        
+        // Wait for success notification to appear
+        await this.page.locator(this.success_notification_snacbar).waitFor({ state: 'visible', timeout: 30000 });
+        console.log('Success notification snackbar sudah muncul');
+        
+        // Validate success message
+        const successMessage = await this.page.locator(this.success_notification_snacbar).textContent();
+        console.log(`Success message: ${successMessage}`);
+        expect(successMessage).toContain('Thank you for shopping at Luxcrime. We will immediately process your order.');
     }
 
     async getDataOrderReceivedPage(SucessOrderData) {

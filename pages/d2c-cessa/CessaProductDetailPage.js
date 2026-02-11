@@ -34,11 +34,7 @@ class CessaProductDetailPage{
         await this.page.locator(this.tambah_ke_keranjang_button).waitFor({ state: 'visible', timeout: 15000 });
 
         await this.page.waitForTimeout(3000); 
-        await this.page.locator(this.tambah_ke_keranjang_button).click({
-            force: true,
-            timeout: 15000,
-            trial: true  // Test click without performing it first
-        });
+        await this.page.locator(this.tambah_ke_keranjang_button).click({timeout: 60000});
 
         await this.page.waitForLoadState('networkidle', { timeout: 30000 });
         await this.page.waitForTimeout(500); 

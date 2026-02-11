@@ -304,7 +304,7 @@ class LuxcrimeCartPage{
                     ? row.locator(this.product_name + ' ' + this.product_name_link)
                     : row.locator(this.product_name);
                 const nameText = await nameElement.textContent();
-                cart_item_data[`product${suffix}_name`] = nameText.split('Delete')[0].trim();
+                cart_item_data[`product${suffix}_name`] = nameText.split(/Delete|Congratulations!/)[0].trim();
 
                 // Extract base price (exclude crossed-out prices in del tags)
                 const allPrices = row.locator(this.product_price);
@@ -690,11 +690,14 @@ class LuxcrimeCartPage{
         console.log(`------------------------------------`);
 
         const checkoutBtn = this.page.locator(this.checkout_button);
+        await checkoutBtn.click({ force: true, timeout: 30000 });
+        
+        console.log('Checkout button clicked, waiting for navigation...');
+        await this.page.waitForURL(/checkout/, { timeout: 30000 });
+        await this.page.waitForLoadState('domcontentloaded', { timeout: 30000 });
+        await this.page.waitForTimeout(1000);
 
-        await checkoutBtn.click({ force: true, timeout: 8000 });
-        await this.page.waitForURL(/checkout/, { timeout: 15000 });
-
-        console.log(`Checkout button clicked`);
+        console.log('Successfully navigated to checkout page');
     }
 
     async userCheckProductsInCartAfterLogin(checkout_item_data_after_login, cart_item_data_after_login) {

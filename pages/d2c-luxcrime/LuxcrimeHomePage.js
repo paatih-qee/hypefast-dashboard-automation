@@ -68,7 +68,7 @@ class LuxcrimeHomePage{
         console.log(`User Input Search`);
         console.log(`------------------------------------`);
         await this.page.locator(this.search_input).fill(product_data.search);
-        await this.page.locator(this.search_input).press('Enter');
+        await this.page.locator(this.search_input).press('Enter', { timeout: 30000 });
         console.log(`Search text inputted: ${product_data.search}`);
     }
 
@@ -78,7 +78,7 @@ class LuxcrimeHomePage{
         console.log(`------------------------------------`);
         console.log(`User choose product: ${product_data.name}`);
         await this.page.waitForTimeout(3000);
-        await this.page.locator(this.product_name_list, { hasText: product_data.name }).click();
+        await this.page.locator(this.product_name_list, { hasText: product_data.name }).click({ timeout: 30000 });
         console.log(`Product ${product_data.name} selected`);
     }
 }
